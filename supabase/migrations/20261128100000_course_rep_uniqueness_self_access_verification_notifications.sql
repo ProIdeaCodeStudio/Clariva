@@ -262,6 +262,23 @@ after insert on public.course_rep_appointments
 for each row execute function private.notify_course_rep_appointed();
 revoke all on function private.notify_course_rep_appointed() from public, anon, authenticated;
 
+create or replace function public.get_active_course_rep_scope()
+returns table (scope_level smallint, scope_department text, scope_course_code text)
+language sql stable security definer
+set search_path = ''
+as $function$
+  select a.scope_level, a.scope_department, a.scope_course_code
+  from public.course_rep_appointments a
+  where a.student_user_id = (select auth.uid())
+    and a.revoked_at is null
+    and make_date(a.start_year, a.start_month, 1) <= (now() at time zone 'Africa/Lagos')::date
+    and (now() at time zone 'Africa/Lagos')::date < (make_date(a.end_year, a.end_month, 1) + interval '1 month')::date
+  order by a.created_at desc
+  limit 1;
+$function$;
+revoke all on function public.get_active_course_rep_scope() from public, anon;
+grant execute on function public.get_active_course_rep_scope() to authenticated;
+
 -- A privileged owner/admin can use the same appointed-rep dashboard while retaining
 -- their original account role. Student accounts remain level-bound.
 create or replace function private.has_active_course_rep_permission(
