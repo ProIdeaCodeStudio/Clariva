@@ -39,7 +39,8 @@ Deno.serve(async (req: Request) => {
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
-  const dashboardInboxUrl = (role: unknown) => {
+  const dashboardInboxUrl = (role: unknown, destination?: unknown) => {
+    if (String(destination || "").includes("AdminDashboard.html")) return "./AdminDashboard.html?openNotifications=1";
     const normalized = String(role || "").toLowerCase();
     const page = normalized === "owner"
       ? "OwnerDashboard.html"
@@ -146,7 +147,7 @@ Deno.serve(async (req: Request) => {
           }, JSON.stringify({
             title: notification.title,
             body: notification.message,
-            url: dashboardInboxUrl(roleByUserId.get(notification.user_id)),
+            url: dashboardInboxUrl(roleByUserId.get(notification.user_id), notification.destination),
             tag: ("clariva-event-" + notification.notification_id).slice(0, 80)
           }), { TTL: 60 * 60 * 24 });
           sent++;
