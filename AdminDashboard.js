@@ -1614,7 +1614,7 @@
         resolve(confirmed);
       };
       const handleConfirm = () => {
-        if (!fields.level.value || !fields.semester.value || !fields.resourceType.value) {
+        if (!fields.level.value || !fields.semester.value || !fields.courseCode.value.trim() || !fields.resourceType.value) {
           Object.values(fields).forEach(field => field?.reportValidity?.());
           return;
         }
