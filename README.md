@@ -18,6 +18,7 @@ A verified student can:
 - Read PDF resources in the integrated document viewer and navigate between pages.
 - Save selected PDFs to the device and revisit them from Saved Offline Resources.
 - View and confirm academic profile information, including academic-level timeline details.
+- Correct their academic level and timeline at any time from **My Academic Details**, available in the navigation menu across the student, administrator and owner workspaces. Changes are validated and recorded; changing level resets the prior confirmation and revokes any active course-representative appointment, which must then be renewed.
 - Manage account access and personalise the profile avatar.
 - Receive in-app notifications and enable device push notifications where supported. Some devices, including iPhones, may require Clariva to be installed on the Home Screen before push notifications can be enabled.
 
