@@ -654,6 +654,7 @@
     if (!resources.some(resource => Number(resource.level) === safeLevel)) return;
     activeLevel = safeLevel;
     activeSemester = null;
+    activeCourse = null;
     saveLibraryViewState();
     lastLevelTrigger = trigger || lastLevelTrigger;
     const overlay = getElement('semester-resource-overlay');
