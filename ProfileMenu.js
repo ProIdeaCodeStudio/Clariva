@@ -35,6 +35,137 @@
     });
   }
 
+
+  function academicMonthOptions(selected) {
+    const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return '<option value="">Select month</option>' + names.map((name, index) =>
+      '<option value="' + (index + 1) + '"' + (Number(selected) === index + 1 ? ' selected' : '') + '>' + name + '</option>'
+    ).join('');
+  }
+
+  function academicYearOptions(selected) {
+    const currentYear = new Date().getFullYear();
+    const years = Array.from({ length: currentYear - 1999 + 11 }, (_, index) => 2000 + index);
+    return '<option value="">Select year</option>' + years.map(year =>
+      '<option value="' + year + '"' + (Number(selected) === year ? ' selected' : '') + '>' + year + '</option>'
+    ).join('');
+  }
+
+  function openAcademicDetailsEditor(user, profile) {
+    if (!user || !profile || !supabaseClient) return;
+    if (window.clarivaOfflineMode === true || !navigator.onLine) {
+      setStatus('Connect to the internet before changing your academic details.', 'error');
+      return;
+    }
+
+    let dialog = byId('clariva-academic-details-dialog');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'clariva-academic-details-dialog';
+      dialog.className = 'clariva-academic-dialog';
+      dialog.setAttribute('aria-labelledby', 'clariva-academic-details-title');
+      dialog.innerHTML = `
+        <form id="clariva-academic-details-form">
+          <div class="clariva-academic-dialog-header">
+            <div>
+              <p class="features-label">Account information</p>
+              <h2 id="clariva-academic-details-title">My Academic Details</h2>
+            </div>
+            <button class="clariva-academic-dialog-close" type="button" data-academic-close aria-label="Close">×</button>
+          </div>
+          <p class="clariva-academic-dialog-copy">Keep your academic level and timeline accurate so Clariva can show the right learning resources.</p>
+          <div class="clariva-academic-dialog-fields">
+            <label for="clariva-edit-level">Current academic level
+              <select id="clariva-edit-level" required>
+                <option value="100">100 Level</option><option value="200">200 Level</option>
+                <option value="300">300 Level</option><option value="400">400 Level</option>
+                <option value="500">500 Level</option>
+              </select>
+            </label>
+            <label for="clariva-edit-start-month">Started — month
+              <select id="clariva-edit-start-month" required>${academicMonthOptions()}</select>
+            </label>
+            <label for="clariva-edit-start-year">Started — year
+              <select id="clariva-edit-start-year" required>${academicYearOptions()}</select>
+            </label>
+            <label for="clariva-edit-end-month">Expected completion — month
+              <select id="clariva-edit-end-month" required>${academicMonthOptions()}</select>
+            </label>
+            <label for="clariva-edit-end-year">Expected completion — year
+              <select id="clariva-edit-end-year" required>${academicYearOptions()}</select>
+            </label>
+          </div>
+          <p class="clariva-academic-dialog-warning">If you change your academic level, Clariva will reset the previous confirmation and timeline. Any active course-representative appointment will also be revoked and must be renewed by an administrator.</p>
+          <p id="clariva-academic-details-status" class="clariva-academic-dialog-status" role="status" aria-live="polite"></p>
+          <div class="clariva-academic-dialog-actions">
+            <button class="clariva-academic-dialog-cancel" type="button" data-academic-close>Cancel</button>
+            <button class="clariva-academic-dialog-save" type="submit">Save academic details</button>
+          </div>
+        </form>`;
+      document.body.appendChild(dialog);
+      dialog.querySelectorAll('[data-academic-close]').forEach(button => {
+        button.addEventListener('click', () => dialog.close());
+      });
+    }
+
+    const form = byId('clariva-academic-details-form');
+    const level = byId('clariva-edit-level');
+    const startMonth = byId('clariva-edit-start-month');
+    const startYear = byId('clariva-edit-start-year');
+    const endMonth = byId('clariva-edit-end-month');
+    const endYear = byId('clariva-edit-end-year');
+    const status = byId('clariva-academic-details-status');
+    const save = dialog.querySelector('[type="submit"]');
+
+    level.value = String(profile.Level || '100');
+    startMonth.innerHTML = academicMonthOptions(profile.academic_level_started_month);
+    startYear.innerHTML = academicYearOptions(profile.academic_level_started_year);
+    endMonth.innerHTML = academicMonthOptions(profile.expected_level_completion_month);
+    endYear.innerHTML = academicYearOptions(profile.expected_level_completion_year);
+    status.textContent = '';
+    save.disabled = false;
+
+    form.onsubmit = async event => {
+      event.preventDefault();
+      const values = {
+        p_level: level.value,
+        p_start_month: Number(startMonth.value),
+        p_start_year: Number(startYear.value),
+        p_expected_completion_month: Number(endMonth.value),
+        p_expected_completion_year: Number(endYear.value)
+      };
+      if (Object.values(values).some(value => value === '' || !Number.isFinite(Number(value)) || Number(value) <= 0)) {
+        status.textContent = 'Complete all academic details before saving.';
+        return;
+      }
+      if (values.p_start_year * 12 + values.p_start_month > values.p_expected_completion_year * 12 + values.p_expected_completion_month) {
+        status.textContent = 'Expected completion cannot be earlier than the level start date.';
+        return;
+      }
+      const levelChanged = String(profile.Level || '') !== values.p_level;
+      if (levelChanged && String(profile.Role || '').toLowerCase() === 'student' && window.clarivaIsCourseRep === true) {
+        const confirmed = window.confirm('Changing your academic level will revoke your active course-representative appointment. An administrator will need to appoint you again. Continue?');
+        if (!confirmed) return;
+      }
+      save.disabled = true;
+      status.textContent = 'Saving your academic details…';
+      try {
+        const { error } = await supabaseClient.rpc('update_my_academic_details', values);
+        if (error) throw error;
+        setStatus('Academic details updated. Refreshing your workspace…', 'success');
+        dialog.close();
+        window.location.reload();
+      } catch (error) {
+        console.error('Clariva academic details update failed:', error);
+        status.textContent = window.clarivaFriendlyError?.(error, error.message || 'Your academic details could not be saved. Try again.') || error.message || 'Your academic details could not be saved. Try again.';
+        save.disabled = false;
+      }
+    };
+
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else setStatus('This browser does not support the academic details editor. Please update your browser.', 'error');
+  }
+
   function closeMenus() {
     const nav = byId('clariva-nav-menu');
     const profile = byId('clariva-profile-menu');
@@ -49,6 +180,8 @@
   async function initialize() {
     if (!byId('clariva-profile-toggle')) return;
     if (window.clarivaOfflineMode === true) {
+      const academicLink = byId('clariva-academic-details-link');
+      if (academicLink) academicLink.hidden = true;
       const cached = window.clarivaCachedProfile || {};
       const user = window.clarivaOfflineUser || {};
       const role = String(cached.Role || '').toLowerCase();
@@ -75,7 +208,7 @@
 
     const { data: profile, error } = await supabaseClient
       .from('students')
-      .select('Name, Role, Level, avatar_choice')
+      .select('Name, Role, Level, avatar_choice, academic_level_confirmed_at, academic_level_started_month, academic_level_started_year, expected_level_completion_month, expected_level_completion_year')
       .eq('user_id', user.id)
       .single();
 
@@ -110,6 +243,12 @@
     if (ownerLink) ownerLink.hidden = role !== 'owner' || isOwnerPage;
 
     setAvatar(profile?.avatar_choice);
+
+    byId('clariva-academic-details-link')?.addEventListener('click', event => {
+      event.preventDefault();
+      closeMenus();
+      openAcademicDetailsEditor(user, profile);
+    });
 
     byId('clariva-menu-toggle')?.addEventListener('click', () => {
       const nav = byId('clariva-nav-menu');
