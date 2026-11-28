@@ -1279,7 +1279,7 @@
 
     control.id = inputId;
     control.name = name;
-    if (['title', 'level', 'semester', 'resource_type'].includes(name)) {
+    if (['title', 'level', 'semester', 'course_code', 'course_title', 'resource_type'].includes(name)) {
       control.required = true;
     }
 
@@ -1755,8 +1755,8 @@
       resourceType: getElement('resource-type').value
     };
 
-    if (!metadata.level || !metadata.semester || !metadata.resourceType) {
-      setStatus('Please complete all required resource details.', 'error');
+    if (!metadata.level || !metadata.semester || !metadata.courseCode || !metadata.courseTitle || !metadata.resourceType) {
+      setStatus('Please provide the academic level, semester, course code, course title and resource type.', 'error');
       return;
     }
 
