@@ -366,7 +366,7 @@ if (emailConfirmationLoginBtn) {
 
       const role = String(profile.Role || '').toLowerCase();
       let isCourseRep = false;
-      if (['student', 'admin', 'owner'].includes(role) && (isAdminDashboard || isUndergraduatesPage)) {
+      if (['student', 'admin', 'owner'].includes(role) && (isAdminDashboard || isUndergraduatesPage || isOwnerDashboard)) {
         if (role === 'student' && isAdminDashboard && !profile.academic_level_confirmed_at) {
           window.location.replace('Undergraduates.html');
           return;
