@@ -1279,7 +1279,7 @@
 
     control.id = inputId;
     control.name = name;
-    if (['title', 'level', 'semester', 'resource_type'].includes(name)) {
+    if (['title', 'level', 'semester', 'course_code', 'course_title', 'resource_type'].includes(name)) {
       control.required = true;
     }
 
@@ -1614,7 +1614,7 @@
         resolve(confirmed);
       };
       const handleConfirm = () => {
-        if (!fields.level.value || !fields.semester.value || !fields.resourceType.value) {
+        if (!fields.level.value || !fields.semester.value || !fields.courseCode.value.trim() || !fields.resourceType.value) {
           Object.values(fields).forEach(field => field?.reportValidity?.());
           return;
         }
@@ -1755,8 +1755,8 @@
       resourceType: getElement('resource-type').value
     };
 
-    if (!metadata.level || !metadata.semester || !metadata.resourceType) {
-      setStatus('Please complete all required resource details.', 'error');
+    if (!metadata.level || !metadata.semester || !metadata.courseCode || !metadata.courseTitle || !metadata.resourceType) {
+      setStatus('Please provide the academic level, semester, course code, course title and resource type.', 'error');
       return;
     }
 
@@ -1908,37 +1908,55 @@
     const help = getElement('course-rep-search-help');
     if (!searchInput || !suggestions || !selectedUser || !supabaseClient) return;
     suggestions.replaceChildren();
+    suggestions.hidden = !search.trim();
     searchInput.setAttribute('aria-busy', 'true');
     try {
       const { data, error } = await supabaseClient.rpc('admin_list_course_rep_candidates', { p_search: search.trim() || null });
       if (error) throw error;
       if (requestId !== courseRepCandidateRequest) return;
       courseRepCandidates = new Map();
-      (data || []).forEach(student => {
-        const name = student.display_name || 'Student';
-        const email = student.email_address || 'Email unavailable';
-        const level = student.academic_level || '';
-        const label = name + ' — ' + email + (level ? ' — Level ' + level : '');
-        courseRepCandidates.set(label, student);
-        const option = document.createElement('option');
-        option.value = label;
+      (data || []).forEach(account => {
+        const name = account.display_name || 'Clariva member';
+        const email = account.email_address || 'Email unavailable';
+        const level = account.academic_level || '';
+        const label = name + ' — ' + email + (level ? ' — Level ' + level : '') + (account.is_self ? ' — Your account' : '');
+        courseRepCandidates.set(account.user_id, { ...account, label });
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'course-rep-search-option';
+        option.setAttribute('role', 'option');
+        option.dataset.userId = account.user_id;
+        option.textContent = label;
+        option.addEventListener('click', () => {
+          const chosen = courseRepCandidates.get(account.user_id);
+          if (!chosen) return;
+          selectedUser.value = chosen.user_id;
+          searchInput.value = chosen.label;
+          if (getElement('course-rep-level') && chosen.academic_level) getElement('course-rep-level').value = chosen.academic_level;
+          suggestions.hidden = true;
+          suggestions.replaceChildren();
+          searchInput.setAttribute('aria-expanded', 'false');
+          if (help) help.textContent = chosen.is_self
+            ? 'Your own account is selected. Choose the academic level and course for this dashboard appointment.'
+            : 'Selected account: ' + chosen.display_name + '.';
+        });
         suggestions.appendChild(option);
       });
+      suggestions.hidden = !(search.trim() && data?.length);
+      searchInput.setAttribute('aria-expanded', String(!suggestions.hidden));
       if (help) {
         help.textContent = data?.length
-          ? data.length + ' matching student account' + (data.length === 1 ? '' : 's') + '. Choose the correct suggestion.'
-          : 'No matching student accounts found. Try another name, email address or phone number.';
+          ? data.length + ' matching account' + (data.length === 1 ? '' : 's') + '. Select an account from the dropdown.'
+          : 'No matching accounts found. Try another name, email address or phone number.';
       }
-      const selected = courseRepCandidates.get(searchInput.value.trim());
-      selectedUser.value = selected?.user_id || '';
-      if (selected && getElement('course-rep-level')) getElement('course-rep-level').value = selected.academic_level || '';
     } catch (error) {
       console.error('Course representative candidates could not be loaded:', error);
       if (requestId !== courseRepCandidateRequest) return;
       suggestions.replaceChildren();
+      suggestions.hidden = true;
       selectedUser.value = '';
-      if (help) help.textContent = 'Student suggestions could not be loaded. Try again.';
-      setFeatureStatus('course-rep-status', window.clarivaFriendlyError?.(error, 'Student accounts could not be loaded.') || 'Student accounts could not be loaded.', 'error');
+      if (help) help.textContent = 'Account suggestions could not be loaded. Try again.';
+      setFeatureStatus('course-rep-status', window.clarivaFriendlyError?.(error, 'Accounts could not be loaded.') || 'Accounts could not be loaded.', 'error');
     } finally {
       if (requestId === courseRepCandidateRequest) searchInput.removeAttribute('aria-busy');
     }
@@ -2048,20 +2066,20 @@
     const form = getElement('course-rep-appointment-form');
     const studentSelect = getElement('course-rep-student');
     const studentSearch = getElement('course-rep-student-search');
-    const selectedStudent = courseRepCandidates.get(studentSearch?.value.trim() || '');
+    const selectedStudent = courseRepCandidates.get(studentSelect?.value || '');
     const level = getElement('course-rep-level')?.value;
     const permissions = Array.from(form.querySelectorAll('[name="course-rep-permission"]:checked')).map(input => input.value);
     if (!studentSelect?.value || !selectedStudent || selectedStudent.user_id !== studentSelect.value ||
-        !selectedStudent.academic_level || String(selectedStudent.academic_level) !== String(level)) {
-      setFeatureStatus('course-rep-status', 'Search for a student and select an exact suggestion. The appointment level must match that student’s registered level.', 'error');
+        (!selectedStudent.is_self && (!selectedStudent.academic_level || String(selectedStudent.academic_level) !== String(level)))) {
+      setFeatureStatus('course-rep-status', 'Search for an account and select it from the dropdown. For student accounts, the appointment level must match the registered level.', 'error');
       return;
     }
     if (!permissions.length) {
       setFeatureStatus('course-rep-status', 'Select at least one permission for this appointment.', 'error');
       return;
     }
-    if (!getElement('course-rep-department').value.trim()) {
-      setFeatureStatus('course-rep-status', 'Enter the department this appointment will cover.', 'error');
+    if (!getElement('course-rep-department').value.trim() || !getElement('course-rep-course').value.trim()) {
+      setFeatureStatus('course-rep-status', 'Enter both the department and the course code for this appointment.', 'error');
       return;
     }
     const startMonth = Number(getElement('course-rep-start-month').value);
@@ -2217,16 +2235,26 @@
       const upload = getElement('upload-resource');
       if (upload) upload.hidden = true;
     } else {
+      const scope = window.clarivaCourseRepScope || {};
       const department = getElement('resource-department');
       if (department) {
         department.required = true;
-        department.placeholder = 'Enter the department in your appointment';
+        department.value = scope.scope_department || '';
+        department.readOnly = Boolean(scope.scope_department);
       }
       const level = getElement('resource-level');
-      const registeredLevel = String(window.clarivaCachedProfile?.Level || '');
-      if (level && registeredLevel) level.value = registeredLevel;
+      const assignedLevel = String(scope.scope_level || window.clarivaCachedProfile?.Level || '');
+      if (level && assignedLevel) {
+        level.value = assignedLevel;
+        level.disabled = Boolean(scope.scope_level);
+      }
+      const courseCode = getElement('resource-course-code');
+      if (courseCode) {
+        courseCode.value = scope.scope_course_code || '';
+        courseCode.readOnly = Boolean(scope.scope_course_code);
+      }
       const intro = getElement('upload-resource')?.querySelector('.admin-panel-intro');
-      if (intro) intro.textContent = 'Upload resources only within your appointed department and academic level. Enter the exact department and, if your appointment is course-specific, the matching course code.';
+      if (intro) intro.textContent = 'Your upload scope is fixed to the course, department and academic level in your appointment. Enter the course title and resource details, then upload materials for that course.';
     }
     const nav = getElement('clariva-nav-menu');
     nav?.querySelectorAll('a[href="#resource-management"],a[href="#user-overview"],a[href="#platform-overview"],a[href="#course-representatives"],a[href="#manual-announcements"]').forEach(link => {
@@ -2242,15 +2270,18 @@
     const studentSearch = getElement('course-rep-student-search');
     const studentSelect = getElement('course-rep-student');
     studentSearch?.addEventListener('input', () => {
-      const selected = courseRepCandidates.get(studentSearch.value.trim());
-      if (selected) {
-        if (studentSelect) studentSelect.value = selected.user_id;
-        if (getElement('course-rep-level')) getElement('course-rep-level').value = selected.academic_level || '';
-        return;
-      }
       if (studentSelect) studentSelect.value = '';
       if (getElement('course-rep-level')) getElement('course-rep-level').value = '';
       void loadCourseRepCandidates(studentSearch.value);
+    });
+    studentSearch?.addEventListener('focus', () => {
+      if (studentSearch.value.trim() && !studentSelect?.value) void loadCourseRepCandidates(studentSearch.value);
+    });
+    document.addEventListener('click', event => {
+      if (event.target.closest('#course-rep-student-search, #course-rep-student-options')) return;
+      const dropdown = getElement('course-rep-student-options');
+      if (dropdown) dropdown.hidden = true;
+      studentSearch?.setAttribute('aria-expanded', 'false');
     });
     const appointmentForm = getElement('course-rep-appointment-form');
     if (appointmentForm && appointmentForm.dataset.handlerAttached !== 'true') {

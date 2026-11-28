@@ -506,6 +506,8 @@
   }
 
   let activeSemester = null;
+  let activeCourse = null;
+  let lastCourseTrigger = null;
   let lastSemesterTrigger = null;
   let lastLevelTrigger = null;
 
@@ -518,9 +520,13 @@
         Number(resource.level) === Number(activeLevel);
       const matchesSemester = activeSemester !== null &&
         Number(resource.semester) === Number(activeSemester);
-      const matchesSearch = !search || getResourceSearchText(resource).includes(search);
+      const courseKey = String(resource.course_code || resource.course_title || 'Unspecified course').trim().toLowerCase();
+      const matchesCourse = activeCourse !== null && courseKey === activeCourse;
+      const searchTerms = search.split(/\s+/).filter(Boolean);
+      const resourceText = getResourceSearchText(resource);
+      const matchesSearch = !search || searchTerms.every(term => resourceText.includes(term));
       const matchesType = !type || resource.resource_type === type;
-      return matchesLevel && matchesSemester && matchesSearch && matchesType;
+      return matchesLevel && matchesSemester && matchesCourse && matchesSearch && matchesType;
     });
   }
 
@@ -554,14 +560,15 @@
     const filtered = getFilteredResources();
     const featured = filtered.filter(resource => resource.featured === true);
     const semesterLabel = Number(activeSemester) === 1 ? 'First Semester' : 'Second Semester';
-    const semesterTotal = resources.filter(resource =>
+    const courseTotal = resources.filter(resource =>
       Number(resource.level) === Number(activeLevel) &&
-      Number(resource.semester) === Number(activeSemester)
+      Number(resource.semester) === Number(activeSemester) &&
+      String(resource.course_code || resource.course_title || 'Unspecified course').trim().toLowerCase() === activeCourse
     ).length;
 
     const count = getElement('semester-overlay-count');
     if (count) {
-      count.textContent = semesterTotal + ' resource' + (semesterTotal === 1 ? '' : 's') + ' available';
+      count.textContent = courseTotal + ' document' + (courseTotal === 1 ? '' : 's') + ' in this course';
     }
 
     renderFeaturedResourceLinks(
@@ -573,9 +580,9 @@
     renderResourceCards(
       getElement('all-resources'),
       filtered,
-      semesterTotal
-        ? 'No resources match your search or selected filter.'
-        : 'No resources have been published for ' + semesterLabel + ' yet.'
+      courseTotal
+        ? 'No documents match your search or selected filter.'
+        : 'No documents have been published for this course in ' + semesterLabel + ' yet.'
     );
   }
 
@@ -625,7 +632,8 @@
     try {
       sessionStorage.setItem('clariva-library-view-v1', JSON.stringify({
         level: activeLevel,
-        semester: activeSemester
+        semester: activeSemester,
+        course: activeCourse
       }));
     } catch (_) {}
   }
@@ -635,7 +643,10 @@
     try { saved = JSON.parse(sessionStorage.getItem('clariva-library-view-v1') || 'null'); } catch (_) {}
     if (!saved || !resources.some(resource => Number(resource.level) === Number(saved.level))) return;
     openLevel(saved.level);
-    if ([1, 2].includes(Number(saved.semester))) openSemester(saved.semester);
+    if ([1, 2].includes(Number(saved.semester))) {
+      openSemester(saved.semester);
+      if (saved.course) openCourse(saved.course);
+    }
   }
 
   function openLevel(level, trigger = null) {
@@ -643,12 +654,14 @@
     if (!resources.some(resource => Number(resource.level) === safeLevel)) return;
     activeLevel = safeLevel;
     activeSemester = null;
+    activeCourse = null;
     saveLibraryViewState();
     lastLevelTrigger = trigger || lastLevelTrigger;
     const overlay = getElement('semester-resource-overlay');
     const title = getElement('semester-overlay-title');
     if (title) title.textContent = safeLevel + ' Level Resources';
     getElement('semester-picker-panel').hidden = false;
+    getElement('course-picker-panel').hidden = true;
     getElement('semester-resource-content').hidden = true;
     const back = getElement('semester-overlay-back');
     if (back) back.textContent = '← Back to levels';
@@ -664,28 +677,90 @@
     if (![1, 2].includes(safeSemester) || activeLevel === null) return;
 
     activeSemester = safeSemester;
+    activeCourse = null;
     saveLibraryViewState();
     lastSemesterTrigger = trigger || lastSemesterTrigger;
     const title = getElement('semester-overlay-title');
     const label = safeSemester === 1 ? 'First Semester' : 'Second Semester';
     if (title) title.textContent = activeLevel + ' Level · ' + label;
     getElement('semester-picker-panel').hidden = true;
-    getElement('semester-resource-content').hidden = false;
+    getElement('course-picker-panel').hidden = false;
+    getElement('semester-resource-content').hidden = true;
+    renderCourseChoices();
     const back = getElement('semester-overlay-back');
     if (back) back.textContent = '← Back to semesters';
+    back?.focus();
+  }
+
+  function renderCourseChoices() {
+    const grid = getElement('course-picker-grid');
+    if (!grid) return;
+    grid.replaceChildren();
+    const courses = new Map();
+    resources.filter(resource =>
+      Number(resource.level) === Number(activeLevel) &&
+      Number(resource.semester) === Number(activeSemester)
+    ).forEach(resource => {
+      const key = String(resource.course_code || resource.course_title || 'Unspecified course').trim().toLowerCase();
+      if (!courses.has(key)) courses.set(key, { key, code: resource.course_code || '', title: resource.course_title || '', count: 0 });
+      courses.get(key).count += 1;
+    });
+    [...courses.values()].sort((a,b) => (a.code || a.title).localeCompare(b.code || b.title)).forEach(course => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'semester-choice';
+      button.addEventListener('click', () => openCourse(course.key, button));
+      button.append(
+        makeTextElement('span','semester-choice-title',course.code || course.title || 'Unspecified course'),
+        makeTextElement('span','semester-choice-count',(course.title && course.code ? course.title + ' · ' : '') + course.count + ' document' + (course.count === 1 ? '' : 's'))
+      );
+      grid.appendChild(button);
+    });
+    if (!courses.size) grid.appendChild(makeTextElement('p','student-library-status','No courses have resources in this semester yet.'));
+  }
+
+  function openCourse(courseKey, trigger = null) {
+    activeCourse = String(courseKey || '').trim().toLowerCase();
+    if (!activeCourse) return;
+    lastCourseTrigger = trigger || lastCourseTrigger;
+    saveLibraryViewState();
+    getElement('course-picker-panel').hidden = true;
+    getElement('semester-resource-content').hidden = false;
+    const course = resources.find(resource =>
+      Number(resource.level) === Number(activeLevel) &&
+      Number(resource.semester) === Number(activeSemester) &&
+      String(resource.course_code || resource.course_title || 'Unspecified course').trim().toLowerCase() === activeCourse
+    );
+    const courseName = course ? [course.course_code, course.course_title].filter(Boolean).join(' · ') : 'Course resources';
+    const title = getElement('semester-overlay-title');
+    if (title) title.textContent = activeLevel + ' Level · Semester ' + activeSemester + ' · ' + courseName;
     const search = getElement('resource-search');
     const typeFilter = getElement('resource-type-filter');
     if (search) search.value = '';
     if (typeFilter) typeFilter.value = '';
     renderResources();
-    back?.focus();
+    getElement('semester-overlay-back')?.focus();
   }
 
   function handleSemesterOverlayBack() {
     if (!getElement('semester-resource-content')?.hidden) {
-      activeSemester = null;
+      activeCourse = null;
       saveLibraryViewState();
       getElement('semester-resource-content').hidden = true;
+      getElement('course-picker-panel').hidden = false;
+      renderCourseChoices();
+      const title = getElement('semester-overlay-title');
+      if (title) title.textContent = activeLevel + ' Level · Semester ' + activeSemester;
+      const back = getElement('semester-overlay-back');
+      if (back) back.textContent = '← Back to semesters';
+      lastCourseTrigger?.focus();
+      return;
+    }
+    if (!getElement('course-picker-panel')?.hidden) {
+      activeSemester = null;
+      activeCourse = null;
+      saveLibraryViewState();
+      getElement('course-picker-panel').hidden = true;
       getElement('semester-picker-panel').hidden = false;
       const title = getElement('semester-overlay-title');
       if (title) title.textContent = activeLevel + ' Level Resources';
@@ -704,8 +779,10 @@
     overlay.hidden = true;
     activeLevel = null;
     activeSemester = null;
+    activeCourse = null;
     saveLibraryViewState();
     getElement('semester-picker-panel').hidden = false;
+    getElement('course-picker-panel').hidden = true;
     getElement('semester-resource-content').hidden = true;
     document.body.classList.remove('semester-overlay-open');
     lastLevelTrigger?.focus();

@@ -39,7 +39,8 @@ Deno.serve(async (req: Request) => {
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
-  const dashboardInboxUrl = (role: unknown) => {
+  const dashboardInboxUrl = (role: unknown, destination?: unknown) => {
+    if (String(destination || "").includes("AdminDashboard.html")) return "./AdminDashboard.html?openNotifications=1";
     const normalized = String(role || "").toLowerCase();
     const page = normalized === "owner"
       ? "OwnerDashboard.html"
@@ -146,7 +147,7 @@ Deno.serve(async (req: Request) => {
           }, JSON.stringify({
             title: notification.title,
             body: notification.message,
-            url: dashboardInboxUrl(roleByUserId.get(notification.user_id)),
+            url: dashboardInboxUrl(roleByUserId.get(notification.user_id), notification.destination),
             tag: ("clariva-event-" + notification.notification_id).slice(0, 80)
           }), { TTL: 60 * 60 * 24 });
           sent++;
@@ -258,7 +259,7 @@ Deno.serve(async (req: Request) => {
       .eq("user_id", userId)
       .maybeSingle();
     if (notificationError || !notification) return json({ error: "The notification could not be found." }, 404);
-    if (!["new_registration", "resource_uploaded", "resource_deleted", "platform", "course_rep_appointed"].includes(notification.event_type)) {
+    if (!["new_registration", "student_verified", "resource_uploaded", "resource_deleted", "platform", "course_rep_appointed"].includes(notification.event_type)) {
       return json({ error: "This notification is not eligible for automatic push delivery." }, 400);
     }
     if (notification.push_sent_at) return json({ ok: true, sent: 0, alreadySent: true });

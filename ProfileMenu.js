@@ -97,7 +97,10 @@
     if (levelNode) levelNode.textContent = profile?.Level ? 'Level ' + profile.Level : '—';
 
     const courseRepLink = byId('clariva-course-rep-dashboard-link');
-    if (courseRepLink) courseRepLink.hidden = !(role === 'student' && window.clarivaIsCourseRep === true && isStudentPage);
+    if (courseRepLink) {
+      courseRepLink.href = 'AdminDashboard.html?courseRep=1';
+      courseRepLink.hidden = !(window.clarivaIsCourseRep === true && (isStudentPage || isOwnerPage || isAdminPage));
+    }
 
     const studentLink = byId('clariva-student-dashboard-link');
     const adminLink = byId('clariva-admin-dashboard-link');
