@@ -1374,3 +1374,9 @@ body:not(.clariva-dashboard-page) #header {
     padding: 22px 18px 36px;
   }
 }
+
+/* Accessible live account suggestions for course-representative appointments. */
+.course-rep-search-dropdown{position:relative;z-index:30;max-height:260px;overflow:auto;border:1px solid #cbbd9f;border-radius:8px;background:#fffaf0;color:#211b12;margin-top:6px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.course-rep-search-dropdown[hidden]{display:none}
+.course-rep-search-option{display:block;width:100%;width:100%;padding:11px 13px;border:0;border-bottom:1px solid #e5dcc9;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.course-rep-search-option:hover,.course-rep-search-option:focus{background:#f1e8d5;outline:2px solid #8a7a5a;outline-offset:-2px}
