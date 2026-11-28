@@ -2,6 +2,7 @@
 -- distinct student-verification notifications, and course-rep dashboard access.
 
 create extension if not exists btree_gist with schema extensions;
+set search_path = public, extensions;
 
 -- Appointments may be renewed after their term, but overlapping terms are not allowed:
 -- one person cannot represent multiple courses simultaneously, and a course cannot
@@ -139,7 +140,10 @@ exception
 end;
 $function$;
 
-create or replace function private.admin_list_course_rep_candidates_internal(p_search text default null)
+drop function if exists public.admin_list_course_rep_candidates(text);
+drop function if exists private.admin_list_course_rep_candidates_internal(text);
+
+create function private.admin_list_course_rep_candidates_internal(p_search text default null)
 returns table (
   user_id uuid,
   display_name text,
@@ -218,6 +222,45 @@ revoke all on function private.admin_list_course_rep_candidates_internal(text) f
 grant execute on function private.admin_list_course_rep_candidates_internal(text) to authenticated;
 revoke all on function public.admin_list_course_rep_candidates(text) from public, anon;
 grant execute on function public.admin_list_course_rep_candidates(text) to authenticated;
+
+create or replace function private.notify_course_rep_appointed()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  insert into public.notifications (
+    user_id, event_type, title, message, destination, metadata
+  )
+  values (
+    new.student_user_id,
+    'course_rep_appointed',
+    'Course representative appointment',
+    'You have been appointed as a course representative for ' ||
+      new.scope_course_code || ' — ' || new.scope_department ||
+      ' at ' || new.scope_level::text || ' Level.',
+    './AdminDashboard.html?openNotifications=1',
+    jsonb_build_object(
+      'appointment_id', new.id,
+      'scope_level', new.scope_level,
+      'scope_department', new.scope_department,
+      'scope_course_code', new.scope_course_code,
+      'start_month', new.start_month,
+      'start_year', new.start_year,
+      'end_month', new.end_month,
+      'end_year', new.end_year
+    )
+  );
+  return new;
+end;
+$function$;
+
+drop trigger if exists clariva_notify_course_rep_appointed on public.course_rep_appointments;
+create trigger clariva_notify_course_rep_appointed
+after insert on public.course_rep_appointments
+for each row execute function private.notify_course_rep_appointed();
+revoke all on function private.notify_course_rep_appointed() from public, anon, authenticated;
 
 -- A privileged owner/admin can use the same appointed-rep dashboard while retaining
 -- their original account role. Student accounts remain level-bound.
@@ -335,6 +378,50 @@ revoke all on function public.get_active_course_rep_permissions() from public, a
 grant execute on function public.get_active_course_rep_permissions() to authenticated;
 revoke all on function private.has_active_course_rep_permission(smallint,text,text,text) from public, anon;
 grant execute on function private.has_active_course_rep_permission(smallint,text,text,text) to authenticated, service_role;
+
+create or replace function public.claim_clariva_push_notifications(p_limit integer default 200)
+returns table (
+  notification_id uuid,
+  user_id uuid,
+  title text,
+  message text,
+  destination text
+)
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if coalesce((select auth.jwt() ->> 'role'), '') <> 'service_role' then
+    raise exception 'Service role required.' using errcode = '42501';
+  end if;
+  return query
+  with candidates as (
+    select n.id
+    from public.notifications n
+    where n.event_type in (
+      'new_registration','student_verified','resource_uploaded',
+      'resource_deleted','platform','course_rep_appointed'
+    )
+      and n.push_sent_at is null
+      and (n.push_attempted_at is null or n.push_attempted_at < now() - interval '15 minutes')
+    order by n.created_at asc
+    for update skip locked
+    limit greatest(1, least(coalesce(p_limit, 200), 500))
+  ),
+  claimed as (
+    update public.notifications n
+       set push_attempted_at = now()
+      from candidates c
+     where n.id = c.id
+    returning n.id, n.user_id, n.title, n.message, n.destination
+  )
+  select c.id, c.user_id, c.title, c.message, c.destination
+  from claimed c;
+end;
+$function$;
+revoke all on function public.claim_clariva_push_notifications(integer) from public, anon, authenticated;
+grant execute on function public.claim_clariva_push_notifications(integer) to service_role;
 
 -- Distinguish an unverified registration from later successful verification.
 alter table public.notifications drop constraint if exists notifications_event_type;
