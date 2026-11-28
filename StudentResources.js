@@ -522,7 +522,7 @@
         Number(resource.semester) === Number(activeSemester);
       const courseKey = String(resource.course_code || resource.course_title || 'Unspecified course').trim().toLowerCase();
       const matchesCourse = activeCourse !== null && courseKey === activeCourse;
-      const searchTerms = search.split(/\\s+/).filter(Boolean);
+      const searchTerms = search.split(/\s+/).filter(Boolean);
       const resourceText = getResourceSearchText(resource);
       const matchesSearch = !search || searchTerms.every(term => resourceText.includes(term));
       const matchesType = !type || resource.resource_type === type;
