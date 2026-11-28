@@ -505,7 +505,6 @@
     });
   }
 
-  let activeSemester = null;
   let activeCourse = null;
   let lastCourseTrigger = null;
   let lastSemesterTrigger = null;
