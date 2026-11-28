@@ -49,3 +49,25 @@
     scroll-margin-top: 82px;
   }
 }
+
+
+/* Academic profile correction dialog shared by all signed-in workspaces */
+.clariva-academic-dialog{width:min(560px,calc(100% - 28px));max-width:560px;max-height:calc(100% - 28px);padding:clamp(18px,4vw,28px);border:1px solid var(--parchment);border-radius:var(--radius-md);background:var(--warm-white);color:var(--deep-ink)}
+.clariva-academic-dialog::backdrop{background:rgba(17,16,8,.68);backdrop-filter:blur(2px)}
+.clariva-academic-dialog form{display:grid;gap:14px}
+.clariva-academic-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.clariva-academic-dialog-header h2{margin:3px 0 0;font:700 clamp(22px,4vw,28px)/1.2 var(--font-display)}
+.clariva-academic-dialog-close{width:36px;height:36px;border:1px solid var(--ember-fog);border-radius:50%;background:transparent;color:var(--deep-ink);font-size:24px;cursor:pointer}
+.clariva-academic-dialog-copy,.clariva-academic-dialog-warning{margin:0;color:var(--ember-text);font-size:13px;line-height:1.55}
+.clariva-academic-dialog-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.clariva-academic-dialog-fields label{display:grid;gap:6px;color:var(--ember-text);font-size:12px;font-weight:600}
+.clariva-academic-dialog-fields label:first-child{grid-column:1/-1}
+.clariva-academic-dialog-fields select{width:100%;min-height:44px;padding:9px;border:1px solid var(--ember-fog);border-radius:var(--radius-sm);background:white;color:var(--deep-ink);font:inherit}
+.clariva-academic-dialog-warning{padding:11px 12px;border-left:3px solid var(--amber);background:var(--amber-05)}
+.clariva-academic-dialog-status{min-height:18px;margin:0;color:var(--ember-text);font-size:12px}
+.clariva-academic-dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.clariva-academic-dialog-actions button{min-height:42px;padding:9px 15px;border:1px solid var(--ember-fog);border-radius:var(--radius-sm);font:600 13px var(--font-body);cursor:pointer}
+.clariva-academic-dialog-cancel{background:transparent;color:var(--deep-ink)}
+.clariva-academic-dialog-save{border-color:var(--amber)!important;background:var(--amber);color:var(--deep-ink)}
+.clariva-academic-dialog-save:disabled{opacity:.6;cursor:wait}
+@media(max-width:440px){.clariva-academic-dialog-fields{grid-template-columns:1fr}.clariva-academic-dialog-fields label:first-child{grid-column:auto}.clariva-academic-dialog-actions{display:grid;grid-template-columns:1fr 1fr}}
