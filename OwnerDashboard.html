@@ -4,17 +4,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#111008">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Clariva">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Clariva — From Confusion to Confidence">
   <meta name="keywords"
     content="education, students, University, 100 level, 200 level, Clariva, materials, PDF, notes, past questions, answers, solutions">
   <meta name="author" content="Pro Idea">
   <title>Clariva — Owner Dashboard</title>
   <link rel="stylesheet" href="Stylesheet.css">
+  <link rel="stylesheet" href="PWAInstall.css?v=20261128-1">
   <link rel="stylesheet" href="ProfileMenu.css?v=20261128-1">
   <!-- Load EmailJS and Supabase first, then the site script (deferred) -->
   <!-- <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script> -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="script.js?v=20261128-1" defer></script>
+  <script src="PWAInstall.js?v=20261128-1" defer></script>
   <script src="notifications.js?v=20261127-1" defer></script>
   <script src="ProfileMenu.js?v=20261128-2" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" async></script>
@@ -24,6 +32,7 @@
   <link rel="stylesheet" href="GuidedTour.css?v=20261124-5">
   <script src="GuidedTour.js?v=20261124-5" defer></script>
   <link rel="icon" type="image/png" href="ClarivaTpLetterMark.png">
+  <link rel="icon" type="image/svg+xml" href="clariva-pwa-icon.svg" sizes="any">
   <!-- Fill these three public Google Picker settings after configuring the Google Cloud project. -->
   <script>
     window.CLARIVA_GOOGLE_DRIVE_CONFIG = {

@@ -52,7 +52,7 @@ Owner-level controls are reserved for the owner account.
 
 Signed-in users have access to the notification centre, role-appropriate platform updates, guided introductions to dashboard features and connectivity feedback. The **My Academic Details** option is also available in navigation across the student, administrator and owner workspaces so each signed-in user can correct their own academic level and timeline. Changes are validated and recorded; changing level resets the prior confirmation and revokes any current or scheduled course-representative appointment, which must then be renewed. Device push notifications are available across the student, course-representative, administrator and owner workspaces on supported browsers and devices. Platform-specific requirements may apply, including Home Screen installation on iPhones. Selecting a device notification opens the notification inbox in the dashboard associated with the user's account role.
 
-Clariva currently supports offline continuation for eligible returning users and access to previously saved learning resources. Broader installation, low-bandwidth and offline capabilities are still being developed and validated.
+Clariva includes an installable web-app setup with browser-specific guidance. On iPhone and iPad, use Safari’s Share menu and choose Add to Home Screen; on supported Android and desktop browsers, use the browser’s Install app option. Clariva also supports offline continuation for eligible returning users and access to previously saved learning resources. Broader low-bandwidth and offline capabilities are still being developed and validated; device acceptance testing for the install experience remains in progress.
 
 ## Product overview
 
