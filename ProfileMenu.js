@@ -53,10 +53,7 @@
 
   function openAcademicDetailsEditor(user, profile) {
     if (!user || !profile || !supabaseClient) return;
-    if (window.clarivaOfflineMode === true || !navigator.onLine) {
-      setStatus('Connect to the internet before changing your academic details.', 'error');
-      return;
-    }
+    if (window.clarivaOfflineMode === true) return;
 
     let dialog = byId('clariva-academic-details-dialog');
     if (!dialog) {
@@ -149,6 +146,11 @@
       }
       save.disabled = true;
       status.textContent = 'Saving your academic details…';
+      if (!navigator.onLine) {
+        status.textContent = 'Reconnect to the internet before saving your academic details.';
+        save.disabled = false;
+        return;
+      }
       try {
         const { error } = await supabaseClient.rpc('update_my_academic_details', values);
         if (error) throw error;
@@ -211,6 +213,9 @@
       .select('Name, Role, Level, avatar_choice, academic_level_confirmed_at, academic_level_started_month, academic_level_started_year, expected_level_completion_month, expected_level_completion_year')
       .eq('user_id', user.id)
       .single();
+
+    const academicLink = byId('clariva-academic-details-link');
+    if (academicLink) academicLink.hidden = !profile;
 
     if (error || !profile) {
       setStatus(window.clarivaFriendlyError?.(error, 'Unable to load account details. Refresh and try again.') || 'Unable to load account details. Refresh and try again.', 'error');
