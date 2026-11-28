@@ -16,7 +16,7 @@
   const SUPABASE_PROJECT_ID = 'euadmjyyjtbbdyjgnoqg';
   const TUS_ENDPOINT = `https://${SUPABASE_PROJECT_ID}.storage.supabase.co/storage/v1/upload/resumable`;
   const isCourseRepDashboard = () =>
-    isCourseRepDashboard() &&
+    window.clarivaIsCourseRep === true &&
     window.location.pathname.split('/').pop() === 'AdminDashboard.html';
   const GOOGLE_DRIVE_CONFIG = window.CLARIVA_GOOGLE_DRIVE_CONFIG || {
     apiKey: '',
