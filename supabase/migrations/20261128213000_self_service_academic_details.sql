@@ -92,7 +92,7 @@ begin
      or v_old_completion_year is distinct from p_expected_completion_year then
 
     -- The existing BEFORE UPDATE trigger resets confirmation/timeline and revokes
-    -- active course-representative appointments when the academic level changes.
+    -- all unrevoked course-representative appointments when the academic level changes.
     update public.students s
        set "Level" = p_level
      where s.user_id = v_user_id
