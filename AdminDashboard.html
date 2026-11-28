@@ -32,7 +32,7 @@
       appId: '579040774646'
     };
   </script>
-  <script src="AdminDashboard.js?v=20261128-3" defer></script>
+  <script src="AdminDashboard.js?v=20261128-4" defer></script>
 
   <style>
     /* ============================================================
@@ -1028,10 +1028,10 @@
     <section class="admin-panel" id="course-representatives">
       <p class="admin-section-kicker">Scoped administration</p>
       <h2>Course Representatives</h2>
-      <p class="admin-panel-intro">Appoint a student or your own administrator/owner account to one specific course for a defined term. A person cannot represent two courses at the same time, and a course cannot have two representatives at the same time. Student email verification and academic-level confirmation are not prerequisites for appointment; account roles remain unchanged.</p>
+      <p class="admin-panel-intro">Appoint any registered Clariva account, including students, admins and the owner, to one specific course for a defined term. A person cannot represent two courses at the same time, and a course cannot have two representatives at the same time. Student email verification and academic-level confirmation are not prerequisites for appointment; account roles remain unchanged.</p>
       <form id="course-rep-appointment-form">
         <div class="admin-form-grid">
-          <div class="admin-field admin-field-full"><label for="course-rep-student-search">Search and select an account</label><input id="course-rep-student-search" type="search" maxlength="180" placeholder="Type a name, email or phone number" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="course-rep-student-options" aria-describedby="course-rep-search-help" required><div id="course-rep-student-options" class="course-rep-search-dropdown" role="listbox" hidden></div><input id="course-rep-student" type="hidden"><small id="course-rep-search-help" class="admin-muted">Matching accounts appear as you type. Name matching ignores letter case and word order. Your own administrator/owner account is included for dashboard testing.</small></div>
+          <div class="admin-field admin-field-full"><label for="course-rep-student-search">Search and select an account</label><input id="course-rep-student-search" type="search" maxlength="180" placeholder="Type a name, email or phone number" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="course-rep-student-options" aria-describedby="course-rep-search-help" required><div id="course-rep-student-options" class="course-rep-search-dropdown" role="listbox" hidden></div><input id="course-rep-student" type="hidden"><small id="course-rep-search-help" class="admin-muted">All registered accounts appear as you type, including students, admins and the owner. Name matching ignores letter case and word order. Account roles remain unchanged by appointment.</small></div>
           <div class="admin-field"><label for="course-rep-level">Academic level</label><select id="course-rep-level" required><option value="">Select level</option><option value="100">100 Level</option><option value="200">200 Level</option><option value="300">300 Level</option><option value="400">400 Level</option><option value="500">500 Level</option></select></div>
           <div class="admin-field"><label for="course-rep-department">Department scope</label><input id="course-rep-department" type="text" maxlength="160" required placeholder="e.g. Electrical and Electronics Engineering"></div>
           <div class="admin-field"><label for="course-rep-course">Course code</label><input id="course-rep-course" type="text" maxlength="40" placeholder="e.g. EEE 201" required></div>

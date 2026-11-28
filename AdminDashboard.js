@@ -1922,7 +1922,8 @@
         const name = account.display_name || 'Clariva member';
         const email = account.email_address || 'Email unavailable';
         const level = account.academic_level || '';
-        const label = name + ' — ' + email + (level ? ' — Level ' + level : '') + (account.is_self ? ' — Your account' : '');
+        const role = String(account.account_role || 'account').replace(/[_-]+/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase());
+        const label = name + ' — ' + role + (level ? ' — Level ' + level : '') + ' — ' + email + (account.is_self ? ' — Your account' : '');
         courseRepCandidates.set(account.user_id, { ...account, label });
         const option = document.createElement('button');
         option.type = 'button';
