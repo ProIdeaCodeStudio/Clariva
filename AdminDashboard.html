@@ -733,6 +733,7 @@
             <a id="clariva-student-dashboard-link" href="Undergraduates.html" hidden>Open Student Resource Library</a>
             <a id="clariva-saved-offline-link" href="Undergraduates.html?saved=1">Saved Offline Resources</a>
             <a id="clariva-owner-dashboard-link" href="OwnerDashboard.html" hidden>Open Owner Dashboard</a>
+            <a id="clariva-course-rep-dashboard-link" href="AdminDashboard.html?courseRep=1" hidden>Course Representative Dashboard</a>
             <div class="clariva-menu-divider"></div>
             <a href="#" data-clariva-info="author">About the Author</a>
             <a href="#" data-clariva-info="about">About Clariva</a>
@@ -839,13 +840,13 @@
 
           <div class="admin-field">
             <label for="resource-course-code">Course code</label>
-            <input id="resource-course-code" name="course_code" type="text" maxlength="30" placeholder="e.g. EEE 101">
+            <input id="resource-course-code" name="course_code" type="text" maxlength="30" placeholder="e.g. EEE 101" required>
           </div>
 
           <div class="admin-field admin-field-full">
             <label for="resource-course-title">Course title</label>
             <input id="resource-course-title" name="course_title" type="text" maxlength="160"
-              placeholder="e.g. Introduction to Electrical Engineering">
+              placeholder="e.g. Introduction to Electrical Engineering" required>
           </div>
 
           <div class="admin-field">
