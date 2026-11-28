@@ -1,11 +1,13 @@
 CLARIVA — RESTRICTED TECHNICAL DOCUMENTATION NOTICE
-Revision: 2.3
-Date: 26 November 2026
+Revision: 2.4
+Date: 28 November 2026
 
 This file does not publish technical implementation or operational instructions.
 
 The current public product overview is available in:
 docs/CLARIVA_DEVELOPMENT_OVERVIEW.txt
+
+The public product record was updated on 28 November 2026 to reflect the owner-confirmed successful acceptance test of course-representative appointments and the expanded eligibility of registered account roles for appointment selection.
 
 This repository document intentionally does not disclose:
 - How Clariva is implemented or how its internal services work.
