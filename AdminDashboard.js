@@ -2235,16 +2235,26 @@
       const upload = getElement('upload-resource');
       if (upload) upload.hidden = true;
     } else {
+      const scope = window.clarivaCourseRepScope || {};
       const department = getElement('resource-department');
       if (department) {
         department.required = true;
-        department.placeholder = 'Enter the department in your appointment';
+        department.value = scope.scope_department || '';
+        department.readOnly = Boolean(scope.scope_department);
       }
       const level = getElement('resource-level');
-      const registeredLevel = String(window.clarivaCachedProfile?.Level || '');
-      if (level && registeredLevel) level.value = registeredLevel;
+      const assignedLevel = String(scope.scope_level || window.clarivaCachedProfile?.Level || '');
+      if (level && assignedLevel) {
+        level.value = assignedLevel;
+        level.disabled = Boolean(scope.scope_level);
+      }
+      const courseCode = getElement('resource-course-code');
+      if (courseCode) {
+        courseCode.value = scope.scope_course_code || '';
+        courseCode.readOnly = Boolean(scope.scope_course_code);
+      }
       const intro = getElement('upload-resource')?.querySelector('.admin-panel-intro');
-      if (intro) intro.textContent = 'Upload resources only within your appointed department and academic level. Enter the exact department and, if your appointment is course-specific, the matching course code.';
+      if (intro) intro.textContent = 'Your upload scope is fixed to the course, department and academic level in your appointment. Enter the course title and resource details, then upload materials for that course.';
     }
     const nav = getElement('clariva-nav-menu');
     nav?.querySelectorAll('a[href="#resource-management"],a[href="#user-overview"],a[href="#platform-overview"],a[href="#course-representatives"],a[href="#manual-announcements"]').forEach(link => {
