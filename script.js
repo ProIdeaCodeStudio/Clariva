@@ -378,9 +378,18 @@ if (emailConfirmationLoginBtn) {
             const { data: courseRepPermissions, error: permissionsError } = await supabaseClient.rpc('get_active_course_rep_permissions');
             if (!permissionsError && Array.isArray(courseRepPermissions)) {
               window.clarivaCourseRepPermissions = courseRepPermissions;
+              const { data: courseRepScope, error: scopeError } = await supabaseClient.rpc('get_active_course_rep_scope');
+              if (!scopeError && Array.isArray(courseRepScope) && courseRepScope.length) {
+                window.clarivaCourseRepScope = courseRepScope[0];
+              } else {
+                isCourseRep = false;
+                window.clarivaCourseRepPermissions = [];
+                window.clarivaCourseRepScope = null;
+              }
             } else {
               isCourseRep = false;
               window.clarivaCourseRepPermissions = [];
+              window.clarivaCourseRepScope = null;
             }
           }
         } catch (courseRepError) {
