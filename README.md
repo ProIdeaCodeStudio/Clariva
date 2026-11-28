@@ -51,7 +51,7 @@ Owner-level controls are reserved for the owner account.
 
 ## Features shared across workspaces
 
-Signed-in users have access to the notification centre, role-appropriate platform updates, guided introductions to dashboard features and connectivity feedback. Device push notifications are available across the student, course-representative, administrator and owner workspaces on supported browsers and devices. Platform-specific requirements may apply, including Home Screen installation on iPhones. Selecting a device notification opens the notification inbox in the dashboard associated with the user's account role.
+Signed-in users have access to the notification centre, role-appropriate platform updates, guided introductions to dashboard features and connectivity feedback. The **My Academic Details** option is also available in navigation across the student, administrator and owner workspaces so each signed-in user can correct their own academic level and timeline. Device push notifications are available across the student, course-representative, administrator and owner workspaces on supported browsers and devices. Platform-specific requirements may apply, including Home Screen installation on iPhones. Selecting a device notification opens the notification inbox in the dashboard associated with the user's account role.
 
 Clariva currently supports offline continuation for eligible returning users and access to previously saved learning resources. Broader installation, low-bandwidth and offline capabilities are still being developed and validated.
 
