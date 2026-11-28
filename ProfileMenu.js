@@ -95,7 +95,7 @@
               <select id="clariva-edit-end-year" required>${academicYearOptions()}</select>
             </label>
           </div>
-          <p class="clariva-academic-dialog-warning">If you change your academic level, Clariva will reset the previous confirmation and timeline. Any active course-representative appointment will also be revoked and must be renewed by an administrator.</p>
+          <p class="clariva-academic-dialog-warning">If you change your academic level, Clariva will reset the previous confirmation and timeline. Any current or scheduled course-representative appointment will also be revoked and must be renewed by an administrator.</p>
           <p id="clariva-academic-details-status" class="clariva-academic-dialog-status" role="status" aria-live="polite"></p>
           <div class="clariva-academic-dialog-actions">
             <button class="clariva-academic-dialog-cancel" type="button" data-academic-close>Cancel</button>
@@ -144,7 +144,7 @@
       }
       const levelChanged = String(profile.Level || '') !== values.p_level;
       if (levelChanged && String(profile.Role || '').toLowerCase() === 'student' && window.clarivaIsCourseRep === true) {
-        const confirmed = window.confirm('Changing your academic level will revoke your active course-representative appointment. An administrator will need to appoint you again. Continue?');
+        const confirmed = window.confirm('Changing your academic level will revoke your current or scheduled course-representative appointments. An administrator will need to appoint you again. Continue?');
         if (!confirmed) return;
       }
       save.disabled = true;
