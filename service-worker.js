@@ -1,5 +1,5 @@
 /* Clariva app-shell cache. Private resource PDFs are never cached by the service worker. */
-const CACHE_NAME = 'clariva-app-shell-v31';
+const CACHE_NAME = 'clariva-app-shell-v32';
 const APP_SHELL = [
   './index.html',
   './Undergraduates.html',
@@ -12,7 +12,7 @@ const APP_SHELL = [
   './notifications.js?v=20261127-1',
   './ProfileMenu.js?v=20261128-1',
   './StudentResources.js?v=20261128-1',
-  './AdminDashboard.js?v=20261128-2',
+  './AdminDashboard.js?v=20261128-3',
   './OwnerDashboard.js?v=20261127-1',
   './GuidedTour.css?v=20261124-5',
   './GuidedTour.js?v=20261124-5',
