@@ -836,13 +836,13 @@
       throw new Error('Your account is not verified for resource management.');
     }
 
-    if (['admin', 'owner'].includes(role)) return user;
-
     const courseRepPermissions = new Set(window.clarivaCourseRepPermissions || []);
-    if (role === 'student' && window.clarivaIsCourseRep === true && courseRepPermissions.has(requiredPermission)) {
-      return user;
+    if (window.clarivaIsCourseRep === true) {
+      if (courseRepPermissions.has(requiredPermission)) return user;
+      throw new Error('Your course-representative appointment does not include permission for this resource action.');
     }
 
+    if (['admin', 'owner'].includes(role)) return user;
     throw new Error('Your account does not have permission for this resource action.');
   }
 
