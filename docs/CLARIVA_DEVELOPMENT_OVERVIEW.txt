@@ -1,6 +1,6 @@
 CLARIVA — DEVELOPMENT HISTORY & CURRENT PRODUCT OVERVIEW
-Version: 3.2
-Prepared: 26 November 2026
+Version: 3.3
+Prepared: 28 November 2026
 Product: Clariva
 Product studio: Pro Idea
 Public website: https://proideacodestudio.github.io/Clariva/
@@ -17,15 +17,17 @@ Clariva provides separate workspaces and permissions according to the role assig
 1. STUDENTS
 Students use the Student Resource Library to browse available academic materials by level and semester, explore featured resources, search by resource title or course, and filter by resource type. Resource records display academic details such as department, course code, course title, level, semester and resource category.
 
-Students can open PDF learning materials in the integrated document reader, navigate between pages and adjust the reading view. Selected PDFs can be saved to the device for offline reading and revisited from a dedicated Saved Offline Resources area. Students can view and confirm academic profile information, including current-level timeline details, manage account access and personalise their profile avatar. They can also receive in-app notifications and enable device push notifications.
+Students can open PDF learning materials in the integrated document reader, navigate between pages and adjust the reading view. Selected PDFs can be saved to the device for offline reading and revisited from a dedicated Saved Offline Resources area. Students can view and confirm academic profile information, including current-level timeline details, manage account access and personalise their profile avatar. They can also receive in-app notifications and enable device push notifications on supported browsers and devices.
 
 2. COURSE REPRESENTATIVES
-Course representatives retain their student account and student learning-resource access. An active appointment grants additional permissions only for the responsibilities assigned to that representative. Depending on the appointment, these permissions can include uploading resources and/or updating resources within a defined academic level, department and optional course scope. Each appointment has a recorded start and end period. Course representatives do not automatically receive the full privileges of an administrator.
+Course representatives retain their existing account role and student learning-resource access. An active appointment grants additional permissions only for the responsibilities assigned to that representative. Depending on the appointment, these permissions can include uploading resources and/or updating resources within a defined academic level, department and optional course scope. Each appointment has a recorded start and end period. Course representatives do not automatically receive the full privileges of an administrator.
 
 3. ADMINISTRATORS
 Verified administrators use the Admin Dashboard to review account and resource summaries and platform activity indicators. They can upload, search, filter, edit and manage learning resources, select files from device storage or Google Drive, and submit multiple files after reviewing their academic details.
 
-Administrators can appoint course representatives and define their academic scope, permitted resource actions and appointment period. They can also publish announcements to all users, selected account roles or students in a chosen academic level. Relevant administrative notifications cover key events such as new student registrations and resource uploads or deletions.
+Administrators can appoint course representatives and define their academic scope, permitted resource actions and appointment period. The appointment workflow can select registered accounts across the available account roles, including student, administrator and owner accounts. An appointment does not change the selected account's underlying role or automatically grant full administrator privileges. Existing appointment restrictions continue to prevent overlapping assignments for the same person or course.
+
+Administrators can publish announcements to all users, selected account roles or students in a chosen academic level. Relevant administrative notifications cover key events such as new student registrations and resource uploads or deletions.
 
 4. OWNER
 The Owner Dashboard includes the administrative resource-management experience and additional platform-wide oversight. Owner views include account totals, role and verification information, resource-library summaries and platform activity. Owner account tools support searching and overseeing accounts, changing eligible roles and verification status, revoking administrative access and removing eligible accounts. Owner-level controls are reserved for the owner account.
@@ -33,7 +35,7 @@ The Owner Dashboard includes the administrative resource-management experience a
 SHARED PLATFORM FEATURES
 
 5. NOTIFICATIONS AND ANNOUNCEMENTS
-Signed-in users have an in-app notification inbox for updates relevant to their account role. Device push notifications are available across student, course-representative, administrator and owner workspaces on supported browsers and devices. Users who have not enabled them receive a reminder on dashboard visits until they do. Selecting a device notification opens the inbox in the dashboard associated with the user's account role. Administrators and owners can publish announcements to all users, selected account roles or students in a chosen academic level.
+Signed-in users have an in-app notification inbox for updates relevant to their account role. Device push notifications are available across student, course-representative, administrator and owner workspaces on supported browsers and devices. Availability depends on browser and device support and, on some platforms, installation of Clariva as a Home Screen application. Users who have not enabled them receive a reminder on dashboard visits until they do. Selecting a device notification opens the inbox in the dashboard associated with the user's account role. Administrators and owners can publish announcements to all users, selected account roles or students in a chosen academic level.
 
 6. GUIDED TOURS AND CONNECTIVITY SUPPORT
 Guided tours introduce users to the website workspaces and dashboard features. Users can revisit the website tour from dashboard navigation. Clariva also provides connectivity feedback and an offline continuation experience, alongside access to previously saved offline learning materials.
@@ -43,9 +45,10 @@ DEVELOPMENT HISTORY
 - June–July 2026: Registration, sign-in, account assistance, password recovery and general usability were refined.
 - October 2026: Dedicated administrative tools were introduced for managing the educational resource collection.
 - November 2026: The student library, document reader, resource submission workflow, administrative and owner dashboards, account management, guided tours, offline PDF saving, academic-profile confirmation, course-representative appointments, notifications and platform announcements were expanded.
+- 28 November 2026: Course-representative appointment candidate selection was expanded to include registered accounts across account roles. The project owner completed a successful user acceptance test of the appointment workflow.
 
-CURRENT PRODUCT POSITION — 26 NOVEMBER 2026
-Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator and owner workspaces. Course representatives use student accounts with additional permissions limited to their active appointments. The role-based descriptions above explain the capabilities available to each account type.
+CURRENT PRODUCT POSITION — 28 NOVEMBER 2026
+Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator and owner workspaces. Course representatives use their existing accounts with additional permissions limited to their active appointments. The role-based descriptions above explain the capabilities available to each account type. Installation, expanded low-bandwidth behaviour and additional offline capabilities remain areas for continued development and validation; they should not be treated as completed capabilities until released and tested.
 
 PRODUCT OWNERSHIP AND SUPPORT
 Clariva is developed and maintained by Pro Idea. This public document intentionally does not explain how the website is implemented, how its internal services are configured, how access controls are enforced, how privileged operations are performed, or how technical faults are diagnosed.

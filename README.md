@@ -19,11 +19,11 @@ A verified student can:
 - Save selected PDFs to the device and revisit them from Saved Offline Resources.
 - View and confirm academic profile information, including academic-level timeline details.
 - Manage account access and personalise the profile avatar.
-- Receive in-app notifications and enable device push notifications. If they have not enabled device notifications, Clariva reminds them on dashboard visits until they do.
+- Receive in-app notifications and enable device push notifications where supported. Some devices, including iPhones, may require Clariva to be installed on the Home Screen before push notifications can be enabled.
 
 ### Course representatives
 
-A course representative continues to use a student account and retains the student learning experience. During an active appointment, the representative receives only the additional resource-management permissions assigned to that appointment.
+A course representative continues to use their existing account and retains the student learning experience. During an active appointment, the representative receives only the additional resource-management permissions assigned to that appointment.
 
 Depending on the appointment, this can include uploading resources and/or updating resources within the defined academic level, department and optional course scope. Appointment periods are recorded, and access is limited to the active appointment and granted permissions. Course representatives do not automatically receive full administrator privileges.
 
@@ -33,7 +33,7 @@ Verified administrators use the Admin Dashboard to:
 - Review account and resource summaries and platform activity indicators.
 - Upload, search, filter, edit and manage academic resources.
 - Select files from device storage or Google Drive and submit reviewed batches.
-- Appoint and manage course representatives, including their academic scope, permissions and term.
+- Appoint and manage course representatives, including their academic scope, permissions and term. The candidate search includes registered accounts across the available account roles; an appointment does not change the person's underlying account role.
 - Publish announcements to all users, selected account roles or a chosen academic level.
 - Receive relevant administrative notifications about new student registrations and resource activity.
 
@@ -50,7 +50,9 @@ Owner-level controls are reserved for the owner account.
 
 ## Features shared across workspaces
 
-Signed-in users have access to the notification centre, role-appropriate platform updates, guided introductions to dashboard features and connectivity feedback. Device push notifications are available across the student, course-representative, administrator and owner workspaces on supported browsers and devices. Users who have not enabled them receive a reminder on dashboard visits until they enable notifications. Selecting a device notification opens the notification inbox in the dashboard associated with the user's account role.
+Signed-in users have access to the notification centre, role-appropriate platform updates, guided introductions to dashboard features and connectivity feedback. Device push notifications are available across the student, course-representative, administrator and owner workspaces on supported browsers and devices. Platform-specific requirements may apply, including Home Screen installation on iPhones. Selecting a device notification opens the notification inbox in the dashboard associated with the user's account role.
+
+Clariva currently supports offline continuation for eligible returning users and access to previously saved learning resources. Broader installation, low-bandwidth and offline capabilities are still being developed and validated.
 
 ## Product overview
 
