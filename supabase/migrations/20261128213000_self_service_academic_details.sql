@@ -1,5 +1,5 @@
 -- Allow each signed-in Clariva account to correct its own academic level and timeline.
--- Keep an immutable audit trail outside the exposed public schema.
+-- Keep a restricted audit trail outside the exposed public schema.
 create table if not exists private.academic_level_change_log (
   id bigint generated always as identity primary key,
   user_id uuid not null,
