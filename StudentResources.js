@@ -522,7 +522,9 @@
         Number(resource.semester) === Number(activeSemester);
       const courseKey = String(resource.course_code || resource.course_title || 'Unspecified course').trim().toLowerCase();
       const matchesCourse = activeCourse !== null && courseKey === activeCourse;
-      const matchesSearch = !search || getResourceSearchText(resource).includes(search);
+      const searchTerms = search.split(/\\s+/).filter(Boolean);
+      const resourceText = getResourceSearchText(resource);
+      const matchesSearch = !search || searchTerms.every(term => resourceText.includes(term));
       const matchesType = !type || resource.resource_type === type;
       return matchesLevel && matchesSemester && matchesCourse && matchesSearch && matchesType;
     });
@@ -674,12 +676,12 @@
     if (![1, 2].includes(safeSemester) || activeLevel === null) return;
 
     activeSemester = safeSemester;
+    activeCourse = null;
     saveLibraryViewState();
     lastSemesterTrigger = trigger || lastSemesterTrigger;
     const title = getElement('semester-overlay-title');
     const label = safeSemester === 1 ? 'First Semester' : 'Second Semester';
     if (title) title.textContent = activeLevel + ' Level · ' + label;
-    activeCourse = null;
     getElement('semester-picker-panel').hidden = true;
     getElement('course-picker-panel').hidden = false;
     getElement('semester-resource-content').hidden = true;
