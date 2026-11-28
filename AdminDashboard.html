@@ -1028,7 +1028,7 @@
     <section class="admin-panel" id="course-representatives">
       <p class="admin-section-kicker">Scoped administration</p>
       <h2>Course Representatives</h2>
-      <p class="admin-panel-intro">Appoint any student account as a course representative for a defined academic scope and term. Email verification and academic-level confirmation are not prerequisites for appointment. Their student account role remains unchanged.</p>
+      <p class="admin-panel-intro">Appoint a student or your own administrator/owner account to one specific course for a defined term. A person cannot represent two courses at the same time, and a course cannot have two representatives at the same time. Student email verification and academic-level confirmation are not prerequisites for appointment; account roles remain unchanged.</p>
       <form id="course-rep-appointment-form">
         <div class="admin-form-grid">
           <div class="admin-field admin-field-full"><label for="course-rep-student-search">Search and select an account</label><input id="course-rep-student-search" type="search" maxlength="180" placeholder="Type a name, email or phone number" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="course-rep-student-options" aria-describedby="course-rep-search-help" required><div id="course-rep-student-options" class="course-rep-search-dropdown" role="listbox" hidden></div><input id="course-rep-student" type="hidden"><small id="course-rep-search-help" class="admin-muted">Matching accounts appear as you type. Name matching ignores letter case and word order. Your own administrator/owner account is included for dashboard testing.</small></div>
@@ -1050,7 +1050,7 @@
       </form>
       <h3 class="admin-overview-subtitle">Appointment history</h3>
       <div class="admin-resource-list-wrap" style="overflow-x:auto">
-        <table class="admin-resource-table"><thead><tr><th>Student</th><th>Scope</th><th>Term</th><th>Permissions</th><th>Status</th><th>Action</th></tr></thead><tbody id="course-rep-appointments"><tr><td colspan="6">Loading appointments…</td></tr></tbody></table>
+        <table class="admin-resource-table"><thead><tr><th>Account</th><th>Scope</th><th>Term</th><th>Permissions</th><th>Status</th><th>Action</th></tr></thead><tbody id="course-rep-appointments"><tr><td colspan="6">Loading appointments…</td></tr></tbody></table>
       </div>
     </section>
 
