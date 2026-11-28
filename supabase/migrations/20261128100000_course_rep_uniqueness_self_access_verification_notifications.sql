@@ -180,7 +180,7 @@ begin
          coalesce(nullif(s."Name", ''), 'Clariva member')::text,
          s."Level"::text,
          coalesce(s."E-mail", '')::text,
-         (s.user_id = (select auth.uid()))
+         (s.user_id = (select auth.uid()) and lower(coalesce(s."Role", '')) in ('admin','owner'))
   from public.students s
   where s.user_id is not null
     and (
