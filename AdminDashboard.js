@@ -15,6 +15,9 @@
   const RESOURCE_LIMIT = 1000;
   const SUPABASE_PROJECT_ID = 'euadmjyyjtbbdyjgnoqg';
   const TUS_ENDPOINT = `https://${SUPABASE_PROJECT_ID}.storage.supabase.co/storage/v1/upload/resumable`;
+  const isCourseRepDashboard = () =>
+    window.clarivaIsCourseRep === true &&
+    window.location.pathname.split('/').pop() === 'AdminDashboard.html';
   const GOOGLE_DRIVE_CONFIG = window.CLARIVA_GOOGLE_DRIVE_CONFIG || {
     apiKey: '',
     clientId: '',
@@ -837,7 +840,7 @@
     }
 
     const courseRepPermissions = new Set(window.clarivaCourseRepPermissions || []);
-    if (window.clarivaIsCourseRep === true) {
+    if (isCourseRepDashboard()) {
       if (courseRepPermissions.has(requiredPermission)) return user;
       throw new Error('Your course-representative appointment does not include permission for this resource action.');
     }
@@ -864,7 +867,7 @@
 
       let data;
       let error;
-      if (window.clarivaIsCourseRep === true) {
+      if (isCourseRepDashboard()) {
         const result = await supabaseClient.rpc('course_rep_list_resources');
         data = result.data;
         error = result.error;
@@ -1327,7 +1330,7 @@
       { value: 'Other', label: 'Other' }
     ]);
 
-    if (window.clarivaIsCourseRep === true) {
+    if (isCourseRepDashboard()) {
       ['department', 'level', 'course_code'].forEach(name => {
         const control = form.querySelector('[name="' + name + '"]');
         if (control) control.disabled = true;
@@ -1522,7 +1525,7 @@
         deleteResourceRecord(resource, deleteButton);
       });
 
-      if (window.clarivaIsCourseRep === true) {
+      if (isCourseRepDashboard()) {
         actions.appendChild(openButton);
         if ((window.clarivaCourseRepPermissions || []).includes('resource_update')) {
           actions.append(editButton);
@@ -1706,8 +1709,8 @@
         file_size: file.size,
         uploaded_by: user.id,
         visibility: true,
-        featured: window.clarivaIsCourseRep === true ? false : true,
-        featured_until: window.clarivaIsCourseRep === true ? null : new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+        featured: isCourseRepDashboard() ? false : true,
+        featured_until: isCourseRepDashboard() ? null : new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
         featured_permanent: false
       });
 
@@ -2221,7 +2224,7 @@
   }
 
   function configureCourseRepDashboard() {
-    if (window.clarivaIsCourseRep !== true) return;
+    if (!isCourseRepDashboard()) return;
     const permissions = new Set(window.clarivaCourseRepPermissions || []);
     const title = getElement('admin-page-title');
     const description = document.querySelector('.admin-description');
@@ -2305,7 +2308,7 @@
   function initializeAdminDashboard() {
     initializeAdminPdfReaderControls();
     configureCourseRepDashboard();
-    if (window.clarivaIsCourseRep !== true) initializeAdminCommunicationAndCourseRepFeatures();
+    if (!isCourseRepDashboard()) initializeAdminCommunicationAndCourseRepFeatures();
     const form = getElement('resource-upload-form');
 
     if (form && form.dataset.uploadHandlerAttached !== 'true') {
@@ -2374,9 +2377,9 @@
     });
 
     loadResources();
-    if (window.clarivaIsCourseRep !== true) loadAdminOverview();
+    if (!isCourseRepDashboard()) loadAdminOverview();
 
-    const overviewRefresh = window.clarivaIsCourseRep === true ? null : getElement('admin-overview-refresh');
+    const overviewRefresh = isCourseRepDashboard() ? null : getElement('admin-overview-refresh');
     if (overviewRefresh && overviewRefresh.dataset.handlerAttached !== 'true') {
       overviewRefresh.addEventListener('click', loadAdminOverview);
       overviewRefresh.dataset.handlerAttached = 'true';
