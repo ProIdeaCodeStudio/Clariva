@@ -398,43 +398,37 @@ if (emailConfirmationLoginBtn) {
       }
       window.clarivaIsCourseRep = isCourseRep;
 
-      // Enforce the 24-hour dashboard-session window using the server-side session_id and timestamp.
+      // Validate the requested dashboard before recording this session's visit.
+      if (isOwnerDashboard && role !== 'owner') {
+        window.location.replace(role === 'admin' ? 'AdminDashboard.html' : role === 'student' ? 'Undergraduates.html' : 'index.html#step-1');
+        return;
+      }
+      if (isAdminDashboard && !['admin', 'owner'].includes(role) && !(role === 'student' && isCourseRep && profile.academic_level_confirmed_at)) {
+        window.location.replace(role === 'student' ? 'Undergraduates.html' : 'index.html#step-1');
+        return;
+      }
+      if (isUndergraduatesPage && role !== 'student' && !['admin', 'owner'].includes(role)) {
+        window.location.replace('index.html#step-1');
+        return;
+      }
+
+      // Each Supabase auth session gets its own 24-hour inactivity window.
+      // Local sign-out avoids ending the user's sessions on their other devices.
       if (!window.clarivaOfflineMode) {
         const { data: dashboardSessionActive, error: dashboardSessionError } = await supabaseClient.rpc('record_clariva_dashboard_session');
         if (dashboardSessionError) throw dashboardSessionError;
         if (dashboardSessionActive !== true) {
-          await supabaseClient.auth.signOut();
+          const { error: signOutError } = await supabaseClient.auth.signOut({ scope: 'local' });
+          if (signOutError) throw signOutError;
           window.location.replace('index.html?sessionExpired=1');
           return;
         }
       }
 
-      if (isOwnerDashboard) {
-        if (role !== 'owner') {
-          window.location.replace(role === 'admin' ? 'AdminDashboard.html' : role === 'student' ? 'Undergraduates.html' : 'index.html#step-1');
-          return;
-        }
+      if (isOwnerDashboard || isAdminDashboard) {
         if (dashboard) dashboard.hidden = false;
-      } else if (isAdminDashboard) {
-        if (!['admin', 'owner'].includes(role) && !(role === 'student' && isCourseRep && profile.academic_level_confirmed_at)) {
-          if (role === 'student') {
-            window.location.replace('Undergraduates.html');
-          } else {
-            window.location.replace('index.html#step-1');
-          }
-          return;
-        }
-
-        if (dashboard) {
-          dashboard.hidden = false;
-        }
-      } else {
-        // Verified students and privileged administrators may use the Student Resource Library.
-        if (role !== 'student' && !['admin', 'owner'].includes(role)) {
-          window.location.replace('index.html#step-1');
-          return;
-        }
       }
+      // The Student Resource Library is the default protected dashboard for students.
     } catch (error) {
       console.error('Dashboard access check failed:', error);
       if (isClarivaConnectivityError(error)) {
