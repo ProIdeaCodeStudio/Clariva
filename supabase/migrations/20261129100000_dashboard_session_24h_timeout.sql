@@ -10,12 +10,6 @@ create table if not exists private.clariva_dashboard_sessions (
 alter table private.clariva_dashboard_sessions enable row level security;
 revoke all on table private.clariva_dashboard_sessions from public, anon, authenticated;
 
--- Give already-active sessions a one-time grace window from deployment.
-insert into private.clariva_dashboard_sessions (user_id, session_id, last_dashboard_login_at)
-select user_id, id, now()
-from auth.sessions
-on conflict (user_id, session_id) do nothing;
-
 create or replace function private.record_clariva_dashboard_session()
 returns boolean
 language plpgsql
