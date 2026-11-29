@@ -171,14 +171,18 @@
   function constrainMenuToViewport(menu, toggle) {
     if (!menu || !toggle) return;
     const anchor = toggle.getBoundingClientRect();
-    const top = Math.max(8, Math.round(anchor.bottom + 12));
-    const right = Math.max(8, Math.round(window.innerWidth - anchor.right));
-    menu.style.position = 'fixed';
-    menu.style.top = top + 'px';
-    menu.style.right = right + 'px';
+    const viewportHeight = window.visualViewport?.height || document.documentElement.clientHeight || window.innerHeight;
+    const availableHeight = Math.max(120, Math.floor(viewportHeight - anchor.bottom - 20));
+
+    // Keep the dropdown anchored to its header-actions container. Fixed
+    // positioning can use a transformed ancestor as its containing block,
+    // which offsets the menu horizontally on some mobile/split-screen layouts.
+    menu.style.position = 'absolute';
+    menu.style.top = 'calc(100% + 12px)';
+    menu.style.right = '0';
+    menu.style.left = 'auto';
     menu.style.bottom = 'auto';
-    menu.style.maxHeight = 'calc(100vh - ' + top + 'px - 12px)';
-    menu.style.maxHeight = 'calc(100dvh - ' + top + 'px - 12px)';
+    menu.style.maxHeight = availableHeight + 'px';
     menu.style.overflowX = 'hidden';
     menu.style.overflowY = 'auto';
     menu.style.overscrollBehaviorY = 'contain';
