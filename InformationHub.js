@@ -29,7 +29,7 @@
         <p>For enquiries about Clariva, its resources, partnerships, or technical assistance, use the contact channels below.</p>
         <div class="clariva-info-contact-list">
           <a href="mailto:Proidea2025@gmail.com">Email: Proidea2025@gmail.com</a>
-          <a href="https://wa.me/2349133264060" target="_blank" rel="noopener noreferrer">WhatsApp: 09133240600</a>
+          <a href="https://wa.me/2349133240600" target="_blank" rel="noopener noreferrer">WhatsApp: 09133240600</a>
         </div>`
     }
   };
