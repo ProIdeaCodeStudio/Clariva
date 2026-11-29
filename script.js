@@ -457,6 +457,41 @@ if (emailConfirmationLoginBtn) {
     }
   }
 
+  // Resume an existing verified session when the installed PWA opens at its start URL.
+  // The dashboard route guard performs the authoritative 24-hour session check.
+  if (!isUndergraduatesPage && !isAdminDashboard && !isOwnerDashboard &&
+      new URLSearchParams(window.location.search).get('sessionExpired') !== '1' &&
+      supabaseClient && navigator.onLine !== false) {
+    try {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session?.user?.id) {
+        const { data: resumeProfile, error: resumeProfileError } = await supabaseClient
+          .from('students')
+          .select('Verified, Role, password_reset_required')
+          .eq('user_id', session.user.id)
+          .maybeSingle();
+        if (!resumeProfileError && resumeProfile) {
+          if (resumeProfile.password_reset_required === true) {
+            window.location.replace('reset-password.html');
+            return;
+          }
+          if (resumeProfile.Verified === true) {
+            const resumeRole = String(resumeProfile.Role || '').toLowerCase();
+            const destination = resumeRole === 'owner' ? 'OwnerDashboard.html'
+              : resumeRole === 'admin' ? 'AdminDashboard.html'
+              : resumeRole === 'student' ? 'Undergraduates.html' : null;
+            if (destination) {
+              window.location.replace(destination);
+              return;
+            }
+          }
+        }
+      }
+    } catch (resumeError) {
+      console.warn('Clariva could not resume the existing dashboard session:', resumeError);
+    }
+  }
+
   // Initialize EmailJS only if it's loaded and you left the public key defined
   if (typeof emailjs !== 'undefined' && emailjs && typeof emailjs.init === 'function') {
     try {
