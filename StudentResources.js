@@ -23,6 +23,27 @@
   let activePdfPage = 1;
   let pdfScale = 1;
   let pdfRenderTask = null;
+  let pdfJsLibraryPromise = null;
+
+  function ensurePdfJsLoaded() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (!pdfJsLibraryPromise) {
+      pdfJsLibraryPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        script.async = true;
+        script.onload = () => window.pdfjsLib
+          ? resolve(window.pdfjsLib)
+          : reject(new Error('The PDF viewer library did not initialise.'));
+        script.onerror = () => reject(new Error('The PDF viewer could not be downloaded.'));
+        document.head.appendChild(script);
+      }).catch(error => {
+        pdfJsLibraryPromise = null;
+        throw error;
+      });
+    }
+    return pdfJsLibraryPromise;
+  }
 
   const getElement = id => document.getElementById(id);
 
@@ -934,16 +955,9 @@
     const offlineFrame = getElement('pdf-reader-offline-frame');
     const isLocalBlob = String(documentUrl).startsWith('blob:');
 
-    if (!window.pdfjsLib && !isLocalBlob) {
-      throw new Error('The document viewer could not be loaded. Please refresh and try again.');
-    }
     if (!pdfHistoryEntryActive) {
       history.pushState({ ...(history.state || {}), clarivaPdfReader: true }, '', window.location.href);
       pdfHistoryEntryActive = true;
-    }
-    if (!window.pdfjsLib && isLocalBlob) {
-      showPdfInOfflineFrame(documentUrl, title);
-      return;
     }
 
     offlineFrame.hidden = true;
@@ -960,6 +974,7 @@
     updatePdfControls();
 
     try {
+      if (!window.pdfjsLib) await ensurePdfJsLoaded();
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       const source = isLocalBlob
