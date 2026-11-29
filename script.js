@@ -14,7 +14,7 @@ function initializeSupabaseClient() {
   if (supabaseClient) return supabaseClient;
 
   if (typeof supabase !== 'undefined' && supabase && typeof supabase.createClient === 'function') {
-    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   } else if (typeof createClient === 'function') {
     supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
   } else {
@@ -398,6 +398,17 @@ if (emailConfirmationLoginBtn) {
       }
       window.clarivaIsCourseRep = isCourseRep;
 
+      // Enforce the 24-hour dashboard-session window using the server-side session_id and timestamp.
+      if (!window.clarivaOfflineMode) {
+        const { data: dashboardSessionActive, error: dashboardSessionError } = await supabaseClient.rpc('record_clariva_dashboard_session');
+        if (dashboardSessionError) throw dashboardSessionError;
+        if (dashboardSessionActive !== true) {
+          await supabaseClient.auth.signOut();
+          window.location.replace('index.html?sessionExpired=1');
+          return;
+        }
+      }
+
       if (isOwnerDashboard) {
         if (role !== 'owner') {
           window.location.replace(role === 'admin' ? 'AdminDashboard.html' : role === 'student' ? 'Undergraduates.html' : 'index.html#step-1');
@@ -508,8 +519,22 @@ if (emailConfirmationLoginBtn) {
   const scrollFeatures = document.getElementById('scroll-features-button');
   if (scrollFeatures) scrollFeatures.addEventListener('click', () => document.getElementById('features').scrollIntoView({ behavior: 'smooth' }));
 
-  // Show the default gate step
-  showStep('step-1');
+  // Return expired sessions directly to the Login step.
+  const pageParams = new URLSearchParams(window.location.search);
+  if (pageParams.get('sessionExpired') === '1') {
+    showGate();
+    showStep('step-3');
+    const loginError = document.getElementById('login-error');
+    if (loginError) {
+      loginError.textContent = 'Your session expired after 24 hours of inactivity. Please sign in again.';
+      loginError.classList.add('visible');
+    }
+    pageParams.delete('sessionExpired');
+    const cleanUrl = window.location.pathname + (pageParams.toString() ? '?' + pageParams.toString() : '') + window.location.hash;
+    window.history.replaceState(window.history.state || {}, document.title, cleanUrl);
+  } else {
+    showStep('step-1');
+  }
 }
 
 // Run the shared guard as soon as this deferred script executes. It is
