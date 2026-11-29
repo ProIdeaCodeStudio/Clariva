@@ -261,7 +261,7 @@ if (emailConfirmationLoginBtn) {
       if (offlineStoredUser?.id) {
         try {
           const cached = JSON.parse(localStorage.getItem('clariva-offline-profile-v1:' + offlineStoredUser.id) || 'null');
-          if (cached && cached.Verified === true && ['student', 'admin', 'owner'].includes(String(cached.Role || '').toLowerCase()) && cached.password_reset_required !== true) {
+          if (cached && cached.Verified === true && ['student', 'admin', 'owner'].includes(String(cached.Role || '').toLowerCase()) && cached.password_reset_required !== true && Number(cached.dashboardSessionAt) > Date.now() - 24 * 60 * 60 * 1000) {
             if (!cached.cachedAt) { cached.cachedAt = Date.now(); localStorage.setItem('clariva-offline-profile-v1:' + offlineStoredUser.id, JSON.stringify(cached)); }
             if (Number(cached.cachedAt) > Date.now() - 7 * 24 * 60 * 60 * 1000) {
               window.clarivaOfflineMode = true;
