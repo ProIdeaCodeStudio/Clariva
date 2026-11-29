@@ -234,7 +234,7 @@ if (emailConfirmationLoginBtn) {
     if (offlineUser?.id) {
       try {
         const cached = JSON.parse(localStorage.getItem('clariva-offline-profile-v1:' + offlineUser.id) || 'null');
-        if (cached && cached.Verified === true && ['student', 'admin', 'owner'].includes(String(cached.Role || '').toLowerCase()) && cached.password_reset_required !== true) {
+        if (cached && cached.Verified === true && ['student', 'admin', 'owner'].includes(String(cached.Role || '').toLowerCase()) && cached.password_reset_required !== true && Number(cached.dashboardSessionAt) > Date.now() - 24 * 60 * 60 * 1000) {
           if (!cached.cachedAt) { cached.cachedAt = Date.now(); localStorage.setItem('clariva-offline-profile-v1:' + offlineUser.id, JSON.stringify(cached)); }
           if (Number(cached.cachedAt) > Date.now() - 7 * 24 * 60 * 60 * 1000) {
             const entry = document.getElementById('clariva-offline-entry');
@@ -315,6 +315,7 @@ if (emailConfirmationLoginBtn) {
             if (cached && cached.Verified === true &&
                 ['student', 'admin', 'owner'].includes(String(cached.Role || '').toLowerCase()) &&
                 cached.password_reset_required !== true &&
+                Number(cached.dashboardSessionAt) > Date.now() - 24 * 60 * 60 * 1000 &&
                 (!cached.cachedAt || Number(cached.cachedAt) > Date.now() - 7 * 24 * 60 * 60 * 1000)) {
               if (!cached.cachedAt) { cached.cachedAt = Date.now(); localStorage.setItem('clariva-offline-profile-v1:' + user.id, JSON.stringify(cached)); }
               profile = cached;
@@ -422,6 +423,16 @@ if (emailConfirmationLoginBtn) {
           if (signOutError) throw signOutError;
           window.location.replace('index.html?sessionExpired=1');
           return;
+        }
+        try {
+          const cacheKey = 'clariva-offline-profile-v1:' + user.id;
+          const cachedProfile = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+          if (cachedProfile) {
+            cachedProfile.dashboardSessionAt = Date.now();
+            localStorage.setItem(cacheKey, JSON.stringify(cachedProfile));
+          }
+        } catch (cacheError) {
+          console.warn('Clariva could not refresh the offline session marker:', cacheError);
         }
       }
 
