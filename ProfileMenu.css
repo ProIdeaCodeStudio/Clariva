@@ -73,24 +73,13 @@
 @media(max-width:440px){.clariva-academic-dialog-fields{grid-template-columns:1fr}.clariva-academic-dialog-fields label:first-child{grid-column:auto}.clariva-academic-dialog-actions{display:grid;grid-template-columns:1fr 1fr}}
 
 
-/* Make each dropdown its own touch-scroll container on short/split-screen viewports. */
+/* The menu is viewport-constrained by ProfileMenu.js when opened.
+   Keep touch scrolling inside the dropdown instead of chaining to the page. */
 .clariva-menu-panel {
   box-sizing: border-box;
-  height: auto;
-  max-height: calc(100vh - 104px);
-  max-height: calc(100dvh - 104px);
   overflow-x: hidden;
-  overflow-y: scroll;
-  overscroll-behavior: contain;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
-  scrollbar-gutter: stable;
-}
-
-@media (max-height: 560px) {
-  .clariva-menu-panel {
-    max-height: calc(100vh - 84px);
-    max-height: calc(100dvh - 84px);
-    padding: 12px;
-  }
 }
