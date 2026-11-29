@@ -71,3 +71,23 @@
 .clariva-academic-dialog-save{border-color:var(--amber)!important;background:var(--amber);color:var(--deep-ink)}
 .clariva-academic-dialog-save:disabled{opacity:.6;cursor:wait}
 @media(max-width:440px){.clariva-academic-dialog-fields{grid-template-columns:1fr}.clariva-academic-dialog-fields label:first-child{grid-column:auto}.clariva-academic-dialog-actions{display:grid;grid-template-columns:1fr 1fr}}
+
+
+/* Keep dashboard menus usable when split-screen or short viewport height limits space. */
+.clariva-menu-panel {
+  max-height: calc(100vh - 104px);
+  max-height: calc(100dvh - 104px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+@media (max-height: 560px) {
+  .clariva-menu-panel {
+    max-height: calc(100vh - 84px);
+    max-height: calc(100dvh - 84px);
+    padding: 12px;
+  }
+}
