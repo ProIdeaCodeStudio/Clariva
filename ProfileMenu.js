@@ -168,6 +168,30 @@
     else setStatus('This browser does not support the academic details editor. Please update your browser.', 'error');
   }
 
+  function constrainMenuToViewport(menu, toggle) {
+    if (!menu || !toggle) return;
+    const anchor = toggle.getBoundingClientRect();
+    const top = Math.max(8, Math.round(anchor.bottom + 12));
+    const right = Math.max(8, Math.round(window.innerWidth - anchor.right));
+    menu.style.position = 'fixed';
+    menu.style.top = top + 'px';
+    menu.style.right = right + 'px';
+    menu.style.bottom = 'auto';
+    menu.style.maxHeight = 'calc(100vh - ' + top + 'px - 12px)';
+    menu.style.maxHeight = 'calc(100dvh - ' + top + 'px - 12px)';
+    menu.style.overflowX = 'hidden';
+    menu.style.overflowY = 'auto';
+    menu.style.overscrollBehaviorY = 'contain';
+    menu.style.webkitOverflowScrolling = 'touch';
+  }
+
+  function refreshOpenMenuPositions() {
+    const nav = byId('clariva-nav-menu');
+    const profile = byId('clariva-profile-menu');
+    if (nav && !nav.hidden) constrainMenuToViewport(nav, byId('clariva-menu-toggle'));
+    if (profile && !profile.hidden) constrainMenuToViewport(profile, byId('clariva-profile-toggle'));
+  }
+
   function closeMenus() {
     const nav = byId('clariva-nav-menu');
     const profile = byId('clariva-profile-menu');
@@ -197,6 +221,7 @@
         const nav = byId('clariva-nav-menu');
         const open = nav.hidden;
         nav.hidden = !open;
+        if (open) constrainMenuToViewport(nav, toggle);
         toggle.setAttribute('aria-expanded', String(open));
       });
       if (byId('clariva-sign-out')) byId('clariva-sign-out').hidden = true;
@@ -260,6 +285,7 @@
       const open = nav.hidden;
       closeMenus();
       nav.hidden = !open;
+      if (open) constrainMenuToViewport(nav, byId('clariva-menu-toggle'));
       byId('clariva-menu-toggle').setAttribute('aria-expanded', String(open));
     });
 
@@ -268,6 +294,7 @@
       const open = menu.hidden;
       closeMenus();
       menu.hidden = !open;
+      if (open) constrainMenuToViewport(menu, byId('clariva-profile-toggle'));
       byId('clariva-profile-toggle').setAttribute('aria-expanded', String(open));
     });
 
@@ -318,6 +345,9 @@
       if (event.key === 'Escape') closeMenus();
     });
   }
+
+  window.addEventListener('resize', refreshOpenMenuPositions, { passive: true });
+  window.addEventListener('orientationchange', refreshOpenMenuPositions, { passive: true });
 
   window.initializeClarivaProfileMenu = initialize;
 
