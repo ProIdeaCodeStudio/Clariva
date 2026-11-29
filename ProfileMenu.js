@@ -177,8 +177,8 @@
     menu.style.top = top + 'px';
     menu.style.right = right + 'px';
     menu.style.bottom = 'auto';
-    menu.style.maxHeight = 'calc(100dvh - ' + top + 'px - 12px)';
     menu.style.maxHeight = 'calc(100vh - ' + top + 'px - 12px)';
+    menu.style.maxHeight = 'calc(100dvh - ' + top + 'px - 12px)';
     menu.style.overflowX = 'hidden';
     menu.style.overflowY = 'auto';
     menu.style.overscrollBehaviorY = 'contain';
