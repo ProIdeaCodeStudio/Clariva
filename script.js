@@ -14,7 +14,7 @@ function initializeSupabaseClient() {
   if (supabaseClient) return supabaseClient;
 
   if (typeof supabase !== 'undefined' && supabase && typeof supabase.createClient === 'function') {
-    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   } else if (typeof createClient === 'function') {
     supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
   } else {
@@ -234,7 +234,7 @@ if (emailConfirmationLoginBtn) {
     if (offlineUser?.id) {
       try {
         const cached = JSON.parse(localStorage.getItem('clariva-offline-profile-v1:' + offlineUser.id) || 'null');
-        if (cached && cached.Verified === true && ['student', 'admin', 'owner'].includes(String(cached.Role || '').toLowerCase()) && cached.password_reset_required !== true) {
+        if (cached && cached.Verified === true && ['student', 'admin', 'owner'].includes(String(cached.Role || '').toLowerCase()) && cached.password_reset_required !== true && Number(cached.dashboardSessionAt) > Date.now() - 24 * 60 * 60 * 1000) {
           if (!cached.cachedAt) { cached.cachedAt = Date.now(); localStorage.setItem('clariva-offline-profile-v1:' + offlineUser.id, JSON.stringify(cached)); }
           if (Number(cached.cachedAt) > Date.now() - 7 * 24 * 60 * 60 * 1000) {
             const entry = document.getElementById('clariva-offline-entry');
@@ -261,7 +261,7 @@ if (emailConfirmationLoginBtn) {
       if (offlineStoredUser?.id) {
         try {
           const cached = JSON.parse(localStorage.getItem('clariva-offline-profile-v1:' + offlineStoredUser.id) || 'null');
-          if (cached && cached.Verified === true && ['student', 'admin', 'owner'].includes(String(cached.Role || '').toLowerCase()) && cached.password_reset_required !== true) {
+          if (cached && cached.Verified === true && ['student', 'admin', 'owner'].includes(String(cached.Role || '').toLowerCase()) && cached.password_reset_required !== true && Number(cached.dashboardSessionAt) > Date.now() - 24 * 60 * 60 * 1000) {
             if (!cached.cachedAt) { cached.cachedAt = Date.now(); localStorage.setItem('clariva-offline-profile-v1:' + offlineStoredUser.id, JSON.stringify(cached)); }
             if (Number(cached.cachedAt) > Date.now() - 7 * 24 * 60 * 60 * 1000) {
               window.clarivaOfflineMode = true;
@@ -315,6 +315,7 @@ if (emailConfirmationLoginBtn) {
             if (cached && cached.Verified === true &&
                 ['student', 'admin', 'owner'].includes(String(cached.Role || '').toLowerCase()) &&
                 cached.password_reset_required !== true &&
+                Number(cached.dashboardSessionAt) > Date.now() - 24 * 60 * 60 * 1000 &&
                 (!cached.cachedAt || Number(cached.cachedAt) > Date.now() - 7 * 24 * 60 * 60 * 1000)) {
               if (!cached.cachedAt) { cached.cachedAt = Date.now(); localStorage.setItem('clariva-offline-profile-v1:' + user.id, JSON.stringify(cached)); }
               profile = cached;
@@ -398,32 +399,47 @@ if (emailConfirmationLoginBtn) {
       }
       window.clarivaIsCourseRep = isCourseRep;
 
-      if (isOwnerDashboard) {
-        if (role !== 'owner') {
-          window.location.replace(role === 'admin' ? 'AdminDashboard.html' : role === 'student' ? 'Undergraduates.html' : 'index.html#step-1');
-          return;
-        }
-        if (dashboard) dashboard.hidden = false;
-      } else if (isAdminDashboard) {
-        if (!['admin', 'owner'].includes(role) && !(role === 'student' && isCourseRep && profile.academic_level_confirmed_at)) {
-          if (role === 'student') {
-            window.location.replace('Undergraduates.html');
-          } else {
-            window.location.replace('index.html#step-1');
-          }
-          return;
-        }
+      // Validate the requested dashboard before recording this session's visit.
+      if (isOwnerDashboard && role !== 'owner') {
+        window.location.replace(role === 'admin' ? 'AdminDashboard.html' : role === 'student' ? 'Undergraduates.html' : 'index.html#step-1');
+        return;
+      }
+      if (isAdminDashboard && !['admin', 'owner'].includes(role) && !(role === 'student' && isCourseRep && profile.academic_level_confirmed_at)) {
+        window.location.replace(role === 'student' ? 'Undergraduates.html' : 'index.html#step-1');
+        return;
+      }
+      if (isUndergraduatesPage && role !== 'student' && !['admin', 'owner'].includes(role)) {
+        window.location.replace('index.html#step-1');
+        return;
+      }
 
-        if (dashboard) {
-          dashboard.hidden = false;
-        }
-      } else {
-        // Verified students and privileged administrators may use the Student Resource Library.
-        if (role !== 'student' && !['admin', 'owner'].includes(role)) {
-          window.location.replace('index.html#step-1');
+      // Each Supabase auth session gets its own 24-hour inactivity window.
+      // Local sign-out avoids ending the user's sessions on their other devices.
+      if (!window.clarivaOfflineMode) {
+        const { data: dashboardSessionActive, error: dashboardSessionError } = await supabaseClient.rpc('record_clariva_dashboard_session');
+        if (dashboardSessionError) throw dashboardSessionError;
+        if (dashboardSessionActive !== true) {
+          const { error: signOutError } = await supabaseClient.auth.signOut({ scope: 'local' });
+          if (signOutError) throw signOutError;
+          window.location.replace('index.html?sessionExpired=1');
           return;
+        }
+        try {
+          const cacheKey = 'clariva-offline-profile-v1:' + user.id;
+          const cachedProfile = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+          if (cachedProfile) {
+            cachedProfile.dashboardSessionAt = Date.now();
+            localStorage.setItem(cacheKey, JSON.stringify(cachedProfile));
+          }
+        } catch (cacheError) {
+          console.warn('Clariva could not refresh the offline session marker:', cacheError);
         }
       }
+
+      if (isOwnerDashboard || isAdminDashboard) {
+        if (dashboard) dashboard.hidden = false;
+      }
+      // The Student Resource Library is the default protected dashboard for students.
     } catch (error) {
       console.error('Dashboard access check failed:', error);
       if (isClarivaConnectivityError(error)) {
@@ -438,6 +454,41 @@ if (emailConfirmationLoginBtn) {
       }
       window.location.replace('index.html#step-1');
       return;
+    }
+  }
+
+  // Resume an existing verified session when the installed PWA opens at its start URL.
+  // The dashboard route guard performs the authoritative 24-hour session check.
+  if (!isUndergraduatesPage && !isAdminDashboard && !isOwnerDashboard &&
+      new URLSearchParams(window.location.search).get('sessionExpired') !== '1' &&
+      supabaseClient && navigator.onLine !== false) {
+    try {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session?.user?.id) {
+        const { data: resumeProfile, error: resumeProfileError } = await supabaseClient
+          .from('students')
+          .select('Verified, Role, password_reset_required')
+          .eq('user_id', session.user.id)
+          .maybeSingle();
+        if (!resumeProfileError && resumeProfile) {
+          if (resumeProfile.password_reset_required === true) {
+            window.location.replace('reset-password.html');
+            return;
+          }
+          if (resumeProfile.Verified === true) {
+            const resumeRole = String(resumeProfile.Role || '').toLowerCase();
+            const destination = resumeRole === 'owner' ? 'OwnerDashboard.html'
+              : resumeRole === 'admin' ? 'AdminDashboard.html'
+              : resumeRole === 'student' ? 'Undergraduates.html' : null;
+            if (destination) {
+              window.location.replace(destination);
+              return;
+            }
+          }
+        }
+      }
+    } catch (resumeError) {
+      console.warn('Clariva could not resume the existing dashboard session:', resumeError);
     }
   }
 
@@ -508,8 +559,22 @@ if (emailConfirmationLoginBtn) {
   const scrollFeatures = document.getElementById('scroll-features-button');
   if (scrollFeatures) scrollFeatures.addEventListener('click', () => document.getElementById('features').scrollIntoView({ behavior: 'smooth' }));
 
-  // Show the default gate step
-  showStep('step-1');
+  // Return expired sessions directly to the Login step.
+  const pageParams = new URLSearchParams(window.location.search);
+  if (pageParams.get('sessionExpired') === '1') {
+    showGate();
+    showStep('step-3');
+    const loginError = document.getElementById('login-error');
+    if (loginError) {
+      loginError.textContent = 'Your session expired after 24 hours of inactivity. Please sign in again.';
+      loginError.classList.add('visible');
+    }
+    pageParams.delete('sessionExpired');
+    const cleanUrl = window.location.pathname + (pageParams.toString() ? '?' + pageParams.toString() : '') + window.location.hash;
+    window.history.replaceState(window.history.state || {}, document.title, cleanUrl);
+  } else {
+    showStep('step-1');
+  }
 }
 
 // Run the shared guard as soon as this deferred script executes. It is

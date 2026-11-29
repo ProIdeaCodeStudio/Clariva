@@ -1,5 +1,5 @@
 /* Clariva app-shell cache. Private resource PDFs are never cached by the service worker. */
-const CACHE_NAME = 'clariva-app-shell-v37';
+const CACHE_NAME = 'clariva-app-shell-v38';
 const APP_SHELL = [
   './index.html',
   './reset-password.html',
@@ -12,7 +12,7 @@ const APP_SHELL = [
   './OwnerDashboard.html',
   './Stylesheet.css',
   './ProfileMenu.css?v=20261128-1',
-  './script.js?v=20261128-1',
+  './script.js?v=20261129-1',
   './InformationHub.js?v=20261129-1',
   './notifications.js?v=20261127-1',
   './ProfileMenu.js?v=20261128-2',
@@ -124,8 +124,8 @@ self.addEventListener('notificationclick', event => {
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const client of windows) {
       if (new URL(client.url).origin === self.location.origin) {
-        await client.focus();
         if ('navigate' in client) await client.navigate(target.href);
+        await client.focus();
         return;
       }
     }
