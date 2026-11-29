@@ -73,14 +73,17 @@
 @media(max-width:440px){.clariva-academic-dialog-fields{grid-template-columns:1fr}.clariva-academic-dialog-fields label:first-child{grid-column:auto}.clariva-academic-dialog-actions{display:grid;grid-template-columns:1fr 1fr}}
 
 
-/* Keep dashboard menus usable when split-screen or short viewport height limits space. */
+/* Make each dropdown its own touch-scroll container on short/split-screen viewports. */
 .clariva-menu-panel {
+  box-sizing: border-box;
+  height: auto;
   max-height: calc(100vh - 104px);
   max-height: calc(100dvh - 104px);
   overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
+  overflow-y: scroll;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   scrollbar-gutter: stable;
 }
 
