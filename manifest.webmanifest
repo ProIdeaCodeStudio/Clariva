@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Clariva — From Confusion to Confidence",
   "short_name": "Clariva",
-  "description": "Academic resources and study support for university students.",
+  "description": "Academic resources and study support for students.",
   "lang": "en-NG",
   "dir": "ltr",
   "start_url": "./index.html?source=pwa",
