@@ -960,6 +960,13 @@
       pdfHistoryEntryActive = true;
     }
 
+    // Offline-saved PDFs should open immediately in the browser's native
+    // viewer when PDF.js is not already available; do not fetch a CDN offline.
+    if (isLocalBlob && !window.pdfjsLib) {
+      showPdfInOfflineFrame(documentUrl, title);
+      return;
+    }
+
     offlineFrame.hidden = true;
     offlineFrame.removeAttribute('src');
     reader.hidden = false;
