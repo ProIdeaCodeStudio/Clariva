@@ -20,8 +20,7 @@ Deno.serve(async (req: Request) => {
 
   const expectedSecret = Deno.env.get("CLARIVA_EMAIL_DISPATCH_SECRET") || "";
   const suppliedSecret = req.headers.get("x-clariva-email-secret") || "";
-  if (!expectedSecret || suppliedSecret.length !== expectedSecret.length ||
-      !crypto.subtle || !(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(suppliedSecret))).toString) {
+  if (!expectedSecret || suppliedSecret.length !== expectedSecret.length) {
     return json({ error: "Unauthorized" }, 401);
   }
   const [expectedHash, suppliedHash] = await Promise.all([
@@ -46,7 +45,7 @@ Deno.serve(async (req: Request) => {
 
   const admin = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: rows, error: selectError } = await admin
-    .schema("private").from("clariva_email_outbox")
+    .from("clariva_email_outbox")
     .select("id,recipient_email,subject,html,attempts")
     .in("status", ["pending", "failed"])
     .lte("next_attempt_at", new Date().toISOString())
@@ -57,7 +56,7 @@ Deno.serve(async (req: Request) => {
   let sent = 0, failed = 0;
   for (const row of rows || []) {
     const { data: claimed, error: claimError } = await admin
-      .schema("private").from("clariva_email_outbox")
+      .from("clariva_email_outbox")
       .update({ status: "processing", attempted_at: new Date().toISOString(), attempts: row.attempts + 1 })
       .eq("id", row.id).in("status", ["pending", "failed"]).select("id").maybeSingle();
     if (claimError || !claimed) continue;
@@ -72,13 +71,13 @@ Deno.serve(async (req: Request) => {
         const detail = (await response.text()).slice(0, 500);
         throw new Error(`Resend HTTP ${response.status}: ${detail}`);
       }
-      await admin.schema("private").from("clariva_email_outbox")
+      await admin.from("clariva_email_outbox")
         .update({ status: "sent", sent_at: new Date().toISOString(), last_error: null }).eq("id", row.id);
       sent++;
     } catch (error) {
       const attempt = row.attempts + 1;
       const delayMinutes = Math.min(60 * 24, 5 * Math.pow(2, Math.min(attempt - 1, 8)));
-      await admin.schema("private").from("clariva_email_outbox").update({
+      await admin.from("clariva_email_outbox").update({
         status: attempt >= 8 ? "failed" : "pending",
         next_attempt_at: new Date(Date.now() + delayMinutes * 60_000).toISOString(),
         last_error: String(error).slice(0, 1000),
