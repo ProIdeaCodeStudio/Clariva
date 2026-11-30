@@ -66,6 +66,11 @@
       #clariva-inbox{max-width:900px;margin:20px auto 0;padding-top:18px;border-top:1px solid #e5dac5}
       #clariva-push-panel .clariva-push-settings{max-width:900px;margin:0 auto 22px;padding:16px;border:1px solid #e5dac5;border-radius:12px}
       #clariva-push-panel .clariva-push-settings[hidden]{display:none}
+      #clariva-email-reminder-settings{max-width:900px;margin:0 auto 22px;padding:16px;border:1px solid #e5dac5;border-radius:12px}
+      #clariva-email-reminder-settings[hidden]{display:none}
+      #clariva-email-reminder-settings label{display:flex;align-items:flex-start;gap:10px;font-weight:600;cursor:pointer}
+      #clariva-email-reminder-settings input{width:18px;height:18px;margin:2px 0 0;accent-color:#e8941a}
+      #clariva-email-reminder-status{min-height:18px;margin:8px 0 0;font-size:13px;color:#625744}
       #clariva-push-panel .clariva-push-actions button{margin-right:8px}
       #clariva-push-panel{font-size:16px;line-height:1.6}
       #clariva-push-panel .clariva-notification-page-head h2{font-size:32px}
@@ -117,6 +122,12 @@
           <button id="clariva-push-enable" type="button">Enable notifications</button>
           <button id="clariva-push-disable" type="button" hidden>Turn off device notifications</button>
         </div>
+      </section>
+      <section id="clariva-email-reminder-settings" hidden>
+        <h3>Email reminders</h3>
+        <p>Choose whether Clariva may email you after 48 hours without meaningful learning activity. Welcome and account-security emails are managed separately.</p>
+        <label><input id="clariva-email-reminder-toggle" type="checkbox"><span>Send me 48-hour learning reminders by email</span></label>
+        <div id="clariva-email-reminder-status" role="status" aria-live="polite"></div>
       </section>
       <section id="clariva-inbox" aria-label="All Clariva notifications">
         <div class="clariva-inbox-heading">
@@ -195,6 +206,47 @@
 
   function hideOptInPrompt() {
     if (optInPrompt) optInPrompt.hidden = true;
+  }
+
+  async function loadEmailReminderPreference() {
+    const section = panel?.querySelector('#clariva-email-reminder-settings');
+    const toggle = panel?.querySelector('#clariva-email-reminder-toggle');
+    const status = panel?.querySelector('#clariva-email-reminder-status');
+    if (!section || !toggle || !status || !activeUserId || !supabaseClient) return;
+
+    section.hidden = true;
+    try {
+      const { data: profile, error: profileError } = await supabaseClient
+        .from('students').select('Role').eq('user_id', activeUserId).maybeSingle();
+      if (profileError) throw profileError;
+      if (String(profile?.Role || '').toLowerCase() !== 'student') return;
+
+      const { data: enabled, error } = await supabaseClient.rpc('get_clariva_inactivity_email_preference');
+      if (error) throw error;
+      toggle.checked = enabled === true;
+      section.hidden = false;
+      status.textContent = 'Email reminders are optional and are off until you enable them.';
+      toggle.onchange = async () => {
+        toggle.disabled = true;
+        status.textContent = 'Saving your preference…';
+        const { error: saveError } = await supabaseClient.rpc('set_clariva_inactivity_email_preference', {
+          p_enabled: toggle.checked
+        });
+        toggle.disabled = false;
+        if (saveError) {
+          toggle.checked = !toggle.checked;
+          status.textContent = 'Your preference could not be saved. Please try again.';
+          console.error('Clariva email reminder preference could not be saved:', saveError);
+          return;
+        }
+        status.textContent = toggle.checked
+          ? '48-hour email reminders are enabled.'
+          : '48-hour email reminders are turned off.';
+      };
+    } catch (error) {
+      console.warn('Clariva email reminder preference could not be loaded:', error);
+      section.hidden = true;
+    }
   }
 
   async function refreshState() {
@@ -486,7 +538,7 @@
     panel.hidden = true;
     createBell();
     watchInbox(userId);
-    await Promise.all([refreshState(), loadInbox()]);
+    await Promise.all([refreshState(), loadInbox(), loadEmailReminderPreference()]);
 
     const currentUrl = new URL(window.location.href);
     if (currentUrl.searchParams.get('openNotifications') === '1') {
