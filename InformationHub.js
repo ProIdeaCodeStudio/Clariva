@@ -18,8 +18,8 @@
       html: `
         <p class="features-label">About Clariva</p>
         <h1>A clearer way to learn.</h1>
-        <p>Clariva is an educational platform built to help undergraduate students find and use academic learning resources with greater clarity. It brings together curated study materials, past questions, CBT practice, and AI-assisted study support in one accessible learning environment.</p>
-        <p>Designed around the needs of students, Clariva organises resources by academic level, semester, course, and resource type. Its goal is to make useful learning materials easier to discover, understand, and revisit throughout a student's academic journey.</p>`
+        <p>Clariva is an educational platform helping students find and use academic learning resources with greater clarity. Its current experience focuses on curated study materials and past questions, organised for university students.</p>
+        <p>We are starting with a focused university experience and intend to expand carefully to more institutions and other learner groups, including secondary-school and SSCE candidates. CBT practice and AI-assisted study support are planned areas of development and are not currently available.</p>`
     },
     contact: {
       label: 'Contact',
