@@ -14,7 +14,7 @@ create table if not exists private.clariva_meaningful_activity (
   updated_at timestamptz not null default now()
 );
 
-create table if not exists private.clariva_email_outbox (
+create table if not exists public.clariva_email_outbox (
   id uuid primary key default gen_random_uuid(),
   user_id uuid references auth.users(id) on delete cascade,
   recipient_email text not null,
@@ -32,15 +32,16 @@ create table if not exists private.clariva_email_outbox (
 );
 
 create index if not exists clariva_email_outbox_pending_idx
-  on private.clariva_email_outbox(next_attempt_at, created_at)
+  on public.clariva_email_outbox(next_attempt_at, created_at)
   where status in ('pending','failed');
 create index if not exists clariva_meaningful_activity_last_idx
   on private.clariva_meaningful_activity(last_activity_at);
 
-revoke all on private.clariva_email_preferences, private.clariva_meaningful_activity,
-  private.clariva_email_outbox from public, anon, authenticated;
-grant all on private.clariva_email_preferences, private.clariva_meaningful_activity,
-  private.clariva_email_outbox to service_role;
+revoke all on private.clariva_email_preferences, private.clariva_meaningful_activity from public, anon, authenticated;
+grant all on private.clariva_email_preferences, private.clariva_meaningful_activity to service_role;
+alter table public.clariva_email_outbox enable row level security;
+revoke all on public.clariva_email_outbox from public, anon, authenticated;
+grant all on public.clariva_email_outbox to service_role;
 
 create or replace function public.set_clariva_inactivity_email_preference(p_enabled boolean)
 returns void
@@ -117,7 +118,7 @@ begin
 
   if v_email is null then return; end if;
 
-  insert into private.clariva_email_outbox(user_id, recipient_email, event_type, idempotency_key, subject, html)
+  insert into public.clariva_email_outbox(user_id, recipient_email, event_type, idempotency_key, subject, html)
   values (
     p_user_id, v_email, 'welcome', 'welcome:' || p_user_id::text,
     'Welcome to Clariva',
@@ -159,7 +160,7 @@ as $function$
 declare
   v_count integer := 0;
 begin
-  insert into private.clariva_email_outbox(user_id, recipient_email, event_type, idempotency_key, subject, html)
+  insert into public.clariva_email_outbox(user_id, recipient_email, event_type, idempotency_key, subject, html)
   select
     a.user_id,
     u.email,
@@ -182,7 +183,7 @@ begin
       where newer.user_id = a.user_id and newer.last_activity_at > a.last_activity_at
     )
     and not exists (
-      select 1 from private.clariva_email_outbox sent
+      select 1 from public.clariva_email_outbox sent
       where sent.user_id = a.user_id
         and sent.event_type = 'inactivity_48h'
         and sent.idempotency_key = 'inactivity_48h:' || a.user_id::text || ':' || floor(extract(epoch from a.last_activity_at))::bigint::text
@@ -224,7 +225,11 @@ do $schedule$
 begin
   if not exists (select 1 from cron.job where jobname = 'clariva-inactivity-email-enqueue') then
     perform cron.schedule('clariva-inactivity-email-enqueue', '*/15 * * * *',
-      'select private.enqueue_clariva_inactivity_email_reminders(); select private.request_clariva_email_dispatch();');
+      'select private.enqueue_clariva_inactivity_email_reminders();');
+  end if;
+  if not exists (select 1 from cron.job where jobname = 'clariva-email-dispatch') then
+    perform cron.schedule('clariva-email-dispatch', '*/5 * * * *',
+      'select private.request_clariva_email_dispatch();');
   end if;
 end;
 $schedule$;
