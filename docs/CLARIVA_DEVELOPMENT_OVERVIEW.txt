@@ -1,6 +1,6 @@
 CLARIVA — DEVELOPMENT HISTORY & CURRENT PRODUCT OVERVIEW
-Version: 3.3
-Prepared: 28 November 2026
+Version: 3.4
+Prepared: 30 November 2026
 Product: Clariva
 Product studio: Pro Idea
 Public website: https://proideacodestudio.github.io/Clariva/
@@ -8,8 +8,12 @@ Public website: https://proideacodestudio.github.io/Clariva/
 PURPOSE
 This document presents a public, non-technical account of Clariva's development and the capabilities available in the current website. It is intended for general product understanding and introduction. It is not an implementation manual, technical handover, security guide, deployment guide, or troubleshooting reference.
 
-PRODUCT VISION
-Clariva is an educational platform developed by Pro Idea to help university students move from confusion to confidence by bringing academic resources, organised study access and platform support together in one place.
+PRODUCT VISION AND SCOPE
+Clariva is an educational platform developed by Pro Idea to help learners move from confusion to confidence by bringing academic resources, organised study access and platform support together in one place.
+
+Clariva is not intended to remain limited to one university. FUTA is the initial development and validation environment because it is the university environment its founder knows directly. The longer-term product direction includes learners at other tertiary institutions and senior secondary school students, including those preparing for SSCE examinations.
+
+This broader audience describes the product's direction; it must not be mistaken for a claim that all institution types, secondary-school workflows or examination-preparation features are already available. The current live experience remains centred on the existing university resource-library workflows. Institution-aware expansion and a dedicated secondary/SSCE learning experience require separate product design and implementation.
 
 ROLE-BASED ACCESS
 Clariva provides separate workspaces and permissions according to the role assigned to each verified account. The role determines which dashboard sections, management tools and responsibilities are available.
@@ -37,8 +41,8 @@ SHARED PLATFORM FEATURES
 5. NOTIFICATIONS AND ANNOUNCEMENTS
 Signed-in users have an in-app notification inbox for updates relevant to their account role. Device push notifications are available across student, course-representative, administrator and owner workspaces on supported browsers and devices. Availability depends on browser and device support and, on some platforms, installation of Clariva as a Home Screen application. Users who have not enabled them receive a reminder on dashboard visits until they do. Selecting a device notification opens the inbox in the dashboard associated with the user's account role. Administrators and owners can publish announcements to all users, selected account roles or students in a chosen academic level.
 
-6. GUIDED TOURS AND CONNECTIVITY SUPPORT
-Guided tours introduce users to the website workspaces and dashboard features. Users can revisit the website tour from dashboard navigation. Clariva also provides connectivity feedback and an offline continuation experience, alongside access to previously saved offline learning materials.
+6. GUIDED TOURS, CONNECTIVITY AND NAVIGATION
+Guided tours introduce users to the website workspaces and dashboard features. Users can revisit the website tour from dashboard navigation. Clariva also provides connectivity feedback and an offline continuation experience, alongside access to previously saved offline learning materials. In the Student Resource Library, browser/device Back navigation returns through the previously opened course, semester and level views.
 
 DEVELOPMENT HISTORY
 - May–June 2026: Clariva emerged as an independent educational platform, with its own identity, public introduction and foundational student experience.
@@ -47,9 +51,17 @@ DEVELOPMENT HISTORY
 - November 2026: The student library, document reader, resource submission workflow, administrative and owner dashboards, account management, guided tours, offline PDF saving, academic-profile confirmation, course-representative appointments, notifications and platform announcements were expanded.
 - 28 November 2026: Course-representative appointment candidate selection was expanded to include registered accounts across account roles. The project owner completed a successful user acceptance test of the appointment workflow.
 - 28 November 2026: Self-service academic-detail correction was added across the student, administrator and owner workspaces, with backend validation and an internal change record.
+- 30 November 2026: Student Resource Library level, semester and course navigation was updated to support browser/device Back history. The change was merged and the GitHub Pages deployment completed successfully.
+- 30 November 2026: Public product descriptions and metadata were corrected to distinguish available resource-library capabilities from planned CBT and AI Study Support features. The public description was broadened to reflect Clariva's longer-term audience beyond a single university, without claiming that the wider workflows are already implemented.
 
-CURRENT PRODUCT POSITION — 28 NOVEMBER 2026
-Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator and owner workspaces. Course representatives use their existing accounts with additional permissions limited to their active appointments. The role-based descriptions above explain the capabilities available to each account type. My Academic Details is available from navigation in the student, administrator and owner workspaces, allowing signed-in users to correct their own academic level and timeline. Changes are recorded; changing level resets the previous confirmation and revokes any current or scheduled course-representative appointment, which must then be renewed. Clariva now includes a web-app manifest and browser-specific installation guidance. Device acceptance testing remains in progress. Expanded low-bandwidth behaviour and additional offline capabilities remain areas for continued development and validation; they should not be treated as completed capabilities until released and tested.
+CURRENT PRODUCT POSITION — 30 NOVEMBER 2026
+Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator and owner workspaces. Course representatives use their existing accounts with additional permissions limited to their active appointments. The role-based descriptions above explain the capabilities available to each account type.
+
+My Academic Details is available from navigation in the student, administrator and owner workspaces, allowing signed-in users to correct their own academic level and timeline. Changes are recorded; changing level resets the previous confirmation and revokes any current or scheduled course-representative appointment, which must then be renewed.
+
+Clariva includes a web-app manifest, service-worker support, browser-specific installation guidance, role-aware push-notification handling and offline access to eligible saved learning resources. The Student Resource Library now supports browser/device Back navigation through its level, semester and course views. iOS installation acceptance testing remains outstanding. These capabilities do not mean every aspect of offline operation or every device installation path has been fully validated. Expanded low-bandwidth behaviour and additional offline capabilities remain areas for continued development and validation.
+
+The current live resource-library experience is the starting point for the wider product direction. Support for additional tertiary institutions and a distinct senior-secondary/SSCE experience is future expansion work. CBT Practice and AI Study Support are planned features and are not currently available in the live product.
 
 PRODUCT OWNERSHIP AND SUPPORT
 Clariva is developed and maintained by Pro Idea. This public document intentionally does not explain how the website is implemented, how its internal services are configured, how access controls are enforced, how privileged operations are performed, or how technical faults are diagnosed.
