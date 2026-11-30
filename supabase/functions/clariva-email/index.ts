@@ -44,6 +44,13 @@ Deno.serve(async (req: Request) => {
   if (!resendApiKey || !fromEmail) return json({ accepted: false, reason: "Email provider is not configured" }, 503);
 
   const admin = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  // Recover claims abandoned by a crashed worker. Resend idempotency keys prevent duplicate delivery
+  // if the previous attempt reached Resend but failed before the outbox status update.
+  await admin.from("clariva_email_outbox")
+    .update({ status: "pending" })
+    .eq("status", "processing")
+    .lt("attempted_at", new Date(Date.now() - 15 * 60_000).toISOString());
+
   const { data: rows, error: selectError } = await admin
     .from("clariva_email_outbox")
     .select("id,recipient_email,subject,html,attempts")
