@@ -1,5 +1,5 @@
 /* Clariva app-shell cache. Private resource PDFs are never cached by the service worker. */
-const CACHE_NAME = 'clariva-app-shell-v43';
+const CACHE_NAME = 'clariva-app-shell-v44';
 const APP_SHELL = [
   './index.html',
   './reset-password.html',
