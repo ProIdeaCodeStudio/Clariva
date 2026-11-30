@@ -2,9 +2,15 @@
 
 **From Confusion to Confidence.**
 
-Clariva is an educational platform developed by **Pro Idea** to help university students discover, organise and use academic resources in one place.
+Clariva is an educational platform developed by **Pro Idea**. Its current live experience provides organised academic resources and role-based study and resource-management tools, with a longer-term vision of supporting learners across tertiary institutions and senior secondary education.
 
 **Website:** https://proideacodestudio.github.io/Clariva/
+
+## Product scope
+
+Clariva is not intended to be permanently limited to one university. FUTA is the initial environment for building, validating and improving the platform because it is the environment its founder knows directly. The wider direction includes learners at other tertiary institutions and senior secondary school students, including learners preparing for SSCE examinations.
+
+That wider audience is a product direction, not a claim that every audience or feature is already supported in the live website. The current resource-library workflows are the available product experience; institution-wide onboarding and a dedicated SSCE learning and examination experience remain future expansion work.
 
 ## What you can access on Clariva
 
@@ -50,9 +56,11 @@ Owner-level controls are reserved for the owner account.
 
 ## Features shared across workspaces
 
-Signed-in users have access to the notification centre, role-appropriate platform updates, guided introductions to dashboard features and connectivity feedback. The **My Academic Details** option is also available in navigation across the student, administrator and owner workspaces so each signed-in user can correct their own academic level and timeline. Changes are validated and recorded; changing level resets the prior confirmation and revokes any current or scheduled course-representative appointment, which must then be renewed. Device push notifications are available across the student, course-representative, administrator and owner workspaces on supported browsers and devices. Platform-specific requirements may apply, including Home Screen installation on iPhones. Selecting a device notification opens the notification inbox in the dashboard associated with the user's account role.
+Signed-in users have access to the notification centre, role-appropriate platform updates, guided introductions to dashboard features and connectivity feedback. The **My Academic Details** option is also available in navigation across the student, administrator and owner workspaces so each signed-in user can correct their own academic level and timeline. Changes are validated and recorded; changing level resets the prior confirmation and revokes any current or scheduled course-representative appointment, which must then be renewed.
 
-Clariva includes an installable web-app setup with browser-specific guidance. On iPhone and iPad, use Safari’s Share menu and choose Add to Home Screen; on supported Android and desktop browsers, use the browser’s Install app option. Clariva also supports offline continuation for eligible returning users and access to previously saved learning resources. Broader low-bandwidth and offline capabilities are still being developed and validated; device acceptance testing for the install experience remains in progress.
+Device push notifications are available across the student, course-representative, administrator and owner workspaces on supported browsers and devices. Platform-specific requirements may apply, including Home Screen installation on iPhones. Selecting a device notification opens the notification inbox in the dashboard associated with the user's account role.
+
+Clariva includes an installable web-app setup with browser-specific guidance. On iPhone and iPad, use Safari’s Share menu and choose Add to Home Screen; on supported Android and desktop browsers, use the browser’s Install app option. Clariva also supports offline continuation for eligible returning users and access to previously saved learning resources. The Student Resource Library supports browser/device Back navigation through its level, semester and course views. iOS installation acceptance testing remains outstanding; broader low-bandwidth and offline capabilities continue to be developed and validated.
 
 ## Product overview
 
