@@ -47,7 +47,7 @@ Deno.serve(async (req: Request) => {
   const { data: rows, error: selectError } = await admin
     .from("clariva_email_outbox")
     .select("id,recipient_email,subject,html,attempts")
-    .in("status", ["pending", "failed"])
+    .eq("status", "pending")
     .lte("next_attempt_at", new Date().toISOString())
     .order("created_at", { ascending: true })
     .limit(20);
@@ -58,13 +58,13 @@ Deno.serve(async (req: Request) => {
     const { data: claimed, error: claimError } = await admin
       .from("clariva_email_outbox")
       .update({ status: "processing", attempted_at: new Date().toISOString(), attempts: row.attempts + 1 })
-      .eq("id", row.id).in("status", ["pending", "failed"]).select("id").maybeSingle();
+      .eq("id", row.id).eq("status", "pending").select("id").maybeSingle();
     if (claimError || !claimed) continue;
 
     try {
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
-        headers: { Authorization: `Bearer ${resendApiKey}`, "Content-Type": "application/json" },
+        headers: { Authorization: `Bearer ${resendApiKey}`, "Content-Type": "application/json", "Idempotency-Key": `clariva-email-${row.id}` },
         body: JSON.stringify({ from: fromEmail, to: [row.recipient_email], subject: row.subject, html: row.html }),
       });
       if (!response.ok) {
