@@ -3,7 +3,7 @@
 
 create table if not exists private.clariva_email_preferences (
   user_id uuid primary key references auth.users(id) on delete cascade,
-  inactivity_reminders_enabled boolean not null default true,
+  inactivity_reminders_enabled boolean not null default false,
   updated_at timestamptz not null default now()
 );
 
@@ -138,7 +138,7 @@ set search_path = ''
 as $function$
 begin
   if new.email_confirmed_at is not null
-     and (tg_op = 'INSERT' or old.email_confirmed_at is null) then
+     and (tg_op = 'INSERT' or (tg_op = 'UPDATE' and old.email_confirmed_at is null)) then
     perform private.enqueue_clariva_welcome_email(new.id);
   end if;
   return new;
@@ -148,7 +148,7 @@ revoke all on function private.enqueue_clariva_welcome_email_on_confirmation() f
 
 drop trigger if exists clariva_welcome_email_on_auth_confirmation on auth.users;
 create trigger clariva_welcome_email_on_auth_confirmation
-after insert or update of email_confirmed_at on auth.users
+after insert or update on auth.users
 for each row execute function private.enqueue_clariva_welcome_email_on_confirmation();
 
 create or replace function private.enqueue_clariva_inactivity_email_reminders()
@@ -177,7 +177,7 @@ begin
     and coalesce(u.email, '') <> ''
     and s."Verified" is true
     and lower(coalesce(s."Role", '')) = 'student'
-    and coalesce(p.inactivity_reminders_enabled, true) is true
+    and coalesce(p.inactivity_reminders_enabled, false) is true
     and not exists (
       select 1 from private.clariva_meaningful_activity newer
       where newer.user_id = a.user_id and newer.last_activity_at > a.last_activity_at
@@ -235,3 +235,4 @@ end;
 $schedule$;
 
 -- Welcome messages are dispatched by the same periodic worker.
+-- Reminder delivery stays opt-in by default until the user-facing preference control is released.
