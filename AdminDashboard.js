@@ -2129,9 +2129,12 @@
     const selectedStudent = courseRepCandidates.get(studentSelect?.value || '');
     const level = getElement('course-rep-level')?.value;
     const permissions = Array.from(form.querySelectorAll('[name="course-rep-permission"]:checked')).map(input => input.value);
-    if (!studentSelect?.value || !selectedStudent || selectedStudent.user_id !== studentSelect.value ||
-        (!selectedStudent.is_self && (!selectedStudent.academic_level || String(selectedStudent.academic_level) !== String(level)))) {
-      setFeatureStatus('course-rep-status', 'Search for an account and select it from the dropdown. For student accounts, the appointment level must match the registered level.', 'error');
+    const selectedRole = String(selectedStudent?.account_role || '').toLowerCase();
+    const eligibleAccount = selectedRole === 'admin' || selectedRole === 'owner' ||
+      (selectedRole === 'student' && Boolean(selectedStudent.academic_level) &&
+        String(selectedStudent.academic_level) === String(level));
+    if (!studentSelect?.value || !selectedStudent || selectedStudent.user_id !== studentSelect.value || !eligibleAccount) {
+      setFeatureStatus('course-rep-status', 'Select a registered student whose academic level matches the appointment, or select an administrator/owner account.', 'error');
       return;
     }
     if (!permissions.length) {
