@@ -63,6 +63,23 @@ $function$;
 revoke all on function public.set_clariva_inactivity_email_preference(boolean) from public, anon;
 grant execute on function public.set_clariva_inactivity_email_preference(boolean) to authenticated;
 
+create or replace function public.get_clariva_inactivity_email_preference()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $function$
+  select coalesce(
+    (select p.inactivity_reminders_enabled
+     from private.clariva_email_preferences p
+     where p.user_id = (select auth.uid())),
+    false
+  );
+$function$;
+revoke all on function public.get_clariva_inactivity_email_preference() from public, anon;
+grant execute on function public.get_clariva_inactivity_email_preference() to authenticated;
+
 create or replace function private.track_clariva_meaningful_resource_activity()
 returns trigger
 language plpgsql
