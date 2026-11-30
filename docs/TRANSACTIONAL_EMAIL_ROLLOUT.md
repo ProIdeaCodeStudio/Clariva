@@ -14,11 +14,12 @@
 - `CLARIVA_EMAIL_DISPATCH_SECRET`: high-entropy shared secret; same value must be stored in Vault as `clariva_email_dispatch_secret`.
 - Existing Vault secret `clariva_project_url` is reused.
 
-The worker returns 503 and does not process the queue until Resend and sender secrets exist. Configure the Edge Function secret and Vault dispatch secret before enabling dispatch.
+The worker returns 503 and does not process the queue until Resend and sender secrets exist. The migration schedules dispatch every five minutes and eligibility checks every fifteen minutes; missing Vault secrets make the dispatch request a no-op. Configure the Edge Function secret and Vault dispatch secret before enabling dispatch.
 
 ## Operational notes
-- Queue records and preferences live in the private schema; browser roles have no direct table access.
-- Users can turn reminders off with `public.set_clariva_inactivity_email_preference(false)`; a settings UI should expose this before broad rollout.
+- `pg_cron`, `pg_net`, and `supabase_vault` are already installed in the production project; the new jobs are created by the migration.
+- The email outbox is in the public schema with RLS enabled and no browser-role privileges or policies. Preferences and activity timestamps live in the private schema.
+- Reminders are opt-in by default. Users can enable or disable them with `public.set_clariva_inactivity_email_preference(true|false)`; the user-facing settings control must be shipped before broad rollout.
 - Delivery is retried with bounded exponential backoff and stops after eight attempts.
 - Provider failures never block signup or resource activity.
 - Validate sender/domain, test one controlled recipient, inspect delivery logs, and only then enable production dispatch.
