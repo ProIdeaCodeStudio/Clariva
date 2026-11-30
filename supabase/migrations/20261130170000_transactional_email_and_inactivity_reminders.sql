@@ -182,7 +182,7 @@ begin
     a.user_id,
     u.email,
     'inactivity_48h',
-    'inactivity_48h:' || a.user_id::text || ':' || floor(extract(epoch from a.last_activity_at))::bigint::text,
+    'inactivity_48h:' || a.user_id::text || ':' || pg_catalog.to_char(a.last_activity_at at time zone 'UTC', 'YYYYMMDDHH24MISS.US'),
     'Your Clariva learning space is ready when you are',
     '<!doctype html><html><body style="font-family:Arial,sans-serif;color:#111008"><h1>Continue learning with Clariva</h1><p>It has been a little while since your last learning activity. Your resources are still available whenever you are ready to continue.</p><p><a href="https://proideacodestudio.github.io/Clariva/">Open Clariva</a></p><p>— The Clariva Team</p><p style="font-size:12px;color:#666">You can turn off inactivity reminder emails in your Clariva email preferences.</p></body></html>'
   from private.clariva_meaningful_activity a
@@ -203,7 +203,7 @@ begin
       select 1 from public.clariva_email_outbox sent
       where sent.user_id = a.user_id
         and sent.event_type = 'inactivity_48h'
-        and sent.idempotency_key = 'inactivity_48h:' || a.user_id::text || ':' || floor(extract(epoch from a.last_activity_at))::bigint::text
+        and sent.idempotency_key = 'inactivity_48h:' || a.user_id::text || ':' || pg_catalog.to_char(a.last_activity_at at time zone 'UTC', 'YYYYMMDDHH24MISS.US')
     )
   on conflict (idempotency_key) do nothing;
 
