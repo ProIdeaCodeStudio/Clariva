@@ -1,0 +1,76 @@
+# Engineering and Technology CCMAS — Programme Index
+
+**Source authority:** National Universities Commission (NUC), *Core Curriculum and Minimum Academic Standards (CCMAS) for Nigerian Universities: Engineering and Technology*.
+
+**Official source PDF:** https://www.nuc.edu.ng/wp-content/uploads/2026/03/Engineering-Technology-CCMAS-2023-FINAL.pdf
+
+**Source version/title as presented:** Engineering and Technology CCMAS; the PDF identifies the publication as the 2022 CCMAS and is hosted in the NUC 2026 upload path. Do not treat the upload path as the curriculum's edition date.
+
+**Purpose:** Establish a traceable programme inventory and a page-navigation index before transcribing programme-specific course structures. This file is an index, not a completed course catalogue.
+
+## Extraction status
+
+- Programme headings and printed page references below were transcribed from the NUC PDF table of contents.
+- The “Global course structure” page is the page cited by the table of contents, not a claim that all courses on that page have been extracted.
+- EEE has a separate five-level course-structure extraction in [EEE Programme Extraction](EEE_PROGRAMME_EXTRACTION.md).
+- Other programme course tables remain pending extraction and validation.
+- Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
+
+## Programme inventory
+
+| # | Programme title | Overview starts (printed page) | Global course structure (printed page) | Extraction status |
+|---:|---|---:|---:|---|
+| 1 | B.Eng. Aerospace Engineering | 35 | 37 | Index verified; course extraction pending |
+| 2 | B.Eng. Agricultural and Biosystems Engineering | 75 | 79 | Index verified; course extraction pending |
+| 3 | B.Eng. Automotive Engineering | 120 | 122 | Index verified; course extraction pending |
+| 4 | B.Eng. Biomedical Engineering | 155 | 159 | Index verified; course extraction pending |
+| 5 | B.Eng. Chemical Engineering | 198 | 201 | Index verified; course extraction pending |
+| 6 | B.Eng. Civil Engineering | 232 | 235 | Index verified; course extraction pending |
+| 7 | B.Eng. Computer Engineering | 269 | 273 | Index verified; course extraction pending |
+| 8 | B.Eng. Electrical Engineering | 309 | 312 | Index verified; course extraction pending |
+| 9 | B.Eng. Electronic Engineering | 350 | 352 | Index verified; course extraction pending |
+| 10 | B.Eng. Electrical and Electronic Engineering | 386 | 390 | Course structure extracted separately; validation recorded in EEE file |
+| 11 | B.Eng. Environmental Engineering | 418 | 421 | Index verified; course extraction pending |
+| 12 | B.Eng. Food Engineering | 453 | 457 | Index verified; course extraction pending |
+| 13 | B.Sc. Food Science and Technology | 499 | 502 | Index verified; course extraction pending |
+| 14 | B.Eng. Information and Communication Engineering | 539 | 541 | Index verified; course extraction pending |
+| 15 | B.Eng. Industrial and Production Engineering | 575 | 578 | Index verified; course extraction pending |
+| 16 | B.Eng. Marine and Offshore Engineering | 611 | 616 | Index verified; course extraction pending |
+| 17 | B.Eng. Materials and Metallurgical Engineering | 656 | 659 | Index verified; course extraction pending |
+| 18 | B.Eng. Mineral Processing and Chemical Metallurgical Engineering | 692 | 696 | Index verified; course extraction pending |
+| 19 | B.Eng. Mechanical Engineering | 735 | 738 | Index verified; course extraction pending |
+| 20 | B.Eng. Mechatronics Engineering | 773 | 776 | Index verified; course extraction pending |
+| 21 | B.Eng. Metallurgical Engineering | 811 | 814 | Index verified; course extraction pending |
+| 22 | B.Eng. Materials Engineering | 855 | 859 | Index verified; course extraction pending |
+| 23 | B.Eng. Mining Engineering | 891 | 893 | Index verified; course extraction pending |
+| 24 | B.Eng. Natural Gas Engineering | 932 | 935 | Index verified; course extraction pending |
+| 25 | B.Eng. Nuclear Engineering | 967 | 971 | Index verified; course extraction pending |
+| 26 | B.Eng. Petrochemical Engineering | 1004 | 1007 | Index verified; course extraction pending |
+| 27 | B.Eng. Petroleum and Gas Engineering | 1044 | 1047 | Index verified; course extraction pending |
+| 28 | B.Eng. Petroleum Engineering | 1082 | 1085 | Index verified; course extraction pending |
+| 29 | B.Eng. Railway Engineering | 1118 | 1123 | Index verified; course extraction pending |
+| 30 | B.Eng. Structural Engineering | 1158 | 1162 | Index verified; course extraction pending |
+| 31 | B.Eng. Systems Engineering | 1195 | 1197 | Index verified; course extraction pending |
+| 32 | B.Eng. Telecommunications Engineering | 1229 | 1232 | Index verified; course extraction pending |
+| 33 | B.Eng. Water Resources Engineering | 1266 | 1268 | Index verified; course extraction pending |
+
+## Catalogue modelling rules
+
+1. Each programme is a distinct source record. Similar titles are not sufficient grounds for merging.
+2. Preserve the award title and programme title as separate fields where the source distinguishes them.
+3. Keep the source document, source version, printed page, PDF page index (when captured), and extraction status with each imported record.
+4. Do not infer semester placement from a level-only course table. Semester remains unknown until supported by an authoritative source.
+5. Do not treat this NUC programme inventory as proof that every Nigerian university offers every listed programme.
+6. University-specific programme names, course codes, course units, and semester arrangements belong in institution-specific offering records linked to—but not overwriting—the national CCMAS record.
+
+## Source and licence
+
+The PDF states that its text is available under the **Creative Commons Attribution-ShareAlike 3.0 IGO (CC BY-SA 3.0 IGO)** licence. It also states that the licence applies exclusively to the publication's text and that permission must be requested for material not clearly identified as belonging to NUC. Preserve attribution and source references in downstream records; separately review any third-party material before reuse.
+
+## Next extraction sequence
+
+1. Extract each programme's global course structure, preserving all level groupings and printed totals.
+2. Capture course learning outcomes and course contents as separate structured records.
+3. Cross-check extracted rows against the original NUC PDF and record discrepancies rather than silently correcting them.
+4. Extend the same process to the remaining 16 CCMAS discipline documents.
+5. Only after source extraction and validation should the catalogue be transformed into database seed data.
