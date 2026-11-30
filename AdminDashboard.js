@@ -64,6 +64,50 @@
     return pdfJsLibraryPromise;
   }
 
+  const externalScriptPromises = new Map();
+
+  function loadExternalScript(src, isReady) {
+    if (isReady()) return Promise.resolve();
+    if (!externalScriptPromises.has(src)) {
+      const promise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = true;
+        script.onload = () => isReady()
+          ? resolve()
+          : reject(new Error('A required external library did not initialise.'));
+        script.onerror = () => reject(new Error('A required external library could not be downloaded.'));
+        document.head.appendChild(script);
+      }).catch(error => {
+        externalScriptPromises.delete(src);
+        throw error;
+      });
+      externalScriptPromises.set(src, promise);
+    }
+    return externalScriptPromises.get(src);
+  }
+
+  function ensureTusLoaded() {
+    return loadExternalScript(
+      'https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js',
+      () => Boolean(window.tus?.Upload)
+    ).then(() => window.tus);
+  }
+
+  function ensureGoogleIdentityLoaded() {
+    return loadExternalScript(
+      'https://accounts.google.com/gsi/client',
+      () => Boolean(window.google?.accounts?.oauth2)
+    );
+  }
+
+  function ensureGoogleApiLoaded() {
+    return loadExternalScript(
+      'https://apis.google.com/js/api.js',
+      () => Boolean(window.gapi?.load)
+    );
+  }
+
   const ALLOWED_TYPES = {
     'application/pdf': ['pdf'],
     'application/msword': ['doc'],
@@ -496,10 +540,10 @@
     button.addEventListener('click', openGoogleDrivePicker);
   }
 
-  function loadGooglePickerApi() {
-    return new Promise((resolve, reject) => {
-      if (googlePickerReady && window.google?.picker) return resolve();
-      if (!window.gapi) return reject(new Error('Google Picker library did not load. Refresh the page and try again.'));
+  async function loadGooglePickerApi() {
+    if (googlePickerReady && window.google?.picker) return;
+    await ensureGoogleApiLoaded();
+    await new Promise((resolve, reject) => {
       window.gapi.load('picker', {
         callback: () => {
           googlePickerReady = true;
@@ -515,12 +559,12 @@
     if (sourceDialog?.open) sourceDialog.close();
     const status = getElement('google-drive-status');
     const button = getElement('google-drive-picker-button');
-    if (!window.google?.accounts?.oauth2) {
-      if (status) status.textContent = 'Google sign-in unavailable. Refresh and try again.';
-      return;
-    }
     button.disabled = true;
     try {
+      await ensureGoogleIdentityLoaded();
+      if (!window.google?.accounts?.oauth2) {
+        throw new Error('Google sign-in is unavailable. Check your connection and try again.');
+      }
       await loadGooglePickerApi();
       googleTokenClient = window.google.accounts.oauth2.initTokenClient({
         client_id: GOOGLE_DRIVE_CONFIG.clientId,
@@ -1666,12 +1710,8 @@
 
     let lastProgressAt = performance.now();
     let lastBytesUploaded = 0;
+    await ensureTusLoaded();
     await new Promise((resolve, reject) => {
-      if (!window.tus?.Upload) {
-        reject(new Error('The resumable upload library did not load. Refresh the page and try again.'));
-        return;
-      }
-
       const upload = new window.tus.Upload(file, {
         endpoint: TUS_ENDPOINT,
         retryDelays: [0, 3000, 5000, 10000, 20000],
