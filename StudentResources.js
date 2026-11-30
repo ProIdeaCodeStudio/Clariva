@@ -658,24 +658,51 @@
     } catch (_) {}
   }
 
+  function pushLibraryViewHistory() {
+    const state = {
+      ...(history.state || {}),
+      clarivaLibraryView: {
+        level: activeLevel,
+        semester: activeSemester,
+        course: activeCourse
+      }
+    };
+    history.pushState(state, '', window.location.href);
+  }
+
+  function restoreLibraryHistoryState(state) {
+    const view = state?.clarivaLibraryView;
+    if (!view || !resources.some(resource => Number(resource.level) === Number(view.level))) {
+      closeSemesterOverlay();
+      return;
+    }
+
+    openLevel(view.level, null, false);
+    if ([1, 2].includes(Number(view.semester))) {
+      openSemester(view.semester, null, false);
+      if (view.course) openCourse(view.course, null, false);
+    }
+  }
+
   function restoreLibraryViewState() {
     let saved = null;
     try { saved = JSON.parse(sessionStorage.getItem('clariva-library-view-v1') || 'null'); } catch (_) {}
     if (!saved || !resources.some(resource => Number(resource.level) === Number(saved.level))) return;
-    openLevel(saved.level);
+    openLevel(saved.level, null, false);
     if ([1, 2].includes(Number(saved.semester))) {
-      openSemester(saved.semester);
-      if (saved.course) openCourse(saved.course);
+      openSemester(saved.semester, null, false);
+      if (saved.course) openCourse(saved.course, null, false);
     }
   }
 
-  function openLevel(level, trigger = null) {
+  function openLevel(level, trigger = null, updateHistory = true) {
     const safeLevel = Number(level);
     if (!resources.some(resource => Number(resource.level) === safeLevel)) return;
     activeLevel = safeLevel;
     activeSemester = null;
     activeCourse = null;
     saveLibraryViewState();
+    if (updateHistory) pushLibraryViewHistory();
     lastLevelTrigger = trigger || lastLevelTrigger;
     const overlay = getElement('semester-resource-overlay');
     const title = getElement('semester-overlay-title');
@@ -692,13 +719,14 @@
     back?.focus();
   }
 
-  function openSemester(semester, trigger = null) {
+  function openSemester(semester, trigger = null, updateHistory = true) {
     const safeSemester = Number(semester);
     if (![1, 2].includes(safeSemester) || activeLevel === null) return;
 
     activeSemester = safeSemester;
     activeCourse = null;
     saveLibraryViewState();
+    if (updateHistory) pushLibraryViewHistory();
     lastSemesterTrigger = trigger || lastSemesterTrigger;
     const title = getElement('semester-overlay-title');
     const label = safeSemester === 1 ? 'First Semester' : 'Second Semester';
@@ -739,11 +767,12 @@
     if (!courses.size) grid.appendChild(makeTextElement('p','student-library-status','No courses have resources in this semester yet.'));
   }
 
-  function openCourse(courseKey, trigger = null) {
+  function openCourse(courseKey, trigger = null, updateHistory = true) {
     activeCourse = String(courseKey || '').trim().toLowerCase();
     if (!activeCourse) return;
     lastCourseTrigger = trigger || lastCourseTrigger;
     saveLibraryViewState();
+    if (updateHistory) pushLibraryViewHistory();
     getElement('course-picker-panel').hidden = true;
     getElement('semester-resource-content').hidden = false;
     const course = resources.find(resource =>
@@ -763,6 +792,10 @@
   }
 
   function handleSemesterOverlayBack() {
+    if (history.state?.clarivaLibraryView) {
+      history.back();
+      return;
+    }
     if (!getElement('semester-resource-content')?.hidden) {
       activeCourse = null;
       saveLibraryViewState();
@@ -793,7 +826,11 @@
     closeSemesterOverlay();
   }
 
-  function closeSemesterOverlay() {
+  function closeSemesterOverlay(fromHistory = false) {
+    if (!fromHistory && history.state?.clarivaLibraryView) {
+      history.back();
+      return;
+    }
     const overlay = getElement('semester-resource-overlay');
     if (!overlay || overlay.hidden) return;
     overlay.hidden = true;
@@ -833,9 +870,14 @@
     });
 
     getElement('semester-overlay-back')?.addEventListener('click', handleSemesterOverlayBack);
+    window.addEventListener('popstate', event => {
+      const overlay = getElement('semester-resource-overlay');
+      if (!overlay || overlay.hidden) return;
+      restoreLibraryHistoryState(event.state);
+    });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !getElement('semester-resource-overlay')?.hidden) {
-        closeSemesterOverlay();
+        handleSemesterOverlayBack();
       }
     });
 
