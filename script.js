@@ -366,7 +366,8 @@ if (emailConfirmationLoginBtn) {
       }
 
       const role = String(profile.Role || '').toLowerCase();
-      let isCourseRep = false;
+      const isCourseRepMode = isAdminDashboard && new URLSearchParams(window.location.search).get('courseRep') === '1';
+      let hasCourseRepAppointment = false;
       if (['student', 'admin', 'owner'].includes(role) && (isAdminDashboard || isUndergraduatesPage || isOwnerDashboard)) {
         if (role === 'student' && isAdminDashboard && !profile.academic_level_confirmed_at) {
           window.location.replace('Undergraduates.html');
@@ -374,8 +375,8 @@ if (emailConfirmationLoginBtn) {
         }
         try {
           const { data: courseRepAccess, error: courseRepError } = await supabaseClient.rpc('is_active_course_rep');
-          if (!courseRepError) isCourseRep = courseRepAccess === true;
-          if (isCourseRep) {
+          if (!courseRepError) hasCourseRepAppointment = courseRepAccess === true;
+          if (hasCourseRepAppointment) {
             const { data: courseRepPermissions, error: permissionsError } = await supabaseClient.rpc('get_active_course_rep_permissions');
             if (!permissionsError && Array.isArray(courseRepPermissions)) {
               window.clarivaCourseRepPermissions = courseRepPermissions;
@@ -383,12 +384,12 @@ if (emailConfirmationLoginBtn) {
               if (!scopeError && Array.isArray(courseRepScope) && courseRepScope.length) {
                 window.clarivaCourseRepScope = courseRepScope[0];
               } else {
-                isCourseRep = false;
+                hasCourseRepAppointment = false;
                 window.clarivaCourseRepPermissions = [];
                 window.clarivaCourseRepScope = null;
               }
             } else {
-              isCourseRep = false;
+              hasCourseRepAppointment = false;
               window.clarivaCourseRepPermissions = [];
               window.clarivaCourseRepScope = null;
             }
@@ -397,14 +398,15 @@ if (emailConfirmationLoginBtn) {
           console.warn('Clariva course-representative access could not be checked:', courseRepError);
         }
       }
-      window.clarivaIsCourseRep = isCourseRep;
+      window.clarivaHasCourseRepAppointment = hasCourseRepAppointment;
+      window.clarivaIsCourseRep = isCourseRepMode && hasCourseRepAppointment;
 
       // Validate the requested dashboard before recording this session's visit.
       if (isOwnerDashboard && role !== 'owner') {
         window.location.replace(role === 'admin' ? 'AdminDashboard.html' : role === 'student' ? 'Undergraduates.html' : 'index.html#step-1');
         return;
       }
-      if (isAdminDashboard && !['admin', 'owner'].includes(role) && !(role === 'student' && isCourseRep && profile.academic_level_confirmed_at)) {
+      if (isAdminDashboard && !['admin', 'owner'].includes(role) && !(role === 'student' && isCourseRepMode && hasCourseRepAppointment && profile.academic_level_confirmed_at)) {
         window.location.replace(role === 'student' ? 'Undergraduates.html' : 'index.html#step-1');
         return;
       }

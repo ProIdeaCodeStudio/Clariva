@@ -266,7 +266,7 @@
     const courseRepLink = byId('clariva-course-rep-dashboard-link');
     if (courseRepLink) {
       courseRepLink.href = 'AdminDashboard.html?courseRep=1';
-      courseRepLink.hidden = !(window.clarivaIsCourseRep === true && (isStudentPage || isOwnerPage || isAdminPage));
+      courseRepLink.hidden = !(window.clarivaHasCourseRepAppointment === true && (isStudentPage || isOwnerPage || isAdminPage));
     }
 
     const studentLink = byId('clariva-student-dashboard-link');

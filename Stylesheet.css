@@ -1215,6 +1215,9 @@ table td {
   border: 1px solid var(--parchment) !important;
 }
 
+/* The menu is the single landing-page navigation entry point on every viewport. */
+.clariva-landing-desktop-action { display: none !important; }
+
 /* Landing-page navigation and mobile header layout. */
 .clariva-landing-actions { position: relative; display: flex; align-items: center; gap: 10px; }
 .clariva-landing-menu-toggle {
