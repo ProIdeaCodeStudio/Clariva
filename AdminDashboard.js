@@ -42,6 +42,27 @@
   let networkSlowByConnection = false;
   let networkWarningTimer = null;
   let pdfCompressorPromise = null;
+  let pdfJsLibraryPromise = null;
+
+  function ensurePdfJsLoaded() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (!pdfJsLibraryPromise) {
+      pdfJsLibraryPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        script.async = true;
+        script.onload = () => window.pdfjsLib
+          ? resolve(window.pdfjsLib)
+          : reject(new Error('The PDF viewer library did not initialise.'));
+        script.onerror = () => reject(new Error('The PDF viewer could not be downloaded.'));
+        document.head.appendChild(script);
+      }).catch(error => {
+        pdfJsLibraryPromise = null;
+        throw error;
+      });
+    }
+    return pdfJsLibraryPromise;
+  }
 
   const ALLOWED_TYPES = {
     'application/pdf': ['pdf'],
@@ -125,10 +146,6 @@
     const reader = getElement('admin-pdf-reader');
     const message = getElement('admin-pdf-message');
     const canvas = getElement('admin-pdf-canvas');
-    if (!window.pdfjsLib) {
-      throw new Error('The PDF viewer could not be loaded. Refresh the page and try again.');
-    }
-
     if (!adminPdfHistoryEntryActive) {
       history.pushState({ ...(history.state || {}), clarivaAdminPdfReader: true }, '', window.location.href);
       adminPdfHistoryEntryActive = true;
@@ -145,6 +162,7 @@
     updateAdminPdfControls();
 
     try {
+      if (!window.pdfjsLib) await ensurePdfJsLoaded();
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       activePdf = await window.pdfjsLib.getDocument({
@@ -662,9 +680,7 @@
   }
 
   async function getPdfPageCount(file) {
-    if (!window.pdfjsLib) {
-      throw new Error('PDF validation is unavailable because the PDF reader library did not load.');
-    }
+    if (!window.pdfjsLib) await ensurePdfJsLoaded();
 
     const header = new TextDecoder().decode(await file.slice(0, 1024).arrayBuffer());
     if (!header.includes('%PDF-')) {
