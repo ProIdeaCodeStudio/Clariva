@@ -19,7 +19,7 @@ The worker returns 503 and does not process the queue until Resend and sender se
 ## Operational notes
 - `pg_cron`, `pg_net`, and `supabase_vault` are already installed in the production project; the new jobs are created by the migration.
 - The email outbox is in the public schema with RLS enabled and no browser-role privileges or policies. Preferences and activity timestamps live in the private schema.
-- Reminders are opt-in by default. Users can enable or disable them with `public.set_clariva_inactivity_email_preference(true|false)`; the user-facing settings control must be shipped before broad rollout.
+- Reminders are opt-in by default. Users can enable or disable them with `public.set_clariva_inactivity_email_preference(true|false)`; a student-only control is now included in the shared notification centre; delivery remains disabled until the migration and provider configuration are complete.
 - Delivery is retried with bounded exponential backoff and stops after eight attempts.
 - Provider failures never block signup or resource activity.
 - Validate sender/domain, test one controlled recipient, inspect delivery logs, and only then enable production dispatch.
