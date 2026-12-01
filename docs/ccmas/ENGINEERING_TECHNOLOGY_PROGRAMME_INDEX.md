@@ -29,6 +29,7 @@
 - Environmental Engineering has a five-level course-structure extraction in [Environmental Engineering Programme Extraction](ENVIRONMENTAL_ENGINEERING_PROGRAMME_EXTRACTION.md); page-image verification and contents/outcomes remain pending.
 - Food Science and Technology has a five-level course-structure extraction in [Food Science and Technology Programme Extraction](FOOD_SCIENCE_AND_TECHNOLOGY_PROGRAMME_EXTRACTION.md); the section also names Food Engineering as an award pathway, so a separate programme relationship review remains pending.
 - Food Engineering has its own five-level course-structure extraction in [Food Engineering Programme Extraction](FOOD_ENGINEERING_PROGRAMME_EXTRACTION.md); source anomalies and degree/curriculum relationship require review.
+- Information and Communication Engineering has a five-level course-structure extraction in [Information and Communication Engineering Programme Extraction](INFORMATION_AND_COMMUNICATION_ENGINEERING_PROGRAMME_EXTRACTION.md); page-image verification and contents/outcomes remain pending.
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
 
@@ -51,7 +52,7 @@
 | 11 | B.Eng. Environmental Engineering | 418 | 421 | Five-level course structure transcribed; page-image verification and contents/outcomes pending |
 | 12 | Food Engineering (degree designation varies within source) | 453 | 457 | Five-level course structure transcribed; source anomalies and award/curriculum relationship review pending |
 | 13 | B.Sc. Food Science and Technology (also includes Food Engineering award pathway) | 499 | 502 | Five-level course structure transcribed; award-scope review, page-image validation and contents/outcomes pending |
-| 14 | B.Eng. Information and Communication Engineering | 539 | 541 | Index verified; course extraction pending |
+| 14 | B.Eng. Information and Communication Engineering | 539 | 541 | Five-level course structure transcribed; page-image verification and contents/outcomes pending |
 | 15 | B.Eng. Industrial and Production Engineering | 575 | 578 | Index verified; course extraction pending |
 | 16 | B.Eng. Marine and Offshore Engineering | 611 | 616 | Index verified; course extraction pending |
 | 17 | B.Eng. Materials and Metallurgical Engineering | 656 | 659 | Index verified; course extraction pending |
