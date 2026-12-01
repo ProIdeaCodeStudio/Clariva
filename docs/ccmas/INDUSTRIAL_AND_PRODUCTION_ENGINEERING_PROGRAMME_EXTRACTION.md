@@ -111,6 +111,8 @@ The following semester labels are derived using the separately documented course
 - GET 299, GET 399, GET 499 and GET 404 have source-stated Second Semester of 400-Level GPA-credit timing for the separate SIWES/valuation schedule. Preserve both code-derived classification and explicit schedule metadata; do not overwrite either.
 
 ## Source cautions and validation queue
+8. **GET 399 duration discrepancy:** The 300-Level course table prints GET 399 SIWES II as 4 Weeks, while the separate SIWES schedule prints 12 weeks. Preserve both source contexts; do not harmonise them without page-image review.
+9. **IPE 461 status discrepancy:** The global course-structure table marks IPE 461 Industrial Engineering Techniques as C, while the later course-contents heading identifies it as “3 Units E: LH 45”. Preserve the table and course-content status as separate source observations and flag for adjudication.
 
 1. The source text layer renders the 100-Level header as “ourse Title”; this extraction uses the obvious table-field label “Course title” only as a column heading, not as a correction to a course record.
 2. GET 101 practical-hours cell, GET 305 practical-hours cell, and several 400-/500-Level practical-hour cells are absent or unclear in the text layer. They are not inferred.
