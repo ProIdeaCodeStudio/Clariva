@@ -150,3 +150,21 @@ For each programme, compare the extraction against the official global course st
 - Flagged the MPE 413 row as text-layer misaligned; its unit value and row alignment have not been inferred.
 - Preserved the source's printed 400-Level total and separate 13* SIWES/valuation schedule without attempting an arithmetic correction.
 - Remaining work: page-image validation of all tables, particularly MPE 413 and starred electives, and structured extraction of all course contents and learning outcomes.
+
+
+### Mechanical Engineering
+
+- Created [Mechanical Engineering Programme Extraction](MECHANICAL_ENGINEERING_PROGRAMME_EXTRACTION.md) from the NUC PDF, global course structure printed p.636 and detailed tables printed pp.636–637.
+- Transcribed the five source level groupings, course codes/titles/units/status/contact hours, and the separate SIWES schedule.
+- Source global totals are 26, 33, 23, 10 and 13, with 105 CCMAS core units and a separate 15-unit SIWES schedule.
+- Preserved GET 302 and MEE 306 as electives and the source's explicit note that SIWES units are credited in Second Semester of 400 Level.
+- Remaining work: verify all rows against page images and extract programme-specific course contents and learning outcomes.
+
+### Metallurgical Engineering
+
+- Created [Metallurgical Engineering Programme Extraction](METALLURGICAL_ENGINEERING_PROGRAMME_EXTRACTION.md) from the NUC PDF, global structure printed p.814 and detailed tables printed pp.814–816.
+- Transcribed the five source level groupings, course codes/titles/units/status/contact hours and separate SIWES/Engineering Valuation schedule.
+- Source global level totals are 25, 30, 29, 21 and 13; printed CCMAS core total is 105 and separate schedule total is 13*.
+- Preserved the inconsistency between the global footnote's “15 SIWES units and 2 units of Engineering Valuation” and the detailed schedule total of 13* (11 SIWES + 2 valuation).
+- Flagged ambiguous GET 402/GET 404 contact-hour alignment for page-image verification; no values inferred.
+- Remaining work: verify all table glyphs/hours against page images and extract course contents and learning outcomes.
