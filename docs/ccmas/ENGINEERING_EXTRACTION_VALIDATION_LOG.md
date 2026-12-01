@@ -54,6 +54,15 @@ For each programme, compare the extraction against the official global course st
 - Preserved GET 404 and GET 499 in both their course-table and separate scheduling representations, with explicit anti-double-counting notes.
 - Remaining work: inspect page images for the global table and detailed 400-Level section; validate all rows/status/hour cells and extract course contents and learning outcomes.
 
+### Civil Engineering
+
+- Created [Civil Engineering Programme Extraction](CIVIL_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global structure printed pp.235–237 (PDF pp.234–236).
+- Transcribed all five detailed level groupings, source codes/titles/units/status/contact-hour fields, the global structure, and separate SIWES/Engineering Valuation schedule.
+- Preserved the source's printed level totals (25, 33, 33, 11, 14) and grand total (105) while flagging the arithmetic mismatch: the level totals sum to 116 including 13* SIWES; the printed column totals sum to 118.
+- Flagged CEE 307 status as ambiguous in the PDF text layer (rendered as “2”), GET 306 contact hours as unclear, and CEE 101 practical-hours value as unclear.
+- Preserved source title capitalisation for “Civil Engineering materials”.
+- Remaining work: page-image review of the global structure and flagged cells, complete row-by-row validation, and extraction of course contents and learning outcomes.
+
 ## Source-level cautions
 
 1. A PDF text-layer match is not equivalent to a page-image glyph check. Status symbols, superscripts, merged cells, and line wraps may be misread by OCR/text extraction.
