@@ -75,7 +75,7 @@ The NUC footnote states: “All 11 SIWES units and 2 units of Engineering valuat
 | GET 301 | Engineering Mathematics III | 3 | C | 45 | — |
 | GET 304 | Technical Writing and Communication | 3 | C | 45 | — |
 | GET 305 | Engineering Statistics and Data Analytics | 3 | C | 45 | — |
-| GET 306 | Renewable Energy Systems and Technology | 3 | C | 30 | 45 |
+| GET 306 | Renewable Energy Systems and Technologiy | 3 | C | 30 | 45 |
 | GET 307 | Introduction to Artificial Intelligence, Machine Learning and Convergent Technologies | 3 | C | 45 | — |
 | EEE 321 | Analogue Electronic Circuits | 2 | C | 30 | — |
 | TEL 303 | Electric Circuit Theory | 2 | C | 30 | — |
@@ -125,6 +125,7 @@ The source states that these are all credited in the second semester of 400 Leve
 - Transcribed level totals: 24 + 35 + 36 + 12 + 11 = **118** if the separately tabulated SIWES courses are counted again; the global course-structure table reports **105 CCMAS credit units** and its footnote explains the separate treatment of SIWES and Engineering Valuation. Do not add the standalone SIWES/valuation table to the 105-unit global structure a second time.
 - The global table's category totals are 12 + 15 + 47 + 31 = **105**, with the SIWES column shown separately as 13*.
 - Course table status values shown above are transcribed as printed. The 200 Level table has two elective GET courses (GET 203 and GET 204); all other rows shown are compulsory.
+- The 300-Level GET 306 title is printed as “Renewable Energy Systems and Technologiy” in the source text layer. Preserve this spelling in the verbatim title field pending page-image verification.
 - The PDF course table labels the practical-hours column “PH”. Work-experience duration is shown in weeks in the LH cell area in the extracted table; preserve the duration as weeks rather than treating it as contact hours.
 - Semester is code-derived for standard three-digit codes; explicit source scheduling overrides are retained separately. The SIWES/valuation footnote explicitly places GET 299, GET 399, GET 499 and GET 404 in the second semester of 400 Level for GPA computation.
 
