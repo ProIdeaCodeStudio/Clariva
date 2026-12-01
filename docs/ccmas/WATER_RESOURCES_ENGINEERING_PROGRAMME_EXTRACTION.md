@@ -35,7 +35,7 @@ GET 402 Engineering Project I (2, C, LH90); GET 404 Engineering Valuation and Co
 GET 299 SIWES I (3); GET 399 SIWES II (4); GET 499 SIWES III (4); GET 404 Engineering Valuation (2). Source says credited in Second Semester of 400 Level.
 
 ### 500 Level — 23 units
-GET 501 Engineering Project Management (3, C, LH45); GET 502 Engineering Law (2, C, LH30); WRE 501 Engineering Project II (6, C, PH270); WRE 503 Design of Treatment Plants (3, C, LH45); WRE 504 Hydrogeology (Groundwater Hydrology) (3, C, LH45); WRE 505 Water and Waste Water Engineering (3, C, LH45); WRE 506 Environmental Pollution Engineering (2, E, LH30); WRE 507 Drainage and Irrigation Engineering (3, C, LH45). The listed rows sum to 25 units while the printed global 500-Level total is 23; preserve and flag the discrepancy.
+GET 501 Engineering Project Management (3, C, LH45); GET 502 Engineering Law (2, C, LH30); WRE 501 Engineering Project II (6, C, PH270); WRE 503 Design of Treatment Plants (3, C, LH45); WRE 504 Hydrogeology (Groundwater Hydrology) (3, C, LH45); WRE 505 Water and Waste Water Engineering (3, C, LH45); WRE 506 Environmental Pollution Engineering (2, E, LH30); WRE 507 Drainage and Irrigation Engineering (3, C, LH45). WRE 506 is marked E (elective). Excluding that 2-unit elective, the compulsory courses total 23 units, matching the printed 500-Level total.
 
 ## Outstanding validation
 - Review source-code anomalies GST 211 / GST 321 and arithmetic mismatch in the 500-Level total.
