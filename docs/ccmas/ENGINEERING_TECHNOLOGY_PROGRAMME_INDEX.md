@@ -58,7 +58,7 @@
 | 5 | B.Eng. Chemical Engineering | 198 | 201 | Five-level course structure transcribed; source arithmetic and 400-Level heading/layout anomalies flagged; page-image validation and contents/outcomes pending |
 | 6 | B.Eng. Civil Engineering | 232 | 235 | Five-level course structure transcribed; global totals and ambiguous cells flagged; page-image validation and contents/outcomes pending |
 | 7 | B.Eng. Computer Engineering | 269 | 273 | Five-level course structure extracted; contents/outcomes pending |
-| 8 | B.Eng. Electrical Engineering | 309 | 312 | Index verified; course extraction pending |
+| 8 | B.Eng. Electrical Engineering | 309 | 312 | Five-level course structure extracted and text-layer checked; contents/outcomes pending |
 | 9 | B.Eng. Electronic Engineering | 350 | 352 | Global course structure extracted; contents/outcomes pending |
 | 10 | B.Eng. Electrical and Electronic Engineering | 386 | 390 | Course structure extracted separately; validation recorded in EEE file |
 | 11 | B.Eng. Environmental Engineering | 418 | 421 | Five-level course structure transcribed; page-image verification and contents/outcomes pending |
