@@ -457,3 +457,15 @@ These six files complete the programme course-structure transcription inventory 
 - These conflicts require page-image and/or NUC clarification; neither has been silently resolved.
 
 **Result:** All four remaining programme files in this batch have been compared against the current NUC text layer. Together with the six files validated in the preceding passes, this completes text-layer checking for all ten programmes in this batch. It does not constitute page-image verification or extraction of the full course contents and learning outcomes. No production database writes, migrations, merges or deployments were performed.
+
+
+## Text-layer validation pass — Electrical Engineering
+
+- Rechecked the programme global structure and all five level tables at printed pp.312–314 (PDF pp.311–313; official NUC PDF text lines 13899–14020).
+- Confirmed global level totals 24, 35, 36, 12 and 11; category totals GST/ENT 12, Basic Science 15, GET 47 and programme 31; 105 core CCMAS units; separate 13* SIWES/Engineering Valuation schedule.
+- Compared all course rows, codes, titles, units, statuses and visible LH/PH values. The extraction agrees with the current text layer.
+- Preserved source order, including TEL 421, TEL 423, TEL 401 and TEL 402 in the 400-Level table and TEL 502, TEL 507 and TEL 503 in the 500-Level table.
+- Corrected the extraction's GET 306 title to preserve the source spelling “Renewable Energy Systems and Technologiy”. This is retained as a verbatim source string, not treated as the correct technical spelling.
+- Retained the unclear TEL 100 practical-hours cell as not stated. The source's SIWES/valuation schedule explicitly places GET 299, GET 399, GET 499 and GET 404 in Second Semester of 400 Level for GPA computation; this is distinct from code-derived classification.
+
+**Result:** Electrical Engineering's global structure and all five detailed level tables have passed text-layer comparison. Page-image verification and course contents/learning outcomes remain outstanding. No production database writes, migrations, merges or deployments were performed.
