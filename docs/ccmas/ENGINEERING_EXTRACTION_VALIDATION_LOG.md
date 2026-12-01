@@ -333,3 +333,32 @@ These six files complete the programme course-structure transcription inventory 
 - Retained the 400-Level contact-hour ambiguity without inference.
 
 **Result:** Text-layer checks completed for this six-programme group. The Mechanical Engineering file was corrected to use the current official source. Page-image verification remains outstanding for all six.
+
+
+## Text-layer validation pass — Computer, Mechatronics and Systems Engineering
+
+**Scope limitation:** Reopened the current official NUC PDF and compared the complete global structures and all five level tables with the three extraction files. This is text-layer validation only; page-image glyph verification remains outstanding.
+
+### Computer Engineering
+- Rechecked printed pp.273–275 (PDF pp.272–274; official PDF text lines 12127–12257).
+- Confirmed global level totals 19, 29, 32, 15 and 23; CCMAS core total 105; separate 13* SIWES/Engineering Valuation schedule.
+- Compared the 100-, 200-, 300-, 400- and 500-Level course rows, titles, units, status markers and available LH/PH values. The extraction agrees with the current PDF text layer.
+- Confirmed GET 402, CPE 411 and CPE 413 are marked E; the other listed programme courses retain the source's C status.
+- Retained the ambiguous non-Latin-looking status glyph on GET 201 as a page-image verification flag rather than treating the text-layer character as conclusive.
+- No course-row omissions or unit-value corrections were required in this pass.
+
+### Mechatronics Engineering
+- Rechecked printed pp.776–778 (PDF pp.775–777; official PDF text lines 34494–34606).
+- Confirmed global level totals 25, 36, 28, 18 and 11; CCMAS core total 105; separate 13* SIWES/Engineering Valuation schedule.
+- Compared all five level tables and separate scheduling block. Course codes, titles, units, statuses and visible LH/PH values in the extraction agree with the current text layer.
+- Preserved the source's PYH 108 code, GET 203 3-unit value, GET 204 45 lecture hours, and the 500-Level MCE 501 elective marker.
+- Confirmed the detailed 400-Level table prints 18 units and the 500-Level table prints 11; no arithmetic reconciliation was applied beyond the source's own totals.
+
+### Systems Engineering
+- Rechecked printed pp.1197–1199 (PDF pp.1196–1198; official PDF text lines 53371–53484).
+- Confirmed global level totals 25, 33, 30, 15 and 15; CCMAS core total 105; separate 13* SIWES/Engineering Valuation schedule.
+- Compared all five level tables, course codes/titles/units/status and visible LH/PH values. The extraction agrees with the current PDF text layer.
+- Preserved source wording anomalies in GET 305 (Data Analytics.) and GET 307 (Artificial Intellegence), and the trailing hyphen in the printed SSG 531- code. These are source-faithful values, not corrected display values.
+- Confirmed SSG 433 is marked E; other listed courses in the five level tables retain the source's C status.
+
+**Result:** The three programmes now have complete row-by-row text-layer checks across all five levels and their SIWES/valuation notes. This closes the previously partial text-layer pass for Computer, Mechatronics and Systems Engineering. It does not constitute page-image verification. No production database writes, migrations, merges or deployments were performed.
