@@ -392,3 +392,32 @@ These six files complete the programme course-structure transcription inventory 
 - No course-row correction required in this pass.
 
 **Result:** These three programme extractions pass the current text-layer comparison for global structures, all five level tables and SIWES/valuation scheduling. This does not constitute page-image verification or validation of the detailed course contents and learning outcomes. No production database writes, migrations, merges or deployments were performed.
+
+
+## Text-layer validation pass — Chemical, Civil and Environmental Engineering
+
+**Scope limitation:** Compared the global structures, all five level tables and separate SIWES/Engineering Valuation blocks with the current official NUC PDF text layer. This does not include page-image verification; source alignment and ambiguous glyphs remain explicitly flagged.
+
+### Chemical Engineering
+- Rechecked the global structure and detailed course tables at printed pp.201–203 (PDF pp.200–202; official PDF text lines 8912–9032).
+- Confirmed detailed level totals 25, 32, 29, 19 and 13; global source row values and printed column totals are retained separately because the source's column arithmetic does not reconcile.
+- Compared course codes, titles, units, statuses and visible contact-hour values. The extraction agrees with the source text layer, including the source's unusual “GET 204 Students Workshop Experience” title and 90 lecture hours.
+- Preserved “ENT 312 Venture and Creation”, GET 307 at 2 units, TCH 301's split “TUT 15” practical-hours notation, and the source's blank/unclear contact-hour cells rather than normalising them.
+- The 400-Level course table is displaced after the SIWES block and the extracted text labels it “100 Level”; the extraction records this as a source heading/layout anomaly. TCH 406 is marked E.
+- The source recommends that TCH 555 be taught over both semesters of the final year; retained in the extraction.
+
+### Civil Engineering
+- Rechecked printed pp.235–237 (PDF pp.234–236; official PDF text lines 10451–10572).
+- Confirmed source global totals 25, 33, 33, 11 and 14, with printed grand total 105 and 13* SIWES block. The extraction preserves the source arithmetic inconsistency: level totals sum to 116 including 13*; subtracting 13* gives 103, not 105. Printed column totals also do not reconcile.
+- Compared all five detailed level tables. Corrected CEE 304 from 3 units to the source's 2 units; source row is “Civil Engineering materials”, status E, LH 30, PH 45.
+- Preserved CEE 303 as E, and CEE 307's ambiguous text-layer status glyph (the text layer places “2” in the status position). GET 306 contact-hour cells remain unclear in the text layer. CEE 101 has LH 15 with no clear PH value.
+- The extraction otherwise matches the source rows and retains the source's separate SIWES/valuation schedule.
+
+### Environmental Engineering
+- Rechecked printed pp.421–423 (PDF pp.420–422; official PDF text lines 18782–18919).
+- Confirmed detailed level totals 25, 36, 37, 11 and 9; 105 core CCMAS units and a separate 13* SIWES/Engineering Valuation schedule.
+- Compared all five level tables, codes, titles, units, statuses and visible LH/PH values. The extraction agrees with the source text layer.
+- Preserved the source's GET 207 row appearing after GET 211 in the 200-Level table; CEE 305 is E in the Environmental programme table, and CEE 304 is shown as a 2-unit compulsory course here (distinct from Civil Engineering's CEE 304 entry).
+- The global 400-Level row has incomplete/ambiguous column alignment in the text layer; the extraction retains a flag rather than inventing a value placement. The separate 13* SIWES/valuation block is scheduled for Second Semester of 400 Level.
+
+**Result:** These three programme files have completed text-layer comparisons of the global structure, detailed level tables and SIWES/valuation schedules. The Civil CEE 304 unit value was corrected against the source. Chemical global-table arithmetic/heading placement, Civil global arithmetic/status/hour ambiguities, and Environmental global column alignment remain source-validation flags. Course contents and learning outcomes remain a separate extraction phase. No production database writes, migrations, merges or deployments were performed.
