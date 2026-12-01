@@ -15,7 +15,7 @@
 | 500 | – | – | 5 | 6 | – | – | 11 |
 | Total | 8 | 4 | 18 | 46 | 29 | 13* | 105 |
 
-The source footnote states that 11 SIWES units and 2 Engineering Valuation units are credited in Second Semester of 400 Level and excluded from CCMAS credit units.
+The source global-table footnote states that 11 SIWES units and 2 Engineering Valuation units (13* in total) are credited in Second Semester of 400 Level and excluded from CCMAS credit units. The programme graduation-requirements paragraph separately says students must earn 15 SIWES credit units; retain both source statements as a discrepancy rather than reconciling them.
 
 ## Course-table transcription
 
@@ -30,8 +30,10 @@ GST 212 Philosophy, Logic and Human Existence (2, C, LH30); ENT 211 Entrepreneur
 ### 300 Level — 34 units
 GST 312 Peace and Conflict Resolution (2, C, LH30); ENT 312 Venture Creation (2, C, LH15/PH45); GET 304 Engineering Communication, Technical Writing and Presentation (3, C, LH45); GET 305 Engineering Statistics and Data Analytics (3, C, LH45); GET 306 Renewable Energy Systems and Technologies (3, C, LH30/PH45); GET 307 Introduction to Artificial Intelligence, Machine Learning and Convergent Technologies (3, C, LH45; PH not clear in text layer); PEE 304 Drilling Technology I (2, C, LH30); PEE 305 Drilling Fluid Technology Laboratory (1, C, PH45); PEE 306 Rock and Fluid Properties (2, C, LH30); PEE 307 Rock and Fluid Properties Laboratory (1, C, PH45); PEE 309 Petroleum Production 1 (2, C, LH30); PEE 310 Fundamentals of Reservoir Engineering (2, C, LH30); PEE 312 Production and Reservoir Laboratory (2, C, PH90); PEE 313 Applied Geophysics and Petroleum Exploration (2, C, LH30); GET 399 SIWES II (4, C, 12 weeks).
 
-### 400-Level SIWES / Engineering Valuation schedule
-GET 299 SIWES I (3); GET 399 SIWES II (4); GET 499 SIWES III (4); GET 404 Engineering Valuation (2); total 13*. The source separately lists course-content table entries GET 402 Engineering Project I (2, C, LH90), GET 404 Engineering Valuation and Costing (2, C, LH30), PEE 401 Entrepreneurship and Startup/Oil and Gas Business Project (2, E, LH30), PEE 405 Introduction to Well Logging and Interpretation (2, C, LH30), and a GET 399 SIWES entry (4). The relationship between these rows and the global 400-Level grouping requires careful page-image/source review; they are not silently reconciled here.
+### 400-Level SIWES / Engineering Valuation schedule and course-content table
+The global course structure prints a separate schedule: GET 299 SIWES I (3); GET 399 SIWES II (4); GET 499 SIWES III (4); GET 404 Engineering Valuation (2); total 13*. It states that these are credited in Second Semester of 400 Level.
+
+The subsequent **Course Contents and Learning Outcomes** heading includes a distinct table with GET 402 Engineering Project I (2, C, LH90); GET 404 Engineering Valuation and Costing (2, C, LH30); PEE 401 Entrepreneurship and Startup/Oil and Gas Business Project (2, E, LH30); PEE 405 Introduction to Well Logging and Interpretation (2, C, LH30); and GET 399 SIWES I: Students Work Experience Scheme (4, C, 12 weeks). That table prints a total of 8. These entries are not a separate, complete 400-Level global course table; preserve their location and printed total as source structure.
 
 ### 500 Level — 11 units
 GET 501 Project Management (3, C, LH45); GET 502 Engineering Law (2, C, LH30); PEE 508 Research Methods and Project (Experiential) (6, C, LH15/PH225).
@@ -40,7 +42,9 @@ GET 501 Project Management (3, C, LH45); GET 502 Engineering Law (2, C, LH30); P
 Standard numeric course-code level/semester derivations must be stored separately from the NUC source grouping, using Clariva's documented rule. Source placement anomalies above must remain explicit.
 
 ## Outstanding validation
-- Verify all table cells and status/contact-hour glyphs against PDF page images.
-- Resolve the GET 301 placement and the 400-Level table/course-content relationship only after visual source inspection.
+- Text-layer second-pass check completed for the global table and all visible course-table rows through the 500-Level total (official PDF text lines 48317–48446); page-image verification remains outstanding.
+- Preserve GET 301 in the printed 200-Level list, as the official text layer places it there.
+- Resolve the GET 201 practical-hours glyph (`=`) and confirm the 400-Level course-content table's visual layout against a page image.
+- Retain the discrepancy between the graduation-requirements SIWES statement (15 units) and the global table footnote (11 SIWES + 2 Engineering Valuation).
 - Extract programme-specific course contents and learning outcomes in a separate structured pass.
 - Do not seed production data from this text-layer transcription alone.
