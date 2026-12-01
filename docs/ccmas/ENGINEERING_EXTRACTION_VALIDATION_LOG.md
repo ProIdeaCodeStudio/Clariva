@@ -97,6 +97,15 @@ For each programme, compare the extraction against the official global course st
 - Confirmed the source global level totals (19, 33, 36, 15, 15) sum to 118 including 13* SIWES/valuation units; subtracting 13* yields the 105 core units stated by NUC.
 - Remaining work: page-image validation and course contents/learning outcomes extraction.
 
+### Industrial and Production Engineering
+
+- Created [Industrial and Production Engineering Programme Extraction](INDUSTRIAL_AND_PRODUCTION_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global course structure and detailed five-level tables printed pp.578–580 (PDF pp.577–579); programme overview begins printed p.575.
+- Transcribed all five level groupings, course codes/titles/units/status/contact-hour fields and the separate SIWES/Engineering Valuation schedule.
+- Source level totals are 23, 30, 32, 20 and 13; the printed CCMAS core total is 105. The 13* SIWES/valuation units are separately identified and explicitly excluded from CCMAS units.
+- Preserved IPE 471 as an elective and the source's distinct GET 404 Engineering Valuation course-table and schedule entries without double-counting.
+- Flagged text-layer omissions/uncertainties in GET 101, GET 305 and several practical-hour cells; no missing values were inferred.
+- Remaining work: inspect page images, validate all row cells and extract the programme's detailed course contents and learning outcomes.
+
 ## Source-level cautions
 
 1. A PDF text-layer match is not equivalent to a page-image glyph check. Status symbols, superscripts, merged cells, and line wraps may be misread by OCR/text extraction.
