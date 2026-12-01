@@ -80,6 +80,15 @@ For each programme, compare the extraction against the official global course st
 - The source section is headed B.Sc. Food Science and Technology but its award requirements also name B.Sc. Food Engineering; a separate programme-scope review is required before assigning a distinct curriculum identity.
 - Remaining work: page-image checks, course contents/outcomes, and review of the separate Food Engineering section.
 
+### Food Engineering
+
+- Created [Food Engineering Programme Extraction](FOOD_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global and detailed course tables printed pp.457–460 (PDF pp.456–459).
+- Transcribed all five level groupings, source codes/titles/units/status/contact hours, and the separate SIWES/Engineering Valuation schedule.
+- Preserved nonstandard source values: GET 301 status “R”, PHY 107 2 units, GET 101 LH 30, CHM 101 PH 45, and the combined MEE 402/FDE 4011 code label.
+- Preserved the source's starred elective notation for FDE 201 and its explicit exclusion from CCMAS units.
+- Flagged the degree designation and overlap with the Food Science and Technology section for programme identity review.
+- Remaining work: page-image checks, arithmetic reconciliation, and course contents/outcomes.
+
 ## Source-level cautions
 
 1. A PDF text-layer match is not equivalent to a page-image glyph check. Status symbols, superscripts, merged cells, and line wraps may be misread by OCR/text extraction.
