@@ -36,6 +36,12 @@
 - Mineral Processing and Chemical Metallurgical Engineering has a five-level course-structure transcription in [Mineral Processing and Chemical Metallurgical Engineering Programme Extraction](MINERAL_PROCESSING_AND_CHEMICAL_METALLURGICAL_ENGINEERING_PROGRAMME_EXTRACTION.md); the 400-Level MPE 413 row needs image validation, as do all table glyphs and contents/outcomes.
 - Mechanical Engineering has a five-level course-structure extraction in [Mechanical Engineering Programme Extraction](MECHANICAL_ENGINEERING_PROGRAMME_EXTRACTION.md); page-image validation and detailed contents/outcomes remain pending.
 - Metallurgical Engineering has a five-level course-structure extraction in [Metallurgical Engineering Programme Extraction](METALLURGICAL_ENGINEERING_PROGRAMME_EXTRACTION.md); the global SIWES footnote discrepancy and 400-Level contact-hour alignment require page-image review; contents/outcomes remain pending.
+- Materials Engineering has a five-level course-structure extraction in [Materials Engineering Programme Extraction](MATERIALS_ENGINEERING_PROGRAMME_EXTRACTION.md); five-level course structure transcribed; award-title wording and contact-hour cells flagged; page-image validation and contents/outcomes pending.
+- Mining Engineering has a five-level course-structure extraction in [Mining Engineering Programme Extraction](MINING_ENGINEERING_PROGRAMME_EXTRACTION.md); five-level course structure transcribed; 400-level contact-hour alignment flagged; page-image validation and contents/outcomes pending.
+- Natural Gas Engineering has a five-level course-structure extraction in [Natural Gas Engineering Programme Extraction](NATURAL_GAS_ENGINEERING_PROGRAMME_EXTRACTION.md); five-level course structure transcribed; page-image validation and contents/outcomes pending.
+- Nuclear Engineering has a five-level course-structure extraction in [Nuclear Engineering Programme Extraction](NUCLEAR_ENGINEERING_PROGRAMME_EXTRACTION.md); five-level course structure transcribed; contact-hour cells require page-image validation; contents/outcomes pending.
+- Petrochemical Engineering has a five-level course-structure extraction in [Petrochemical Engineering Programme Extraction](PETROCHEMICAL_ENGINEERING_PROGRAMME_EXTRACTION.md); five-level course structure transcribed; source totals and pce 506 unit value flagged; page-image validation and contents/outcomes pending.
+- Petroleum and Gas Engineering has a five-level course-structure extraction in [Petroleum and Gas Engineering Programme Extraction](PETROLEUM_AND_GAS_ENGINEERING_PROGRAMME_EXTRACTION.md); five-level course structure transcribed; 400-level table layout anomaly flagged; page-image validation and contents/outcomes pending.
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
 
@@ -66,12 +72,12 @@
 | 19 | B.Eng. Mechanical Engineering | 735 | 738 | Five-level course structure transcribed; page-image validation and contents/outcomes pending |
 | 20 | B.Eng. Mechatronics Engineering | 773 | 776 | Five-level course structure extracted; contents/outcomes pending |
 | 21 | B.Eng. Metallurgical Engineering | 811 | 814 | Five-level course structure transcribed; SIWES footnote and 400-Level hours flagged; page-image validation and contents/outcomes pending |
-| 22 | B.Eng. Materials Engineering | 855 | 859 | Index verified; course extraction pending |
-| 23 | B.Eng. Mining Engineering | 891 | 893 | Index verified; course extraction pending |
-| 24 | B.Eng. Natural Gas Engineering | 932 | 935 | Index verified; course extraction pending |
-| 25 | B.Eng. Nuclear Engineering | 967 | 971 | Index verified; course extraction pending |
-| 26 | B.Eng. Petrochemical Engineering | 1004 | 1007 | Index verified; course extraction pending |
-| 27 | B.Eng. Petroleum and Gas Engineering | 1044 | 1047 | Index verified; course extraction pending |
+| 22 | B.Eng. Materials Engineering | 855 | 859 | Five-level course structure transcribed; award-title wording and contact-hour cells flagged; page-image validation and contents/outcomes pending |
+| 23 | B.Eng. Mining Engineering | 891 | 893 | Five-level course structure transcribed; 400-Level contact-hour alignment flagged; page-image validation and contents/outcomes pending |
+| 24 | B.Eng. Natural Gas Engineering | 932 | 935 | Five-level course structure transcribed; page-image validation and contents/outcomes pending |
+| 25 | B.Eng. Nuclear Engineering | 967 | 971 | Five-level course structure transcribed; contact-hour cells require page-image validation; contents/outcomes pending |
+| 26 | B.Eng. Petrochemical Engineering | 1004 | 1007 | Five-level course structure transcribed; source totals and PCE 506 unit value flagged; page-image validation and contents/outcomes pending |
+| 27 | B.Eng. Petroleum and Gas Engineering | 1044 | 1047 | Five-level course structure transcribed; 400-Level table layout anomaly flagged; page-image validation and contents/outcomes pending |
 | 28 | B.Eng. Petroleum Engineering | 1082 | 1085 | Index verified; course extraction pending |
 | 29 | B.Eng. Railway Engineering | 1118 | 1123 | Index verified; course extraction pending |
 | 30 | B.Eng. Structural Engineering | 1158 | 1162 | Index verified; course extraction pending |
