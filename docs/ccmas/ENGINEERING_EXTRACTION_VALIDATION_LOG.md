@@ -36,6 +36,14 @@ For each programme, compare the extraction against the official global course st
 - Preserved source wording inconsistencies in the GET 299/GET 399 SIWES course titles as verbatim source values, rather than silently normalising them.
 - Remaining work: page-image review of table glyphs and extraction of detailed course contents and learning outcomes from the subsequent programme pages.
 
+### Biomedical Engineering
+
+- Created [Biomedical Engineering Programme Extraction](BIOMEDICAL_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global structure printed pp.159–161 (PDF pp.158–160).
+- Transcribed all five level tables, course codes, titles, units, compulsory/elective status, lecture/practical hours and the separate SIWES/Engineering Valuation block.
+- Confirmed level totals 100 = 25; 200 = 29; 300 = 28; 400 = 16; 500 = 20; core CCMAS total = 105; separate SIWES/valuation total = 13*.
+- Preserved apparent source inconsistencies including “Human Genetic I”, “Machine Language”, and the differing SIWES labels between level tables and the separate SIWES schedule.
+- Remaining work: page-image review of table glyphs and extraction of detailed course contents and learning outcomes from the subsequent programme pages.
+
 ## Source-level cautions
 
 1. A PDF text-layer match is not equivalent to a page-image glyph check. Status symbols, superscripts, merged cells, and line wraps may be misread by OCR/text extraction.
