@@ -14,6 +14,8 @@
 - The “Global course structure” page is the page cited by the table of contents, not a claim that all courses on that page have been extracted.
 - Electrical and Electronic Engineering (EEE) has a separate five-level course-structure extraction in [EEE Programme Extraction](EEE_PROGRAMME_EXTRACTION.md).
 - Electrical Engineering has a separate five-level course-structure extraction in [Electrical Engineering Programme Extraction](ELECTRICAL_ENGINEERING_PROGRAMME_EXTRACTION.md).
+- Electronic Engineering has a separate five-level course-structure extraction in [Electronic Engineering Programme Extraction](ELECTRONIC_ENGINEERING_PROGRAMME_EXTRACTION.md).
+- Course-code level/semester parsing is documented in [Course-Code Level and Semester Rule](COURSE_CODE_LEVEL_AND_SEMESTER_RULE.md).
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
 
@@ -31,7 +33,7 @@
 | 6 | B.Eng. Civil Engineering | 232 | 235 | Index verified; course extraction pending |
 | 7 | B.Eng. Computer Engineering | 269 | 273 | Index verified; course extraction pending |
 | 8 | B.Eng. Electrical Engineering | 309 | 312 | Index verified; course extraction pending |
-| 9 | B.Eng. Electronic Engineering | 350 | 352 | Index verified; course extraction pending |
+| 9 | B.Eng. Electronic Engineering | 350 | 352 | Global course structure extracted; contents/outcomes pending |
 | 10 | B.Eng. Electrical and Electronic Engineering | 386 | 390 | Course structure extracted separately; validation recorded in EEE file |
 | 11 | B.Eng. Environmental Engineering | 418 | 421 | Index verified; course extraction pending |
 | 12 | B.Eng. Food Engineering | 453 | 457 | Index verified; course extraction pending |
@@ -63,7 +65,7 @@
 1. Each programme is a distinct source record. Similar titles are not sufficient grounds for merging.
 2. Preserve the award title and programme title as separate fields where the source distinguishes them.
 3. Keep the source document, source version, printed page, PDF page index (when captured), and extraction status with each imported record.
-4. Do not infer semester placement from a level-only course table. Semester remains unknown until supported by an authoritative source.
+4. Apply the documented code-derived level/semester rule to standard three-digit course codes, retain derivation provenance, and preserve explicit source/institution scheduling overrides separately.
 5. Do not treat this NUC programme inventory as proof that every Nigerian university offers every listed programme.
 6. University-specific programme names, course codes, course units, and semester arrangements belong in institution-specific offering records linked to—but not overwriting—the national CCMAS record.
 
