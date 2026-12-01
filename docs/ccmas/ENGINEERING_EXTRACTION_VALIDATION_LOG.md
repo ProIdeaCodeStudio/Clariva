@@ -140,3 +140,13 @@ For each programme, compare the extraction against the official global course st
 - Preserved source wording such as “Fundamental of Fluid Mechanic” (GET 205), “Engineering Materials: Structure and properties” (MME 305), and the trailing comma in GST 111 title.
 - Flagged GET 402 and GET 404 practical-hour cells as not legible in the text layer; no values inferred.
 - Remaining work: page-image verification of all rows/status/hour cells and structured extraction of the programme's course contents and learning outcomes.
+
+
+### Mineral Processing and Chemical Metallurgical Engineering
+
+- Created [Mineral Processing and Chemical Metallurgical Engineering Programme Extraction](MINERAL_PROCESSING_AND_CHEMICAL_METALLURGICAL_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global structure and course tables printed pp.696–698 (PDF pp.695–697); programme overview begins printed p.692.
+- Transcribed global totals and 100–300-Level rows, 400-Level rows, separate SIWES/Engineering Valuation schedule and 500-Level rows.
+- Preserved the source's R status for GET 201 and GET 205, 2-unit GET 306, 1-unit MPE 301 practical course, and E* status for MPE 409 and MPE 411.
+- Flagged the MPE 413 row as text-layer misaligned; its unit value and row alignment have not been inferred.
+- Preserved the source's printed 400-Level total and separate 13* SIWES/valuation schedule without attempting an arithmetic correction.
+- Remaining work: page-image validation of all tables, particularly MPE 413 and starred electives, and structured extraction of all course contents and learning outcomes.
