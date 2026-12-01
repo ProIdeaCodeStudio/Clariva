@@ -12,11 +12,14 @@
 
 - Programme headings and printed page references below were transcribed from the NUC PDF table of contents.
 - The “Global course structure” page is the page cited by the table of contents, not a claim that all courses on that page have been extracted.
-- EEE has a separate five-level course-structure extraction in [EEE Programme Extraction](EEE_PROGRAMME_EXTRACTION.md).
+- Electrical and Electronic Engineering (EEE) has a separate five-level course-structure extraction in [EEE Programme Extraction](EEE_PROGRAMME_EXTRACTION.md).
+- Electrical Engineering has a separate five-level course-structure extraction in [Electrical Engineering Programme Extraction](ELECTRICAL_ENGINEERING_PROGRAMME_EXTRACTION.md).
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
 
 ## Programme inventory
+
+**Verified source count: 34 programmes.** The NUC contents and Table 1.1 include Wood Products Engineering, which was missing from the first version of this index. See [Inventory Reconciliation](ENGINEERING_TECHNOLOGY_INVENTORY_RECONCILIATION.md) for source-specific naming cautions.
 
 | # | Programme title | Overview starts (printed page) | Global course structure (printed page) | Extraction status |
 |---:|---|---:|---:|---|
@@ -32,7 +35,7 @@
 | 10 | B.Eng. Electrical and Electronic Engineering | 386 | 390 | Course structure extracted separately; validation recorded in EEE file |
 | 11 | B.Eng. Environmental Engineering | 418 | 421 | Index verified; course extraction pending |
 | 12 | B.Eng. Food Engineering | 453 | 457 | Index verified; course extraction pending |
-| 13 | B.Sc. Food Science and Technology | 499 | 502 | Index verified; course extraction pending |
+| 13 | B.Eng. Food Science and Technology (contents heading; Table 1.1 says “Food Science and Engineering/Technology”) | 499 | 502 | Index verified; course extraction pending |
 | 14 | B.Eng. Information and Communication Engineering | 539 | 541 | Index verified; course extraction pending |
 | 15 | B.Eng. Industrial and Production Engineering | 575 | 578 | Index verified; course extraction pending |
 | 16 | B.Eng. Marine and Offshore Engineering | 611 | 616 | Index verified; course extraction pending |
@@ -52,7 +55,8 @@
 | 30 | B.Eng. Structural Engineering | 1158 | 1162 | Index verified; course extraction pending |
 | 31 | B.Eng. Systems Engineering | 1195 | 1197 | Index verified; course extraction pending |
 | 32 | B.Eng. Telecommunications Engineering | 1229 | 1232 | Index verified; course extraction pending |
-| 33 | B.Eng. Water Resources Engineering | 1266 | 1268 | Index verified; course extraction pending |
+| 33 | B.Eng. Water Resources Engineering | 1266 | 1269 | Index verified; course extraction pending |
+| 34 | B.Eng. Wood Products Engineering | 1299 | 1301 | Index verified; course extraction pending |
 
 ## Catalogue modelling rules
 
