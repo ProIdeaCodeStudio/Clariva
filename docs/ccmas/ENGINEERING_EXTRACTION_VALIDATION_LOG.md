@@ -246,3 +246,46 @@ These six files complete the programme course-structure transcription inventory 
 - Preserved the 300-Level GET 399 SIWES III label as printed and flagged for page-image review.
 
 **Batch completion note:** The six files are committed to `feature/ccmas-catalogue-extraction`. No production database writes, migrations, merges, or deployments were performed. The index now records 34/34 programme course-structure transcriptions; image-level validation and detailed course contents/learning outcomes remain pending.
+
+
+## Text-layer validation pass — final six programme files
+
+**Scope limitation:** The official PDF text layer was reopened and compared against the six extraction files. The PDF page-image screenshot service did not return the requested page images in this session, so none of these checks is represented as image-level validation.
+
+### Petroleum Engineering
+- Rechecked the global structure and visible 100–500-Level tables against the official PDF text layer (printed pp.1085–1087; text lines 48317–48446).
+- Confirmed global year totals 27, 36, 34, 10 and 11; core total 105; separate SIWES/Engineering Valuation schedule 13*.
+- Confirmed GET 301 is printed inside the 200-Level course list. It must remain in the source grouping even though its code-derived level differs.
+- Corrected the extraction's description of the later 400-Level entries: GET 402, GET 404, PEE 401, PEE 405 and GET 399 appear under the subsequent “Course Contents and Learning Outcomes” table, whose printed total is 8; this is not a complete separate global 400-Level table.
+- Recorded a source discrepancy: programme graduation requirements say 15 SIWES units, while the global footnote specifies 11 SIWES plus 2 Engineering Valuation units (13*).
+
+### Railway Engineering
+- Rechecked the global structure and visible 100–500-Level course tables against the official PDF text layer (printed pp.1123–1124; text lines 50052–50161).
+- Confirmed global totals 25, 34, 31, 8 and 11; core total 105; separate SIWES/valuation schedule 13*.
+- Corrected omitted 200-Level rows GET 203 and GET 208.
+- Corrected the 300-Level GST/ENT titles to match the source: GST 312 is Venture Creation; ENT 312 is Peace and Conflict Resolution.
+- Reconciled apparent totals using source status: 400-Level GET 402 and GET 404 are electives, so the compulsory RAE courses account for the printed 4 units. At 500 Level, RAE 501/502/503 are electives; the compulsory GET 501, GET 502 and RAE 599 total 11 units.
+
+### Structural Engineering
+- Rechecked global and detailed 100–500-Level tables against the official PDF text layer (printed pp.1162–1163; text lines 51817–51937).
+- Confirmed global totals 25, 35, 31, 16 and 11; core total 105; separate SIWES/valuation schedule 13*.
+- Confirmed the 200-Level total includes the 3-unit GET 299 SIWES row, and the source prints the detailed 300-Level total as 28. Blank practical-hour cells remain unresolved rather than treated as zero.
+
+### Telecommunications Engineering
+- Rechecked global and detailed 100–500-Level tables against the official PDF text layer (printed pp.1232–1233; text lines 54853–54966).
+- Confirmed global totals 27, 30, 34, 18 and 9; core total 105; separate SIWES/valuation schedule 13*.
+- Corrected the apparent 500-Level mismatch: TEE 503 is marked E, and excluding this elective leaves the printed 9 compulsory units.
+
+### Water Resources Engineering
+- Rechecked global and detailed 100–500-Level tables against the official PDF text layer (printed pp.1269–1271; text lines 56480–56626).
+- Confirmed global totals 25, 24, 29, 17 and 23; core total 105; separate SIWES/valuation schedule 13*.
+- Confirmed source codes GST 211 (100 Level) and GST 321 (300 Level), preserving them verbatim.
+- Corrected the apparent 500-Level mismatch: WRE 506 is marked E, and excluding this elective leaves the printed 23 compulsory units.
+
+### Wood Products Engineering
+- Rechecked global and detailed 100–500-Level tables against the official PDF text layer (printed pp.1301–1303; text lines 57958–58095).
+- Confirmed global totals 28, 33, 27, 19 and 11; core total 105; separate SIWES/valuation schedule 13*.
+- Confirmed GET 399 is printed as “SIWES III” in the 300-Level table; preserve this source label and flag for later image review.
+- Confirmed WPE 411 is marked E and the compulsory 400-Level course units reconcile to the printed total of 19.
+
+**Result:** Text-layer validation and corrections have now been recorded for all six recently added programme files. This does not complete page-image verification or course-content/learning-outcome extraction.
