@@ -26,6 +26,7 @@
 - Biomedical Engineering has a five-level course-structure extraction in [Biomedical Engineering Programme Extraction](BIOMEDICAL_ENGINEERING_PROGRAMME_EXTRACTION.md); course contents/outcomes remain pending.
 - Chemical Engineering has a five-level course-structure extraction in [Chemical Engineering Programme Extraction](CHEMICAL_ENGINEERING_PROGRAMME_EXTRACTION.md); source arithmetic and a 400-Level heading/layout anomaly are flagged for page-image validation, and contents/outcomes remain pending.
 - Civil Engineering has a five-level course-structure extraction in [Civil Engineering Programme Extraction](CIVIL_ENGINEERING_PROGRAMME_EXTRACTION.md); source totals and ambiguous text-layer cells are flagged for page-image validation, and contents/outcomes remain pending.
+- Environmental Engineering has a five-level course-structure extraction in [Environmental Engineering Programme Extraction](ENVIRONMENTAL_ENGINEERING_PROGRAMME_EXTRACTION.md); page-image verification and contents/outcomes remain pending.
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
 
@@ -45,7 +46,7 @@
 | 8 | B.Eng. Electrical Engineering | 309 | 312 | Index verified; course extraction pending |
 | 9 | B.Eng. Electronic Engineering | 350 | 352 | Global course structure extracted; contents/outcomes pending |
 | 10 | B.Eng. Electrical and Electronic Engineering | 386 | 390 | Course structure extracted separately; validation recorded in EEE file |
-| 11 | B.Eng. Environmental Engineering | 418 | 421 | Index verified; course extraction pending |
+| 11 | B.Eng. Environmental Engineering | 418 | 421 | Five-level course structure transcribed; page-image verification and contents/outcomes pending |
 | 12 | B.Eng. Food Engineering | 453 | 457 | Index verified; course extraction pending |
 | 13 | B.Eng. Food Science and Technology (contents heading; Table 1.1 says “Food Science and Engineering/Technology”) | 499 | 502 | Index verified; course extraction pending |
 | 14 | B.Eng. Information and Communication Engineering | 539 | 541 | Index verified; course extraction pending |
