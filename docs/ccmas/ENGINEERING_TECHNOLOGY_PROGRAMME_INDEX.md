@@ -15,6 +15,9 @@
 - Electrical and Electronic Engineering (EEE) has a separate five-level course-structure extraction in [EEE Programme Extraction](EEE_PROGRAMME_EXTRACTION.md).
 - Electrical Engineering has a separate five-level course-structure extraction in [Electrical Engineering Programme Extraction](ELECTRICAL_ENGINEERING_PROGRAMME_EXTRACTION.md).
 - Electronic Engineering has a separate five-level course-structure extraction in [Electronic Engineering Programme Extraction](ELECTRONIC_ENGINEERING_PROGRAMME_EXTRACTION.md).
+- Computer Engineering has a separate five-level course-structure extraction in [Computer Engineering Programme Extraction](COMPUTER_ENGINEERING_PROGRAMME_EXTRACTION.md).
+- Mechatronics Engineering has a separate five-level course-structure extraction in [Mechatronics Engineering Programme Extraction](MECHATRONICS_ENGINEERING_PROGRAMME_EXTRACTION.md).
+- Systems Engineering has a separate five-level course-structure extraction in [Systems Engineering Programme Extraction](SYSTEMS_ENGINEERING_PROGRAMME_EXTRACTION.md).
 - Course-code level/semester parsing is documented in [Course-Code Level and Semester Rule](COURSE_CODE_LEVEL_AND_SEMESTER_RULE.md).
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
@@ -31,7 +34,7 @@
 | 4 | B.Eng. Biomedical Engineering | 155 | 159 | Index verified; course extraction pending |
 | 5 | B.Eng. Chemical Engineering | 198 | 201 | Index verified; course extraction pending |
 | 6 | B.Eng. Civil Engineering | 232 | 235 | Index verified; course extraction pending |
-| 7 | B.Eng. Computer Engineering | 269 | 273 | Index verified; course extraction pending |
+| 7 | B.Eng. Computer Engineering | 269 | 273 | Five-level course structure extracted; contents/outcomes pending |
 | 8 | B.Eng. Electrical Engineering | 309 | 312 | Index verified; course extraction pending |
 | 9 | B.Eng. Electronic Engineering | 350 | 352 | Global course structure extracted; contents/outcomes pending |
 | 10 | B.Eng. Electrical and Electronic Engineering | 386 | 390 | Course structure extracted separately; validation recorded in EEE file |
@@ -44,7 +47,7 @@
 | 17 | B.Eng. Materials and Metallurgical Engineering | 656 | 659 | Index verified; course extraction pending |
 | 18 | B.Eng. Mineral Processing and Chemical Metallurgical Engineering | 692 | 696 | Index verified; course extraction pending |
 | 19 | B.Eng. Mechanical Engineering | 735 | 738 | Index verified; course extraction pending |
-| 20 | B.Eng. Mechatronics Engineering | 773 | 776 | Index verified; course extraction pending |
+| 20 | B.Eng. Mechatronics Engineering | 773 | 776 | Five-level course structure extracted; contents/outcomes pending |
 | 21 | B.Eng. Metallurgical Engineering | 811 | 814 | Index verified; course extraction pending |
 | 22 | B.Eng. Materials Engineering | 855 | 859 | Index verified; course extraction pending |
 | 23 | B.Eng. Mining Engineering | 891 | 893 | Index verified; course extraction pending |
@@ -55,7 +58,7 @@
 | 28 | B.Eng. Petroleum Engineering | 1082 | 1085 | Index verified; course extraction pending |
 | 29 | B.Eng. Railway Engineering | 1118 | 1123 | Index verified; course extraction pending |
 | 30 | B.Eng. Structural Engineering | 1158 | 1162 | Index verified; course extraction pending |
-| 31 | B.Eng. Systems Engineering | 1195 | 1197 | Index verified; course extraction pending |
+| 31 | B.Eng. Systems Engineering | 1195 | 1197 | Five-level course structure extracted; contents/outcomes pending |
 | 32 | B.Eng. Telecommunications Engineering | 1229 | 1232 | Index verified; course extraction pending |
 | 33 | B.Eng. Water Resources Engineering | 1266 | 1269 | Index verified; course extraction pending |
 | 34 | B.Eng. Wood Products Engineering | 1299 | 1301 | Index verified; course extraction pending |
@@ -75,8 +78,8 @@ The PDF states that its text is available under the **Creative Commons Attributi
 
 ## Next extraction sequence
 
-1. Extract each programme's global course structure, preserving all level groupings and printed totals.
-2. Capture course learning outcomes and course contents as separate structured records.
-3. Cross-check extracted rows against the original NUC PDF and record discrepancies rather than silently correcting them.
-4. Extend the same process to the remaining 16 CCMAS discipline documents.
-5. Only after source extraction and validation should the catalogue be transformed into database seed data.
+1. Complete a second validation pass on the extracted programme tables against the original PDF page images, especially flagged glyphs and apparent source typos.
+2. Extract the remaining Engineering and Technology programme course structures, preserving level groupings and printed totals.
+3. Capture course learning outcomes and course contents as separate structured records.
+4. Extend the same source-first process to the remaining 16 CCMAS discipline documents.
+5. Only after extraction and validation should the catalogue be transformed into database seed data.
