@@ -168,3 +168,44 @@ For each programme, compare the extraction against the official global course st
 - Preserved the inconsistency between the global footnote's “15 SIWES units and 2 units of Engineering Valuation” and the detailed schedule total of 13* (11 SIWES + 2 valuation).
 - Flagged ambiguous GET 402/GET 404 contact-hour alignment for page-image verification; no values inferred.
 - Remaining work: verify all table glyphs/hours against page images and extract course contents and learning outcomes.
+
+
+## CCMAS extraction batch — six additional programme files
+
+### Materials Engineering
+- Created [Materials Engineering Programme Extraction](MATERIALS_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global structure printed p.859 and detailed tables printed pp.859–860.
+- Transcribed all five level tables, source course codes/titles/units/status/contact-hour fields and the separate SIWES/Engineering Valuation schedule.
+- Preserved the source's 105-unit CCMAS core and separate 13* schedule; flagged GET 402 and several contact-hour cells where the text layer did not preserve column alignment.
+- Preserved the source's B.Sc. wording in the programme overview and B.Eng. heading in the course section pending award-title review.
+
+### Mining Engineering
+- Created [Mining Engineering Programme Extraction](MINING_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global structure printed p.893 and detailed tables printed pp.893–894.
+- Transcribed all five levels, source titles/codes/units/status/contact hours and separate SIWES/Engineering Valuation schedule.
+- Preserved MNE 104 as elective, GET 402 as elective, and source naming of GET 399 SIWES II / MNE 320.
+- Flagged 400-Level contact-hour column alignment for image review.
+
+### Natural Gas Engineering
+- Created [Natural Gas Engineering Programme Extraction](NATURAL_GAS_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global structure printed p.935 and detailed tables printed pp.934–937.
+- Transcribed all five level tables, source titles/codes/units/status/contact hours and separate SIWES/Engineering Valuation schedule.
+- Preserved the source's GNG and PNG course-code prefixes and GNG 511 as an elective.
+- Flagged text-layer contact-hour cell alignment for page-image validation.
+
+### Nuclear Engineering
+- Created [Nuclear Engineering Programme Extraction](NUCLEAR_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global structure printed pp.971–972 and detailed tables printed pp.971–974.
+- Transcribed all five levels, source course codes/titles/units/status/contact-hour fields and separate SIWES/Engineering Valuation schedule.
+- Preserved source totals of 105 core units and 13* separate SIWES/valuation units.
+- Flagged line-broken contact-hour cells for image-level review; no blank text-layer values were treated as zero.
+
+### Petrochemical Engineering
+- Created [Petrochemical Engineering Programme Extraction](PETROCHEMICAL_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global structure printed p.1007 and detailed tables printed pp.1007–1010.
+- Transcribed all five levels and separate SIWES/Engineering Valuation schedule.
+- Preserved elective/other status markers including PCE 305, PCE 306, PCE 411, PCE 413, and GET 502 status R.
+- Flagged PCE 506's text-layer unit value (“3” followed by a separate “5”) for page-image review rather than silently resolving it.
+
+### Petroleum and Gas Engineering
+- Created [Petroleum and Gas Engineering Programme Extraction](PETROLEUM_AND_GAS_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global structure printed p.1047 and detailed tables printed pp.1046–1048.
+- Transcribed the five source level structures, separate SIWES/Engineering Valuation schedule, and all visible course rows.
+- Preserved source 400-Level table order/layout anomaly: SIWES schedule appears before a second unlabelled 400-Level course table.
+- Preserved 105 core units and separate 13* SIWES/valuation schedule; flagged page-image validation.
+
+**Batch note:** These are text-layer transcriptions, not fully page-image-validated records. Detailed course contents and learning outcomes remain a separate extraction phase.
