@@ -289,3 +289,47 @@ These six files complete the programme course-structure transcription inventory 
 - Confirmed WPE 411 is marked E and the compulsory 400-Level course units reconcile to the printed total of 19.
 
 **Result:** Text-layer validation and corrections have now been recorded for all six recently added programme files. This does not complete page-image verification or course-content/learning-outcome extraction.
+
+
+## Text-layer validation pass — Materials, Metallurgical and Mining programme group
+
+**Scope limitation:** These checks compare extraction files with the official NUC PDF text layer. They are not page-image verification.
+
+### Materials and Metallurgical Engineering
+- Rechecked the global table and detailed 100–500-Level rows against printed pp.659–660 (official PDF text lines 29330–29469).
+- Confirmed global totals 25, 29, 31, 16 and 17; 105 core units; separate 13* SIWES/Engineering Valuation schedule.
+- Confirmed GET 205 is printed “Fundamental of Fluid Mechanic”; MME 305 is printed “Engineering Materials: Structure and properties”; GST 111 includes a trailing comma in the title.
+- Confirmed the MME 413 row is present as a 2-unit compulsory course in the current official text layer; its status and hour fields appear aligned in the extracted text. Existing extraction should retain this source value while keeping image validation pending.
+
+### Mineral Processing and Chemical Metallurgical Engineering
+- Rechecked the global table and visible 100–500-Level rows against printed pp.696–698 (official PDF text lines 31001–31161).
+- Confirmed global totals 25, 27, 29, 11 and 13; 105 core units; separate 13* SIWES/Engineering Valuation schedule.
+- Confirmed GET 201 and GET 205 use R (Required); GET 306 is 2 units; MPE 301 is 1 unit with PH 45; MPE 409 and MPE 411 are E*.
+- MPE 413 remains text-layer misaligned across the row and footnote block; its unit/status/hour mapping remains unresolved. The extraction appropriately retains the ambiguity rather than assigning a guessed value.
+
+### Mechanical Engineering
+- Reopened the current official NUC PDF and discovered that the earlier extraction file referenced a different, older PDF URL and page numbering. Its previous course structure (26/33/23/10/13) did not match the current official Engineering and Technology CCMAS.
+- Replaced that extraction with a transcription from the current official PDF, printed pp.738–740 (official PDF text lines 32784–32920).
+- Current global totals are 27, 33, 27, 19 and 13; CCMAS core total 105; separate global footnote 13* SIWES/Engineering Valuation.
+- Corrected the 100-Level MEE 101 to 2 units; the 300-Level GET 302 and MEE 306 statuses to C; and captured the current 400-/500-Level course rows.
+- Flagged the current source's difference between global 400-Level total 19 and detailed course-table printed total 18, plus the text-layer row-order split around MEE 404–407. The source graduation-requirements SIWES statement also says 15 units, while the global footnote states 11 SIWES + 2 Engineering Valuation (13*).
+
+### Metallurgical Engineering
+- Rechecked global and detailed 100–500-Level tables against printed pp.814–816 (official PDF text lines 36169–36284).
+- Confirmed global totals 25, 30, 29, 21 and 13; 105 core units; separate 13* schedule.
+- Confirmed MTE 307 is an elective; MTE 415 is a 1-unit laboratory course with PH 45; and the detailed separate schedule totals 13*.
+- Preserved the global footnote's “15 SIWES units and 2 units of Engineering Valuation” wording against the separate schedule's 13* total.
+
+### Materials Engineering
+- Rechecked the global and detailed 100–500-Level tables against printed pp.859–860 (official PDF text lines 38178–38291).
+- Confirmed global totals 25, 36, 30, 12 and 15; 105 core units; separate 13* schedule.
+- Confirmed GET 203 is printed as 3 units, GET 204 as 2 units, MSE 405 is elective, and the source programme overview describes a B.Sc. award while the course section heading says B.Eng.
+- Retained blank/unclear text-layer practical-hour cells without inference.
+
+### Mining Engineering
+- Rechecked global and detailed 100–500-Level tables against printed pp.893–895 (official PDF text lines 39798–399xx).
+- Confirmed global totals 25, 30, 32, 12 and 19; 105 core units; separate 13* SIWES/Engineering Valuation schedule.
+- Confirmed MNE 104 and GET 402 are marked E, and the source prints “GET 399 SIWES II / MNE 320” in the 300-Level table.
+- Retained the 400-Level contact-hour ambiguity without inference.
+
+**Result:** Text-layer checks completed for this six-programme group. The Mechanical Engineering file was corrected to use the current official source. Page-image verification remains outstanding for all six.
