@@ -28,6 +28,7 @@
 - Civil Engineering has a five-level course-structure extraction in [Civil Engineering Programme Extraction](CIVIL_ENGINEERING_PROGRAMME_EXTRACTION.md); source totals and ambiguous text-layer cells are flagged for page-image validation, and contents/outcomes remain pending.
 - Environmental Engineering has a five-level course-structure extraction in [Environmental Engineering Programme Extraction](ENVIRONMENTAL_ENGINEERING_PROGRAMME_EXTRACTION.md); page-image verification and contents/outcomes remain pending.
 - Food Science and Technology has a five-level course-structure extraction in [Food Science and Technology Programme Extraction](FOOD_SCIENCE_AND_TECHNOLOGY_PROGRAMME_EXTRACTION.md); the section also names Food Engineering as an award pathway, so a separate programme relationship review remains pending.
+- Food Engineering has its own five-level course-structure extraction in [Food Engineering Programme Extraction](FOOD_ENGINEERING_PROGRAMME_EXTRACTION.md); source anomalies and degree/curriculum relationship require review.
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
 
@@ -48,7 +49,7 @@
 | 9 | B.Eng. Electronic Engineering | 350 | 352 | Global course structure extracted; contents/outcomes pending |
 | 10 | B.Eng. Electrical and Electronic Engineering | 386 | 390 | Course structure extracted separately; validation recorded in EEE file |
 | 11 | B.Eng. Environmental Engineering | 418 | 421 | Five-level course structure transcribed; page-image verification and contents/outcomes pending |
-| 12 | B.Eng. Food Engineering | 453 | 457 | Index verified; course extraction pending |
+| 12 | Food Engineering (degree designation varies within source) | 453 | 457 | Five-level course structure transcribed; source anomalies and award/curriculum relationship review pending |
 | 13 | B.Sc. Food Science and Technology (also includes Food Engineering award pathway) | 499 | 502 | Five-level course structure transcribed; award-scope review, page-image validation and contents/outcomes pending |
 | 14 | B.Eng. Information and Communication Engineering | 539 | 541 | Index verified; course extraction pending |
 | 15 | B.Eng. Industrial and Production Engineering | 575 | 578 | Index verified; course extraction pending |
