@@ -130,3 +130,13 @@ For each programme, compare the extraction against the official global course st
 3. Continue through the remaining 29 Engineering and Technology programmes.
 4. Apply the same source-first extraction and validation process to the other 16 CCMAS discipline documents.
 5. Only after all relevant source records are checked should a seed dataset or production import be prepared.
+
+
+### Materials and Metallurgical Engineering
+
+- Created [Materials and Metallurgical Engineering Programme Extraction](MATERIALS_AND_METALLURGICAL_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global course structure printed pp.659–660 (PDF pp.658–659); programme overview begins printed p.656.
+- Transcribed all five level tables, source course codes/titles/units/status/contact hours and the separate SIWES/Engineering Valuation schedule.
+- Source global level totals are 25, 29, 31, 16 and 17; the printed CCMAS core total is 105, with 13* SIWES/valuation units separately excluded.
+- Preserved source wording such as “Fundamental of Fluid Mechanic” (GET 205), “Engineering Materials: Structure and properties” (MME 305), and the trailing comma in GST 111 title.
+- Flagged GET 402 and GET 404 practical-hour cells as not legible in the text layer; no values inferred.
+- Remaining work: page-image verification of all rows/status/hour cells and structured extraction of the programme's course contents and learning outcomes.
