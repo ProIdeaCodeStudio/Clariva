@@ -35,7 +35,7 @@ GET 402 Engineering Project I (2, C, LH90); GET 404 Engineering Valuation and Co
 GET 299 SIWES I (3); GET 399 SIWES II (4); GET 499 SIWES III (4); GET 404 Engineering Valuation (2). Source says credited in Second Semester of 400 Level.
 
 ### 500 Level — 9 units
-GET 501 Engineering Project Management (3, C, LH45); GET 502 Engineering Law (2, C, LH30); TEE 501 Telecommunications Systems Planning (2, C, LH30); TEE 502 Optical Communication Systems (2, C, LH30); TEE 503 Mobile Communication System (2, E, LH30). The listed rows total 11 if TEE 503 is counted, while the printed level total is 9; preserve and flag for image/source review.
+GET 501 Engineering Project Management (3, C, LH45); GET 502 Engineering Law (2, C, LH30); TEE 501 Telecommunications Systems Planning (2, C, LH30); TEE 502 Optical Communication Systems (2, C, LH30); TEE 503 Mobile Communication System (2, E, LH30). TEE 503 is marked E (elective). Excluding that 2-unit elective, the compulsory courses total 9 units, matching the printed 500-Level total.
 
 ## Outstanding validation
 - Verify the 500-Level elective and printed total.
