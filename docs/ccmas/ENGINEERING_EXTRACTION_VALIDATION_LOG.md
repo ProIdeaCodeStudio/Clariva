@@ -30,9 +30,11 @@ For each programme, compare the extraction against the official global course st
 
 ### Automotive Engineering
 
-- Global course structure is printed page 122 (PDF page 121).
-- The source text layer reports level totals: 100 = 27; 200 = 33; 300 = 29; 400 = 18; 500 = 11; core CCMAS total = 105; separate SIWES/Engineering Valuation = 13*.
-- The Automotive Engineering course tables remain pending full extraction and validation.
+- Created [Automotive Engineering Programme Extraction](AUTOMOTIVE_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global structure printed pp.122–124 (PDF pp.121–123).
+- Transcribed all five level tables, course codes, titles, units, compulsory/elective status, lecture/practical hours, and the separate SIWES/Engineering Valuation block.
+- Confirmed level totals 100 = 27; 200 = 33; 300 = 29; 400 = 18; 500 = 11; core CCMAS total = 105; separate SIWES/valuation total = 13*.
+- Preserved source wording inconsistencies in the GET 299/GET 399 SIWES course titles as verbatim source values, rather than silently normalising them.
+- Remaining work: page-image review of table glyphs and extraction of detailed course contents and learning outcomes from the subsequent programme pages.
 
 ## Source-level cautions
 
