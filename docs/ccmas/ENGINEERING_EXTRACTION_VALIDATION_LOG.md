@@ -89,6 +89,14 @@ For each programme, compare the extraction against the official global course st
 - Flagged the degree designation and overlap with the Food Science and Technology section for programme identity review.
 - Remaining work: page-image checks, arithmetic reconciliation, and course contents/outcomes.
 
+### Information and Communication Engineering
+
+- Created [Information and Communication Engineering Programme Extraction](INFORMATION_AND_COMMUNICATION_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global and detailed course tables printed pp.541–543 (PDF pp.540–542).
+- Transcribed all five level groupings, course codes/titles/units/status/contact hours, and the separate SIWES/Engineering Valuation schedule.
+- Preserved ICE 417 as an elective, the source title “Signal and System”, and the combined 400-Level total/status text-layer artefact.
+- Confirmed the source global level totals (19, 33, 36, 15, 15) sum to 118 including 13* SIWES/valuation units; subtracting 13* yields the 105 core units stated by NUC.
+- Remaining work: page-image validation and course contents/learning outcomes extraction.
+
 ## Source-level cautions
 
 1. A PDF text-layer match is not equivalent to a page-image glyph check. Status symbols, superscripts, merged cells, and line wraps may be misread by OCR/text extraction.
