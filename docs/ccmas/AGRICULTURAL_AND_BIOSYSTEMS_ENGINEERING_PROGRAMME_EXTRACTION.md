@@ -76,7 +76,7 @@ The NUC table states that the 13* SIWES and Engineering Valuation units are not 
 | GET 307 | Introduction to Artificial Intelligence, Machine Learning and Convergent Technologies | 3 | C | 45 | — | First |
 | ABE 301 | Design of Machine and Structural Elements | 2 | C | 15 | 45 | First |
 | ABE 302 | Animal Production | 2 | C | 30 | — | Second |
-| ABE 303 | Crop Production | 2 | C | 30 | — | Third-digit parity: First |
+| ABE 303 | Crop Production | 2 | C | 30 | — | First |
 | ABE 304 | Farm Management, Rural Sociology and Agricultural Extension | 2 | C | 30 | — | Second |
 | ABE 305 | Soil Science | 2 | C | 30 | — | First |
 | ABE 306 | Land Surveying and Geographic Information System | 2 | C | 15 | 45 | Second |
@@ -111,7 +111,7 @@ The NUC table states that the 13* SIWES and Engineering Valuation units are not 
 | GET 502 | Engineering Law | 2 | C | 30 | — | Second |
 | ABE 501 | Environmental and Social Impact Analysis | 2 | C | 30 | — | First |
 | ABE 502 | Aquaculture and Agroponics Engineering | 2 | C | 30 | — | Second |
-| ABE 503 | Livestock Production Engineering | 2 | C | 30 | — | Third-digit parity: First |
+| ABE 503 | Livestock Production Engineering | 2 | C | 30 | — | First |
 | ABE 504 | Greenhouse Technology | 2 | C | 30 | — | Second |
 | ABE 505 | Drone and Robot Technology in Agriculture | 2 | C | 15 | 45 | First |
 | ABE 599 | Final Year Project | 4 | C | — | 180 | First |
