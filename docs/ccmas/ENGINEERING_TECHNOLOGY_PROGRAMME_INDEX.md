@@ -31,6 +31,7 @@
 - Food Engineering has its own five-level course-structure extraction in [Food Engineering Programme Extraction](FOOD_ENGINEERING_PROGRAMME_EXTRACTION.md); source anomalies and degree/curriculum relationship require review.
 - Information and Communication Engineering has a five-level course-structure extraction in [Information and Communication Engineering Programme Extraction](INFORMATION_AND_COMMUNICATION_ENGINEERING_PROGRAMME_EXTRACTION.md); page-image verification and contents/outcomes remain pending.
 - Industrial and Production Engineering has a five-level course-structure extraction in [Industrial and Production Engineering Programme Extraction](INDUSTRIAL_AND_PRODUCTION_ENGINEERING_PROGRAMME_EXTRACTION.md); page-image checks and detailed contents/outcomes remain pending.
+- Marine and Offshore Engineering has a source extraction covering common 100–300-Level tables and three separate 400–500-Level options in [Marine and Offshore Engineering Programme Extraction](MARINE_AND_OFFSHORE_ENGINEERING_PROGRAMME_EXTRACTION.md); page-image checks and course contents/outcomes remain pending.
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
 
@@ -55,7 +56,7 @@
 | 13 | B.Sc. Food Science and Technology (also includes Food Engineering award pathway) | 499 | 502 | Five-level course structure transcribed; award-scope review, page-image validation and contents/outcomes pending |
 | 14 | B.Eng. Information and Communication Engineering | 539 | 541 | Five-level course structure transcribed; page-image verification and contents/outcomes pending |
 | 15 | B.Eng. Industrial and Production Engineering | 575 | 578 | Five-level course structure transcribed; page-image validation and contents/outcomes pending |
-| 16 | B.Eng. Marine and Offshore Engineering | 611 | 616 | Index verified; course extraction pending |
+| 16 | B.Eng. Marine and Offshore Engineering | 611 | 616 | Common 100–300 and three option-specific 400–500 structures transcribed; page-image validation and contents/outcomes pending |
 | 17 | B.Eng. Materials and Metallurgical Engineering | 656 | 659 | Index verified; course extraction pending |
 | 18 | B.Eng. Mineral Processing and Chemical Metallurgical Engineering | 692 | 696 | Index verified; course extraction pending |
 | 19 | B.Eng. Mechanical Engineering | 735 | 738 | Index verified; course extraction pending |
