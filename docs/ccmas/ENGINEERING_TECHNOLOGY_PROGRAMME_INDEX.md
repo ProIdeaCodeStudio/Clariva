@@ -18,6 +18,7 @@
 - Computer Engineering has a separate five-level course-structure extraction in [Computer Engineering Programme Extraction](COMPUTER_ENGINEERING_PROGRAMME_EXTRACTION.md).
 - Mechatronics Engineering has a separate five-level course-structure extraction in [Mechatronics Engineering Programme Extraction](MECHATRONICS_ENGINEERING_PROGRAMME_EXTRACTION.md).
 - Systems Engineering has a separate five-level course-structure extraction in [Systems Engineering Programme Extraction](SYSTEMS_ENGINEERING_PROGRAMME_EXTRACTION.md).
+- Aerospace Engineering has a separate five-level course-structure extraction in [Aerospace Engineering Programme Extraction](AEROSPACE_ENGINEERING_PROGRAMME_EXTRACTION.md).
 - Course-code level/semester parsing is documented in [Course-Code Level and Semester Rule](COURSE_CODE_LEVEL_AND_SEMESTER_RULE.md).
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
@@ -28,7 +29,7 @@
 
 | # | Programme title | Overview starts (printed page) | Global course structure (printed page) | Extraction status |
 |---:|---|---:|---:|---|
-| 1 | B.Eng. Aerospace Engineering | 35 | 37 | Index verified; course extraction pending |
+| 1 | B.Eng. Aerospace Engineering | 35 | 37 | Five-level course structure extracted; source discrepancies flagged for validation |
 | 2 | B.Eng. Agricultural and Biosystems Engineering | 75 | 79 | Index verified; course extraction pending |
 | 3 | B.Eng. Automotive Engineering | 120 | 122 | Index verified; course extraction pending |
 | 4 | B.Eng. Biomedical Engineering | 155 | 159 | Index verified; course extraction pending |
