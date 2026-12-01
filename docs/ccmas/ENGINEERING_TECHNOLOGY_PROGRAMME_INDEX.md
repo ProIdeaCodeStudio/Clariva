@@ -24,6 +24,7 @@
 - Agricultural and Biosystems Engineering has a five-level course-structure extraction in [Agricultural and Biosystems Engineering Programme Extraction](AGRICULTURAL_AND_BIOSYSTEMS_ENGINEERING_PROGRAMME_EXTRACTION.md); course contents/outcomes remain pending.
 - Automotive Engineering has a five-level course-structure extraction in [Automotive Engineering Programme Extraction](AUTOMOTIVE_ENGINEERING_PROGRAMME_EXTRACTION.md); course contents/outcomes remain pending.
 - Biomedical Engineering has a five-level course-structure extraction in [Biomedical Engineering Programme Extraction](BIOMEDICAL_ENGINEERING_PROGRAMME_EXTRACTION.md); course contents/outcomes remain pending.
+- Chemical Engineering has a five-level course-structure extraction in [Chemical Engineering Programme Extraction](CHEMICAL_ENGINEERING_PROGRAMME_EXTRACTION.md); source arithmetic and a 400-Level heading/layout anomaly are flagged for page-image validation, and contents/outcomes remain pending.
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
 
@@ -37,7 +38,7 @@
 | 2 | B.Eng. Agricultural and Biosystems Engineering | 75 | 79 | Five-level course structure extracted; contents/outcomes pending |
 | 3 | B.Eng. Automotive Engineering | 120 | 122 | Five-level course structure extracted; contents/outcomes pending |
 | 4 | B.Eng. Biomedical Engineering | 155 | 159 | Five-level course structure extracted; contents/outcomes pending |
-| 5 | B.Eng. Chemical Engineering | 198 | 201 | Index verified; course extraction pending |
+| 5 | B.Eng. Chemical Engineering | 198 | 201 | Five-level course structure transcribed; source arithmetic and 400-Level heading/layout anomalies flagged; page-image validation and contents/outcomes pending |
 | 6 | B.Eng. Civil Engineering | 232 | 235 | Index verified; course extraction pending |
 | 7 | B.Eng. Computer Engineering | 269 | 273 | Five-level course structure extracted; contents/outcomes pending |
 | 8 | B.Eng. Electrical Engineering | 309 | 312 | Index verified; course extraction pending |
