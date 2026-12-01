@@ -107,7 +107,7 @@ The NUC footnote states that all 11 SIWES units and 2 Engineering Valuation unit
 | GET 501 | Engineering Project Management | 3 | C | 45 | — | First |
 | GET 502 | Engineering Law | 2 | C | 30 | — | Second |
 | SSG 518 | Machine Learning & AI | 2 | C | 15 | 45 | Second |
-| SSG 531 | Final Year Project 1 | 3 | C | 15 | 90 | First |
+| SSG 531- | Final Year Project 1 | 3 | C | 15 | 90 | First |
 | SSG 532 | Design Simulation, Analysis and Optimization | 2 | C | 15 | 45 | Second |
 | SSG 560 | Final Year Project II | 3 | C | — | 135 | Second |
 
@@ -120,5 +120,6 @@ The NUC describes Systems Engineering as a synthetic, multidisciplinary and mult
 - The NUC global summary reports 105 CCMAS units and a separate 13* SIWES/Engineering Valuation units. The level subtotals include those additional units; preserve both the 105-unit core total and the separately identified 13* scheduling block.
 - The source table prints “GET 305 Engineering Statistics and Data Analytics.” with a terminal full stop; preserve it in the verbatim title field.
 - The source table prints “Artificial Intellegence” in the GET 307 title; preserve this spelling in the verbatim title field rather than silently correcting it.
+- The source prints the 500-Level code as “SSG 531-” with a trailing hyphen; preserve the printed code pending page-image review.
 - The code-derived classification is not a substitute for an institution's actual semester timetable.
 - Source pages for global structure: printed pp.1197–1199 (PDF pp.1196–1198).
