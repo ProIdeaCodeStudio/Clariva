@@ -63,6 +63,14 @@ For each programme, compare the extraction against the official global course st
 - Preserved source title capitalisation for “Civil Engineering materials”.
 - Remaining work: page-image review of the global structure and flagged cells, complete row-by-row validation, and extraction of course contents and learning outcomes.
 
+### Environmental Engineering
+
+- Created [Environmental Engineering Programme Extraction](ENVIRONMENTAL_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global and detailed course tables printed pp.421–423 (PDF pp.420–422).
+- Transcribed all five level groupings, the source course codes/titles/units/status/contact hours, and the separate SIWES/Engineering Valuation schedule.
+- Detailed level totals 25, 36, 37, 11 and 9 sum to 118 including the separate 13* schedule; excluding 13* yields the 105 core units stated by the source.
+- Preserved source row order, including GET 207 appearing after GET 211 in the text layer, and flagged global-table column alignment for page-image verification.
+- Remaining work: image-level table verification and structured extraction of course contents and learning outcomes.
+
 ## Source-level cautions
 
 1. A PDF text-layer match is not equivalent to a page-image glyph check. Status symbols, superscripts, merged cells, and line wraps may be misread by OCR/text extraction.
