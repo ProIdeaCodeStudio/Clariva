@@ -144,8 +144,8 @@ The source has not been exhaustively transcribed for all EEE course contents in 
 ## Data modelling implications
 
 - The national course identity must include source document + discipline + programme + curriculum version + course code. Course code alone is not globally unique.
-- Course records retain level, units, status, LH, PH and exact source title.
-- Semester remains nullable at the CCMAS course-record level unless the source explicitly assigns it.
+- Course records retain exact source title/code, units, status, LH, PH, code-derived level and semester, and the parsing-rule version.
+- Explicit source scheduling rules are stored as exceptions/overrides separate from code-derived classification.
 - The 400-level footnote is a special scheduling/credit rule and should be represented as a source-linked curriculum rule, not flattened into ordinary course metadata.
 - Course contents, learning outcomes, and programme outcomes are separate entities.
 - The university offering layer maps a university's local course offering to a CCMAS course record; it can specify its own semester and local title/code/units where verified.
