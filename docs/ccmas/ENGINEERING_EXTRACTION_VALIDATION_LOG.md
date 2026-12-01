@@ -421,3 +421,39 @@ These six files complete the programme course-structure transcription inventory 
 - The global 400-Level row has incomplete/ambiguous column alignment in the text layer; the extraction retains a flag rather than inventing a value placement. The separate 13* SIWES/valuation block is scheduled for Second Semester of 400 Level.
 
 **Result:** These three programme files have completed text-layer comparisons of the global structure, detailed level tables and SIWES/valuation schedules. The Civil CEE 304 unit value was corrected against the source. Chemical global-table arithmetic/heading placement, Civil global arithmetic/status/hour ambiguities, and Environmental global column alignment remain source-validation flags. Course contents and learning outcomes remain a separate extraction phase. No production database writes, migrations, merges or deployments were performed.
+
+
+## Text-layer validation pass — Food Engineering, Food Science and Technology, Information and Communication Engineering, and Industrial and Production Engineering
+
+**Scope limitation:** Compared the global course structures, detailed level tables and separate SIWES/valuation blocks against the current official NUC PDF text layer. Page-image validation remains outstanding.
+
+### Food Engineering
+- Rechecked printed pp.457–459 (PDF pp.456–458; official PDF text lines 20405–20428 and adjacent detailed tables).
+- Confirmed global totals 25, 27, 33, 18 and 15; printed CCMAS total 105 and separate 13* SIWES/Engineering Valuation units.
+- Compared the detailed course rows and retained the source-specific values and anomalies already documented in the extraction: GET 101 LH 30; CHM 101 LH blank/PH 45; CHM 108 LH 30; PHY 107 at 2 units; GET 301 status R; FDE 201 E*; FDE 306 and FDE 423 E; combined MEE 402/FDE 4011 code label; and the 400-Level table's displaced placement/heading.
+- The source states GET 299/399/499 and GET 404 are additional SIWES/valuation schedule units credited in Second Semester of 400 Level, not added to the CCMAS core total.
+- The extraction preserves the programme heading/degree-designation ambiguity rather than merging it with the Food Science and Technology record.
+
+### Food Science and Technology
+- Rechecked printed pp.502–504 (PDF pp.501–503; official PDF text lines 22326–22473).
+- Confirmed detailed level totals 25, 31, 30, 13 and 17; printed CCMAS total 105, with 11* SIWES units in the source's total row. The extraction correctly retains the source's displayed level-total discrepancy (116 across the five year rows) rather than silently adjusting it.
+- Compared all five level tables, course codes, titles, units, statuses and visible LH/PH values. The extraction agrees with the source text layer, including FST 333 “Food Process Engineering 1” (1-unit elective), FST 511's unclear PH cell, the repeated FST 512 code in its title, and FST 102's lowercase “technology”.
+- Confirmed the source graduation statement awards B.Sc. Food Science and Technology or Food Engineering, while the separate Food Engineering programme section also has its own B.Sc. Food Engineering CCMAS structure. Keep the source sections distinct pending institutional interpretation.
+- The source SIWES block and course tables overlap; do not double-count.
+
+### Information and Communication Engineering
+- Rechecked printed pp.541–543 (PDF pp.540–542; official PDF text lines 24114–24243).
+- Confirmed global level totals 19, 33, 36, 15 and 15; 105 core CCMAS units; separate 13-unit SIWES/Engineering Valuation schedule.
+- Compared all five level tables and their codes, titles, units, statuses and visible LH/PH values. The extraction agrees with the source text layer.
+- Preserved source-specific title “Signal and System”, the source's 400-Level trailing “C” after “Total 15” as a table/OCR ambiguity, and the unclear GST 112 practical-hours cell. ICE 417 is marked E.
+- The source separately schedules the 13* block in Second Semester of 400 Level for GPA computation.
+
+### Industrial and Production Engineering
+- Rechecked printed pp.578–580 (PDF pp.577–579; official PDF text lines 25747–25843 and associated later course-content status heading).
+- Confirmed global level totals 23, 30, 32, 20 and 13; 105 core CCMAS units; separate 13* SIWES/Engineering Valuation units.
+- Compared all five level tables and visible codes, titles, units, statuses and contact-hour values. The extraction agrees with the global and detailed table text layer.
+- Preserved the source's malformed “ourse Title” header and unclear practical-hour cells rather than filling them from other programmes.
+- Added two source conflicts: GET 399 is printed as 4 Weeks in the 300-Level table but 12 weeks in the separate SIWES schedule; IPE 461 is marked C in the global course table but its later course-content heading states “3 Units E: LH 45”. IPE 471 is marked E in the detailed table.
+- These conflicts require page-image and/or NUC clarification; neither has been silently resolved.
+
+**Result:** All four remaining programme files in this batch have been compared against the current NUC text layer. Together with the six files validated in the preceding passes, this completes text-layer checking for all ten programmes in this batch. It does not constitute page-image verification or extraction of the full course contents and learning outcomes. No production database writes, migrations, merges or deployments were performed.
