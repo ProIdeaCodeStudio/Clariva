@@ -71,6 +71,15 @@ For each programme, compare the extraction against the official global course st
 - Preserved source row order, including GET 207 appearing after GET 211 in the text layer, and flagged global-table column alignment for page-image verification.
 - Remaining work: image-level table verification and structured extraction of course contents and learning outcomes.
 
+### Food Science and Technology
+
+- Created [Food Science and Technology Programme Extraction](FOOD_SCIENCE_AND_TECHNOLOGY_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global and detailed course tables printed pp.502–503 (PDF pp.501–502).
+- Transcribed all five level groupings, codes/titles/units/status/contact-hour values, and the separate SIWES/Engineering Valuation schedule.
+- Preserved the source's global year totals (25, 31, 30, 13, 17) and printed 105-unit total, flagging the arithmetic mismatch (year totals sum to 116).
+- Preserved source anomalies including FST 333's title/unit value, FST 511's unclear PH cell, and the repeated code in the FST 512 title.
+- The source section is headed B.Sc. Food Science and Technology but its award requirements also name B.Sc. Food Engineering; a separate programme-scope review is required before assigning a distinct curriculum identity.
+- Remaining work: page-image checks, course contents/outcomes, and review of the separate Food Engineering section.
+
 ## Source-level cautions
 
 1. A PDF text-layer match is not equivalent to a page-image glyph check. Status symbols, superscripts, merged cells, and line wraps may be misread by OCR/text extraction.
