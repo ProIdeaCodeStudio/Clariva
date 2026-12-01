@@ -96,7 +96,7 @@ Recommended review states: `discovered`, `extracted_unverified`, `needs_review`,
 
 Do not turn a failed parse into an empty course list. Do not silently repair source typos. Record a source discrepancy and, if needed, a separate normalized display value.
 
-Semester is nullable. Populate it only where the source explicitly gives it or an institution provides a verified local curriculum. A level-only national table must not be split into first and second semester by guesswork.
+Level and semester may be derived from a standard three-digit course-code numeric component using the product-owner rule: first digit 1–5 maps to 100–500 Level; final digit odd maps to First Semester and even maps to Second Semester. Store these as derived values with rule provenance, not as verbatim source facts. Validate the derived level against the source table's level. Explicit source/institution scheduling rules take precedence and must be stored as exceptions/overrides rather than silently discarded. Nonstandard or unparseable codes remain unclassified pending review. See [Course-Code Level and Semester Rule](ccmas/COURSE_CODE_LEVEL_AND_SEMESTER_RULE.md).
 
 ## 6. Student catalogue experience
 
@@ -214,7 +214,7 @@ The catalogue/CBT foundation is ready for implementation review only when:
 - course contents, topics and learning outcomes are stored separately where present;
 - every extracted row has a confidence/review state;
 - source-specific duplicates are preserved and canonical links are reviewable;
-- semester is not fabricated;
+- course-code-derived level/semester values carry rule provenance and pass validation; explicit scheduling exceptions are retained;
 - local institution offerings are separate from national CCMAS records;
 - historical curriculum versions and attempts remain stable;
 - empty resource/question states work correctly;
