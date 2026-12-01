@@ -85,7 +85,7 @@ The source footnote says SIWES units are not included in the total 105 units of 
 | GET 307 | Introduction to Artificial Intelligence, Machine Learning and Convergent Technologies | 3 | C | 45 | — |
 | CEE 301 | Fluid Mechanics | 3 | C | 30 | 45 |
 | CEE 303 | Engineering Geology | 2 | E | 15 | 45 |
-| CEE 304 | Civil Engineering materials | 3 | E | 30 | 45 |
+| CEE 304 | Civil Engineering materials | 2 | E | 30 | 45 |
 | CEE 307 | Structural Mechanics I | 2 | Ambiguous in text layer | 30 | — |
 | CEE 308 | Engineering Surveying and Photogrammetry I | 2 | C | 15 | 45 |
 | GET 399 | SIWES II: Students Work Experience Scheme | 4 | C | 12 Weeks | — |
@@ -129,7 +129,7 @@ The source states that all 13* units are credited in the Second Semester of 400 
 2. **CEE 307 status:** The PDF text layer renders the status cell as “2”. It must be checked against the page image; it is not silently interpreted as C or E.
 3. **GET 306 contact hours:** The extracted row shows 3 units and C status but no clear LH/PH values. Verify the original page image.
 4. **CEE 101 contact hours:** The text layer shows LH 15 and no clear PH value. Confirm against page image.
-5. **CEE 304 title capitalisation:** The source table prints “Civil Engineering materials”; preserve in the verbatim field.
+5. **CEE 304:** The source table prints “Civil Engineering materials”, 2 units, status E, LH 30 and PH 45. Preserve the source title capitalisation and corrected 2-unit value.
 6. **SIWES/valuation duplication:** GET 299, GET 399, GET 499 and GET 404 appear in both level tables and the separate schedule. They are not additional course instances.
 7. **Semester classification:** Course-code parity is a Clariva-derived field. The source footnote separately schedules the SIWES/valuation block for Second Semester of 400 Level.
 
