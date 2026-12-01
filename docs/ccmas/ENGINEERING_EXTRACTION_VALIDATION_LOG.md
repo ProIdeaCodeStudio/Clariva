@@ -362,3 +362,33 @@ These six files complete the programme course-structure transcription inventory 
 - Confirmed SSG 433 is marked E; other listed courses in the five level tables retain the source's C status.
 
 **Result:** The three programmes now have complete row-by-row text-layer checks across all five levels and their SIWES/valuation notes. This closes the previously partial text-layer pass for Computer, Mechatronics and Systems Engineering. It does not constitute page-image verification. No production database writes, migrations, merges or deployments were performed.
+
+
+## Text-layer validation pass — Agricultural and Biosystems, Automotive and Biomedical Engineering
+
+**Scope limitation:** Compared the three extraction files against the corresponding global course-structure tables, all five level tables and separate SIWES/Engineering Valuation blocks in the current official NUC PDF. This is text-layer validation; page-image verification remains outstanding.
+
+### Agricultural and Biosystems Engineering
+- Rechecked printed pp.79–81 (PDF pp.78–80; official PDF text lines 3442–3572).
+- Confirmed global level totals 25, 30, 34, 10 and 19; 105 core CCMAS units; separate 13* SIWES/Engineering Valuation units.
+- Compared all five level tables, course codes, titles, units, status and visible LH/PH values. The extraction agrees with the source text layer.
+- Confirmed the source prints ABE 102 as “Introduction to Agricultural and Biosystem Engineering” (singular), and GET 211 as 3 units, C, LH 45. Both are preserved correctly.
+- Confirmed ABE 308 is E and that GET 299/399/499 plus GET 404 are separately scheduled in Second Semester of 400 Level for GPA purposes.
+- No course-row correction required in this pass.
+
+### Automotive Engineering
+- Rechecked printed pp.122–124 (PDF pp.121–123; official PDF text lines 5454–5565).
+- Confirmed global level totals 27, 33, 29, 18 and 11; 105 core CCMAS units; separate 13* SIWES/Engineering Valuation units.
+- Compared all five level tables, course codes, titles, units, status and visible LH/PH values. The extraction agrees with the source text layer.
+- Confirmed the source itself labels GET 399 “SIWES I: Students Work Experience Scheme” in the 300-Level table, despite its separate SIWES schedule identifying GET 399 as SIWES II. The extraction preserves both source contexts and flags the discrepancy.
+- Confirmed TAE 505 is marked E; no course-row correction required in this pass.
+
+### Biomedical Engineering
+- Rechecked printed pp.159–161 (PDF pp.158–160; official PDF text lines 7073–7190).
+- Confirmed global level totals 25, 29, 28, 16 and 20; 105 core CCMAS units; separate 13* SIWES/Engineering Valuation units.
+- Compared all five level tables, course codes, titles, units, status and visible LH/PH values. The extraction agrees with the source text layer.
+- Confirmed the source table prints “Human Genetic I” for BME 215 and “Machine Language” in the GET 307 title. These strings are correctly preserved in the extraction; do not editorially replace them with more familiar terminology.
+- Confirmed BME 481 is marked E and that GET 399/GET 499 labels differ between level tables and the separate SIWES schedule. The extraction preserves and flags this source inconsistency.
+- No course-row correction required in this pass.
+
+**Result:** These three programme extractions pass the current text-layer comparison for global structures, all five level tables and SIWES/valuation scheduling. This does not constitute page-image verification or validation of the detailed course contents and learning outcomes. No production database writes, migrations, merges or deployments were performed.
