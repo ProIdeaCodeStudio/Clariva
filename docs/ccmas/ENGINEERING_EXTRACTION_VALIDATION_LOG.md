@@ -106,6 +106,15 @@ For each programme, compare the extraction against the official global course st
 - Flagged text-layer omissions/uncertainties in GET 101, GET 305 and several practical-hour cells; no missing values were inferred.
 - Remaining work: inspect page images, validate all row cells and extract the programme's detailed course contents and learning outcomes.
 
+### Marine and Offshore Engineering
+
+- Created [Marine and Offshore Engineering Programme Extraction](MARINE_AND_OFFSHORE_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, printed pp.616–620 (PDF pp.615–619).
+- Transcribed common 100–300-Level tables and the three separate 400–500-Level options: Marine Power Plants, Naval Architecture and Ship Building, and Offshore and Subsea Engineering.
+- Preserved the source's 105 CCMAS core total and separate 13* SIWES/Engineering Valuation schedule; the latter is explicitly excluded from CCMAS credits.
+- Preserved MAR 201 as elective, source text-layer spellings in GST 212/MAR 203, and the distinct option-specific course sets.
+- Flagged missing/unclear contact-hour cells and the source's printed 400-Level total of 08 for each option for page-image/source review; no values were silently reconciled.
+- Remaining work: page-image validation and structured extraction of detailed course contents and learning outcomes.
+
 ## Source-level cautions
 
 1. A PDF text-layer match is not equivalent to a page-image glyph check. Status symbols, superscripts, merged cells, and line wraps may be misread by OCR/text extraction.
