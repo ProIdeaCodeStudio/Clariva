@@ -117,7 +117,7 @@ The NUC describes Systems Engineering as a synthetic, multidisciplinary and mult
 
 ## Extraction notes
 
-- The NUC's Systems Engineering global table contains an apparent arithmetic/label inconsistency in the column headings/summary: the detailed level rows and the separately stated SIWES/valuation note are retained as printed; do not infer a new total or silently reconcile it.
+- The NUC global summary reports 105 CCMAS units and a separate 13* SIWES/Engineering Valuation units. The level subtotals include those additional units; preserve both the 105-unit core total and the separately identified 13* scheduling block.
 - The source table prints “GET 305 Engineering Statistics and Data Analytics.” with a terminal full stop; preserve it in the verbatim title field.
 - The code-derived classification is not a substitute for an institution's actual semester timetable.
 - Source pages for global structure: printed pp.1197–1199 (PDF pp.1196–1198).
