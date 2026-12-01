@@ -44,6 +44,16 @@ For each programme, compare the extraction against the official global course st
 - Preserved apparent source inconsistencies including “Human Genetic I”, “Machine Language”, and the differing SIWES labels between level tables and the separate SIWES schedule.
 - Remaining work: page-image review of table glyphs and extraction of detailed course contents and learning outcomes from the subsequent programme pages.
 
+### Chemical Engineering
+
+- Created [Chemical Engineering Programme Extraction](CHEMICAL_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global course structure printed pp.201–203 (PDF pp.200–202).
+- Transcribed the global structure, five detailed level groupings, course codes/titles/units/status/contact hours, separate SIWES/Engineering Valuation schedule, and the TCH 555 two-semester recommendation.
+- Confirmed source global year totals 25, 32, 29, 19 and 13, with a printed core total of 105 and separate 13* SIWES/valuation units.
+- Flagged a source arithmetic mismatch: the displayed global year rows do not reconcile with the source's printed column totals for Basic Science, General Engineering and Chemical Engineering.
+- Flagged a source heading/layout anomaly: the detailed 400-Level course list appears after the SIWES schedule beneath an extracted “100 Level” heading, although its 19-unit total matches Year 4 in the global structure.
+- Preserved GET 404 and GET 499 in both their course-table and separate scheduling representations, with explicit anti-double-counting notes.
+- Remaining work: inspect page images for the global table and detailed 400-Level section; validate all rows/status/hour cells and extract course contents and learning outcomes.
+
 ## Source-level cautions
 
 1. A PDF text-layer match is not equivalent to a page-image glyph check. Status symbols, superscripts, merged cells, and line wraps may be misread by OCR/text extraction.
