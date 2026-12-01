@@ -20,6 +20,7 @@
 - Systems Engineering has a separate five-level course-structure extraction in [Systems Engineering Programme Extraction](SYSTEMS_ENGINEERING_PROGRAMME_EXTRACTION.md).
 - Aerospace Engineering has a separate five-level course-structure extraction in [Aerospace Engineering Programme Extraction](AEROSPACE_ENGINEERING_PROGRAMME_EXTRACTION.md).
 - Course-code level/semester parsing is documented in [Course-Code Level and Semester Rule](COURSE_CODE_LEVEL_AND_SEMESTER_RULE.md).
+- A source-validation pass is tracked in [Engineering Extraction Validation Log](ENGINEERING_EXTRACTION_VALIDATION_LOG.md); entries distinguish text-layer checks from page-image verification.
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
 
