@@ -42,7 +42,7 @@
 - Nuclear Engineering has a five-level course-structure extraction in [Nuclear Engineering Programme Extraction](NUCLEAR_ENGINEERING_PROGRAMME_EXTRACTION.md); five-level course structure transcribed; contact-hour cells require page-image validation; contents/outcomes pending.
 - Petrochemical Engineering has a five-level course-structure extraction in [Petrochemical Engineering Programme Extraction](PETROCHEMICAL_ENGINEERING_PROGRAMME_EXTRACTION.md); five-level course structure transcribed; source totals and pce 506 unit value flagged; page-image validation and contents/outcomes pending.
 - Petroleum and Gas Engineering has a five-level course-structure extraction in [Petroleum and Gas Engineering Programme Extraction](PETROLEUM_AND_GAS_ENGINEERING_PROGRAMME_EXTRACTION.md); five-level course structure transcribed; 400-level table layout anomaly flagged; page-image validation and contents/outcomes pending.
-- Other programme course tables remain pending extraction and validation.
+- All 34 Engineering and Technology programme course-structure files now have text-layer transcriptions; page-image validation and detailed course contents/outcomes remain outstanding.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
 
 ## Programme inventory
@@ -78,13 +78,13 @@
 | 25 | B.Eng. Nuclear Engineering | 967 | 971 | Five-level course structure transcribed; contact-hour cells require page-image validation; contents/outcomes pending |
 | 26 | B.Eng. Petrochemical Engineering | 1004 | 1007 | Five-level course structure transcribed; source totals and PCE 506 unit value flagged; page-image validation and contents/outcomes pending |
 | 27 | B.Eng. Petroleum and Gas Engineering | 1044 | 1047 | Five-level course structure transcribed; 400-Level table layout anomaly flagged; page-image validation and contents/outcomes pending |
-| 28 | B.Eng. Petroleum Engineering | 1082 | 1085 | Index verified; course extraction pending |
-| 29 | B.Eng. Railway Engineering | 1118 | 1123 | Index verified; course extraction pending |
-| 30 | B.Eng. Structural Engineering | 1158 | 1162 | Index verified; course extraction pending |
+| 28 | B.Eng. Petroleum Engineering | 1082 | 1085 | Course-structure text-layer extraction added; image validation and contents/outcomes pending |
+| 29 | B.Eng. Railway Engineering | 1118 | 1123 | Course-structure text-layer extraction added; source arithmetic anomalies flagged; image validation and contents/outcomes pending |
+| 30 | B.Eng. Structural Engineering | 1158 | 1162 | Course-structure text-layer extraction added; image validation and contents/outcomes pending |
 | 31 | B.Eng. Systems Engineering | 1195 | 1197 | Five-level course structure extracted; contents/outcomes pending |
-| 32 | B.Eng. Telecommunications Engineering | 1229 | 1232 | Index verified; course extraction pending |
-| 33 | B.Eng. Water Resources Engineering | 1266 | 1269 | Index verified; course extraction pending |
-| 34 | B.Eng. Wood Products Engineering | 1299 | 1301 | Index verified; course extraction pending |
+| 32 | B.Eng. Telecommunications Engineering | 1229 | 1232 | Course-structure text-layer extraction added; 500-Level total discrepancy flagged; image validation and contents/outcomes pending |
+| 33 | B.Eng. Water Resources Engineering | 1266 | 1269 | Course-structure text-layer extraction added; 500-Level total discrepancy flagged; image validation and contents/outcomes pending |
+| 34 | B.Eng. Wood Products Engineering | 1299 | 1301 | Course-structure text-layer extraction added; SIWES label anomaly flagged; image validation and contents/outcomes pending |
 
 ## Catalogue modelling rules
 
