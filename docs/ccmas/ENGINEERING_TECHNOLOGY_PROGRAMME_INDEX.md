@@ -22,6 +22,7 @@
 - Course-code level/semester parsing is documented in [Course-Code Level and Semester Rule](COURSE_CODE_LEVEL_AND_SEMESTER_RULE.md).
 - A source-validation pass is tracked in [Engineering Extraction Validation Log](ENGINEERING_EXTRACTION_VALIDATION_LOG.md); entries distinguish text-layer checks from page-image verification.
 - Agricultural and Biosystems Engineering has a five-level course-structure extraction in [Agricultural and Biosystems Engineering Programme Extraction](AGRICULTURAL_AND_BIOSYSTEMS_ENGINEERING_PROGRAMME_EXTRACTION.md); course contents/outcomes remain pending.
+- Automotive Engineering has a five-level course-structure extraction in [Automotive Engineering Programme Extraction](AUTOMOTIVE_ENGINEERING_PROGRAMME_EXTRACTION.md); course contents/outcomes remain pending.
 - Other programme course tables remain pending extraction and validation.
 - Programme names are preserved as printed in the NUC table of contents. Do not merge similarly named programmes.
 
@@ -33,7 +34,7 @@
 |---:|---|---:|---:|---|
 | 1 | B.Eng. Aerospace Engineering | 35 | 37 | Five-level course structure extracted; source discrepancies flagged for validation |
 | 2 | B.Eng. Agricultural and Biosystems Engineering | 75 | 79 | Five-level course structure extracted; contents/outcomes pending |
-| 3 | B.Eng. Automotive Engineering | 120 | 122 | Index verified; course extraction pending |
+| 3 | B.Eng. Automotive Engineering | 120 | 122 | Five-level course structure extracted; contents/outcomes pending |
 | 4 | B.Eng. Biomedical Engineering | 155 | 159 | Index verified; course extraction pending |
 | 5 | B.Eng. Chemical Engineering | 198 | 201 | Index verified; course extraction pending |
 | 6 | B.Eng. Civil Engineering | 232 | 235 | Index verified; course extraction pending |
