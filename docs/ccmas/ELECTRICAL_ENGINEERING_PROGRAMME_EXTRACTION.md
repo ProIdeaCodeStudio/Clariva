@@ -26,7 +26,7 @@ The NUC footnote states: “All 11 SIWES units and 2 units of Engineering valuat
 
 ## Course tables
 
-**Column key:** C = compulsory; E = elective; LH = lecture hours; PH = practical hours. A dash means the source table shows no hours in that column. The source table groups courses by level, not semester; semester is therefore **not assigned** here.
+**Column key:** C = compulsory; E = elective; LH = lecture hours; PH = practical hours. A dash means the source table shows no hours in that column. The source table groups rows by level; the semester is now derived from the product-owner course-code rule (odd final digit = First Semester; even = Second Semester). See [Course-Code Level and Semester Rule](COURSE_CODE_LEVEL_AND_SEMESTER_RULE.md).
 
 ### 100 Level — total 24 units
 
@@ -126,7 +126,7 @@ The source states that these are all credited in the second semester of 400 Leve
 - The global table's category totals are 12 + 15 + 47 + 31 = **105**, with the SIWES column shown separately as 13*.
 - Course table status values shown above are transcribed as printed. The 200 Level table has two elective GET courses (GET 203 and GET 204); all other rows shown are compulsory.
 - The PDF course table labels the practical-hours column “PH”. Work-experience duration is shown in weeks in the LH cell area in the extracted table; preserve the duration as weeks rather than treating it as contact hours.
-- Semester assignment is intentionally blank because these global course tables are grouped by level only.
+- Semester is code-derived for standard three-digit codes; explicit source scheduling overrides are retained separately. The SIWES/valuation footnote explicitly places GET 299, GET 399, GET 499 and GET 404 in the second semester of 400 Level for GPA computation.
 
 ## Next work
 
