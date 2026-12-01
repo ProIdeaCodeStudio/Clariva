@@ -17,23 +17,22 @@ For each programme, compare the extraction against the official global course st
 | Mechatronics Engineering | Printed pp.776–778; PDF pp.775–777 | Re-opened global structure and detailed 100–300-level rows plus the 400-/500-level and SIWES footnote block. Confirmed global totals 25, 36, 28, 18, 11; core total 105; separate 13* SIWES/valuation units. Confirmed source prints `PYH 108` (not PHY) and prints `GET 203` as 3 units; source row for `GET 204` has 45 lecture hours and no practical-hours value in the extracted text. | Existing extraction largely follows the source text layer. Preserve `PYH 108` verbatim and flag for page-image inspection. Do not silently normalise apparent source anomalies. Continue checking the remaining row details and image-level glyphs. |
 | Systems Engineering | Printed pp.1197–1199; PDF pp.1196–1198 | Re-opened global structure and detailed 100-level table, plus 500-level rows and the SIWES/valuation footnote. Confirmed global totals 25, 33, 30, 15, 15; CCMAS core total 105; separate 13* SIWES/valuation units. Confirmed 500-level rows include GET 501/502 and SSG 518/531/532/560. | Existing extraction's global totals and visible 100-/500-level entries agree with the PDF text layer. Continue checking 200–400-level rows and inspect any text-layer ambiguity before marking fully validated. |
 
-## Batch 2 — new source extraction begun
+## Batch 2 — new source extraction
 
 ### Agricultural and Biosystems Engineering
 
-- Programme section begins at printed page 75; global course structure is printed page 79 (PDF page 78).
-- The source global table reports level totals: 100 = 25; 200 = 30; 300 = 34; 400 = 10; 500 = 19; core CCMAS total = 105.
-- The same table lists 13* SIWES/Engineering Valuation units and explicitly says they are not added to CCMAS credit units.
-- 100-level rows transcribed from the source text layer include GST 111, GST 112, CHM 101/102/107/108, MTH 101/102, PHY 101/103/107/108, GET 101/102 and ABE 102. The source title is printed as “Introduction to Agricultural and Biosystem Engineering” (singular “Biosystem” in this row).
-- The source overview describes the programme as spanning farm power and machinery; soil and water resources; crop processing, storage and agro-industrial engineering; farm structures, rural electrification and environmental control; forestry and wood products; and food process engineering.
-- Full level tables and all course metadata still need transcription and verification. Do not treat this as a completed extraction.
+- Created [Agricultural and Biosystems Engineering Programme Extraction](AGRICULTURAL_AND_BIOSYSTEMS_ENGINEERING_PROGRAMME_EXTRACTION.md) from the official NUC PDF, global structure printed pp.79–81 (PDF pp.78–80).
+- Transcribed all five level tables, course codes, source titles, units, compulsory/elective status, lecture/practical hours and the separate SIWES/Engineering Valuation block.
+- Confirmed level totals 100 = 25; 200 = 30; 300 = 34; 400 = 10; 500 = 19; core CCMAS total = 105; separate SIWES/valuation total = 13*.
+- Preserved the source title “Introduction to Agricultural and Biosystem Engineering” for ABE 102, distinct from the programme's “Biosystems” spelling elsewhere.
+- Derived semester labels are explicitly marked as Clariva classifications, not NUC-published semester labels. SIWES/valuation scheduling is retained as a separate 400-Level Second-Semester GPA note.
+- Remaining work: page-image review of status glyphs and extraction of detailed course contents and learning outcomes from the subsequent programme pages.
 
 ### Automotive Engineering
 
 - Global course structure is printed page 122 (PDF page 121).
 - The source text layer reports level totals: 100 = 27; 200 = 33; 300 = 29; 400 = 18; 500 = 11; core CCMAS total = 105; separate SIWES/Engineering Valuation = 13*.
-- The visible source rows include 100-level GST 111/112, CHM 101/102/107/108, MTH 101/102/103, PHY 101/103/107/108, GET 101/102 and TAE 102. The 200-level table begins with ENT 211, GST 212 and GET 201/202/204/205/206/208/209/210/211 and GET 299.
-- Full level tables and footnotes still need transcription and verification. Do not treat this as a completed extraction.
+- The Automotive Engineering course tables remain pending full extraction and validation.
 
 ## Source-level cautions
 
@@ -46,7 +45,7 @@ For each programme, compare the extraction against the official global course st
 ## Next validation sequence
 
 1. Finish row-by-row checks for Computer, Mechatronics and Systems Engineering, including page-image review of flagged glyphs.
-2. Complete Agricultural and Biosystems Engineering and Automotive Engineering course tables and update the programme index only after verification.
+2. Complete Automotive Engineering and the remaining Engineering and Technology programme course tables; capture contents/outcomes as a separate pass.
 3. Continue through the remaining 29 Engineering and Technology programmes.
 4. Apply the same source-first extraction and validation process to the other 16 CCMAS discipline documents.
 5. Only after all relevant source records are checked should a seed dataset or production import be prepared.
