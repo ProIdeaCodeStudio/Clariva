@@ -13,6 +13,7 @@
 - Programme: Electrical and Electronic Engineering
 - Degree(s) in view: B.Eng. / B.Tech. / B.Sc.
 - NUC document distinguishes this programme from Electrical Engineering and Electronic Engineering.
+- Clariva's code-derived level/semester classification is documented in the [Course-Code Level and Semester Rule](COURSE_CODE_LEVEL_AND_SEMESTER_RULE.md); retain the NUC level grouping as the source fact and the derived semester as separately provenance-tracked metadata.
 - CCMAS course structure is presented by level. The document explains that courses are modularised and taught within a semester, but the global course table itself does not assign each individual course to first or second semester. Semester must therefore remain unset in the national record unless a separate source explicitly specifies it.
 
 ## Global course structure
