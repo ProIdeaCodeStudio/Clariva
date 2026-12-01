@@ -209,3 +209,40 @@ For each programme, compare the extraction against the official global course st
 - Preserved 105 core units and separate 13* SIWES/valuation schedule; flagged page-image validation.
 
 **Batch note:** These are text-layer transcriptions, not fully page-image-validated records. Detailed course contents and learning outcomes remain a separate extraction phase.
+
+
+## Final six Engineering and Technology programme course-structure transcriptions
+
+These six files complete the programme course-structure transcription inventory (34/34). They are text-layer transcriptions, not page-image-validated records. Course contents and learning outcomes remain a distinct extraction phase.
+
+### Petroleum Engineering
+- Created [Petroleum Engineering Programme Extraction](PETROLEUM_ENGINEERING_PROGRAMME_EXTRACTION.md), using printed pp.1085–1087 (programme overview starts p.1082).
+- Transcribed the global five-level structure (27, 36, 34, 10, 11; core total 105; separate 13* SIWES/valuation schedule) and visible course tables.
+- Flagged GET 301 appearing within the printed 200-Level list, the GET 201 PH text-layer glyph, and the 400-Level course-table/course-content relationship for source-image review.
+
+### Railway Engineering
+- Created [Railway Engineering Programme Extraction](RAILWAY_ENGINEERING_PROGRAMME_EXTRACTION.md), using printed pp.1123–1124 (overview starts p.1118).
+- Transcribed the five-level structure (25, 34, 31, 8, 11; core total 105) and separate experiential SIWES schedule.
+- Preserved source statement that SIWES is experiential and not added to CCMAS units. Flagged printed 400-Level total (4) against listed rows and 500-Level total against listed elective rows; no arithmetic correction applied.
+
+### Structural Engineering
+- Created [Structural Engineering Programme Extraction](STRUCTURAL_ENGINEERING_PROGRAMME_EXTRACTION.md), using printed pp.1162–1163 (overview starts p.1158).
+- Transcribed all five level structures (25, 35, 28, 16, 11; core total 105) and separate 13* SIWES/valuation schedule.
+- Preserved blank/uncertain practical-hour cells and flagged them for page-image review.
+
+### Telecommunications Engineering
+- Created [Telecommunications Engineering Programme Extraction](TELECOMMUNICATIONS_ENGINEERING_PROGRAMME_EXTRACTION.md), using printed pp.1232–1233 (overview starts p.1229).
+- Transcribed the five-level structure (27, 30, 34, 18, 9; core total 105) and separate 13* SIWES/valuation schedule.
+- Flagged the 500-Level listed course rows (including TEE 503 marked E) against the printed 9-unit total; retain source values pending image verification.
+
+### Water Resources Engineering
+- Created [Water Resources Engineering Programme Extraction](WATER_RESOURCES_ENGINEERING_PROGRAMME_EXTRACTION.md), using printed pp.1269–1271 (overview starts p.1266).
+- Transcribed the five-level structure (25, 24, 29, 17, 23; core total 105) and separate 13* SIWES/valuation schedule.
+- Preserved source code labels GST 211 and GST 321. Flagged 500-Level listed rows against the printed 23-unit total.
+
+### Wood Products Engineering
+- Created [Wood Products Engineering Programme Extraction](WOOD_PRODUCTS_ENGINEERING_PROGRAMME_EXTRACTION.md), using printed pp.1301–1303 (overview starts p.1299).
+- Transcribed the five-level structure (28, 33, 27, 19, 11; core total 105) and separate 13* SIWES/valuation schedule.
+- Preserved the 300-Level GET 399 SIWES III label as printed and flagged for page-image review.
+
+**Batch completion note:** The six files are committed to `feature/ccmas-catalogue-extraction`. No production database writes, migrations, merges, or deployments were performed. The index now records 34/34 programme course-structure transcriptions; image-level validation and detailed course contents/learning outcomes remain pending.
