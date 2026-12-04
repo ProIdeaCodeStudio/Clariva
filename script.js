@@ -842,12 +842,35 @@ async function handleFormSubmit(e) {
 
   showNotification(
     "Confirm Your Email",
-    `We've sent a confirmation link to ${email}. Open the link to verify your email address. Once confirmed, return here and sign in.`,
+    `We've sent a confirmation link to ${email}. Open your inbox and select the confirmation link to verify your email address. Once confirmed, return here and sign in.`,
     "email-sent",
-    "Go to Login",
+    "Check Your Email",
     () => {
-      copyEmail("field-email", "login-email");
-      showStep("step-3");
+      const emailDomain = String(email.split("@").pop() || "").trim().toLowerCase();
+      const webmailProviders = {
+        "gmail.com": "https://mail.google.com/",
+        "googlemail.com": "https://mail.google.com/",
+        "outlook.com": "https://outlook.live.com/mail/",
+        "hotmail.com": "https://outlook.live.com/mail/",
+        "hotmail.co.uk": "https://outlook.live.com/mail/",
+        "live.com": "https://outlook.live.com/mail/",
+        "live.co.uk": "https://outlook.live.com/mail/",
+        "msn.com": "https://outlook.live.com/mail/",
+        "yahoo.com": "https://mail.yahoo.com/",
+        "yahoo.co.uk": "https://mail.yahoo.com/",
+        "ymail.com": "https://mail.yahoo.com/",
+        "rocketmail.com": "https://mail.yahoo.com/",
+        "icloud.com": "https://www.icloud.com/mail/",
+        "me.com": "https://www.icloud.com/mail/",
+        "mac.com": "https://www.icloud.com/mail/",
+        "proton.me": "https://mail.proton.me/",
+        "protonmail.com": "https://mail.proton.me/",
+        "pm.me": "https://mail.proton.me/",
+        "zoho.com": "https://mail.zoho.com/"
+      };
+      const destination = webmailProviders[emailDomain]
+        || `https://www.google.com/search?q=${encodeURIComponent("webmail login " + emailDomain)}`;
+      window.open(destination, "_blank", "noopener,noreferrer");
     }
   );
 
