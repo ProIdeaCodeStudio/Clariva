@@ -10,6 +10,66 @@
   };
   const STORAGE_PREFIX = 'clariva-guided-tour-v2:';
   const SESSION_PREFIX = 'clariva-guided-tour-session-v2:';
+  const TOUR_PROGRESS_TABLE = 'user_tour_progress';
+  const remoteCompletedTours = new Set();
+
+  function featureCompletionStorageKey(featureId) {
+    return 'clariva-feature-tour:' + featureId + ':' + userId + ':' + profileRole;
+  }
+
+  function isTourComplete(tourKey) {
+    if (remoteCompletedTours.has(tourKey)) return true;
+    if (tourKey === 'intro') return localStorage.getItem(completionStorageKey()) === 'complete';
+    const featureId = tourKey.startsWith('feature:') ? tourKey.slice(8) : tourKey;
+    return localStorage.getItem(featureCompletionStorageKey(featureId)) === 'complete';
+  }
+
+  function markTourComplete(tourKey) {
+    try {
+      if (tourKey === 'intro') localStorage.setItem(completionStorageKey(), 'complete');
+      else {
+        const featureId = tourKey.startsWith('feature:') ? tourKey.slice(8) : tourKey;
+        localStorage.setItem(featureCompletionStorageKey(featureId), 'complete');
+      }
+    } catch (error) {
+      console.warn('Clariva tour completion cache could not be saved:', error);
+    }
+    remoteCompletedTours.add(tourKey);
+    if (!supabaseClient || !userId) return;
+    void supabaseClient.from(TOUR_PROGRESS_TABLE).upsert({
+      user_id: userId,
+      role: profileRole,
+      tour_key: tourKey,
+      completed_at: new Date().toISOString()
+    }, { onConflict: 'user_id,role,tour_key' }).then(({ error }) => {
+      if (error) console.warn('Clariva tour completion could not sync to the account:', error);
+    });
+  }
+
+  async function loadAccountTourProgress() {
+    if (!supabaseClient || !userId) return;
+    const { data, error } = await supabaseClient.from(TOUR_PROGRESS_TABLE)
+      .select('tour_key')
+      .eq('role', profileRole);
+    if (error) {
+      console.warn('Clariva account tour progress could not be loaded; using this device cache:', error);
+      return;
+    }
+    for (const row of data || []) {
+      if (!row?.tour_key) continue;
+      remoteCompletedTours.add(row.tour_key);
+      if (row.tour_key === 'intro') {
+        try { localStorage.setItem(completionStorageKey(), 'complete'); } catch (_) {}
+      } else if (row.tour_key.startsWith('feature:')) {
+        try { localStorage.setItem(featureCompletionStorageKey(row.tour_key.slice(8)), 'complete'); } catch (_) {}
+      }
+    }
+    if (localStorage.getItem(completionStorageKey()) === 'complete' && !remoteCompletedTours.has('intro')) markTourComplete('intro');
+    for (const feature of FEATURE_TOURS) {
+      const key = 'feature:' + feature.id;
+      if (localStorage.getItem(featureCompletionStorageKey(feature.id)) === 'complete' && !remoteCompletedTours.has(key)) markTourComplete(key);
+    }
+  }
   const pageNames = {
     'Undergraduates.html': 'Student Resource Library',
     'AdminDashboard.html': 'Admin Dashboard',
@@ -512,12 +572,8 @@
     isActive = false;
 
     try {
-      if (activeFeatureTourId) {
-        localStorage.setItem('clariva-feature-tour:' + activeFeatureTourId + ':' + userId + ':' + profileRole, 'complete');
-        activeFeatureTourId = null;
-      } else {
-        localStorage.setItem(completionStorageKey(), 'complete');
-      }
+      markTourComplete(activeFeatureTourId ? 'feature:' + activeFeatureTourId : 'intro');
+      activeFeatureTourId = null;
       localStorage.removeItem(sessionStorageKey());
     } catch (error) {
       console.warn('Clariva tour completion could not be saved:', error);
@@ -604,10 +660,10 @@
       });
     }
 
-    if (localStorage.getItem(completionStorageKey()) === 'complete') {
-      const pendingFeature = FEATURE_TOURS.find(feature =>
-        localStorage.getItem('clariva-feature-tour:' + feature.id + ':' + userId + ':' + profileRole) !== 'complete'
-      );
+    await loadAccountTourProgress();
+
+    if (isTourComplete('intro')) {
+      const pendingFeature = FEATURE_TOURS.find(feature => !isTourComplete('feature:' + feature.id));
       if (pendingFeature) {
         startTour(true, [{ title: pendingFeature.title, text: pendingFeature.text, info: pendingFeature.info !== false, ...(pendingFeature.target ? { target: pendingFeature.target } : {}), ...(pendingFeature.reveal ? { reveal: pendingFeature.reveal } : {}), ...(pendingFeature.open ? { open: pendingFeature.open } : {}) }], pendingFeature.id);
       }

@@ -138,7 +138,7 @@
       <div class="clariva-push-optin-card">
         <button id="clariva-push-optin-dismiss" type="button" aria-label="Close reminder">×</button>
         <h2 id="clariva-push-optin-title">Stay updated with Clariva</h2>
-        <p>Enable device notifications to receive important updates relevant to your account, even when Clariva is not open. You can close this reminder and continue; Clariva will remind you again on a future visit if this device is still not subscribed.</p>
+        <p>Enable device notifications to receive important updates relevant to your account, even when Clariva is not open. You can close this reminder and continue. If this device is still not subscribed, Clariva may remind you again after seven days.</p>
         <p class="clariva-push-optin-status" id="clariva-push-optin-status" role="status" aria-live="polite"></p>
         <div class="clariva-push-optin-actions">
           <button id="clariva-push-optin-enable" type="button">Enable notifications</button>
@@ -151,7 +151,7 @@
 
     const dismissOptInPrompt = () => {
       if (activeUserId) {
-        try { sessionStorage.setItem('clariva-push-optin-dismissed:' + activeUserId, '1'); } catch (_) {}
+        try { localStorage.setItem('clariva-push-optin-dismissed-at:' + activeUserId, String(Date.now())); } catch (_) {}
       }
       optInPrompt.hidden = true;
     };
@@ -188,9 +188,12 @@
 
   function showOptInPrompt() {
     if (!optInPrompt || !activeUserId) return;
-    let dismissed = false;
-    try { dismissed = sessionStorage.getItem('clariva-push-optin-dismissed:' + activeUserId) === '1'; } catch (_) {}
-    optInPrompt.hidden = dismissed;
+    let dismissedRecently = false;
+    try {
+      const dismissedAt = Number(localStorage.getItem('clariva-push-optin-dismissed-at:' + activeUserId) || 0);
+      dismissedRecently = dismissedAt > 0 && Date.now() - dismissedAt < 7 * 24 * 60 * 60 * 1000;
+    } catch (_) {}
+    optInPrompt.hidden = dismissedRecently || Notification.permission === 'denied';
   }
 
   function hideOptInPrompt() {
