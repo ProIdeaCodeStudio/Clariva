@@ -1,5 +1,5 @@
 CLARIVA — RESTRICTED TECHNICAL DOCUMENTATION NOTICE
-Revision: 2.5
+Revision: 2.6
 Date: 5 December 2026
 
 This file does not publish technical implementation or operational instructions.
@@ -7,7 +7,7 @@ This file does not publish technical implementation or operational instructions.
 The current public product overview is available in:
 docs/CLARIVA_DEVELOPMENT_OVERVIEW.txt
 
-The public product record was updated on 5 December 2026 to include the Learning Hub foundation, the required department profile field, and the latest notification-delivery improvement. The Learning Hub and department database migrations have been applied to the production project, and the push Edge Function has been updated. Public frontend rollout and real-device acceptance of the newest changes remain subject to verification. The Learning Hub has no approved questions yet; AI Study Support and the question-authoring/review workflow remain incomplete.
+The public product record was updated on 5 December 2026 to include the Learning Hub foundation, department profile requirement, notification action update, Learning Hub routing/layout correction, owner user-management redesign and the v52 app-shell refresh. The Learning Hub, department-profile and owner-directory database migrations have been applied to the production project. The push Edge Function is active at version 12. The public Pages rollout and real-device acceptance of the newest frontend changes remain subject to verification. The Learning Hub has no approved questions yet; AI Study Support and the question-authoring/review workflow remain incomplete.
 
 This repository document intentionally does not disclose:
 - How Clariva is implemented or how its internal services work.
