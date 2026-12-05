@@ -248,8 +248,9 @@ async function initializeClarivaPage() {
   const isUndergraduatesPage = currentPage === 'Undergraduates.html';
   const isAdminDashboard = currentPage === 'AdminDashboard.html';
   const isOwnerDashboard = currentPage === 'OwnerDashboard.html';
+  const isLearningHubPage = currentPage === 'LearningHub.html';
 
-  if (!isUndergraduatesPage && !isAdminDashboard && !isOwnerDashboard && (navigator.onLine === false || !supabaseClient)) {
+  if (!isUndergraduatesPage && !isAdminDashboard && !isOwnerDashboard && !isLearningHubPage && (navigator.onLine === false || !supabaseClient)) {
     const offlineUser = getClarivaStoredAuthUser();
     if (offlineUser?.id) {
       try {
@@ -271,7 +272,7 @@ async function initializeClarivaPage() {
     }
   }
 
-  if (isUndergraduatesPage || isAdminDashboard || isOwnerDashboard) {
+  if (isUndergraduatesPage || isAdminDashboard || isOwnerDashboard || isLearningHubPage) {
     window.clarivaOfflineMode = false;
     window.clarivaCachedProfile = null;
     window.clarivaOfflineUser = null;
@@ -430,7 +431,7 @@ async function initializeClarivaPage() {
         window.location.replace(role === 'student' ? 'Undergraduates.html' : 'index.html#step-1');
         return;
       }
-      if (isUndergraduatesPage && role !== 'student' && !['admin', 'owner'].includes(role)) {
+      if ((isUndergraduatesPage || isLearningHubPage) && role !== 'student' && !['admin', 'owner'].includes(role)) {
         window.location.replace('index.html#step-1');
         return;
       }
@@ -481,7 +482,7 @@ async function initializeClarivaPage() {
 
   // Resume an existing verified session when the installed PWA opens at its start URL.
   // The dashboard route guard performs the authoritative 24-hour session check.
-  if (!isUndergraduatesPage && !isAdminDashboard && !isOwnerDashboard &&
+  if (!isUndergraduatesPage && !isAdminDashboard && !isOwnerDashboard && !isLearningHubPage &&
       new URLSearchParams(window.location.search).get('sessionExpired') !== '1' &&
       supabaseClient && navigator.onLine !== false) {
     try {
