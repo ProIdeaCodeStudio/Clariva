@@ -185,7 +185,7 @@ begin
     raise exception 'Duration must be between 1 minute and 4 hours.';
   end if;
 
-  select lower(s."Role"), case when lower(s."Role") in ('admin','owner') then p_level else nullif(s."Level",'')::smallint end
+  select lower(s."Role"), case when lower(s."Role") in ('admin','owner') then p_level else nullif(regexp_replace(coalesce(s."Level",''),'[^0-9]','','g'),'')::smallint end
     into v_role, v_level
   from public.students s where s.user_id = v_user_id and s."Verified" = true;
 
