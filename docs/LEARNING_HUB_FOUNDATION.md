@@ -2,7 +2,7 @@
 
 **Merged:** 5 December 2026 (`#100`).  
 **Database:** Production migration applied successfully.  
-**Frontend:** Merged to `main`; public Pages rollout and device acceptance are not independently verified here.  
+**Frontend:** Merged to `main`; route/layout correction merged in PR #106; asset/cache refresh merged in PR #109 (app-shell v52). Public Pages rollout and device acceptance are not independently verified here.  
 **Scope:** Student Learning Hub, secure single-answer MCQ practice, quick quizzes, and personal flashcard decks.
 
 ## Included
@@ -23,6 +23,12 @@
 - No AI provider is configured. The AI assistant panel is a clearly marked placeholder until provider, cost and server-side secret handling are decided.
 - Flashcards currently support creation, reveal, shuffle and review-count tracking; spaced-repetition scheduling, card editing and deletion are follow-up work.
 - Offline flashcard sync is not yet implemented. The existing offline Resource Library remains unchanged.
+
+## Route, layout and delivery correction — 5 December 2026
+
+The first release exposed a shared-route issue: the Learning Hub was not registered as a protected dashboard destination, so the generic existing-session resume flow redirected users back to their role's main dashboard. PR #106 corrected the route handling and applied the same verified-session and role checks used by the protected dashboards. It also restored the shared centred container and horizontal padding and explicitly uses the Clariva typography tokens. PR #109 refreshed the script URLs and service-worker cache to v52 so installed clients can retrieve the corrected scripts.
+
+Offline navigation continues to return users to the Resource Library; the Learning Hub itself is not an offline flashcard/CBT experience.
 
 ## Question provenance and review policy
 
