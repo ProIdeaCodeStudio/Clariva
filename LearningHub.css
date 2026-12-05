@@ -1,4 +1,12 @@
-.learning-hub{padding:clamp(28px,5vw,64px) 0 80px}
+.learning-hub{width:100%;max-width:1000px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,4vw,40px) 80px;font-family:var(--font-body);font-size:var(--text-md);line-height:1.7;color:var(--deep-ink)}
+.learning-hub h1,.learning-hub h2,.learning-hub h3{font-family:var(--font-display);color:var(--deep-ink)}
+.learning-hub p,.learning-hub label,.learning-hub input,.learning-hub select,.learning-hub textarea,.learning-hub button{font-family:var(--font-body)}
+.learning-hub .features-label,.learning-hub .learning-profile-line,.learning-hub .learning-status-pill,.learning-hub .learning-card-counter,.learning-hub .learning-card-side-label,.learning-hub .learning-card-hint{font-family:var(--font-label)}
+.learning-hub .learning-panel{margin:0}
+.learning-hub .learning-tabs{margin-top:8px}
+.learning-hub .learning-form-grid label,.learning-hub .learning-card-form label,.learning-hub .learning-review-toolbar label,.learning-hub .learning-ai-form label{font-size:var(--text-sm);line-height:1.5}
+.learning-hub input,.learning-hub select,.learning-hub textarea{font-size:var(--text-sm);line-height:1.5}
+.learning-hub button{font-size:var(--text-sm);line-height:1.4}
 .learning-nav{display:flex;align-items:center;gap:18px}
 .learning-nav a,.learning-nav button{color:var(--deep-ink);font:600 13px var(--font-body);background:none;border:0;cursor:pointer}
 .learning-hero{padding:12px 0 28px}
