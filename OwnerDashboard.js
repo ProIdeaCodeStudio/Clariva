@@ -168,7 +168,7 @@
       const grid = document.createElement('div');
       grid.className = 'owner-detail-grid';
       addDetailItem(grid,'Email address',detail.email,detail.email ? 'mailto:'+detail.email : null);
-      addDetailItem(grid,'Phone number',detail.phone,detail.phone ? 'tel:'+String(detail.phone).replace(/[^+\\d]/g,'') : null);
+      addDetailItem(grid,'Phone number',detail.phone,detail.phone ? 'tel:'+String(detail.phone).replace(/[^+\d]/g,'') : null);
       addDetailItem(grid,'Last dashboard login',displayDate(detail.last_login_at));
       addDetailItem(grid,'Last authentication sign-in',displayDate(detail.last_auth_sign_in_at));
       addDetailItem(grid,'Account created',displayDate(detail.created_at,false));
@@ -184,9 +184,9 @@
       if (detail.email) {
         const email = document.createElement('a'); email.className='admin-button admin-button-secondary'; email.href='mailto:'+detail.email; email.textContent='Send email'; contact.appendChild(email);
       }
-      const digits = String(detail.phone || '').replace(/\\D/g,'');
+      const digits = String(detail.phone || '').replace(/\D/g,'');
       if (digits) {
-        const call = document.createElement('a'); call.className='admin-button admin-button-secondary'; call.href='tel:'+String(detail.phone).replace(/[^+\\d]/g,''); call.textContent='Call phone'; contact.appendChild(call);
+        const call = document.createElement('a'); call.className='admin-button admin-button-secondary'; call.href='tel:'+String(detail.phone).replace(/[^+\d]/g,''); call.textContent='Call phone'; contact.appendChild(call);
         const whatsapp = document.createElement('a'); whatsapp.className='admin-button admin-button-secondary'; whatsapp.href='https://wa.me/'+digits; whatsapp.target='_blank'; whatsapp.rel='noopener noreferrer'; whatsapp.textContent='WhatsApp'; contact.appendChild(whatsapp);
       }
       if (contact.childElementCount) content.appendChild(contact);
