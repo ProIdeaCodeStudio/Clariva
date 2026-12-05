@@ -155,7 +155,7 @@ grant select on public.learning_attempt_responses to authenticated;
 grant select, insert, update, delete on public.flashcard_decks to authenticated;
 grant select, insert, update, delete on public.flashcards to authenticated;
 
-create or replace function public.start_learning_session(
+create or replace function private.start_learning_session(
   p_mode text,
   p_level smallint,
   p_department text default null,
@@ -242,7 +242,7 @@ begin
 end;
 $function$;
 
-create or replace function public.submit_learning_session(
+create or replace function private.submit_learning_session(
   p_attempt_id uuid,
   p_answers jsonb
 )
@@ -337,6 +337,44 @@ begin
     'results',v_results
   );
 end;
+$function$;
+
+revoke all on function private.start_learning_session(text,smallint,text,text,text,integer,integer) from public, anon;
+revoke all on function private.submit_learning_session(uuid,jsonb) from public, anon;
+grant usage on schema private to authenticated;
+grant execute on function private.start_learning_session(text,smallint,text,text,text,integer,integer) to authenticated;
+grant execute on function private.submit_learning_session(uuid,jsonb) to authenticated;
+
+create or replace function public.start_learning_session(
+  p_mode text,
+  p_level smallint,
+  p_department text default null,
+  p_course_code text default null,
+  p_topic text default null,
+  p_question_count integer default 10,
+  p_duration_seconds integer default null
+)
+returns jsonb
+language sql
+security invoker
+set search_path = pg_catalog, public, private
+as $function$
+  select private.start_learning_session(
+    p_mode, p_level, p_department, p_course_code, p_topic,
+    p_question_count, p_duration_seconds
+  );
+$function$;
+
+create or replace function public.submit_learning_session(
+  p_attempt_id uuid,
+  p_answers jsonb
+)
+returns jsonb
+language sql
+security invoker
+set search_path = pg_catalog, public, private
+as $function$
+  select private.submit_learning_session(p_attempt_id, p_answers);
 $function$;
 
 revoke all on function public.start_learning_session(text,smallint,text,text,text,integer,integer) from public, anon;
