@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111008">
+  <meta name="description" content="Clariva Learning Hub — practise, revise and strengthen your understanding.">
+  <title>Learning Hub | Clariva</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="clariva-pwa-icon.svg">
+  <link rel="stylesheet" href="Stylesheet.css">
+  <link rel="stylesheet" href="LearningHub.css?v=20261205-1">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="script.js?v=20261205-1" defer></script>
+  <script src="LearningHub.js?v=20261205-1" defer></script>
+</head>
+<body class="clariva-dashboard-page">
+  <header id="header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="clariva-navbar-brand" href="Undergraduates.html" aria-label="Clariva Resource Library">
+          <img src="ClarivaTpWordMark.png" alt="Clariva" class="clariva-navbar-wordmark">
+        </a>
+        <nav class="learning-nav" aria-label="Learning Hub navigation">
+          <a href="Undergraduates.html">Resource Library</a>
+          <button id="learning-sign-out" type="button">Sign out</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container learning-hub">
+    <section class="learning-hero">
+      <p class="features-label">Your personal study space</p>
+      <h1 class="features-title">Learning Hub</h1>
+      <p>Practise what you know, build your own revision cards and track your learning.</p>
+      <p id="learning-profile-line" class="learning-profile-line">Checking your account…</p>
+    </section>
+
+    <div class="learning-tabs" role="tablist" aria-label="Learning tools">
+      <button class="learning-tab is-active" id="tab-cbt" type="button" role="tab" aria-selected="true" aria-controls="panel-cbt" data-panel="panel-cbt">CBT & Quizzes</button>
+      <button class="learning-tab" id="tab-flashcards" type="button" role="tab" aria-selected="false" aria-controls="panel-flashcards" data-panel="panel-flashcards">Flashcards</button>
+      <button class="learning-tab" id="tab-ai" type="button" role="tab" aria-selected="false" aria-controls="panel-ai" data-panel="panel-ai">AI Study Assistant</button>
+    </div>
+
+    <section id="panel-cbt" class="learning-panel" role="tabpanel" aria-labelledby="tab-cbt">
+      <div class="learning-section-heading">
+        <div><p class="features-label">Test your understanding</p><h2>Practice sessions</h2></div>
+        <span class="learning-status-pill">Question bank loading</span>
+      </div>
+      <p class="learning-copy">Choose a course and practise with approved questions. Your score and explanations appear after submission.</p>
+      <div id="learning-question-status" class="learning-status" role="status" aria-live="polite">Checking available questions…</div>
+      <form id="learning-session-form" class="learning-form-grid">
+        <label>Practice type
+          <select id="learning-mode">
+            <option value="cbt">CBT practice</option>
+            <option value="quiz">Quick quiz</option>
+          </select>
+        </label>
+        <label>Academic level
+          <select id="learning-level">
+            <option value="100">100 Level</option><option value="200">200 Level</option>
+            <option value="300">300 Level</option><option value="400">400 Level</option><option value="500">500 Level</option>
+          </select>
+        </label>
+        <label>Course
+          <select id="learning-course"><option value="">All available courses</option></select>
+        </label>
+        <label>Topic (optional)
+          <input id="learning-topic" type="text" maxlength="120" placeholder="e.g. Circuit analysis">
+        </label>
+        <label>Number of questions
+          <select id="learning-count"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select>
+        </label>
+        <label id="learning-duration-wrap">Time limit
+          <select id="learning-duration"><option value="600">10 minutes</option><option value="900" selected>15 minutes</option><option value="1800">30 minutes</option><option value="3600">1 hour</option></select>
+        </label>
+        <button class="learning-primary-action" id="learning-start" type="submit">Start practice</button>
+      </form>
+      <section id="learning-session" class="learning-session" hidden aria-live="polite">
+        <div class="learning-session-top"><span id="learning-progress">Question 1 of 10</span><strong id="learning-timer"></strong></div>
+        <div class="learning-progress-track"><span id="learning-progress-bar"></span></div>
+        <h3 id="learning-question-stem"></h3>
+        <div id="learning-options" class="learning-options"></div>
+        <div class="learning-session-actions">
+          <button id="learning-previous" type="button" class="learning-secondary-action">Previous</button>
+          <button id="learning-next" type="button" class="learning-primary-action">Next</button>
+          <button id="learning-submit" type="button" class="learning-primary-action" hidden>Submit answers</button>
+        </div>
+      </section>
+      <section id="learning-results" class="learning-results" hidden aria-live="polite"></section>
+    </section>
+
+    <section id="panel-flashcards" class="learning-panel" role="tabpanel" aria-labelledby="tab-flashcards" hidden>
+      <div class="learning-section-heading"><div><p class="features-label">Active recall</p><h2>Your flashcards</h2></div></div>
+      <p class="learning-copy">Create personal decks for definitions, formulas, concepts and facts. Your decks are saved to your Clariva account.</p>
+      <div class="learning-flashcard-layout">
+        <div class="learning-card-form">
+          <h3>Create a deck</h3>
+          <form id="learning-deck-form">
+            <label>Deck title<input id="learning-deck-title" required maxlength="100" placeholder="e.g. MTS 201 — Key formulas"></label>
+            <label>Course code (optional)<input id="learning-deck-course" maxlength="30" placeholder="e.g. MTS 201"></label>
+            <button class="learning-primary-action" type="submit">Create deck</button>
+          </form>
+          <hr>
+          <h3>Add a flashcard</h3>
+          <form id="learning-card-form">
+            <label>Deck<select id="learning-deck-select" required><option value="">Create or select a deck</option></select></label>
+            <label>Front — question or prompt<textarea id="learning-card-front" required maxlength="2000" rows="3" placeholder="What do you want to remember?"></textarea></label>
+            <label>Back — answer or explanation<textarea id="learning-card-back" required maxlength="4000" rows="4" placeholder="Write the answer in your own words…"></textarea></label>
+            <button class="learning-primary-action" type="submit">Save flashcard</button>
+          </form>
+          <p id="learning-flashcard-status" class="learning-inline-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="learning-review-area">
+          <div class="learning-review-toolbar">
+            <label>Review deck<select id="learning-review-deck"><option value="">Choose a deck</option></select></label>
+            <button id="learning-shuffle" class="learning-secondary-action" type="button" disabled>Shuffle</button>
+          </div>
+          <div id="learning-flashcard" class="learning-flashcard" hidden>
+            <span id="learning-card-counter" class="learning-card-counter"></span>
+            <button id="learning-card-flip" class="learning-card-face" type="button" aria-label="Reveal flashcard answer">
+              <span class="learning-card-side-label">PROMPT</span><span id="learning-card-text"></span><span class="learning-card-hint">Tap to reveal answer</span>
+            </button>
+            <div class="learning-review-actions"><button id="learning-card-prev" class="learning-secondary-action" type="button">Previous</button><button id="learning-card-next" class="learning-primary-action" type="button">Next card</button></div>
+          </div>
+          <div id="learning-flashcard-empty" class="learning-empty-state">Create a deck and add flashcards to begin reviewing.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-ai" class="learning-panel" role="tabpanel" aria-labelledby="tab-ai" hidden>
+      <p class="features-label">Learn with guidance</p><h2>AI Study Assistant</h2>
+      <p class="learning-copy">The planned assistant will help explain concepts, clarify difficult steps, summarise learning material you provide and create clearly labelled AI-generated practice questions.</p>
+      <div class="learning-ai-notice">
+        <strong>AI integration is not connected yet.</strong>
+        <p>We're preparing the assistant with safeguards for course context, source attribution and clear AI-generated labels. It will not present generated questions as official past questions or treat unreviewed answers as authoritative.</p>
+      </div>
+      <form id="learning-ai-form" class="learning-ai-form">
+        <label for="learning-ai-prompt">What would you like help understanding?</label>
+        <textarea id="learning-ai-prompt" rows="4" placeholder="Ask about a concept, formula or topic…" disabled></textarea>
+        <button type="button" class="learning-primary-action" disabled>AI assistant coming soon</button>
+      </form>
+    </section>
+
+    <p id="learning-global-status" class="learning-global-status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
