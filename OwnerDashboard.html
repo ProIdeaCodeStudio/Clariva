@@ -668,6 +668,36 @@
   </style>
   <meta name="robots" content="noindex, nofollow">
 <style>
+    .owner-directory-toolbar{display:grid;gap:10px;margin:18px 0 12px}
+    .owner-directory-search-label{font-size:var(--text-sm);font-weight:700;color:var(--deep-ink)}
+    #owner-account-search{width:100%;max-width:520px;min-height:44px;margin:0;padding:11px 13px;border:1px solid var(--parchment);border-radius:var(--radius-sm);background:var(--cream);color:var(--deep-ink);font:var(--text-sm) var(--font-body)}
+    .owner-account-filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+    .owner-filter{min-height:38px;padding:8px 14px;border:1px solid var(--parchment);border-radius:var(--radius-sm);background:var(--cream);color:var(--deep-ink);font:600 var(--text-sm) var(--font-body);cursor:pointer}
+    .owner-filter.is-active{background:var(--deep-ink);border-color:var(--deep-ink);color:var(--warm-white)}
+    .owner-account-table-wrap{width:100%;overflow-x:hidden;border:1px solid var(--parchment);border-radius:var(--radius-md);background:var(--cream);margin:12px 0 16px}
+    .owner-account-compact-table{width:100%;table-layout:fixed;border-collapse:collapse}
+    .owner-account-compact-table th,.owner-account-compact-table td{padding:13px 14px;border-bottom:1px solid var(--parchment);text-align:left;font:var(--text-sm) var(--font-body);overflow-wrap:anywhere}
+    .owner-account-compact-table th{background:var(--parchment-light);font-family:var(--font-display);font-weight:700}
+    .owner-account-compact-table th:last-child,.owner-account-compact-table td:last-child{width:38%}
+    .owner-account-name-button{padding:0;border:0;background:transparent;color:var(--ember-deep);font:600 var(--text-sm) var(--font-body);text-align:left;text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:3px;cursor:pointer}
+    .owner-verification-status{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+    .owner-account-details{margin-top:18px}
+    .owner-detail-heading{margin:18px 0 6px;font:700 clamp(20px,3vw,27px) var(--font-display);color:var(--deep-ink)}
+    .owner-detail-subtitle{margin:0 0 18px;color:var(--ember-text);font:var(--text-sm) var(--font-body)}
+    .owner-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+    .owner-detail-item{min-width:0;padding:13px;border:1px solid var(--parchment);border-radius:var(--radius-sm);background:var(--cream)}
+    .owner-detail-label{display:block;margin-bottom:5px;color:var(--ember-text);font:10px var(--font-label);letter-spacing:.7px;text-transform:uppercase}
+    .owner-detail-value{display:block;color:var(--deep-ink);font:600 var(--text-sm) var(--font-body);overflow-wrap:anywhere}
+    .owner-detail-value a{color:var(--ember-deep);text-decoration:underline;text-underline-offset:3px}
+    .owner-detail-contact,.owner-detail-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+    .owner-detail-appointment{padding:14px;margin:10px 0;border:1px solid var(--parchment);border-radius:var(--radius-sm);background:var(--cream)}
+    .owner-detail-appointment p{margin:5px 0;font-size:var(--text-sm)}
+    .owner-detail-controls{margin-top:18px;padding:16px;border:1px solid var(--parchment);border-radius:var(--radius-md);background:var(--cream)}
+    .owner-detail-controls h3{margin:0 0 12px;font:700 17px var(--font-display)}
+    .owner-detail-controls select{min-height:40px;padding:8px;border:1px solid var(--parchment);border-radius:var(--radius-sm);background:white;color:var(--deep-ink);font:var(--text-sm) var(--font-body)}
+    .owner-detail-empty{padding:14px;color:var(--ember-text);background:var(--cream);border-radius:var(--radius-sm)}
+    @media(max-width:560px){.owner-detail-grid{grid-template-columns:1fr}.owner-account-compact-table th,.owner-account-compact-table td{padding:11px 9px}.owner-account-compact-table th:last-child,.owner-account-compact-table td:last-child{width:42%}}
+
     #owner-account-table { width:100%; border-collapse:collapse; margin:18px 0; min-width:760px; }
     #owner-account-table th, #owner-account-table td { padding:12px 10px; border-bottom:1px solid var(--parchment); text-align:left; color:var(--deep-ink); font-size:var(--text-sm); }
     #owner-account-table th { background:var(--cream); font-family:var(--font-display); font-weight:700; }
@@ -1120,27 +1150,34 @@
     <section class="admin-panel" id="owner-controls" hidden>
       <p class="admin-section-kicker">Platform ownership</p>
       <h2>User Management</h2>
-      <p class="admin-panel-intro">Manage all Clariva accounts: assign roles, revoke administrator access, verify or revoke verification for accounts, and permanently remove non-owner accounts. Your account and all owner accounts are protected.</p>
-      <div class="admin-overview-columns">
-        <div>
-          <h3 class="admin-overview-subtitle">Account directory</h3>
-          <label class="admin-muted" for="owner-account-search">Search by name or email</label>
-          <input id="owner-account-search" type="search" class="admin-input" placeholder="Search accounts..." autocomplete="off">
-          <p id="owner-account-status" class="admin-muted" role="status" aria-live="polite">Loading account directory…</p>
+      <p class="admin-panel-intro">Browse accounts in a compact directory. Select a name to view contact information, academic details, account history and available account controls.</p>
+
+      <div id="owner-account-directory">
+        <div class="owner-directory-toolbar">
+          <label class="owner-directory-search-label" for="owner-account-search">Search accounts</label>
+          <input id="owner-account-search" type="search" class="admin-input" placeholder="Search by name…" autocomplete="off">
+          <div class="owner-account-filters" role="group" aria-label="Filter accounts">
+            <button type="button" class="owner-filter is-active" data-owner-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="owner-filter" data-owner-filter="admin" aria-pressed="false">Admins</button>
+            <button type="button" class="owner-filter" data-owner-filter="student" aria-pressed="false">Students</button>
+            <button type="button" class="owner-filter" data-owner-filter="course_rep" aria-pressed="false">Course reps</button>
+          </div>
         </div>
-        <div>
-          <h3 class="admin-overview-subtitle">Account privileges and status</h3>
-          <p class="admin-muted">Change a user's role, verify or revoke verification, or permanently remove an account. Owner accounts and your own account cannot be modified here.</p>
-          <p id="owner-role-status" class="admin-muted" role="status" aria-live="polite"></p>
+        <p id="owner-account-status" class="admin-muted" role="status" aria-live="polite">Loading account directory…</p>
+        <div class="owner-account-table-wrap">
+          <table class="owner-account-compact-table" id="owner-account-table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Verification status</th></tr></thead>
+            <tbody id="owner-account-list"><tr><td colspan="2">Loading accounts…</td></tr></tbody>
+          </table>
         </div>
+        <button class="admin-button admin-button-secondary" id="owner-refresh-accounts" type="button">Refresh account directory</button>
       </div>
-      <div class="admin-resource-list-wrap" style="overflow-x:auto">
-        <table class="admin-resource-table" id="owner-account-table">
-          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Level</th><th>Verification</th><th>Joined</th><th>Last Login</th><th>Action</th></tr></thead>
-          <tbody id="owner-account-list"><tr><td colspan="8">Loading accounts…</td></tr></tbody>
-        </table>
-      </div>
-      <button class="admin-button admin-button-secondary" id="owner-refresh-accounts" type="button">Refresh account directory</button>
+
+      <section id="owner-account-details" class="owner-account-details" hidden aria-live="polite">
+        <button class="admin-button admin-button-secondary" id="owner-account-back" type="button">← Back to directory</button>
+        <div id="owner-account-detail-content"></div>
+      </section>
+      <p id="owner-role-status" class="admin-muted" role="status" aria-live="polite"></p>
     </section>
 
 
