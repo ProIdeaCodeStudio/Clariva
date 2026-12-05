@@ -3,7 +3,7 @@
 **Merged:** 5 December 2026 (PR #108)  
 **Production migration:** `20261205210000_owner_user_management_directory` applied successfully  
 **Frontend asset:** `OwnerDashboard.js?v=20261205-1`  
-**App-shell cache:** v52
+**App-shell cache:** v53
 
 ## Directory layout
 
@@ -40,6 +40,10 @@ Course representative is an appointment, not a global account role. The director
 ## Data access and privacy
 
 The compact directory RPC returns only the fields needed to render the list and filter appointments. Contact and academic details are fetched only after the owner selects a name. Both RPCs enforce an owner check in private functions; their public API wrappers are SECURITY INVOKER. Anonymous execution is revoked.
+
+## Responsive table correction
+
+PR #111 removed a legacy 760px minimum-width rule that would have overridden the compact table sizing. The app-shell cache was advanced to v53 so installed clients retrieve the corrected owner page.
 
 ## Release verification
 
