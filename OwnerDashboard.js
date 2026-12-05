@@ -11,6 +11,7 @@
   let accounts = [];
   let currentUserId = null;
   let busy = false;
+  let selectedFilter = 'all';
 
   function setStatus(message, state = 'info') {
     const node = byId('owner-account-status');
@@ -45,78 +46,187 @@
     return cell;
   }
 
+  function showDirectory() {
+    const directory = byId('owner-account-directory');
+    const details = byId('owner-account-details');
+    if (directory) directory.hidden = false;
+    if (details) details.hidden = true;
+    selectedAccountId = null;
+  }
+
+  let selectedAccountId = null;
+
   function renderAccounts() {
     const body = byId('owner-account-list');
     if (!body) return;
-    const query = (byId('owner-account-search')?.value || '').trim().toLowerCase();
-    const filtered = accounts.filter(account =>
-      [account.full_name, account.email, account.role, account.level]
-        .some(value => String(value || '').toLowerCase().includes(query))
-    );
+    const query = (byId('owner-account-search')?.value || '').trim().toLocaleLowerCase();
+    const filtered = accounts.filter(account => {
+      const nameMatch = String(account.full_name || '').toLocaleLowerCase().includes(query);
+      const role = String(account.role || 'student').toLowerCase();
+      const filterMatch = selectedFilter === 'all'
+        || (selectedFilter === 'admin' && role === 'admin')
+        || (selectedFilter === 'student' && role === 'student')
+        || (selectedFilter === 'course_rep' && account.has_course_rep_appointment === true);
+      return nameMatch && filterMatch;
+    });
     body.replaceChildren();
 
     if (!filtered.length) {
       const row = document.createElement('tr');
-      const cell = makeCell(query ? 'No matching accounts.' : 'No accounts were returned.');
-      cell.colSpan = 8;
+      const cell = makeCell(query ? 'No matching accounts.' : 'No accounts in this filter.');
+      cell.colSpan = 2;
       row.appendChild(cell);
       body.appendChild(row);
+      setStatus('No accounts match the current search and filter.');
       return;
     }
 
     filtered.forEach(account => {
       const row = document.createElement('tr');
-      row.appendChild(makeCell(account.full_name));
-      row.appendChild(makeCell(account.email));
-      row.appendChild(makeCell(String(account.role || 'student').toUpperCase()));
-      row.appendChild(makeCell(account.level));
-      row.appendChild(makeCell(account.verified ? 'Verified' : 'Pending'));
-      const created = account.created_at ? new Date(account.created_at) : null;
-      row.appendChild(makeCell(created && !Number.isNaN(created.getTime())
-        ? created.toLocaleDateString() : '—'));
-      const lastLogin = account.last_login_at ? new Date(account.last_login_at) : null;
-      row.appendChild(makeCell(lastLogin && !Number.isNaN(lastLogin.getTime())
-        ? lastLogin.toLocaleString() : 'Never'));
+      const nameCell = document.createElement('td');
+      const nameButton = document.createElement('button');
+      nameButton.type = 'button';
+      nameButton.className = 'owner-account-name-button';
+      nameButton.textContent = account.full_name || 'Unnamed account';
+      nameButton.addEventListener('click', () => openAccountDetails(account));
+      nameButton.setAttribute('aria-label', 'View details for ' + (account.full_name || 'unnamed account'));
+      nameCell.appendChild(nameButton);
 
-      const actionCell = document.createElement('td');
-      const isOwner = String(account.role || '').toLowerCase() === 'owner';
-      const isSelf = account.user_id === currentUserId;
-      if (isOwner || isSelf) {
-        actionCell.textContent = isSelf ? 'Your account — protected' : 'Owner account — protected';
-      } else {
-        const roleSelect = document.createElement('select');
-        roleSelect.className = 'owner-role-select';
-        roleSelect.setAttribute('aria-label', 'Role for ' + (account.full_name || account.email || 'account'));
-        [['student', 'Student'], ['admin', 'Administrator']].forEach(([value, label]) => {
-          const option = document.createElement('option');
-          option.value = value;
-          option.textContent = label;
-          option.selected = String(account.role || 'student').toLowerCase() === value;
-          roleSelect.appendChild(option);
-        });
-        const saveRole = document.createElement('button');
-        saveRole.type = 'button';
-        saveRole.className = 'admin-button admin-button-secondary owner-role-save';
-        saveRole.textContent = 'Save role';
-        saveRole.addEventListener('click', () => changeRole(account, roleSelect.value, saveRole));
-
-        const statusButton = document.createElement('button');
-        statusButton.type = 'button';
-        statusButton.className = 'admin-button admin-button-secondary owner-role-save';
-        statusButton.textContent = account.verified ? 'Revoke verification' : 'Verify account';
-        statusButton.addEventListener('click', () => changeAccountStatus(account, !account.verified, statusButton));
-
-        const removeButton = document.createElement('button');
-        removeButton.type = 'button';
-        removeButton.className = 'admin-button admin-button-danger owner-role-save';
-        removeButton.textContent = 'Remove user';
-        removeButton.addEventListener('click', () => removeAccount(account, removeButton));
-        actionCell.append(roleSelect, saveRole, statusButton, removeButton);
-      }
-      row.appendChild(actionCell);
+      const verificationCell = document.createElement('td');
+      const verification = document.createElement('span');
+      verification.className = 'owner-verification-status';
+      verification.textContent = account.verified ? 'Verified' : 'Not verified';
+      verificationCell.appendChild(verification);
+      row.append(nameCell, verificationCell);
       body.appendChild(row);
     });
-    setStatus(filtered.length + ' of ' + accounts.length + ' account(s) shown.');
+    setStatus(filtered.length + ' account(s) shown.');
+  }
+
+  function addDetailItem(grid, label, value, href = null) {
+    const item = document.createElement('div');
+    item.className = 'owner-detail-item';
+    const caption = document.createElement('span');
+    caption.className = 'owner-detail-label';
+    caption.textContent = label;
+    const valueNode = document.createElement(href ? 'a' : 'span');
+    valueNode.className = 'owner-detail-value';
+    valueNode.textContent = value == null || value === '' ? '—' : String(value);
+    if (href) {
+      valueNode.href = href;
+      if (href.startsWith('https://')) {
+        valueNode.target = '_blank';
+        valueNode.rel = 'noopener noreferrer';
+      }
+    }
+    item.append(caption, valueNode);
+    grid.appendChild(item);
+  }
+
+  function displayDate(value, withTime = true) {
+    if (!value) return 'Never';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString(undefined, withTime
+      ? {dateStyle:'medium',timeStyle:'short'}
+      : {dateStyle:'medium'});
+  }
+
+  function monthYear(month, year) {
+    if (!month || !year) return '—';
+    return new Date(Number(year), Number(month) - 1, 1).toLocaleDateString(undefined, {month:'long',year:'numeric'});
+  }
+
+  async function openAccountDetails(account) {
+    const directory = byId('owner-account-directory');
+    const details = byId('owner-account-details');
+    const content = byId('owner-account-detail-content');
+    if (!details || !content) return;
+    selectedAccountId = account.user_id;
+    directory.hidden = true;
+    details.hidden = false;
+    content.replaceChildren();
+    const loading = document.createElement('p');
+    loading.className = 'owner-detail-empty';
+    loading.textContent = 'Loading account details…';
+    content.appendChild(loading);
+
+    try {
+      const {data,error} = await supabaseClient.rpc('owner_get_account_details',{target_user_id:account.user_id});
+      if (error) throw error;
+      const detail = data && typeof data === 'object' ? data : null;
+      if (!detail || detail.user_id !== account.user_id) throw new Error('Account details were not returned.');
+      content.replaceChildren();
+
+      const title = document.createElement('h3');
+      title.className = 'owner-detail-heading';
+      title.textContent = detail.full_name || 'Account details';
+      const subtitle = document.createElement('p');
+      subtitle.className = 'owner-detail-subtitle';
+      subtitle.textContent = String(detail.role || 'student').toUpperCase() + ' ACCOUNT · ' + (detail.verified ? 'VERIFIED' : 'NOT VERIFIED');
+      content.append(title,subtitle);
+
+      const grid = document.createElement('div');
+      grid.className = 'owner-detail-grid';
+      addDetailItem(grid,'Email address',detail.email,detail.email ? 'mailto:'+detail.email : null);
+      addDetailItem(grid,'Phone number',detail.phone,detail.phone ? 'tel:'+String(detail.phone).replace(/[^+\\d]/g,'') : null);
+      addDetailItem(grid,'Last dashboard login',displayDate(detail.last_login_at));
+      addDetailItem(grid,'Last authentication sign-in',displayDate(detail.last_auth_sign_in_at));
+      addDetailItem(grid,'Account created',displayDate(detail.created_at,false));
+      addDetailItem(grid,'Academic level',detail.level);
+      addDetailItem(grid,'Department',detail.department);
+      addDetailItem(grid,'Academic level confirmed',displayDate(detail.academic_level_confirmed_at,false));
+      addDetailItem(grid,'Level started',monthYear(detail.academic_level_started_month,detail.academic_level_started_year));
+      addDetailItem(grid,'Expected level completion',monthYear(detail.expected_level_completion_month,detail.expected_level_completion_year));
+      content.appendChild(grid);
+
+      const contact = document.createElement('div');
+      contact.className = 'owner-detail-contact';
+      if (detail.email) {
+        const email = document.createElement('a'); email.className='admin-button admin-button-secondary'; email.href='mailto:'+detail.email; email.textContent='Send email'; contact.appendChild(email);
+      }
+      const digits = String(detail.phone || '').replace(/\\D/g,'');
+      if (digits) {
+        const call = document.createElement('a'); call.className='admin-button admin-button-secondary'; call.href='tel:'+String(detail.phone).replace(/[^+\\d]/g,''); call.textContent='Call phone'; contact.appendChild(call);
+        const whatsapp = document.createElement('a'); whatsapp.className='admin-button admin-button-secondary'; whatsapp.href='https://wa.me/'+digits; whatsapp.target='_blank'; whatsapp.rel='noopener noreferrer'; whatsapp.textContent='WhatsApp'; contact.appendChild(whatsapp);
+      }
+      if (contact.childElementCount) content.appendChild(contact);
+
+      const appointmentHeading = document.createElement('h3');
+      appointmentHeading.className='admin-overview-subtitle';
+      appointmentHeading.textContent='Course representative appointments';
+      content.appendChild(appointmentHeading);
+      const appointments = Array.isArray(detail.course_rep_appointments) ? detail.course_rep_appointments : [];
+      if (!appointments.length) {
+        const empty=document.createElement('p');empty.className='owner-detail-empty';empty.textContent='No course-representative appointments recorded.';content.appendChild(empty);
+      } else {
+        appointments.forEach(appointment=>{
+          const card=document.createElement('article');card.className='owner-detail-appointment';
+          const heading=document.createElement('strong');heading.textContent=(appointment.course_code||'Course')+' · '+(appointment.level||'Level')+' Level';
+          const scope=document.createElement('p');scope.textContent=(appointment.department||'Department not specified')+' · '+monthYear(appointment.start_month,appointment.start_year)+' to '+monthYear(appointment.end_month,appointment.end_year);
+          const state=document.createElement('p');state.textContent=appointment.revoked_at?'Revoked on '+displayDate(appointment.revoked_at,false):'Not revoked';
+          card.append(heading,scope,state);content.appendChild(card);
+        });
+      }
+
+      const isProtected = String(detail.role||'').toLowerCase()==='owner' || detail.user_id===currentUserId;
+      if (!isProtected) {
+        const controls=document.createElement('section');controls.className='owner-detail-controls';
+        const controlsTitle=document.createElement('h3');controlsTitle.textContent='Account controls';controls.appendChild(controlsTitle);
+        const roleSelect=document.createElement('select');roleSelect.setAttribute('aria-label','Account role');
+        [['student','Student'],['admin','Administrator']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;option.selected=String(detail.role||'student').toLowerCase()===value;roleSelect.appendChild(option);});
+        const saveRole=document.createElement('button');saveRole.type='button';saveRole.className='admin-button admin-button-secondary';saveRole.textContent='Save role';saveRole.addEventListener('click',()=>changeRole(detail,roleSelect.value,saveRole));
+        const verification=document.createElement('button');verification.type='button';verification.className='admin-button admin-button-secondary';verification.textContent=detail.verified?'Revoke verification':'Verify account';verification.addEventListener('click',()=>changeAccountStatus(detail,!detail.verified,verification));
+        const remove=document.createElement('button');remove.type='button';remove.className='admin-button admin-button-danger';remove.textContent='Remove account';remove.addEventListener('click',()=>removeAccount(detail,remove));
+        const actions=document.createElement('div');actions.className='owner-detail-actions';actions.append(roleSelect,saveRole,verification,remove);controls.appendChild(actions);content.appendChild(controls);
+      } else {
+        const note=document.createElement('p');note.className='owner-detail-empty';note.textContent=detail.user_id===currentUserId?'Your owner account is protected from changes here.':'Owner accounts are protected from changes here.';content.appendChild(note);
+      }
+    } catch (error) {
+      console.error('Clariva owner account details error:',error);
+      content.replaceChildren();
+      const message=document.createElement('p');message.className='owner-detail-empty';message.textContent=window.clarivaFriendlyError?.(error,'Account details could not be loaded. Try again.')||'Account details could not be loaded. Try again.';
+      content.appendChild(message);
+    }
   }
 
   async function loadAccounts() {
@@ -132,7 +242,7 @@
       if (authError || !authData?.user) throw authError || new Error('Your session has expired.');
       currentUserId = authData.user.id;
 
-      const { data, error } = await supabaseClient.rpc('owner_list_accounts_with_last_login');
+      const { data, error } = await supabaseClient.rpc('owner_list_accounts_directory');
       if (error) throw error;
       accounts = Array.isArray(data) ? data : [];
       updateMetrics();
@@ -170,6 +280,7 @@
       if (error) throw error;
       setRoleStatus('Role updated successfully.', 'success');
       await loadAccounts();
+      showDirectory();
     } catch (error) {
       console.error('Clariva owner role update error:', error);
       setRoleStatus(window.clarivaFriendlyError?.(error, 'The role could not be updated. Try again.') || 'The role could not be updated. Try again.', 'error');
@@ -230,6 +341,7 @@
       accounts = accounts.filter(item => item.user_id !== account.user_id);
       updateMetrics();
       renderAccounts();
+      showDirectory();
       setRoleStatus('Account permanently removed.', 'success');
     } catch (error) {
       console.error('Clariva owner account removal error:', error);
@@ -341,6 +453,16 @@
     byId('owner-refresh-accounts')?.addEventListener('click', loadAccounts);
     byId('owner-refresh-activity')?.addEventListener('click', loadActivity);
     byId('owner-account-search')?.addEventListener('input', renderAccounts);
+    byId('owner-account-back')?.addEventListener('click', showDirectory);
+    document.querySelectorAll('[data-owner-filter]').forEach(button => button.addEventListener('click', () => {
+      selectedFilter = button.dataset.ownerFilter || 'all';
+      document.querySelectorAll('[data-owner-filter]').forEach(item => {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      renderAccounts();
+    }));
     // Load owner-only data only after the shared route guard confirms access.
     const loadOwnerDashboardData = () => { void loadAccounts(); void loadActivity(); };
     const ready = window.clarivaPageReady;
