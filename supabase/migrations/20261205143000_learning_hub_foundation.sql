@@ -262,6 +262,7 @@ declare
   v_key text;
   v_snapshot jsonb;
   v_results jsonb := '[]'::jsonb;
+  v_expired boolean := false;
 begin
   if v_user_id is null then raise exception 'Sign in is required.'; end if;
   if jsonb_typeof(p_answers) <> 'array' then raise exception 'Answers must be an array.'; end if;
@@ -275,8 +276,7 @@ begin
   if v_attempt.status <> 'in_progress' then raise exception 'This attempt has already been submitted.'; end if;
   if v_attempt.duration_seconds is not null
      and now() > v_attempt.started_at + make_interval(secs => v_attempt.duration_seconds) then
-    update public.learning_attempts set status='expired', submitted_at=now() where id=p_attempt_id;
-    raise exception 'The time allowed for this session has expired.';
+    v_expired := true;
   end if;
 
   for v_question in
@@ -322,11 +322,13 @@ begin
   if v_total = 0 then raise exception 'The question set is no longer available.'; end if;
 
   update public.learning_attempts
-  set status='submitted',submitted_at=now(),score=v_score,maximum_score=v_total
+  set status=case when v_expired then 'expired' else 'submitted' end,
+      submitted_at=now(),score=v_score,maximum_score=v_total
   where id=p_attempt_id;
 
   return jsonb_build_object(
     'attempt_id',p_attempt_id,
+    'expired',v_expired,
     'score',v_score,
     'maximum_score',v_total,
     'correct_count',v_correct,
