@@ -250,7 +250,7 @@ async function initializeClarivaPage() {
   const isOwnerDashboard = currentPage === 'OwnerDashboard.html';
   const isLearningHubPage = currentPage === 'LearningHub.html';
 
-  if (!isUndergraduatesPage && !isAdminDashboard && !isOwnerDashboard && (navigator.onLine === false || !supabaseClient)) {
+  if (!isUndergraduatesPage && !isAdminDashboard && !isOwnerDashboard && !isLearningHubPage && (navigator.onLine === false || !supabaseClient)) {
     const offlineUser = getClarivaStoredAuthUser();
     if (offlineUser?.id) {
       try {
@@ -272,7 +272,7 @@ async function initializeClarivaPage() {
     }
   }
 
-  if (isUndergraduatesPage || isAdminDashboard || isOwnerDashboard) {
+  if (isUndergraduatesPage || isAdminDashboard || isOwnerDashboard || isLearningHubPage) {
     window.clarivaOfflineMode = false;
     window.clarivaCachedProfile = null;
     window.clarivaOfflineUser = null;
