@@ -999,6 +999,7 @@ if (error) error.classList.remove('visible');
     }
   } else {
     if (buttonLoading) buttonLoading.restore();
+    clarivaPendingConfirmationEmail = email;
     showStep('step-2');
   }
   } catch (exception) {
