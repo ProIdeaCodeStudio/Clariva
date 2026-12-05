@@ -2,7 +2,7 @@
 
 **Merged:** 5 December 2026 (`#100`).  
 **Database:** Production migration applied successfully.  
-**Frontend:** Merged to `main`; route/layout correction merged in PR #106; asset/cache refresh merged in PR #109 (app-shell v52). Public Pages rollout and device acceptance are not independently verified here.  
+**Frontend:** Merged to `main`; route/layout correction merged in PR #106; asset/cache refresh merged in PR #109 (app-shell v53). Public Pages rollout and device acceptance are not independently verified here.  
 **Scope:** Student Learning Hub, secure single-answer MCQ practice, quick quizzes, and personal flashcard decks.
 
 ## Included

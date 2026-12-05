@@ -26,7 +26,7 @@
 - Merged into `main` in pull request #102.
 - Production migration `20261205160000_mandatory_student_department` applied successfully.
 - The production check found 35 existing profiles and all 35 initially have no department value. No department values were inferred or backfilled.
-- The frontend change is merged. Service-worker cache refreshes PR #104 and PR #109 ensure installed clients can retrieve the updated profile script; PR #109 also refreshes the shared route-guard script and app-shell cache to v52.
+- The frontend change is merged. Service-worker cache refreshes PR #104 and PR #109 ensure installed clients can retrieve the updated profile script; PR #109 also refreshes the shared route-guard script and app-shell cache to v53.
 - The public Pages rollout and live account-by-account acceptance are not independently confirmed in this record.
 - The existing-account gate is expected to require each account holder to enter their own department when the updated dashboard is available online. Offline mode intentionally skips the prompt so saved resources remain accessible.
 - The migration's public RPC is a SECURITY INVOKER wrapper; the scoped SECURITY DEFINER implementation resides in the private schema.
