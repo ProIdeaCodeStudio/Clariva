@@ -54,6 +54,12 @@ The Owner Dashboard includes the administrative resource-management experience a
 
 Owner-level controls are reserved for the owner account.
 
+## Learning and profile development
+
+Clariva's Learning Hub foundation has been merged into the project. It introduces a separate practice and flashcard experience while keeping the existing Resource Library and saved-PDF workflow separate. The CBT engine serves approved questions only; **no approved question set is currently available**, so practice sessions will remain unavailable until reviewed material is added. AI Study Support remains a placeholder, and AI-generated questions must be labelled and academically reviewed before publication.
+
+Department is now a required academic profile detail. New registrations collect it, and existing accounts are asked to provide it when the updated dashboard experience reaches them online. The requirement is deferred while using offline saved resources so the offline workflow is not blocked.
+
 ## Features shared across workspaces
 
 Signed-in users have access to the notification centre, role-appropriate platform updates, guided introductions to dashboard features and connectivity feedback. The **My Academic Details** option is also available in navigation across the student, administrator and owner workspaces so each signed-in user can correct their own academic level and timeline. Changes are validated and recorded; changing level resets the prior confirmation and revokes any current or scheduled course-representative appointment, which must then be renewed.

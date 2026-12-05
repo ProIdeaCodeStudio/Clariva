@@ -1,7 +1,8 @@
 # Clariva Learning Hub — Foundation Release Notes
 
-**Branch:** `feature/learning-hub-foundation`  
-**Status:** Implementation foundation; not merged or deployed.  
+**Merged:** 5 December 2026 (`#100`).  
+**Database:** Production migration applied successfully.  
+**Frontend:** Merged to `main`; public Pages rollout and device acceptance are not independently verified here.  
 **Scope:** Student Learning Hub, secure single-answer MCQ practice, quick quizzes, and personal flashcard decks.
 
 ## Included
@@ -49,11 +50,15 @@ The Engineering and Technology CCMAS source includes course structures across 10
 - Flashcard decks and cards are owner-scoped through RLS.
 - Question publication is restricted to records with `review_status = 'approved'`.
 
-## Release gates
+## Release status and remaining gates
 
-Before merging/deploying:
-1. Review the migration and run it in a controlled environment.
-2. Add an approved-question import/review path.
+The foundation migration was applied to production on 5 December 2026. Production verification confirmed that the tables are present and that the approved-question count is currently zero. No questions were imported or published as part of this release.
+
+Before treating CBT as ready for student use:
+1. Build the admin/reviewer authoring, approval, import and retirement workflow.
+2. Import only properly sourced material. AI-generated questions must be explicitly labelled, remain drafts until academic review, and never be described as verified past questions.
 3. Add automated tests for session ownership, answer-key confidentiality, expiry, scoring, RLS and flashcard isolation.
-4. Connect an AI provider only after the owner selects the provider and confirms acceptable usage/cost.
-5. Test the Learning Hub on mobile and desktop, including low-network behaviour.
+4. Test the Learning Hub on mobile and desktop, including low-network behaviour and preservation of the existing offline Resource Library.
+5. Revisit editing, deletion, spaced repetition and offline flashcard sync as separate follow-up features.
+
+The AI assistant remains a placeholder. No provider or API key has been configured.
