@@ -148,7 +148,8 @@ Deno.serve(async (req: Request) => {
             title: notification.title,
             body: notification.message,
             url: dashboardInboxUrl(roleByUserId.get(notification.user_id), notification.destination),
-            tag: ("clariva-event-" + notification.notification_id).slice(0, 80)
+            tag: ("clariva-event-" + notification.notification_id).slice(0, 80),
+            notificationId: notification.notification_id
           }), { TTL: 60 * 60 * 24 });
           sent++;
           sentNotificationIds.add(notification.notification_id);
@@ -269,7 +270,8 @@ Deno.serve(async (req: Request) => {
       title: notification.title,
       body: notification.message,
       url: notification.destination,
-      tag: ("clariva-event-" + notification.id).slice(0, 80)
+      tag: ("clariva-event-" + notification.id).slice(0, 80),
+      notificationId: notification.id
     };
   }
 

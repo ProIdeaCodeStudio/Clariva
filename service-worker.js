@@ -1,5 +1,5 @@
 /* Clariva app-shell cache. Private resource PDFs are never cached by the service worker. */
-const CACHE_NAME = 'clariva-app-shell-v49';
+const CACHE_NAME = 'clariva-app-shell-v50';
 const APP_SHELL = [
   './index.html',
   './reset-password.html',
@@ -110,7 +110,13 @@ self.addEventListener('push', event => {
     badge: new URL('./ClarivaTpLetterMark.png', self.registration.scope).href,
     tag: String(payload.tag || 'clariva-update'),
     renotify: Boolean(payload.renotify),
-    data: { url: payload.url || './' }
+    data: {
+      url: payload.url || './',
+      notificationId: payload.notificationId || null
+    },
+    actions: payload.notificationId
+      ? [{ action: 'mark-read', title: 'Mark as read' }]
+      : []
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
@@ -119,7 +125,13 @@ self.addEventListener('notificationclick', event => {
   event.notification.close();
   const target = new URL(event.notification.data?.url || './', self.registration.scope);
   if (target.origin !== self.location.origin) return;
-  target.searchParams.set('openNotifications', '1');
+  const notificationId = event.notification.data?.notificationId;
+  if (event.action === 'mark-read' && notificationId) {
+    target.searchParams.delete('openNotifications');
+    target.searchParams.set('markNotificationRead', String(notificationId));
+  } else {
+    target.searchParams.set('openNotifications', '1');
+  }
   event.waitUntil((async () => {
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const client of windows) {
