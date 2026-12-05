@@ -61,8 +61,8 @@ async function submitSession(timeExpired=false){
  $('learning-submit').disabled=true;$('learning-next').disabled=true;$('learning-previous').disabled=true;
  const answers=Object.entries(state.answers).map(([question_id,selected_option_id])=>({question_id,selected_option_id}));
  const {data,error}=await state.client.rpc('submit_learning_session',{p_attempt_id:state.attemptId,p_answers:answers});
- if(error){$('learning-submit').disabled=false;$('learning-next').disabled=false;$('learning-previous').disabled=false;status(error.message||'Your answers could not be submitted. Please retry.',true);return;}
- $('learning-session').hidden=true;$('learning-results').hidden=false;renderResults(data,timeExpired);state.attemptId=null;$('learning-session-form').hidden=false;
+ if(error){$('learning-submit').disabled=false;$('learning-next').disabled=false;$('learning-previous').disabled=false;$('learning-submit').hidden=false;$('learning-submit').textContent='Retry submission';status(error.message||'Your answers could not be submitted. Please retry.',true);return;}
+ $('learning-session').hidden=true;$('learning-results').hidden=false;renderResults(data,timeExpired||data.expired===true);state.attemptId=null;$('learning-session-form').hidden=false;
  $('learning-submit').disabled=false;$('learning-next').disabled=false;$('learning-previous').disabled=false;panelStatus('Your practice session has been submitted.');
 }
 function renderResults(result,timeExpired){
