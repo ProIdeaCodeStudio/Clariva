@@ -1,13 +1,13 @@
 CLARIVA — RESTRICTED TECHNICAL DOCUMENTATION NOTICE
-Revision: 2.4
-Date: 28 November 2026
+Revision: 2.5
+Date: 5 December 2026
 
 This file does not publish technical implementation or operational instructions.
 
 The current public product overview is available in:
 docs/CLARIVA_DEVELOPMENT_OVERVIEW.txt
 
-The public product record was updated on 28 November 2026 to reflect the owner-confirmed successful acceptance test of course-representative appointments and the expanded eligibility of registered account roles for appointment selection.
+The public product record was updated on 5 December 2026 to include the Learning Hub foundation, the required department profile field, and the latest notification-delivery improvement. The Learning Hub and department database migrations have been applied to the production project, and the push Edge Function has been updated. Public frontend rollout and real-device acceptance of the newest changes remain subject to verification. The Learning Hub has no approved questions yet; AI Study Support and the question-authoring/review workflow remain incomplete.
 
 This repository document intentionally does not disclose:
 - How Clariva is implemented or how its internal services work.
