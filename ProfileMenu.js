@@ -168,6 +168,73 @@
     else setStatus('This browser does not support the academic details editor. Please update your browser.', 'error');
   }
 
+  function requireDepartmentDetails(user, profile) {
+    if (!user?.id || !profile || window.clarivaOfflineMode === true) return;
+    if (String(profile.department || '').trim()) return;
+
+    let dialog = byId('clariva-required-department-dialog');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'clariva-required-department-dialog';
+      dialog.setAttribute('aria-labelledby', 'clariva-required-department-title');
+      dialog.style.cssText = 'width:min(480px,calc(100% - 32px));max-width:480px;padding:0;border:1px solid #d8c9a8;border-radius:16px;background:#fffaf0;color:#241d12;box-shadow:0 20px 70px rgba(0,0,0,.28)';
+      dialog.innerHTML = `
+        <form id="clariva-required-department-form" style="padding:26px;display:grid;gap:16px">
+          <p style="margin:0;color:#8a5b1d;font-size:12px;letter-spacing:1.4px;text-transform:uppercase">Required account information</p>
+          <h2 id="clariva-required-department-title" style="margin:0;font-size:24px;line-height:1.2">Confirm your department</h2>
+          <p style="margin:0;line-height:1.55">Clariva is updating its academic profiles. Please enter your department to continue using your account. This is a one-time requirement.</p>
+          <label for="clariva-required-department-input" style="display:grid;gap:7px;font-weight:600">Department
+            <input id="clariva-required-department-input" type="text" minlength="2" maxlength="120" autocomplete="organization-title" required placeholder="e.g. Electrical/Electronics Engineering" style="box-sizing:border-box;width:100%;min-height:46px;padding:11px 12px;border:1px solid #c8b99a;border-radius:8px;background:#fff;color:#241d12;font:inherit">
+          </label>
+          <p id="clariva-required-department-status" role="status" aria-live="polite" style="margin:0;min-height:20px;color:#8a4b16;font-size:13px"></p>
+          <button type="submit" style="min-height:46px;border:0;border-radius:8px;background:#e8941a;color:#111008;font-weight:700;font:inherit;cursor:pointer">Save department and continue</button>
+        </form>`;
+      document.body.appendChild(dialog);
+      dialog.addEventListener('cancel', event => event.preventDefault());
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) event.preventDefault();
+      });
+    }
+
+    const form = byId('clariva-required-department-form');
+    const input = byId('clariva-required-department-input');
+    const status = byId('clariva-required-department-status');
+    const save = form.querySelector('[type="submit"]');
+    if (dialog.open) return;
+
+    form.onsubmit = async event => {
+      event.preventDefault();
+      const department = input.value.trim();
+      if (department.length < 2 || department.length > 120) {
+        status.textContent = 'Enter a department name between 2 and 120 characters.';
+        return;
+      }
+      if (!navigator.onLine) {
+        status.textContent = 'Reconnect to the internet to save this required information.';
+        return;
+      }
+      save.disabled = true;
+      status.textContent = 'Saving your department…';
+      try {
+        const { error } = await supabaseClient.rpc('update_my_department', { p_department: department });
+        if (error) throw error;
+        if (window.clarivaCachedProfile) window.clarivaCachedProfile.department = department;
+        status.textContent = 'Department saved. Loading your workspace…';
+        window.location.reload();
+      } catch (error) {
+        console.error('Clariva required department update failed:', error);
+        status.textContent = window.clarivaFriendlyError?.(error, error.message || 'Your department could not be saved. Try again.') || error.message || 'Your department could not be saved. Try again.';
+        save.disabled = false;
+      }
+    };
+
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else {
+      status.textContent = 'This browser cannot open the required profile form. Please update your browser.';
+      dialog.setAttribute('open', '');
+    }
+  }
+
   function constrainMenuToViewport(menu, toggle) {
     if (!menu || !toggle) return;
     const anchor = toggle.getBoundingClientRect();
@@ -239,7 +306,7 @@
 
     const { data: profile, error } = await supabaseClient
       .from('students')
-      .select('Name, Role, Level, avatar_choice, academic_level_confirmed_at, academic_level_started_month, academic_level_started_year, expected_level_completion_month, expected_level_completion_year')
+      .select('Name, Role, Level, department, avatar_choice, academic_level_confirmed_at, academic_level_started_month, academic_level_started_year, expected_level_completion_month, expected_level_completion_year')
       .eq('user_id', user.id)
       .single();
 
@@ -249,6 +316,8 @@
     if (error || !profile) {
       setStatus(window.clarivaFriendlyError?.(error, 'Unable to load account details. Refresh and try again.') || 'Unable to load account details. Refresh and try again.', 'error');
     }
+
+    if (profile && !error) requireDepartmentDetails(user, profile);
 
     const role = String(profile?.Role || '').toLowerCase();
     const isPrivileged = ['admin', 'owner'].includes(role);

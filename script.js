@@ -761,11 +761,18 @@ async function handleFormSubmit(e) {
   const phone = document.getElementById('field-phone').value.trim();
   const password = document.getElementById('field-password').value.trim();
   const level = document.getElementById('field-level').value;
+  const department = document.getElementById('field-department').value.trim();
   const errorEl = document.getElementById('form-error');
   const submitBtn = document.querySelector('#step-1 .gate-btn-primary');
 
-  if (!name || !email || !phone || !password || !level) {
+  if (!name || !email || !phone || !password || !level || !department) {
     errorEl.textContent = 'Please complete all fields.';
+    errorEl.classList.add('visible');
+    return;
+  }
+
+  if (department.length < 2 || department.length > 120) {
+    errorEl.textContent = 'Enter a valid department name (2–120 characters).';
     errorEl.classList.add('visible');
     return;
   }
@@ -802,7 +809,8 @@ async function handleFormSubmit(e) {
   data: {
     full_name: name,
     phone: phone,
-    level: level
+    level: level,
+    department: department
   }
 }
   });
