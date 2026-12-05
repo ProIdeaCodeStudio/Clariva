@@ -486,9 +486,25 @@
     panel.hidden = true;
     createBell();
     watchInbox(userId);
+    const currentUrl = new URL(window.location.href);
+    const markReadId = currentUrl.searchParams.get('markNotificationRead');
+    if (markReadId && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{12}$/i.test(markReadId)) {
+      try {
+        const { error } = await supabaseClient.from('notifications')
+          .update({ read_at: new Date().toISOString() })
+          .eq('id', markReadId)
+          .eq('user_id', userId)
+          .is('read_at', null);
+        if (error) throw error;
+      } catch (error) {
+        console.error('Clariva could not mark the notification as read from the device action:', error);
+      }
+      currentUrl.searchParams.delete('markNotificationRead');
+      window.history.replaceState(window.history.state || {}, document.title, currentUrl.pathname + currentUrl.search + currentUrl.hash);
+    }
+
     await Promise.all([refreshState(), loadInbox()]);
 
-    const currentUrl = new URL(window.location.href);
     if (currentUrl.searchParams.get('openNotifications') === '1') {
       panel.hidden = false;
       currentUrl.searchParams.delete('openNotifications');
