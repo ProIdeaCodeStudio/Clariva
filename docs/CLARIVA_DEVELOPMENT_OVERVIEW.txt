@@ -1,5 +1,5 @@
 CLARIVA — DEVELOPMENT HISTORY & CURRENT PRODUCT OVERVIEW
-Version: 3.5
+Version: 3.6
 Prepared: 5 December 2026
 Product: Clariva
 Product studio: Pro Idea
@@ -57,6 +57,8 @@ DEVELOPMENT HISTORY
 - 5 December 2026: Department was added as a required academic profile detail for new registrations and existing accounts. Existing profile values are not guessed or automatically populated; account holders must supply their own department. The requirement is deferred during offline mode to preserve saved-resource access.
 - 5 December 2026: Notification delivery was updated to include a notification-specific identifier in supported push payloads and a device-notification action to mark that notification as read. The push service was updated. Device/browser acceptance testing is still required, and support for notification actions depends on the browser and operating system.
 - 5 December 2026: A follow-up app-shell cache refresh was merged so installed clients can retrieve the updated department-profile script across the student, administrator and owner dashboards. The existing offline-resource logic was not changed.
+- 5 December 2026: The Learning Hub route was corrected so it remains open after the shared account/session guard runs. Its spacing and typography were aligned with the shared Clariva design system. The service-worker cache and script asset versions were refreshed to deliver the corrections to installed clients.
+- 5 December 2026: The Owner Dashboard user-management experience was redesigned as a compact, non-horizontally-scrolling directory showing only account name and verification status. Owners can filter all accounts, admins, students or current course representatives, then select a name to view contact, login, creation and academic details. Course-representative status is based on appointments and does not change the account's role.
 
 CURRENT PRODUCT POSITION — 5 DECEMBER 2026
 Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator and owner workspaces. Course representatives use their existing accounts with additional permissions limited to their active appointments. The role-based descriptions above explain the capabilities available to each account type.
@@ -67,7 +69,7 @@ Clariva includes a web-app manifest, service-worker support, browser-specific in
 
 The current live resource-library experience remains the starting point for the wider product direction. Support for additional tertiary institutions and a distinct senior-secondary/SSCE experience is future expansion work.
 
-The Learning Hub foundation and department-profile requirement have been merged into the main codebase, and their database migrations have been applied to the production Supabase project. The Learning Hub question bank currently contains no approved questions; therefore a working CBT question set is not yet available. The AI Study Assistant remains a placeholder. The updated frontend and follow-up app-shell cache refresh have been merged, but the public Pages rollout and real-device acceptance of these newest changes have not been independently confirmed in this release record. Existing offline resource access remains a release-critical constraint.
+The Learning Hub foundation, its route/layout correction, the department-profile requirement, and the owner user-management redesign have been merged into the main codebase. Their required database migrations have been applied to the production Supabase project. The Learning Hub question bank currently contains no approved questions; therefore a working CBT question set is not yet available. The AI Study Assistant remains a placeholder. The updated frontend and follow-up app-shell cache refresh (v52) have been merged. The public Pages rollout and real-device acceptance of these newest changes have not been independently confirmed in this release record. Existing offline resource access remains a release-critical constraint.
 
 Notification push payloads now carry the notification identifier required for the new mark-as-read device action. The updated push Edge Function is active. The action still requires verification on the target Android/browser combination; unsupported clients should continue to use the normal notification-open behaviour.
 
