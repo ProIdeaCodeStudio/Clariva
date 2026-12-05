@@ -1,6 +1,6 @@
 CLARIVA — DEVELOPMENT HISTORY & CURRENT PRODUCT OVERVIEW
-Version: 3.4
-Prepared: 30 November 2026
+Version: 3.5
+Prepared: 5 December 2026
 Product: Clariva
 Product studio: Pro Idea
 Public website: https://proideacodestudio.github.io/Clariva/
@@ -53,15 +53,22 @@ DEVELOPMENT HISTORY
 - 28 November 2026: Self-service academic-detail correction was added across the student, administrator and owner workspaces, with backend validation and an internal change record.
 - 30 November 2026: Student Resource Library level, semester and course navigation was updated to support browser/device Back history. The change was merged and the GitHub Pages deployment completed successfully.
 - 30 November 2026: Public product descriptions and metadata were corrected to distinguish available resource-library capabilities from planned CBT and AI Study Support features. The public description was broadened to reflect Clariva's longer-term audience beyond a single university, without claiming that the wider workflows are already implemented.
+- 5 December 2026: The Learning Hub foundation was merged into the main project and its database foundation was applied. It adds a separate CBT/quick-quiz engine and personal flashcard decks without replacing the Student Resource Library. No approved question set is currently available, so the CBT engine must not be presented as having a live question bank. Question-authoring/review tools and the AI Study Assistant remain follow-up work.
+- 5 December 2026: Department was added as a required academic profile detail for new registrations and existing accounts. Existing profile values are not guessed or automatically populated; account holders must supply their own department. The requirement is deferred during offline mode to preserve saved-resource access.
+- 5 December 2026: Notification delivery was updated to include a notification-specific identifier in supported push payloads and a device-notification action to mark that notification as read. The push service was updated. Device/browser acceptance testing is still required, and support for notification actions depends on the browser and operating system.
 
-CURRENT PRODUCT POSITION — 30 NOVEMBER 2026
+CURRENT PRODUCT POSITION — 5 DECEMBER 2026
 Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator and owner workspaces. Course representatives use their existing accounts with additional permissions limited to their active appointments. The role-based descriptions above explain the capabilities available to each account type.
 
 My Academic Details is available from navigation in the student, administrator and owner workspaces, allowing signed-in users to correct their own academic level and timeline. Changes are recorded; changing level resets the previous confirmation and revokes any current or scheduled course-representative appointment, which must then be renewed.
 
 Clariva includes a web-app manifest, service-worker support, browser-specific installation guidance, role-aware push-notification handling and offline access to eligible saved learning resources. The Student Resource Library now supports browser/device Back navigation through its level, semester and course views. iOS installation acceptance testing remains outstanding. These capabilities do not mean every aspect of offline operation or every device installation path has been fully validated. Expanded low-bandwidth behaviour and additional offline capabilities remain areas for continued development and validation.
 
-The current live resource-library experience is the starting point for the wider product direction. Support for additional tertiary institutions and a distinct senior-secondary/SSCE experience is future expansion work. CBT Practice and AI Study Support are planned features and are not currently available in the live product.
+The current live resource-library experience remains the starting point for the wider product direction. Support for additional tertiary institutions and a distinct senior-secondary/SSCE experience is future expansion work.
+
+The Learning Hub foundation and department-profile requirement have been merged into the main codebase, and their database migrations have been applied to the production Supabase project. The Learning Hub question bank currently contains no approved questions; therefore a working CBT question set is not yet available. The AI Study Assistant remains a placeholder. The updated frontend has been merged, but the public Pages rollout and real-device acceptance of these newest changes have not been independently confirmed in this release record. Existing offline resource access remains a release-critical constraint.
+
+Notification push payloads now carry the notification identifier required for the new mark-as-read device action. The updated push Edge Function is active. The action still requires verification on the target Android/browser combination; unsupported clients should continue to use the normal notification-open behaviour.
 
 PRODUCT OWNERSHIP AND SUPPORT
 Clariva is developed and maintained by Pro Idea. This public document intentionally does not explain how the website is implemented, how its internal services are configured, how access controls are enforced, how privileged operations are performed, or how technical faults are diagnosed.
