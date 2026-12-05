@@ -231,11 +231,11 @@ async function initializeClarivaPage() {
     });
   }
   const emailConfirmationLoginBtn = document.getElementById('email-confirmation-login-button');
-if (emailConfirmationLoginBtn) {
-  emailConfirmationLoginBtn.addEventListener('click', () => {
-    showStep('step-3');
-  });
-}
+  if (emailConfirmationLoginBtn) {
+    emailConfirmationLoginBtn.addEventListener('click', () => {
+      openClarivaWebmail(clarivaPendingConfirmationEmail);
+    });
+  }
   const sendResetBtn = document.getElementById('send-reset-link-button');
   if (sendResetBtn) {
     sendResetBtn.addEventListener('click', handlePasswordReset);
