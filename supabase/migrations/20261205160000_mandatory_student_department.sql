@@ -45,7 +45,7 @@ begin
 end;
 $function$;
 
-create or replace function public.update_my_department(p_department text)
+create or replace function private.update_my_department(p_department text)
 returns text
 language plpgsql
 security definer
@@ -80,6 +80,19 @@ begin
 
   return v_department;
 end;
+$function$;
+
+revoke all on function private.update_my_department(text) from public, anon;
+grant usage on schema private to authenticated;
+grant execute on function private.update_my_department(text) to authenticated;
+
+create or replace function public.update_my_department(p_department text)
+returns text
+language sql
+security invoker
+set search_path = pg_catalog, public, private
+as $function$
+  select private.update_my_department(p_department);
 $function$;
 
 revoke all on function public.update_my_department(text) from public, anon;
