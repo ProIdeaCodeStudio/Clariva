@@ -307,6 +307,7 @@
       if (error) throw error;
       setRoleStatus('Account verification status updated.', 'success');
       await loadAccounts();
+      showDirectory();
     } catch (error) {
       console.error('Clariva owner account status error:', error);
       setRoleStatus(window.clarivaFriendlyError?.(error, 'The account status could not be updated. Try again.') || 'The account status could not be updated. Try again.', 'error');
