@@ -127,6 +127,7 @@ self.addEventListener('notificationclick', event => {
   if (target.origin !== self.location.origin) return;
   const notificationId = event.notification.data?.notificationId;
   if (event.action === 'mark-read' && notificationId) {
+    target.searchParams.delete('openNotifications');
     target.searchParams.set('markNotificationRead', String(notificationId));
   } else {
     target.searchParams.set('openNotifications', '1');
