@@ -9,8 +9,8 @@ function switchPanel(id){document.querySelectorAll('.learning-tab').forEach(b=>{
 const optionId=o=>String(o?.id??o?.option_id??'');
 const optionText=o=>String(o?.text??o?.label??o?.value??'');
 async function initialise(){
- if(!window.supabaseClient){status('Clariva authentication is unavailable. Refresh the page and try again.',true);return;}
- state.client=window.supabaseClient;
+ if(typeof supabaseClient==='undefined'||!supabaseClient){status('Clariva authentication is unavailable. Refresh the page and try again.',true);return;}
+ state.client=supabaseClient;
  const {data:userData,error:userError}=await state.client.auth.getUser();
  if(userError||!userData?.user){window.location.replace('index.html#step-1');return;}
  state.user=userData.user;
