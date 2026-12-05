@@ -9,6 +9,26 @@
 const SUPABASE_URL = 'https://euadmjyyjtbbdyjgnoqg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_a3dhZzlwWPmFD9ixA6VuRg_MZC1X2Nj';
 let supabaseClient = null; // initialized before recovery-link handling begins
+let clarivaPendingConfirmationEmail = "";
+
+function openClarivaWebmail(email) {
+  const emailDomain = String(email || "").split("@").pop().trim().toLowerCase();
+  const webmailProviders = {
+    "gmail.com": "https://mail.google.com/", "googlemail.com": "https://mail.google.com/",
+    "outlook.com": "https://outlook.live.com/mail/", "hotmail.com": "https://outlook.live.com/mail/",
+    "hotmail.co.uk": "https://outlook.live.com/mail/", "live.com": "https://outlook.live.com/mail/",
+    "live.co.uk": "https://outlook.live.com/mail/", "msn.com": "https://outlook.live.com/mail/",
+    "yahoo.com": "https://mail.yahoo.com/", "yahoo.co.uk": "https://mail.yahoo.com/",
+    "ymail.com": "https://mail.yahoo.com/", "rocketmail.com": "https://mail.yahoo.com/",
+    "icloud.com": "https://www.icloud.com/mail/", "me.com": "https://www.icloud.com/mail/",
+    "mac.com": "https://www.icloud.com/mail/", "proton.me": "https://mail.proton.me/",
+    "protonmail.com": "https://mail.proton.me/", "pm.me": "https://mail.proton.me/",
+    "zoho.com": "https://mail.zoho.com/"
+  };
+  const destination = webmailProviders[emailDomain]
+    || `https://www.google.com/search?q=${encodeURIComponent("webmail login " + emailDomain)}`;
+  if (emailDomain) window.open(destination, "_blank", "noopener,noreferrer");
+}
 
 function initializeSupabaseClient() {
   if (supabaseClient) return supabaseClient;
@@ -211,11 +231,11 @@ async function initializeClarivaPage() {
     });
   }
   const emailConfirmationLoginBtn = document.getElementById('email-confirmation-login-button');
-if (emailConfirmationLoginBtn) {
-  emailConfirmationLoginBtn.addEventListener('click', () => {
-    showStep('step-3');
-  });
-}
+  if (emailConfirmationLoginBtn) {
+    emailConfirmationLoginBtn.addEventListener('click', () => {
+      openClarivaWebmail(clarivaPendingConfirmationEmail);
+    });
+  }
   const sendResetBtn = document.getElementById('send-reset-link-button');
   if (sendResetBtn) {
     sendResetBtn.addEventListener('click', handlePasswordReset);
@@ -839,16 +859,14 @@ async function handleFormSubmit(e) {
   }
 
   if (buttonLoading) buttonLoading.restore();
+  clarivaPendingConfirmationEmail = email;
 
   showNotification(
     "Confirm Your Email",
-    `We've sent a confirmation link to ${email}. Open the link to verify your email address. Once confirmed, return here and sign in.`,
+    `We've sent a confirmation link to ${email}. Open your inbox and select the confirmation link to verify your email address. Once confirmed, return here and sign in.`,
     "email-sent",
-    "Go to Login",
-    () => {
-      copyEmail("field-email", "login-email");
-      showStep("step-3");
-    }
+    "Check Your Email",
+    () => openClarivaWebmail(email)
   );
 
   return;
@@ -981,6 +999,7 @@ if (error) error.classList.remove('visible');
     }
   } else {
     if (buttonLoading) buttonLoading.restore();
+    clarivaPendingConfirmationEmail = email;
     showStep('step-2');
   }
   } catch (exception) {
