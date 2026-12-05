@@ -25,6 +25,7 @@ A verified student can:
 - Save selected PDFs to the device and revisit them from Saved Offline Resources.
 - View and confirm academic profile information, including academic-level timeline details.
 - Manage account access and personalise the profile avatar.
+- Use the Learning Hub for personal flashcard decks and approved-question practice as reviewed question sets become available.
 - Receive in-app notifications and enable device push notifications where supported. Some devices, including iPhones, may require Clariva to be installed on the Home Screen before push notifications can be enabled.
 
 ### Course representatives
@@ -47,7 +48,9 @@ Verified administrators use the Admin Dashboard to:
 
 The Owner Dashboard includes the administrative resource-management experience and additional platform-wide oversight. The owner can:
 - Review account totals, role and verification information, resource summaries and platform activity.
-- Search and oversee user accounts.
+- Browse a compact account directory showing names and verification status, with filters for all accounts, admins, students and current course representatives.
+- Open an account's details to view contact information, login and creation timestamps, academic level, department and course-representative appointment history.
+- Contact users by email, phone or WhatsApp.
 - Change eligible account roles and verification status.
 - Revoke administrative access and remove eligible accounts.
 - Access the resource-management, course-representative and announcement tools available in the administrative workspace.
