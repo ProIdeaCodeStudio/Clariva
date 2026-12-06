@@ -1076,3 +1076,136 @@ Students should be able to:
 
 **Course contents**
 Review of general chemistry: chemical elements and the periodic table; electronic configuration, orbitals, atomic valency and chemical bonds; metals and non-metals; acids and bases, including Lewis conception; carbon, sp3 hybridisation, tetrahedral structure and covalent bonding; functional groups; water and its properties. Introduction to cells and the hierarchy of living organisation: macromolecules, organelles, cells, tissues, organs, systems and organisms. Amino acids and proteins; peptide bonds and polypeptides; proteins as biological catalysts, immune agents and structural molecules. Carbohydrates and glycosidic bonds; relationship of photosynthesis and tissue respiration; carbohydrates as energy-storage molecules. Fatty acids and lipids; ester bonds and triglycerides; fats as energy-storage molecules. Nucleic acids and nucleotides; DNA and RNA; phosphodiester bonds; genes, genetic information, transcription and translation.
+
+
+## Further programme-specific records — upper-level design and systems pass
+
+### 1. Aerospace Engineering — AAE 401
+**Source:** printed pp.61–62; 2 units, C, LH 30.
+
+**Learning outcome**
+Students should demonstrate a good understanding of aircraft design and the role of knowledge-based engineering, developing an overall picture and a sound engineering approach to new designs linked to industrial operations through a realistic design project.
+
+**Course contents**
+Introduction to aircraft-design principles and techniques; design methodology; preliminary design; problem definition; information retrieval; aircraft requirements; configuration options; initial baseline sizing and evaluation; refinement of the initial layout; refined baseline design; parametric and trade studies; final baseline configuration and type specification; case studies. The source also identifies this as an aircraft/spacecraft conceptual-design group project; this extract does not include sensitive operational subsystems.
+
+### 2. Agricultural and Biosystems Engineering — ABE 401
+**Source:** printed p.102; 2 units, C, LH 15, PH 45.
+
+**Learning outcomes**
+This course will help students to:
+1. Identify appropriate instruments for measuring parameters relevant to agricultural activities.
+2. Manage acquisition, transmission, recording, analysis and computation of data.
+3. Apply these instruments, particularly in agricultural and biosystems engineering research.
+
+**Course contents**
+Measurement of motion, force, torque and shaft power, pressure and sound flux, and humidity; application of primary sensing elements; data manipulation, computing and compensating devices; data transmission and recording.
+
+### 3. Automotive Engineering — TAE 409
+**Source:** printed pp.145–146; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Explain the implications of vibration in automotive engineering.
+2. Explain the significance of vibration control.
+
+**Course contents**
+Dynamic systems in musical instruments and transportation vehicles, including automobiles and aircraft; dynamic response of static civil structures such as bridges and buildings; vibrating dynamical systems from single-degree-of-freedom through continuous and multi-degree-of-freedom systems; vibration-control devices such as isolators and absorbers; state-space descriptions of dynamic systems; poles, zeros and eigenvalues; state-space control laws; controller characteristics and introductory pole-placement and optimal-control concepts; state observers and introductory observer-design concepts; computer-aided control-system design methodology.
+
+### 4. Biomedical Engineering — BME 453
+**Source:** printed pp.184–185; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students should be able to:
+1. Understand general principles and practice of biotechnology.
+2. Explain cell-organelle structure/function and cellular transport.
+3. Describe biotechnology and identify product domains.
+4. Understand human genetics and its applications.
+5. Identify natural and laboratory-based forms of DNA modification at a conceptual level.
+6. Explain applications of human biotechnology to human-health problems.
+7. Discuss applications of biotechnology in sustainability, productivity and health-related domains.
+8. Explain how scientific methodologies support experiments and product development.
+
+**Course contents**
+Introduction to biotechnology, its history, types, examples and applications; biotechnology and human health, including pharmaceuticals, diagnosis, vaccines, gene therapy, organ-replacement therapy, nutrition and environmental health; conceptual introduction to genetic engineering, cloning, DNA fingerprinting and polymerase chain reaction; introduction to tissue engineering, cells, organelles, tissue organisation and tissue dynamics. This is a high-level curriculum summary only; no laboratory protocols or genetic-modification instructions are reproduced.
+
+### 5. Chemical Engineering — TCH 405
+**Source:** printed p.225; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Explain the importance of process control in chemical-engineering industry and classify chemical-process variables.
+2. Solve first- and second-order ordinary differential equations analytically and using Laplace transforms.
+3. Determine transfer functions of chemical processes.
+4. Determine process stability from transfer functions.
+
+**Course contents**
+Process dynamics; transfer functions; frequency-response analysis; discrete events; control-system design; cascade control; feedforward and feedback control; introduction to multivariable control; control valves.
+
+### 6. Civil Engineering — CEE 304
+**Source:** printed pp.257–258; programme course table marks it elective; source detailed heading lists 3 units, E, LH 30, PH 45. A later repeated block shows a different credit/contact pattern; preserve the programme-section block and flag the duplicate for reconciliation.
+
+**Learning outcomes**
+Upon completion, students should be able to:
+1. Explain suitability of concrete, structural steel and other structural metals, timber and masonry for civil-engineering use.
+2. Conduct tests of engineering properties of civil-engineering materials and use results for quality control.
+3. Explain material limitations under different uses.
+4. Characterise variability and uncertainty associated with these materials.
+
+**Course contents**
+Concrete technology, including cement types, aggregates, properties, mix design and testing; steel technology, production, fabrication, properties, corrosion prevention, testing and quality control; timber types, properties, defects, stress grading, preservation and fire protection; timber products; rubber, plastics, asphalt, tar, glass, lime and bricks, with applications to buildings, roads and bridges.
+
+### 7. Computer Engineering — CPE 411
+**Source:** printed pp.296–297; 2 units, elective, LH 30.
+
+**Learning outcomes**
+Upon successful completion, students should be able to demonstrate:
+1. Knowledge of digital electronics and digital-design concepts.
+2. Ability to design and implement digital circuits under realistic constraints.
+3. Ability to debug, verify and simulate digital circuits.
+4. Ability to select and use modern digital-design techniques and tools.
+5. Ability to work in a team.
+
+**Course contents**
+Elements of digital-computer design; control units and microprogramming; bus organisation and addressing schemes; microprocessors and system architecture; bus control, instruction execution and addressing modes; machine codes, assembly language and high-level-language programming; microprocessors as state machines; microprocessor interfacing, input/output, interrupt systems and direct memory access; interfacing with analogue systems and applications to D/A and A/D converters; system-development tools, simulators, EPROM programming, assemblers and loaders.
+
+### 8. Electrical Engineering — TEL 305
+**Source:** printed pp.336–337; 3 units, C, LH 45.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Explain operating principles of electric-machine components: motors, generators and transformers, including synchronous, asynchronous, DC and special-purpose motors, AC/DC generators, autotransformers, CTs, PTs, and step-up/step-down transformers.
+2. Examine magnetic fields, magnetic-material reluctance, flux and MMF in magnetic circuits, and perform transformer analysis using standard tests and calculations.
+3. Examine construction, operating principles, characteristics and equivalent circuits of three-phase synchronous generators, synchronous motors and induction motors, single-phase induction motors and special-purpose motors.
+4. Analyse voltage-current characteristics and commutation of DC generators, and torque-speed characteristics and speed regulation of DC motors.
+
+**Course contents**
+DC machines; introduction to machinery principles; rotational motion, Newton’s law and power relationships; magnetic fields and magnetic circuits; Faraday’s law; induced force and voltage; machine characteristics and transformer topics. The source continues beyond the inspected excerpt.
+
+### 9. Electronic Engineering — ELE 411
+**Source:** printed pp.376–377; 3 units, C, LH 30, PH 45.
+
+**Learning outcomes**
+On successful completion, a student should be able to:
+1. Analyse and design analogue electronic circuits using a variety of techniques.
+2. Understand operating theory of major components in analogue electronic systems.
+3. Analyse and design amplifiers, operational-amplifier circuits and filters.
+4. Understand feedback theory and oscillator operation.
+5. Use modern engineering tools such as pSpice and Electronic Workbench.
+
+**Course contents**
+pSpice simulation; design of BJT- and FET-based amplifier systems; current-series and voltage-shunt feedback design; differential amplifiers; operational-amplifier IC applications; positive feedback and oscillator circuits; advanced analogue-circuit laboratory design, analysis, construction and measurement using discrete electronic components.
+
+### 10. Electrical and Electronic Engineering — EEE 326
+**Source:** printed pp.410–411; 2 units, elective, LH 30. The detailed course heading calls it “Electric Circuit Theory I”, although the global table lists “Electric Circuit Theory II”. **Title discrepancy flagged.**
+
+**Learning outcomes**
+The source states students should be able to:
+1. Analyse non-linear circuits using approximation methods.
+2. State conditions for realisability of transfer functions.
+3. Design/synthesise RL, RC, LC and RLC circuits from given transfer functions.
+4. Design passive and active filters from transfer functions and performance specifications.
+
+**Course contents**
+Non-linear circuit analysis; network functions and locus diagrams; realisability criteria; Foster and Cauer synthesis of RC, RL, LC and RLC circuits; low-pass, high-pass and band-pass filters; Butterworth and Chebyshev filter design; active-network analysis and synthesis.
+
