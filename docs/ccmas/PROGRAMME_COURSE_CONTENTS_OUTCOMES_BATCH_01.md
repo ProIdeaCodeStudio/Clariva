@@ -630,3 +630,108 @@ Discrete signals and Z-transform; digital Fourier transform; fast Fourier transf
 
 ## Batch-01 work register — advanced-course pass
 Each of the ten programme sections now has multiple source-derived course records across introductory, intermediate and advanced levels. This remains an incremental extraction, not a complete inventory of every course in any programme. Course tables, course-content sections, shared courses and all duplicate/mismatched source records still require a complete row-by-row reconciliation and page-image verification before the batch can be marked complete.
+
+
+## Final-year design, research and project records — pass
+
+### 1. Aerospace Engineering — AAE 506
+**Source:** printed p.40; 4 units, C, PH 180. The detailed course text is not included in the excerpt inspected in this pass. The course is listed as “Engineering Project II” in the global structure. **Detailed learning outcomes and contents remain to be extracted.** The programme also contains AAE 501 Aircraft/Spacecraft Design; that record is separately scope-limited above.
+
+### 2. Agricultural and Biosystems Engineering — ABE 599
+**Source:** printed pp.106–107. Global structure: 4 units, C, PH 180; detailed course heading: 3 units, C, LH 15, PH 90. **Unit/contact mismatch flagged.**
+
+**Learning outcome**
+The project enables students to synthesise learning from the programme to develop a technology or obtain data that can be deployed to solve a major agricultural and biosystems engineering problem.
+
+**Course contents**
+Individual student project to deepen knowledge, strengthen practical experience, and encourage creativity and independent work. The project ends in a comprehensive written report.
+
+### 3. Automotive Engineering — TAE 555
+**Source:** printed p.123; 4 units, C, PH 180. The global course table lists the project but the detailed course-content section inspected does not provide a matching TAE 555 outcome/content block. **Detailed course record pending.**
+
+### 4. Biomedical Engineering — BME 521
+**Source:** printed pp.187–188; 3 units, C, LH 45.
+
+**Learning outcomes**
+Students should be able to:
+1. Employ techniques and tools to design biomedical equipment, including innovative equipment.
+2. Use engineering tools and software to develop and communicate design concepts.
+3. Use appropriate standard guidelines to define design inputs for biomedical-device design.
+4. Explain the design process and use it to develop a design concept for problem-solving.
+5. Recognise the classical engineering design process.
+6. Apply the design process in biomedical-device design.
+7. Fabricate biomedical devices using standard scientific methodologies.
+
+**Course contents**
+The source course record is a biomedical-engineering design course. The complete detailed contents section was not captured in the inspected excerpt; additional source extraction remains pending.
+
+### 5. Chemical Engineering — TCH 555
+**Source:** printed p.228; 4 units, C, PH 180. The NUC recommends that TCH 555 be taken/taught over both semesters of the final year.
+
+**Learning outcomes**
+Students will be able to:
+1. Identify a problem or hypothesis to research or test.
+2. Identify resources and constraints.
+3. Identify the best option (research method/process).
+4. Carry out research.
+5. Present data and conclusions according to the nature of the research.
+6. Evaluate techniques and outcomes and suggest improvements.
+7. Present the final report orally and in writing.
+
+**Course contents**
+Individual research projects under the supervision of an academic staff member. The inspected source passage continues beyond the excerpt; no further detail is inferred.
+
+### 6. Civil Engineering — CEE 599
+**Source:** printed pp.262–263; 6 units, C, PH 270.
+
+**Learning outcomes**
+Upon completion, students should be able to:
+1. Initiate worthwhile projects of a research or professional nature.
+2. Analyse a project problem and develop creative proposals for its solution.
+3. Execute the proposed solution.
+4. Communicate solutions clearly and persuasively, orally and in writing.
+
+**Course contents**
+Projects depend on available academic-staff expertise and interests and should preferably be investigatory. Students should preferably choose projects in the same area as their option subjects.
+
+### 7. Computer Engineering — CPE 599
+**Source:** printed p.274; 6 units, C, PH 270. The detailed course record is located in the Computer Engineering section near printed pp.302–303.
+
+**Learning outcome**
+The student or student group will develop a technology and/or system to solve a known and significant computer-engineering problem and design, and where possible/practicable build, produce or manufacture relevant hardware/device(s) representing the solution using skills acquired in the programme.
+
+**Course contents**
+Individual or group projects to deepen knowledge, strengthen practical experience and encourage creativity, entrepreneurship and independent/team work. The project ends in a comprehensive written report of the developed system and/or product/service and an oral presentation/defence before a panel, including an assessor external to the awarding university.
+
+### 8. Electrical Engineering — TEL 507
+**Source:** printed pp.342–343; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Apply mathematics and engineering knowledge to analysis of electrical machines and transmission lines.
+2. Design and conduct experiments, analyse and interpret data.
+3. Identify, formulate and solve engineering problems involving electromechanical energy-conversion devices.
+4. Understand and apply knowledge of contemporary issues concerning electrical/energy systems.
+5. Use techniques, skills and modern engineering tools for engineering practice.
+
+**Course contents**
+Basic single-phase modelling; three-phase system analysis; three-phase models of transmission lines and transformers; formation of the system admittance matrix; modelling of static AC–DC conversion plants, including rectification and inversion; DC transmission; load-flow introduction and basic nodal method. The source continues beyond the excerpt inspected.
+
+### 9. Electronic Engineering — ELE 519 and ELE 529
+**Source:** printed pp.380–381; combined 5 units, C, LH 15, PH 180. The global table lists ELE 519 (2 units, LH 15, PH 45) and ELE 529 (3 units, PH 135) separately.
+
+**Learning outcome**
+Students will develop a technology and/or system to solve a known and significant electronic-engineering problem and design, and where possible/practicable build, produce or manufacture relevant hardware/device(s) representing the solution using skills acquired in the programme.
+
+**Course contents**
+Individual or group projects to deepen knowledge, strengthen practical experience and encourage creativity, entrepreneurship and independent/team work. The project ends in a comprehensive written report and an oral presentation/defence.
+
+### 10. Electrical and Electronic Engineering — final-year project record
+The Electrical and Electronic Engineering course-structure extract contains final-year programme courses, but the exact final-year project code and its detailed course-content block have not yet been confirmed in this pass. **No code is inferred from another programme.**
+
+## Cross-programme reconciliation notes from this pass
+- Project-course unit/contact-hour discrepancies are visible in the NUC source for ABE 599 and must remain explicit.
+- Automotive TAE 555 and Electrical and Electronic Engineering final-year project detail require targeted source lookup.
+- AAE 506 has a course-table row but no detailed course-content block captured yet.
+- Biomedical BME 521 detailed contents require completion beyond the captured outcomes.
+- Programme-specific records are not yet exhaustive. This pass does not close Batch 01.
