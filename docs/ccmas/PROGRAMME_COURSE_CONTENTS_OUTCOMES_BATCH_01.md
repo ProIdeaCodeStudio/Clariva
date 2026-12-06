@@ -1854,3 +1854,148 @@ At the end of the course, students should be able to:
 **Course contents**
 Electrical-services design as an academic subject; distribution systems and applicable standards/regulations; illumination; cable categories and ratings; wiring-system concepts; earthing/protection; auxiliary electrical systems such as alarms, telephone and elevator systems; proposal and contract-document preparation; domestic, industrial and commercial electrical-services design. No wiring diagrams, installation sequences or live-electrical work instructions are provided.
 
+
+
+## Further programme-specific records — biomedical, process-design and energy-economics pass
+
+### 1. Biomedical Engineering — BME 481
+**Source:** printed pp.185–186; 2 units, elective, LH 30.
+
+**Learning outcomes**
+Upon completion, students should be able to:
+1. Understand clinical fundamentals of injuries and dysfunctions.
+2. Apply engineering fundamentals to rehabilitation contexts.
+3. Assess and evaluate end-user needs for rehabilitation and assistive devices.
+4. Understand patient/technology evaluation through modern instrumentation.
+5. Explain rehabilitation-engineering technologies that support people with disabilities.
+6. Appreciate safe working practices in rehabilitation engineering.
+
+**Course contents**
+Rehabilitation engineering; technology and disability; assistive technologies; implants, prostheses and artificial organs in rehabilitation; wheelchairs and related devices; rehabilitation robotics and aids for people with physical disabilities; rehabilitation in sports; physiotherapeutic technologies; psychiatric and orthopaedic devices.
+
+### 2. Biomedical Engineering — BME 522
+**Source:** printed p.188; 3 units, C, LH 45.
+
+**Learning outcomes**
+Students should be able to:
+1. Monitor equipment and assess accuracy and reliability.
+2. Relate equipment reliability to equipment design.
+3. Understand safety considerations in biomedical-device design and fabrication.
+4. Recognise safety considerations in biomedical instrumentation.
+5. Appreciate quality assurance in equipment design.
+
+**Course contents**
+Equipment reliability; manufacturing and quality control; project reliability; maintainability and availability; equipment-safety considerations; electrical safety as a design discipline; physiological effects of electricity and shock hazards; applicable safety codes and standards; power-distribution protection; equipment testing; quality assurance. No device-testing procedure or electrical-work instructions are provided.
+
+### 3. Biomedical Engineering — BME 523
+**Source:** printed pp.188–189; 3 units, C, LH 45.
+
+**Learning outcomes**
+The student should be able to:
+1. Describe basic methods in applied medical-image processing.
+2. Understand biomedical imaging instruments used to measure signals from biological systems.
+3. Appreciate principles of fluorescence and nanoscale imaging for studying molecular dynamics in living cells.
+4. Analyse and compare imaging systems for organs, tissues, cells and molecules.
+5. Critique design factors in advanced bioimaging systems using numerical and physical concepts.
+6. Design and realise image-processing algorithms for noise cancellation, filtering, segmentation and rendering.
+7. Demonstrate knowledge of X-ray, CT, MRI/NMRI and ultrasound characteristics and applications.
+8. Apply biomedical-imaging knowledge to medical therapy and rehabilitation.
+
+**Course contents**
+Physical concepts of radiation; atomic and nuclear structures; electromagnetic spectrum; X-ray production and interaction; radioactive decay; ionising and non-ionising radiation; imaging systems including X-ray, computed tomography, gamma camera, nuclear magnetic resonance imaging and ultrasound; basic radiobiology; radiation dosimetry and protection; legislation and regulation for radiation protection.
+
+### 4. Biomedical Engineering — BME 524
+**Source:** printed pp.189–190; 3 units, C, LH 45.
+
+**Learning outcomes**
+Upon completion, students should be able to:
+1. Extract useful information from biomedical signals.
+2. Understand signal representation and processing across biomedical devices.
+3. Apply image-processing knowledge to biomedical algorithms and critically interpret results.
+4. Understand mathematical principles of continuous and digital signal processing.
+5. Apply mathematical techniques to biomedical-signal problems.
+6. Describe origins, properties and models of biological signals such as ECG and EEG.
+
+**Course contents**
+Signals and their history, categories and applications; biomedical-signal sources, types and examples; stochastic and deterministic signals; discrete signals; linear time-invariant systems; time- and frequency-domain relationships; biomedical signals including brain, heart, muscle, gastrointestinal and acoustic signals; modelling biomedical systems.
+
+### 5. Biomedical Engineering — BME 526
+**Source:** printed p.189; 3 units, C, LH 45.
+
+**Learning outcomes**
+Students should be able to:
+1. Use computers to generate graphical representations of the human body.
+2. Use drawing for engineering communication.
+3. Describe principles of engineering drawing.
+4. Produce detailed 2D and 3D drawings using CAD.
+5. Design biomedical-engineering products using CAD tools and engineering drawings.
+6. Interpret and produce engineering drawings accurately and efficiently.
+7. Explain CAD applications in medical imaging and diagnosis.
+
+**Course contents**
+Computer-aided design; CAD principles, hardware and software; drawing tools and design management; introduction to 3D design and modelling; printing and plotting; CAD in medical-equipment design; CAD applications in medical imaging and diagnostic contexts.
+
+### 6. Chemical Engineering — TCH 305
+**Source:** printed p.222; 1 unit, C, PH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Identify relevant literature to support or challenge theoretical arguments and locate data.
+2. Demonstrate theoretical principles through supervised experiments.
+3. Propose theoretical models for experimental data.
+4. Evaluate the accuracy of prescribed theoretical models.
+5. Communicate technical information and arguments professionally.
+
+**Course contents**
+Laboratory experiments in transport phenomena, kinetics and separation processes. This is a curriculum summary only; it does not reproduce laboratory procedures or operating parameters.
+
+### 7. Chemical Engineering — TCH 406
+**Source:** printed pp.226–227; 2 units, elective, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Generate and solve mathematical models for chemical-process systems, including transfer, separation, reaction and thermodynamic processes.
+2. Use appropriate software to simulate process systems such as flowsheets, vessels, piping and instrumentation.
+3. Simulate material and energy balances for process plants.
+4. Use software to simulate and solve process models.
+
+**Course contents**
+Computational tools for solving models and implicit equations across transfer, separation, chemical-reaction and thermodynamic systems under steady and unsteady conditions; process simulation using HYSYS or other software named in the source, including ASPEN, MATLAB, GeoGebra, Winplot and ESES.
+
+### 8. Chemical Engineering — TCH 501
+**Source:** printed pp.228–229; 4 units, C, LH 15, PH 135.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Analyse an existing process and carry out process-retrofitting analysis.
+2. Represent process systems and their operating principles in flowsheets.
+3. Analyse product/process options and prepare flow diagrams to select a suitable option.
+4. Perform process-design work for selected units.
+5. Plan and implement process calculations using software.
+6. Prepare and present engineering-design findings.
+7. Evaluate process economics, profitability, safety and environmental considerations.
+8. Present a final design orally and in writing.
+
+**Course contents**
+A process-design project; preparation of flowsheets and heat/mass balances; design study of a plant or unit operation; economic and safety considerations; introduction, literature review, process design, selected unit-design documentation, equipment/material specifications, basic mechanical-design drawings, process-control considerations, economic and environmental evaluation, final report and oral defence. Detailed plant construction or hazardous-process operating instructions are not reproduced.
+
+### 9. Electrical Engineering — TEL 503
+**Source:** printed p.343; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Demonstrate knowledge of Nigerian and global energy situations.
+2. Understand economic fundamentals of energy demand and supply.
+3. Understand economic fundamentals underpinning different energy types.
+4. Become familiar with theoretical foundations of energy economics.
+5. Appreciate important energy-policy issues.
+
+**Course contents**
+Theoretical and empirical perspectives on individual and industrial energy demand; energy supply and markets; public policy affecting energy markets; oil, natural gas, electricity and nuclear-power sectors; energy taxation, price regulation and deregulation; energy efficiency; policies for controlling emissions.
+
+### 10. Electrical Engineering — TEL 402
+**Source:** global course table, printed p.314; 2 units, C, LH 15, PH 60. The title is “Software/Computer Applications in Electrical Engineering”.
+
+**Detailed content status**
+A matching detailed TEL 402 course-content and learning-outcome block has not yet been located in the inspected source text. The course is confirmed in the global structure, but its outcomes and contents remain pending. Do not substitute a similarly named course from another programme.
+
