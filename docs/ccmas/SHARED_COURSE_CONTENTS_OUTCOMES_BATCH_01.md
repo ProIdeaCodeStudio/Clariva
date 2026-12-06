@@ -342,3 +342,144 @@ At the end of the course, students should be able to:
 **Course contents**
 General, mechanical and electrical workshop areas; supervised experience in safe tool use; measurement instruments; machine-shop and materials-processing topics; workshop safety and ergonomics; metrology; electrical/electronic components and measurement; household/industrial energy measurement and conservation. Practical tool operation, welding, machining, wiring and other hazardous procedures are intentionally not reproduced.
 
+
+
+## Additional shared-course records — professional practice, placement and engineering mathematics
+
+### 21. GST 312 — Peace and Conflict Resolution
+**Units/contact:** 2 units, C, LH 30.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Analyse concepts of peace, conflict and security.
+2. List major forms, types and root causes of conflict and violence.
+3. Differentiate between conflict and terrorism.
+4. Enumerate security and peace-building strategies.
+5. Describe roles of international organisations, media and traditional institutions in peace-building.
+
+**Course contents**
+Peace, conflict and security in a multi-ethnic nation; types and theories of conflict; broad root causes of conflict and violence; peace-building and conflict management; social justice and legal frameworks; peace mediation and peacekeeping; international organisations; media and traditional institutions; management of post-conflict situations and support for affected communities. The source includes terrorism as a subject within conflict studies; this catalogue does not expand into attack details, methods or operational material.
+
+### 22. ENT 312 — Venture Creation
+**Units/contact:** 2 units, C, LH 15, PH 45.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+Through case-study and practical approaches, students should be able to:
+1. Describe key steps in venture creation.
+2. Identify opportunities in problems and high-potential sectors.
+3. Explain how original products, ideas and concepts are developed.
+4. Develop a business concept for incubation or funding pitches.
+5. Identify key sources of entrepreneurial finance.
+6. Understand requirements for establishing and managing micro and small enterprises.
+7. Conduct entrepreneurial marketing and e-commerce.
+8. Apply emerging technological solutions to entrepreneurship.
+9. Appreciate how poor planning and implementation can cause ventures to fail.
+
+**Course contents**
+Opportunity identification; environmental scanning; unmet needs and market gaps; market research; new-business development and business planning; entrepreneurial finance; marketing and e-commerce; small-business and family-business management; leadership and bookkeeping; negotiation and business communication; idea generation and pitching; technology-enabled customer solutions; AI, VR, IoT, blockchain, cloud computing, renewable energy and digital-business strategies.
+
+### 23. GET 206 — Fundamentals of Engineering Thermodynamics
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** 8/10 structures.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Describe thermodynamic concepts and quantitative relations of the zeroth, first, second and third laws.
+2. Define systems, surroundings, open/closed systems, control volumes/masses and extensive/intensive properties.
+3. Calculate pressure, temperature and changes in kinetic, potential, enthalpy and internal energy.
+4. Evaluate pure-substance properties using diagrams and tables and distinguish ideal/real-gas equations of state.
+5. Apply the first law to closed systems and heat/work transfer.
+6. Distinguish conduction, convection and radiation and calculate heat transfer.
+7. Evaluate work interactions in closed systems.
+8. Apply conservation of mass and energy to closed systems.
+9. Apply the first law to steady-flow open systems and common engineering devices.
+10. Construct mass and energy balances for unsteady-flow processes.
+11. Apply the second law.
+12. Calculate thermal efficiency and coefficient of performance for heat engines, refrigerators and heat pumps.
+13. Explain reversible/irreversible processes and perpetual-motion concepts.
+
+**Course contents**
+Thermodynamic definitions and laws; pure substances and state diagrams; ideal gases; specific heat; polytropic processes; ideal-gas cycles; Carnot and other thermodynamic cycles; turbines; steam and gas cycles; refrigeration; heat and work; open/closed systems; steady-flow energy equation; first and second laws; heat cycles and efficiencies.
+
+### 24. GET 210 — Engineering Mathematics II
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Describe physical systems using ordinary differential equations.
+2. Explain the importance of solving ODEs and solve a range of ODEs analytically.
+3. Numerically solve differential equations using MATLAB and other applications.
+4. Perform calculus operations on vector-valued and multivariable functions, including derivatives, integrals, curvature, displacement, velocity, acceleration, torsion and multiple integrals.
+5. Solve problems using line-integral, Green’s, divergence and Stokes’ theorems and perform complex-number operations.
+6. Apply analyticity and Cauchy–Riemann equations, harmonic/entire functions and conformal mapping to engineering problems.
+7. Evaluate complex contour integrals and apply Cauchy’s integral theorem and formula.
+
+**Course contents**
+Ordinary differential equations, their theory, applications and solution methods; second-order differential equations; vector-valued functions; line and multiple integrals; complex analysis; functions of complex variables; limits and continuity; derivatives and differentiation/integration rules; Cauchy–Riemann equations; harmonic functions; conformal mapping and special functions.
+
+### 25. GET 299 — Students Industrial Work Experience I
+**Units/contact:** 3 units, C, 9 weeks.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+SIWES I should provide opportunities for students to:
+1. Acquire workplace perceptions, ethics, health-and-safety consciousness, interpersonal skills and technical capabilities.
+2. Learn and practise basic engineering techniques and processes applicable to their specialisations.
+3. Gain experience related to building or developing devices, structures or facilities relevant to their programmes.
+4. Develop technical documentation and presentation skills through logbooks and reports.
+
+**Course contents**
+Practical experience in a suitable workshop, industrial production facility, construction site or university special centre. The source describes supervised exposure to workplace safety and ethics, equipment/tool maintenance, production contexts and basic programme-related engineering activities. Practical execution instructions are not reproduced.
+
+### 26. GET 399 — Students Industrial Work Experience II
+**Units/contact:** usually listed as 4 units, C, 12 weeks in the ten structures; source variants exist.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+The detailed source outcomes include:
+1. Demonstrate proficiency in at least three software applications relevant to a chosen career.
+2. Demonstrate proficiency in animation/video resources relevant to the chosen career.
+3. Carry out supervised field or construction activities to strengthen career-related skills.
+4. Document and communicate industrial experience.
+
+**Course contents**
+Supervised industrial/workplace experience and programme-specific activities during the stated placement period. The source shows programme-specific differences in units, duration and additional activities; these must be retained per programme rather than normalised to one universal value.
+
+### 27. GET 499 — Students Industrial Work Experience III
+**Units/contact:** often listed as 4 units, C, 12 weeks in the ten structures; source variants include longer placements and different units.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+The NUC describes SIWES as intended to:
+1. Prepare students for industrial work by developing occupational competencies.
+2. Bridge theory and practice through exposure to workplace situations, equipment, professional methods and ethics, human relations, performance assessment and environmental safeguards.
+3. Support transition from school to work and build professional contacts.
+4. Motivate students to identify industrial and practical engineering challenges.
+
+**Course contents**
+Supervised industrial work experience in a suitable organisation or facility, with programme-specific tasks, workplace learning, documentation and assessment. Duration and credit units vary by programme; the source programme table is authoritative for each mapping.
+
+### 28. GET 404 — Engineering Valuation and Costing
+**Units/contact:** 2 units, C, LH 30 in the ten programme structures.  
+**Programme occurrence:** 10/10 structures.
+
+**Detailed content status**
+The global course tables confirm the course title, code and units. A matching detailed learning-outcome/course-content block was not located in the inspected text-layer passages for this pass. Do not invent valuation methods or replace this with content from another programme's similarly named course. Detailed extraction remains pending.
+
+### 29. GET 501 — Engineering Project Management
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** 10/10 structures.
+
+**Detailed content status**
+The global course tables confirm the course code, title, units and lecture hours. The detailed course-content/outcome block has not yet been captured in this pass. A full project-management syllabus is not inferred from the course title.
+
+### 30. GET 502 — Engineering Law
+**Units/contact:** 2 units, C, LH 30.  
+**Programme occurrence:** 10/10 structures.
+
+**Detailed content status**
+The global course tables confirm the course code, title, units and lecture hours. The detailed learning-outcome/course-content block has not yet been captured in this pass. Do not substitute legal topics from a different law course.
+
