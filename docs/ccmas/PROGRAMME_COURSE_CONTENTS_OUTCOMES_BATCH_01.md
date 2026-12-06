@@ -919,3 +919,144 @@ Students should be able to:
 **Course contents**
 Review of electromagnetic laws in integral form, including Gauss’s, Ampere’s and Faraday’s laws; electrostatic fields due to charge distributions; magnetic fields in and around current-carrying conductors; time-varying magnetic and electric fields; conduction and displacement current; Maxwell’s equations in rectangular coordinates and vector-calculus notation; electromagnetic potential and waves; Poynting vector; boundary conditions; wave propagation in good conductors and skin effect; plane waves in unbounded dielectric media.
 
+
+
+## Further programme-specific records — additional ten-course pass
+
+### 1. Aerospace Engineering — AAE 204
+**Source:** printed pp.53–54; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Discuss kinematics and dynamics of a three-dimensional rigid body.
+2. Formulate and numerically solve flight-dynamics equations of motion.
+3. Explain static and dynamic stability of aerospace systems.
+4. Locate the elastic axis relative to the aerodynamic centre.
+5. Explain divergence and stability using a single-degree-of-freedom model.
+6. Highlight sweep effects.
+7. Explain flutter using a pitch/plunge model.
+8. Manage relevant applications to aerospace systems.
+
+**Course contents**
+Introduction to airplane flight mechanics; airframe and engine anatomy; equations of motion; trajectory analysis; stability and control; aircraft sizing and simulation; three-degree-of-freedom equations of motion, assumptions and coordinate systems; kinematic and dynamic equations; weight equation; quasi-steady and three-dimensional flight; flight over a spherical Earth and in a moving atmosphere; standard and exponential atmospheres.
+
+### 2. Agricultural and Biosystems Engineering — ABE 304
+**Source:** printed p.100; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Apply agricultural-extension strategies to technology adoption on Nigerian small rural farms, informed by rural sociology.
+2. Apply appropriate financial systems to account for farm activities and support profitable agriculture.
+3. Make farm-establishment decisions concerning staffing and machinery inputs.
+
+**Course contents**
+Management decision-making; management functions of planning, organisation, staffing, directing and controlling; financial management; extension principles, including diffusion, adoption and rejection of innovations; communication and leadership in agricultural extension.
+
+### 3. Automotive Engineering — TAE 407
+**Source:** printed p.145; 3 units, C, LH 45.
+
+**Learning outcomes**
+This course introduces students to:
+1. Fundamentals and practical aspects of incompressible and compressible flows.
+2. Design and operation of flow systems.
+3. Applications including pipe networks, automobiles and flight vehicles.
+
+**Course contents**
+Inviscid and viscous fluid flow; laminar and turbulent flow in pipes and boundary layers; pipe-system losses; lift and drag on moving bodies and aerofoil theory; incompressible-flow machines; fundamentals of compressible flow; one-dimensional pipe flow; general compressible-flow topics and experimental techniques. Highly specialised operational details are not expanded beyond the source's academic outline.
+
+### 4. Biomedical Engineering — BME 214
+**Source:** printed p.175; 2 units, C, LH 30.
+
+**Source status**
+The NUC course heading and placement are confirmed in the programme section. The detailed learning-outcome and contents text begins at printed p.175, but the full record was not captured in this pass. **Pending; no course content is inferred.**
+
+### 5. Chemical Engineering — TCH 202
+**Source:** printed p.215; 3 units, C, LH 45.
+
+**Learning outcomes**
+On completion, students should be able to:
+1. Explain atomic structure, electronic configuration, interatomic bonding, crystals and microstructure.
+2. Explain the relationship between material structure and properties.
+3. Explain phase diagrams and phase transformations of solid solutions (alloys).
+4. Determine components and compositions of phase diagrams and phase transformations of solid solutions (alloys).
+5. Discuss types, causes and effects of corrosion and methods of prevention and mitigation.
+6. Discuss basic principles of nanotechnology, nanomaterials and engineering applications.
+
+**Course contents**
+Electronic configuration and atomic structures; interatomic bonding; crystals and microstructure; relationships between structure and properties; phase diagrams and phase transformations; corrosion and its prevention/mitigation; nanotechnology and nanomaterials. The source passage continues beyond the inspected excerpt.
+
+### 6. Civil Engineering — CEE 303
+**Source:** printed pp.257–258; 2 units, elective, LH 15, PH 45 in the programme-specific course table.
+
+**Learning outcomes**
+The programme-specific detailed block states that students should be able to:
+1. Plan subsurface exploration.
+2. Acquire fundamental knowledge of engineering-geological characterisation of soil and rock types, especially in Nigeria.
+3. Prepare soil profiles during soil investigations.
+4. Apply geological knowledge when siting water, wastewater, roads and dams.
+5. Prepare and interpret engineering-geology reports.
+
+An earlier repeated block in the PDF gives a different outcome set: describe engineering properties of rock and soil; identify geological factors affecting facility performance; conduct engineering-geological investigations; and explain engineering-geology issues in construction. **Both variants are retained as a source discrepancy.**
+
+**Course contents**
+Basic principles of physical and structural geology, with emphasis on civil-engineering topics; minerals, rocks and soil types; stratigraphy, time scale and fossils, with reference to Nigeria; geology of Nigeria; engineering applications including water supply and site investigations for dams and dykes.
+
+### 7. Computer Engineering — CPE 405
+**Source:** printed pp.296–297; 2 units, C, LH 30.
+
+**Learning outcomes**
+Upon successful completion, students should be able to:
+1. Identify, formulate and solve software-engineering problems across specification, design, implementation and testing, meeting performance, maintenance and quality requirements.
+2. Elicit, analyse and specify software requirements through productive engagement with project stakeholders.
+3. Function effectively as a team member.
+4. Understand professional, ethical and social responsibility in software engineering.
+5. Participate in design, development, deployment and maintenance of a medium-scale software project.
+6. Communicate technical material orally and in writing.
+7. Use Unified Modeling Language in software-specification documents.
+8. Evaluate potential software-engineering solutions in a global society, drawing on contemporary issues and current trends, models, tools and techniques.
+
+**Course contents**
+Software-engineering fundamentals; object-oriented programming; number representations; data structures and algorithms; abstraction, modules and objects; design for efficiency; object-oriented software design and implementation.
+
+### 8. Electrical Engineering — TEL 304
+**Source:** printed pp.335–336; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Analyse instrument-performance characteristics.
+2. Illustrate basic meters such as voltmeters and ammeters.
+3. Explain different types of signal analysers.
+4. Explain basic features and types of oscilloscopes.
+5. Apply knowledge of electronic instruments and transducers to measurement of physical quantities in science, engineering and technology.
+
+**Course contents**
+Significance of measurement and measurement-system block diagrams; static characteristics (accuracy, precision, sensitivity, linearity, repeatability, reproducibility, resolution, threshold, drift, stability, dead zone and hysteresis); dynamic characteristics and measurement errors; measuring instruments including PMMC, DC voltmeters/current meters, RMS and rectifier-type voltmeters, electronic voltmeters, digital multimeters and potentiometers; DC and AC bridges; signal analysers; oscilloscopes and their measurement applications; transducer classification and resistive, capacitive, inductive, thermal, piezoelectric and photoelectric transducers.
+
+### 9. Electronic Engineering — ELE 407
+**Source:** printed pp.375–376; 3 units, C, LH 30, PH 45.
+
+**Learning outcomes**
+Upon completion, students should be able to:
+1. Describe theoretical fundamentals of how the Internet works.
+2. Use a layered model to explain primary internetworking functions.
+3. Identify algorithms and functions that support reliable data transport over an unreliable network.
+4. Explain fundamental Internet protocols and apply them to new networks.
+5. Describe Software Defined Networking, its fundamental concept and its impact on the Internet.
+6. Explain fundamentals of link-layer protocols.
+
+**Course contents**
+Introduction to the network edge, end systems, access networks, links and network core; packet switching and network architecture; layered internetworking models; reliable data transport; Internet protocols; Software Defined Networking; link-layer protocols. The source continues beyond the excerpt inspected; no missing material is inferred.
+
+### 10. Electrical and Electronic Engineering — EEE 311
+**Source:** printed pp.409–410; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students will be able to:
+1. State, explain and apply circuit theorems to DC circuits.
+2. Obtain network responses to selected input signals using phasor notation and diagrams.
+3. State and apply Laplace transforms to solve passive circuits.
+4. Plot Bode diagrams for a given transfer function.
+
+**Course contents**
+Passive circuit elements (R, L, C and transformers); circuit theorems including Ohm’s law, KVL, KCL, loop-current and node-potential methods, and superposition; network responses to step, ramp and impulse inputs; network functions and responses to exponential and sinusoidal sources; Laplace transforms and transfer functions; pole-zero configurations and applications to circuit analysis; resonance; two-port analysis and parameters.
+
