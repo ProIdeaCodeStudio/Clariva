@@ -1703,3 +1703,154 @@ On successful completion, students should be able to:
 **Course contents**
 Introduction to machine learning; introduction to R or Python for machine learning; statistics and data handling; machine-learning models and applications; computational techniques for large and dynamically growing datasets. The source contents continue beyond the excerpt inspected in this pass.
 
+
+
+## Further programme-specific records — senior-level programme pass
+
+### 1. Aerospace Engineering — AAE 504
+**Source:** printed pp.65–66; 2 units, C, LH 15, PH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Demonstrate broad knowledge of aeronautics, airframes, powerplants, aircraft instruments, communication/navigation systems, manufacturing and maintenance-management concepts.
+2. Understand the role of supervised laboratory, workplace and apprenticeship experience in aircraft engineering technology and maintenance management.
+3. Demonstrate foundational knowledge relevant to technical and professional careers in the aviation industry.
+4. Understand leadership and professional membership opportunities in relevant organisations.
+
+**Course contents**
+Maintenance-programme requirements and purpose; maintenance review and planning concepts; maintenance approaches; data collection, component history and statistical information; reporting and corrective-action management; maintenance schedules and programmes; airworthiness requirements and documentation; safety standards and assessment; reliability and failure analysis; maintenance facilities, provisioning and supply systems; task planning, resource scheduling and human factors. This is a management-level curriculum summary, not an aircraft repair or troubleshooting manual.
+
+### 2. Aerospace Engineering — AAE 505
+**Source:** printed pp.65–66; 3 units, C, LH 45. The global course table calls the course “Computational Fluid Mechanics and Mass Transfer I”; the detailed heading calls it “Computational Fluid Mechanics and Heat Transfer I”. **Title discrepancy flagged.**
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Derive and understand theoretical relationships in heat transfer.
+2. Use simplified engineering methods for approximate heat-transfer analysis.
+3. Use numerical methods for more detailed heat-transfer analysis.
+4. Compare results from different solution methods and assess their validity.
+5. Explain flow and temperature distributions using the theory.
+6. Complete project work and communicate results orally and in written reports.
+7. Use mesh-generation and computational-fluid-dynamics software at a course level.
+
+**Course contents**
+Finite-difference methods; error and stability analysis; applications to model equations; matrix methods and related numerical developments. The source heading discrepancy is preserved rather than silently reconciled.
+
+### 3. Agricultural and Biosystems Engineering — ABE 503
+**Source:** printed pp.104–105; 2 units, C, LH 30.
+
+**Learning outcomes**
+After taking this course, students should be able to:
+1. Explain livestock-rearing systems, including transhumance.
+2. Describe livestock-production systems.
+3. Design livestock-housing types.
+4. Identify engineering interventions in livestock enterprises, including feeding, housing sanitation, milking and pasture irrigation systems.
+5. Plan and design a ranch.
+6. Select appropriate machinery for operations.
+7. Manage livestock waste for energy production.
+
+**Course contents**
+Livestock production systems, including rearing, fattening and milk production; nomadic, transhumant, sedentary, scavenging and ranching systems; organisation, personnel and infrastructure; housing and equipment for livestock; environmental requirements and thermal comfort; ventilation and building design; animal-health and disease-control considerations; livestock-waste management and treatment; manure-disposal equipment. No animal-treatment protocols are supplied.
+
+### 4. Agricultural and Biosystems Engineering — ABE 504
+**Source:** printed p.105; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students are expected to be able to:
+1. Define greenhouse and associated technologies.
+2. Describe greenhouse types.
+3. Analyse greenhouse thermal profiles.
+4. Determine how climate affects environmental control and implementation.
+5. Explain climate control and plant cultivation in greenhouses.
+6. Describe design considerations for cost-effective greenhouse structures.
+
+**Course contents**
+Greenhouse definition and technology; controlled-environment agriculture; history and current status of greenhouse cultivation; importance and types of greenhouses; covering materials and thermal screens; greenhouse planning; climatic and non-climatic factors in technology selection; measurement systems; design, construction and cost estimation; low-cost greenhouse technologies; environmental-control concepts for light, temperature, humidity, precipitation and carbon dioxide; greenhouse crop husbandry. The source includes an excursion to a commercial greenhouse facility.
+
+### 5. Agricultural and Biosystems Engineering — ABE 505
+**Source:** printed pp.105–107; 2 units, C, LH 30 in the detailed course heading; the global table lists LH 15, PH 45. **Contact-hour discrepancy flagged.**
+
+**Learning outcomes (safe academic scope)**
+The course covers agricultural automation, control-system concepts, sensors and actuators, robotics and their potential agricultural applications. Students are expected to understand automation categories and assess system performance.
+
+**Course contents (safe academic scope)**
+Agricultural automation and control-system concepts; open- and closed-loop control; feedback and logic control; automation tools; programmable controllers and supervisory systems; programming concepts; sensor and actuator categories; agricultural robotics and automation applications. Detailed drone architecture, deployment and operation instructions are intentionally not reproduced.
+
+### 6. Biomedical Engineering — BME 351
+**Source:** printed pp.182–183; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students should be able to:
+1. Understand biomaterials and tissue-engineering terminology.
+2. List material types used in biomaterials and tissue engineering.
+3. Demonstrate broad knowledge of materials science in biomedical applications.
+4. Examine physical, degradation and mechanical properties of biomaterials.
+5. Analyse biocompatibility and tissue-material interactions.
+6. Determine engineering properties of biomaterials.
+7. Apply engineering-property knowledge to the design context of implants, prostheses and artificial organs.
+8. Explain biomedical applications in relation to biocompatibility and tissue interactions.
+9. Explain host response and biomaterial failure.
+
+**Course contents**
+Engineering properties of biomaterials; fatigue; applications in cardiovascular, surgical, dental, ophthalmologic and orthopaedic contexts; bioelectrodes and biomedical sensors; artificial-organ concepts; compatibility, tissue-material interactions, host response and biomaterial failure.
+
+### 7. Biomedical Engineering — BME 461
+**Source:** printed pp.184–185; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students should be able to:
+1. Recognise the need for technical support in hospital environments.
+2. Understand the role of equipment troubleshooting within clinical-engineering teams.
+3. Appreciate technology-management challenges and their importance to healthcare delivery.
+4. Describe the technology-management process.
+5. Conduct economic analysis of medical technologies during acquisition, including cost-benefit analysis.
+6. Support understanding between biomedical engineers and medical doctors.
+7. Explain the role of clinical engineers in healthcare.
+
+**Course contents**
+Evolution of clinical engineering; healthcare environment; equipment planning; clinical-engineering education; quality assurance; equipment-replacement projects; clinical engineering in hospital organisation and patient safety; healthcare-facility planning; model clinical-engineering departments; careers, roles and responsibilities. This is not a medical-device repair guide.
+
+### 8. Chemical Engineering — TCH 404
+**Source:** printed p.225; 3 units, C, LH 15, PH 90 in the global table; detailed course heading lists 3 units, C, LH 45. **Contact-hour discrepancy flagged.**
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Calculate stream data and present it on process flow sheets from process descriptions.
+2. Explain general design principles, product/process-specific techniques and characteristics of engineering materials and components.
+3. Prepare and present engineering-design findings.
+4. Plan and produce a process flow sheet for a specified industry or product.
+5. Understand mechanical-design considerations for process units and piping.
+6. Perform basic costing and economic evaluation of process units and systems.
+7. Use CAD software for design activities.
+
+**Course contents**
+Process-design problems and data sources; process and engineering flow diagrams; process-outline charts; mechanical-design concepts for process vessels and piping; environmental and site considerations; process services; process costing; feasibility-report evaluation; economic and safety considerations; computer-aided design and software packages.
+
+### 9. Computer Engineering — CPE 514
+**Source:** printed pp.301–302; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Understand professional practice in computer engineering.
+2. Recognise ethical and professional issues relevant to practice.
+3. Prepare for professional, technical, legal, entrepreneurial, financial and managerial challenges.
+4. Understand standards, codes and intellectual-property implications and values in professional practice.
+
+**Course contents**
+The engineering profession and its structure/specialisations; professional development; ethics in computer engineering; ethical reasoning; organisational structures; company responsibilities; company finance and sources of capital; cash flow; costing, overheads, opportunity costs and depreciation; cost allocation and budgeting; capital-investment assessment and discounted cash-flow analysis; professional and legal responsibilities. The source continues beyond the excerpt inspected.
+
+### 10. Electrical Engineering — TEL 502
+**Source:** printed pp.342–343; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Understand the design scope of electrical distribution networks for different purposes.
+2. Recognise the importance of safety considerations and standards in distribution-network design.
+3. Function on multidisciplinary teams.
+4. Identify, formulate and solve engineering problems.
+5. Communicate effectively.
+6. Use appropriate engineering techniques, skills and tools in professional practice.
+
+**Course contents**
+Electrical-services design as an academic subject; distribution systems and applicable standards/regulations; illumination; cable categories and ratings; wiring-system concepts; earthing/protection; auxiliary electrical systems such as alarms, telephone and elevator systems; proposal and contract-document preparation; domestic, industrial and commercial electrical-services design. No wiring diagrams, installation sequences or live-electrical work instructions are provided.
+
