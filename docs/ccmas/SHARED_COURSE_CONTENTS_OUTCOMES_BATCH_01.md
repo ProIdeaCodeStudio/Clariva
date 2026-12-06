@@ -5,6 +5,13 @@
 **Source:** [Engineering and Technology CCMAS PDF](https://www.nuc.edu.ng/wp-content/uploads/2026/03/Engineering-Technology-CCMAS-2023-FINAL.pdf)
 
 ## Purpose and mapping rule
+
+## Catalogue reconciliation note
+
+This working file contains **43 numbered entries representing 38 distinct course codes**. Entries 39–43 repeat codes already represented earlier (GET 301, GET 302, GET 404, GET 501 and GET 502). They are retained temporarily because the later pass contains additional detail or a different status for those codes; they are not five additional courses. Before creating canonical course records, consolidate each repeated pair into one source-linked record while retaining all programme-specific title, unit, contact-hour and status variants.
+
+**GET 404 title variation:** programme tables use variants including “Engineering Valuation”, “Engineering Valuation and Costing” and “Engineering Valuation and Appraisal”. Do not choose one as the universal canonical title without checking the relevant programme table and detailed source heading. Keep the source title as a programme-scoped value.
+
 These are shared/general Engineering and Technology course records appearing across multiple programme structures. They are recorded once to avoid duplicating the same course content in each programme extraction. A shared record must retain the programme applicability mapping separately. The counts below come from the ten programme-structure files already in the Clariva extraction branch; they indicate how many of the ten structures contain the code, not necessarily that the course has identical placement or delivery in every programme.
 
 ## 1. GST 111 — Communication in English
