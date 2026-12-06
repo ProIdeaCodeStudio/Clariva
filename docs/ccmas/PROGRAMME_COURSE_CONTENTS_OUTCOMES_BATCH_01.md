@@ -1446,3 +1446,119 @@ The EEE programme-specific course table contains ten programme-prefix course cod
 
 ### 10. Automotive Engineering — course coverage check
 The programme-specific TAE course list contains nine codes. The records now cover TAE 102, 302, 403, 405, 407, 409, 502 and 505; TAE 555 remains a project row whose detailed outcome/content block was not located in the inspected source text. Its detail is still pending.
+
+
+## Further programme-specific records — additional research and systems pass
+
+### 1. Aerospace Engineering — AAE 302
+**Source:** printed p.58; 2 units, C, LH 15, PH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to function in and set up the programme's computational-aerodynamics, aircraft-stability-and-control, aircraft-systems, aircraft-structures, fluid-mechanics/combustion and strength-of-materials laboratory areas.
+
+**Course contents**
+Experiments in measurement systems, aerodynamics, aerospace structures, dynamics and control, cockpit layout, flight simulation, technical reporting and presentations. The source also lists propulsion laboratory work; practical operational detail is intentionally omitted from this curriculum summary.
+
+### 2. Agricultural and Biosystems Engineering — ABE 307
+**Source:** printed pp.100–101; 2 units, C, LH 30.
+
+**Learning outcomes**
+Upon completing this course, students should be able to:
+1. Appreciate biological-engineering processes.
+2. Analyse biosystems such as waste-treatment systems.
+3. Design devices used in unit operations in biological processes, including bioreactor systems.
+4. Develop biosystems for energy production and municipal-waste treatment.
+5. Apply computing to biological systems.
+
+**Course contents**
+Definitions; modelling and design of fermentation systems; microbial-growth kinetics; bioreactor design; heat and mass transfer; bioremediation of wastes; anaerobic systems and biological waste treatment; computer applications to biological systems. The course record is kept at curriculum level, without operational biological-process protocols.
+
+### 3. Biomedical Engineering — BME 215
+**Source:** printed pp.174–175; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students should be able to:
+1. Demonstrate knowledge of basic genetics principles.
+2. Recognise important concepts in human genetic diversity and inheritance.
+3. Identify clinical applications of genetic techniques.
+4. Explain basic human-genetics concepts as a foundation for understanding genetic engineering.
+5. Explain the general purpose of DNA fingerprinting.
+6. Discuss how genetics principles are applied in disease research.
+7. Explain broad applications of genetic engineering in disease research.
+
+**Course contents**
+Human heredity; haploid and diploid chromosomes; DNA, traits, genes and blood groups; the human genome and Human Genome Project; gene sequencing; molecular organisation and gene content; genetic coding and human genomic variation; genetic disorders, with examples listed in the source. No genetic-engineering protocols or procedures are included.
+
+### 4. Chemical Engineering — TCH 206
+**Source:** printed p.216; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Construct appropriate graphical displays of data and understand their role in analysis.
+2. Perform statistical-inference tasks using software, understand the calculations and recognise assumptions needed for valid results.
+3. Use and interpret statistical packages such as MINITAB and Design Expert to summarise and analyse industry data.
+4. Draw appropriate conclusions from experimental results.
+5. Plan and execute an experimental programme to determine performance of a chemical-engineering system.
+6. Evaluate measurement accuracy.
+7. Communicate investigation results in different ways.
+
+**Course contents**
+Accuracy and reliability of measurements; introductory statistical techniques for data analysis; linking measurement with statistical analysis; statistical-inference intervals; hypothesis tests and significance; regression and correlation; introduction to big-data analytics and cloud-computing applications; computer-laboratory assignments.
+
+### 5. Computer Engineering — CPE 413
+**Source:** printed pp.297–298; 2 units, elective, LH 30.
+
+**Learning outcomes**
+Upon successful completion, students should be able to:
+1. Describe research concepts, issues, research types and systematic research-gap identification/documentation.
+2. Search, assemble and critically analyse research articles, papers, reports and literature.
+3. Formulate and evaluate research objectives, questions and hypotheses.
+4. Develop a research proposal or industry-project plan.
+5. Identify and develop appropriate data-acquisition, analysis methods and instruments.
+6. Structure and lead research using appropriate designs.
+7. Use suitable tools and technologies to interpret, discuss, report and present findings.
+8. Prepare and format outputs for academic, journal, technical and other reports and exhibitions, individually or in teams.
+
+**Course contents**
+Origins and definitions of research; problem identification and formulation; research types and designs; qualitative, quantitative and mixed methods; measurement and sampling; data analysis and interpretation; technical report writing; academic databases and discipline-specific research resources; referencing styles and software; research management and reporting; plagiarism and detection; document analysis, systematic review and research presentations.
+
+### 6. Electrical Engineering — TEL 324
+**Source:** printed pp.337–338; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Perform vector analysis used for electromagnetic waves.
+2. Define fundamentals of electrostatics and magnetostatics.
+3. Explain Maxwell’s equations and time-dependent Helmholtz equations.
+4. Define plane electromagnetic waves and wave equations.
+5. Understand mathematical concepts related to electromagnetic vector fields.
+6. Apply electrostatic principles to problems involving electric fields, potential, boundary conditions and electric-energy density.
+7. Apply magnetostatic principles to problems involving magnetic fields, potential, boundary conditions and magnetic-energy density.
+8. Understand Faraday’s law, induced EMF and Maxwell’s equations.
+9. Apply Maxwell’s equations to transmission-line and uniform-plane-wave problems.
+
+**Course contents**
+Electromagnetics; vector algebra and integral calculus; curvilinear coordinates; divergence and Stokes’ theorem; Coulomb’s law and electric fields; electrostatics, Gauss’s law, electric potential, conductors, dielectrics, capacitance, electrostatic energy and forces; Poisson’s equation and boundary-value problems; current density, Ohm’s, Kirchhoff’s and Joule’s laws; magnetostatics, vector magnetic potential, Biot–Savart law, magnetic dipoles/materials, inductors, energy and forces; electrodynamics, electromagnetic induction, Maxwell’s equations and wave equations; uniform plane waves, skin effect, polarisation, Poynting vector, boundary conditions, reflection and transmission. Antenna topics are present in the source; the record remains at broad curriculum level.
+
+### 7. Electronic Engineering — ELE 305
+**Source:** printed pp.372–373; 2 units, elective, LH 30.
+
+**Learning outcomes**
+On successful completion, students should be able to:
+1. Write circuit equations for coupled-inductor systems.
+2. Analyse circuits containing ideal transformers and autotransformers.
+3. Analyse balanced three-phase wye- and delta-connected circuits.
+4. Plot Bode diagrams from transfer functions for single-input/single-output circuits.
+5. Write behavioural equations for series- and parallel-resonant circuits in time and frequency domains.
+6. Use Fourier-series techniques to analyse circuit responses to periodic signals.
+7. Derive two-port circuit parameters.
+
+**Course contents**
+Balanced three-phase circuits and power; mutual inductance; linear, ideal and autotransformers; frequency response, transfer functions and Bode plots; series and parallel resonance in frequency and time domains; Fourier-series circuit analysis; two-port parameters; Laplace-transform circuit analysis.
+
+### 8. Biomedical Engineering — BME 332 source detail retained
+The course record above is based on the detailed source block at printed pp.181–182. Its learning outcomes include safety testing and troubleshooting of electromedical equipment; the contents include biomedical signals, medical devices and device-safety concepts. No repair instructions or practical electrical-safety procedures are supplied in this curriculum extract.
+
+### 9. Programme-identity guardrail
+The EEE, TEL and ELE prefixes overlap in the broader Engineering CCMAS document and are not globally unique. Each code must remain associated with the programme section in which the source course table places it. Course-code equality alone is not sufficient evidence that two records are the same course.
+
