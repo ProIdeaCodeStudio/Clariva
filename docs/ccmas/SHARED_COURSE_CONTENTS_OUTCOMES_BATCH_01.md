@@ -1,0 +1,175 @@
+# NUC CCMAS Engineering — Shared Course Content and Learning Outcomes
+**Batch:** 01 shared-course catalogue  
+**Working branch:** `feature/ccmas-course-content-outcomes-batch-01`  
+**Authority:** National Universities Commission (NUC)  
+**Source:** [Engineering and Technology CCMAS PDF](https://www.nuc.edu.ng/wp-content/uploads/2026/03/Engineering-Technology-CCMAS-2023-FINAL.pdf)
+
+## Purpose and mapping rule
+These are shared/general Engineering and Technology course records appearing across multiple programme structures. They are recorded once to avoid duplicating the same course content in each programme extraction. A shared record must retain the programme applicability mapping separately. The counts below come from the ten programme-structure files already in the Clariva extraction branch; they indicate how many of the ten structures contain the code, not necessarily that the course has identical placement or delivery in every programme.
+
+## 1. GST 111 — Communication in English
+**Units/contact:** 2 units, C, LH 15, PH 45.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Identify possible sound patterns in English.
+2. List notable language skills.
+3. Classify word-formation processes.
+4. Construct simple and fairly complex sentences in English.
+5. Apply logical and critical reasoning for meaningful presentations.
+6. Demonstrate an appreciable level of public speaking and listening.
+7. Write simple and technical reports.
+
+**Course contents**
+Sounds and sound patterns in English, including vowels, consonants, phonetics and phonology; lexical and grammatical word classes; word-formation processes; sentence structure and function; grammar and usage, including tense, concord and modality; reading and comprehension; logical and critical thinking; reasoning methods; ethical considerations, copyright rules and infringement; pre-writing, writing and post-writing; summary, essays, letters, CVs, reports and note-making; mechanics of writing; ICT in language learning; effective communication and public speaking.
+
+## 2. GST 112 — Nigerian Peoples and Cultures
+**Units/contact:** 2 units, C, LH 30.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Analyse the historical foundations of Nigerian cultures and arts in pre-colonial times.
+2. Identify major linguistic groups in Nigeria.
+3. Explain the gradual evolution of Nigeria as a political entity.
+4. Analyse trade and economic self-reliance in relation to national development.
+5. Enumerate challenges of the Nigerian state regarding nation-building.
+6. Analyse the role of the judiciary in upholding fundamental human rights.
+7. Identify norms and values of major ethnic groups.
+8. List possible solutions to identifiable Nigerian environmental, moral and value problems.
+
+**Course contents**
+Nigerian history, culture and art up to 1800; Yoruba, Hausa, Igbo and minority peoples and cultures; colonial rule and administration; evolution of Nigeria as a political unit, including the 1914 amalgamation, political parties, nationalist movements and independence; nation-building challenges; trade and economic self-reliance; indigenous trade, markets and apprenticeship; social justice, law, the judiciary and fundamental rights; citizenship, civic responsibilities, indigenous languages, norms and values; reorientation and national values.
+
+## 3. GET 101 — Engineer in Society
+**Units/contact:** 1 unit, C, LH 15.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Differentiate science, engineering and technology and relate them to innovation.
+2. Distinguish engineering cadres—engineers, technologists, technicians and craftsmen—and their roles and competencies.
+3. Identify relevant engineering professional bodies.
+4. Categorise the goals of global development or Sustainable Development Goals.
+5. Identify and evaluate safety and risk in engineering practice.
+
+**Course contents**
+History, evolution and philosophy of science, engineering and technology; the engineering profession and its different cadres; professional bodies and societies; engineers’ code of conduct and ethics; engineering literacy; Sustainable Development Goals; innovation, infrastructure and nation-building; engineering safety and risk analysis; technical, soft and digital competency skills; seminars and invited professional lectures.
+
+## 4. GET 102 — Engineering Graphics and Solid Modelling I
+**Units/contact:** 2 units, C, LH 15, PH 45.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Understand design thinking and apply it to problem-solving.
+2. Recognise fundamental concepts of engineering drawing and graphics.
+3. Represent engineering objects in actionable solid models suitable for simulation and analysis.
+4. Analyse models for strength and cost.
+5. Prepare objects for additive and subtractive manufacturing contexts.
+6. Recognise multidisciplinary modelling of mechanical, electrical and other physical structures.
+7. Analyse and understand basic mechanical and thermal loads in engineering systems.
+
+**Course contents**
+Design thinking and engineering graphics; first- and third-angle orthographic projections; isometric projections; sectioning and conventional practices; conic sections and development; freehand and guided pictorial/orthographic sketching; visualisation and solid modelling; prototyping and product-making; design, drawing, animation, rendering and simulation workspaces; 3D-object sketching; viewports and sectioning; shop drawings in orthographic projection and perspective.
+
+## 5. GET 201 — Applied Electricity I
+**Units/contact:** 3 units, C, LH 30, PH 45.  
+**Programme occurrence:** 8/10 structures.
+
+**Learning outcomes**
+Students will be able to:
+1. Discuss fundamental concepts of electricity and DC circuits.
+2. State, explain and apply basic DC circuit theorems.
+3. Explain basic AC circuit theory.
+4. Apply the theory to simple circuit problems.
+
+**Course contents**
+Electric fields, charges, magnetic fields and current; B-H curves; Kirchhoff’s laws; superposition; Thevenin and Norton theorems; reciprocity; RL, RC and RLC circuits; DC and AC bridges; resistance, capacitance and inductance measurement; transducers; single-phase circuits; complex-number notation; AC circuits; impedance, admittance and susceptance.
+
+## 6. GET 202 — Engineering Materials
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** 7/10 structures.
+
+**Learning outcomes**
+The source outcomes cover:
+1. The role of atoms, molecules and electronic configuration in engineering materials and bonding.
+2. Metals, alloys and metalloids and the role of related engineering disciplines in solid-mineral-resource development.
+3. Relationships between material structure and properties, phase diagrams and phase transformations.
+4. Ceramics, glass and their constituents and applications.
+5. Polymers, polymeric materials and their applications.
+6. Composite materials and natural/synthetic fibres.
+7. Nanomaterials, fracture mechanics and corrosion.
+
+**Course contents**
+Atomic structure and electronic configuration; bonding; metals, alloys and metalloids; structure-property relationships; phase diagrams and transformations; ceramics and glass; polymers; composites and fibres; nanomaterials; fracture and corrosion. The course's detailed source text continues beyond the excerpt inspected for this pass.
+
+## 7. GET 304 — Technical Writing and Communication
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Demonstrate clear writing, avoid common pitfalls and use unambiguous language in engineering communication and technical reporting.
+2. Demonstrate language flexibility, formatting, logic, data presentation, referencing, use of aids and understanding of intellectual-property rights.
+3. Demonstrate interpersonal communication skills through practice on real-life engineering communication issues, designs, structural-failure scenarios and report presentations.
+
+**Course contents**
+Common writing pitfalls; clear writing, punctuation and capitalisation; grammar and sentence structure; communication skills and algorithms; communication types and goals; interpersonal communication; accuracy, brevity, clarity, directness and report effectiveness; report organisation and technical writing; proposals and research reports; data, tables, figures, equations and references; presentation skills and visual aids; intellectual-property rights; engineering case studies and professional presentation of reports.
+
+## 8. GET 305 — Engineering Statistics and Data Analytics
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** 9/10 structures.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Work with data from knowledge convergence, machine learning and intelligence augmentation perspectives.
+2. Anticipate AI applications while meeting conventional engineering statistical-programming requirements.
+3. Perform statistical-inference tasks with tools such as R, Python, Mathematica, MATLAB and Design Expert, and draw appropriate conclusions from experimental or industrial data.
+4. Construct appropriate graphical displays and use them in data analysis.
+5. Plan and execute experimental programmes to assess engineering-system performance and measurement accuracy.
+
+**Course contents**
+Descriptive statistics; frequency distributions; populations and samples; central tendency and dispersion; percentiles; probability distributions including binomial, Poisson, hypergeometric and normal; statistical inference; confidence intervals; hypothesis testing and significance; regression and correlation; big-data analytics and cloud computing; introduction to R; vectors, matrices, factors, data frames; iteration, loops, conditionals and functions; statistical modelling and inference.
+
+## 9. GET 306 — Renewable Energy Systems and Technologies
+**Units/contact:** 3 units, C, LH 30, PH 45.  
+**Programme occurrence:** 10/10 structures.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Identify types, uses and advantages of renewable energy in relation to climate change.
+2. Design for use renewable-energy systems.
+3. Recognise and analyse current Nigerian energy systems and their development impacts in global energy-demand and supply contexts.
+4. Appreciate environmental impacts of energy exploitation and use, and pursue sustainable renewable-energy development.
+5. Recognise broad stages of fossil-fuel exploitation and processing and discuss renewable-energy contributions to future energy demand.
+
+**Course contents**
+Current and potential future energy systems in Nigeria and globally; resources and energy-conversion concepts; fuel-cycle stages for fossil, nuclear and renewable sources; solar, biomass, wind, hydro and geothermal energy; energy types, storage, transmission and conservation; energy-mix analysis in engineering, economic and social contexts; sustainability and future energy needs.
+
+## 10. GET 307 — Introduction to Artificial Intelligence, Machine Learning and Convergent Technologies
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** 9/10 structures.
+
+**Learning outcomes**
+At course completion, students are expected to be able to:
+1. Explain the meaning, purpose, scope, stages, applications and effects of AI.
+2. Explain fundamentals of machine learning, deep learning and convergent technologies.
+3. Distinguish supervised, semi-supervised and unsupervised learning.
+4. Demonstrate a machine-learning workflow.
+5. Explain natural language, knowledge representation, expert systems and pattern recognition.
+6. Describe distributed systems, data/information security and intelligent web technologies.
+7. Explain big-data analytics, dataset issues and the importance of data preparation.
+8. Explain cloud-computing concepts, characteristics, models, benefits and security/compliance challenges.
+
+**Course contents**
+Human and artificial intelligence; computational-intelligence paradigms; search, logic and learning algorithms; machine learning and nature-inspired algorithms; natural-language concepts; knowledge representation and elicitation; mathematical and logical reasoning; pattern recognition; distributed systems; data and information security; intelligent web technologies; big-data analytics and cloud computing.
+
+## Shared-course mapping notes
+- Course occurrence counts were computed from the ten programme course-structure extraction files in the base CCMAS branch.
+- GST 111, GST 112, GET 101, GET 102 and GET 306 occur in all ten structures.
+- GET 201 occurs in eight; GET 202 in seven; GET 305 and GET 307 in nine.
+- This catalogue does not yet contain all common courses. Additional common codes in the ten structures include MTH 101/102, PHY 101/103/107/108, GST 212, GET 209/211/204/210, GST 312, ENT 312, GET 299/399/404/499/501/502, CHM 101/102/107/108 and other level-specific common courses.
+- Programme applicability must be retained as an explicit relation. A course appearing in multiple programme sections should not be assumed identical if source titles, units, contact hours or learning outcomes differ.
+- Source text-layer extraction is not page-image verification. All entries remain subject to image-level validation and discrepancy review.
