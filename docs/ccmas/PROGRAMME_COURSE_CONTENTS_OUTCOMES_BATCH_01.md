@@ -173,3 +173,153 @@ History of Electrical Engineering; evolution of EEE; duties of EE Engineers; are
 7. Extract shared courses once into a shared-course catalogue and map them to each programme using explicit source evidence.
 8. Verify every programme's course list against the global structure and ensure source page ranges and printed pagination are recorded.
 9. Do not import this working extraction into production or generate CBT questions from it until the ten-programme batch has been completed and reviewed.
+
+
+## Additional programme-specific course records — 200/300 Level pass
+
+### 1. Aerospace Engineering — AAE 201
+**Source:** printed pp.52–53; 2 units, C, LH 15, PH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Design and conduct experiments.
+2. Analyse and interpret data.
+3. Design a system, component or process to meet needs.
+4. Function on multidisciplinary systems-design teams.
+5. Identify, formulate and solve aerospace engineering problems.
+6. Demonstrate understanding of principles of aircraft performance, stability and control.
+7. Employ techniques, skills and tools in aerospace engineering practice.
+
+**Course contents**
+Overview of aerospace engineering from a design and systems perspective; introductory aerodynamics, lift, drag and the standard atmosphere; aircraft performance, stability and control; structures. The source also includes propulsion and rocket/spacecraft trajectory topics; operational detail in those areas is intentionally not reproduced in this study-data extract.
+
+### 2. Agricultural and Biosystems Engineering — ABE 301
+**Source:** printed pp.98–99; 2 units, C, LH 15, PH 45.
+
+**Learning outcomes**
+At the end of this course, students will be able to:
+1. Explain theories of failure of machine components.
+2. Analyse loads on machine and structural elements.
+3. Apply shear force, bending moment, torsion and bending stresses in designing machine and structural elements.
+4. Design machine components such as belt drives, shafts, chain drives and gears.
+5. Design beams and columns.
+6. Select fasteners such as nuts and bolts, studs and bearings in designing machines.
+7. Use computer software and empirical methods in designing machine and structural elements.
+
+**Course contents**
+Design of machine elements: theories of failure; design of shafts, belt and pulley drives, gears, sprockets, bolts and nuts, keys and keyways; selection of bearings; practical use of computer software in machine design. Design of structural elements: definitions; Hooke’s law; stress and strain due to loading; torsion of circular members; shear force; bending moment and bending stresses in beams with symmetrical and combined loadings; stress and strain transformation equations; Mohr cycle; elastic buckling of columns; design of beams and columns using empirical methods and computer software; group design assignment of machine or structural elements or a complete system.
+
+### 3. Automotive Engineering — TAE 302
+**Source:** printed pp.142–143; 3 units, C, LH 30, PH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Identify internal combustion engines.
+2. Describe fuel types used in internal combustion engines, combustion efficiency and its relation to pressure ratio.
+3. State environmental impacts of fuel combustion due to exhaust emissions.
+4. State implications of design for combustion efficiency in internal combustion engines.
+
+**Course contents**
+Introduction to internal combustion engines, their efficiency and pollutant emissions; emerging power technologies in the automotive industry; current and alternative fuels and combustion processes; choice of fuel; design of efficient engine operating parameters and their by-products.
+
+### 4. Biomedical Engineering — BME 211
+**Source:** printed pp.173–174; 2 units, C, LH 30.
+
+**Learning outcomes**
+Upon successful completion, students should be able to:
+1. Recognise and describe major structures of the human body.
+2. Discuss structural organisation and functions of each human-body system.
+3. Apply anatomy knowledge to questions regarding function and disease.
+4. Identify clinical scenarios and apply general terminology, cell structure and function, histology, and gross anatomy of the integumentary, skeletal, muscular and nervous systems.
+5. Analyse and critically evaluate sources of information about these systems, distinguishing reliable scientific information from unsourced information and pseudoscience.
+6. Demonstrate how human organ systems are interrelated and apply a holistic approach to human health.
+7. Develop research skills, including critical analysis, interpretation, synthesis and communication of scientific data.
+
+**Course contents**
+Overview of cell biology; tissue structures and human histology; basic structure of the human body; body planes and positions; the skeleton; regional anatomy of the upper limb, lower limb, thorax and abdomen.
+
+### 5. Chemical Engineering — TCH 201
+**Source:** printed p.216; 3 units, C, LH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Formulate and solve closed steady-state material balances on multistage systems with and without recycle and purge.
+2. Formulate and solve closed steady-state material balances on multistage systems that include single and multiple chemical reactions.
+3. Formulate and solve closed steady-state material balances on multistage systems that include complete and incomplete conversions.
+4. Formulate and solve problems involving species and elements for reacting and non-reacting systems.
+5. Formulate and solve energy balances.
+6. Formulate and solve combined material and energy balances.
+
+**Course contents**
+Analysis of material balances for multiple systems; direct-solution material-balance problems; algebraic techniques; control-surface and stage balances for open and closed systems; species and elements in reacting and non-reacting systems; material balances in process flow sheets; energy-balance procedures for reactive and non-reactive processes; combined mass and energy systems; computer-aided balance calculations.
+
+### 6. Civil Engineering — CEE 201
+**Source:** printed p.252; 2 units, E, LH 15, PH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Draw and detail civil engineering structures by hand and using computer-aided-design skills.
+2. Identify building structures, highways, pipelines, bridges, dams and foundations using appropriate symbols and conventions.
+
+**Course contents**
+Drawing and detailing, by hand and using computer-aided-design skills, of civil engineering structures such as building structures, highways, pipelines, bridges, dams and foundations, using standard symbols and conventions, dimensions, notes and titles; relationship to specifications.
+
+### 7. Computer Engineering — CPE 301
+**Source:** printed pp.292–293. The detailed course heading says 3 units, C, LH 45, while the global structure table lists CPE 301 as 2 units. **Unit mismatch flagged.**
+
+**Learning outcomes**
+Upon completion, students will be able to:
+1. Describe the fundamental organisation of a computer system.
+2. Explain the functional units of a processor.
+3. Explain addressing modes, instruction formats and programme control statements.
+4. Identify the organisation of parts of a system memory hierarchy.
+5. Describe the basic concept of parallel computing.
+6. Describe fundamentals of pipeline and vector processing.
+
+**Course contents**
+Computer fundamentals; development history of computer hardware and software; hard-wired versus stored-program concepts; Von Neumann and Harvard architectures, their principles, advantages and disadvantages; single-address machines; contemporary computers; computer-system block diagrams, functions, data flow and control lines; computer arithmetic, including integer arithmetic, floating-point representation and arithmetic, and the arithmetic and logic unit; introduction to CISC and RISC architectures; storage and input/output systems; fetch-and-execute cycles; interrupts; bus structures and types; memory systems, chip organisation, error correction and cache memory; storage devices; programmed and interrupt-driven input/output, DMA, I/O channels and I/O processors; control-unit micro-operations and control implementation.
+
+### 8. Electrical Engineering — TEL 202
+**Source:** printed pp.327–328; 3 units, C, LH 45.
+
+**Learning outcomes**
+Upon completion, students will be able to:
+1. Use computational tools and packages in designing electric-power systems, electronic and digital equipment and systems.
+2. Solve common technical problems in designing electronics and electrical circuits, including electric-power systems, and seek specialist advice for more complicated problems.
+3. Identify innovation processes and key factors in entrepreneurship and creative thinking, and apply product-development methods.
+4. Apply project-management methods to project planning.
+5. Plan, manage and analyse projects using current best-practice methods.
+6. Carry out cost estimates for design solutions and understand uncertainties associated with cost estimation.
+
+**Course contents**
+Power factor and power in AC circuits; resonance in series and parallel RLC circuits; three-phase circuits, including balanced-system voltages, star and delta connections, line/phase relationships and phasor diagrams; DC machines; single-phase transformers; three-phase induction motors; general structure of electrical power systems from generation to distribution through overhead lines and underground cables; single-line diagrams; earthing of electrical equipment; electrical wiring practice. This is transcribed as academic course coverage, not as a practical installation guide.
+
+### 9. Electronic Engineering — ELE 313
+**Source:** printed p.372; 3 units, C, LH 30, PH 45.
+
+**Learning outcomes**
+Upon successful completion, students should be able to:
+1. Analyse single-stage amplifiers with BJTs and MOSFETs.
+2. Identify and analyse negative-feedback circuits.
+3. Analyse single- and second-order passive filters.
+4. Analyse single-, second- and higher-order active filters.
+5. Analyse rectifiers, peak detectors and oscillators.
+6. Use pSpice to simulate circuits.
+
+**Course contents**
+Review of microelectronic devices (diode, BJT, JFET and MOSFET); large- and small-signal models; single-transistor amplifiers; biasing and small-signal characteristics; circuit simulation using pSpice; multitransistor amplifiers; frequency response and gain/phase plots; negative feedback; inverting and non-inverting operational amplifiers; passive and active filters (low-pass, high-pass, band-pass and band-reject); nonlinear circuit topics including rectifiers, peak detectors and oscillators.
+
+### 10. Electrical and Electronic Engineering — EEE 208
+**Source:** printed pp.327–328; 3 units, C, LH 45.
+
+**Learning outcomes**
+On successful completion, students should be able to:
+1. Describe the internal structure of atoms and molecules.
+2. Describe types of crystals and defects, and explain how defects affect mechanical and magnetic properties of materials.
+3. Discuss how bonding within materials affects material properties.
+4. Carry out standard tests to determine mechanical and magnetic properties of materials.
+5. Describe electrical and thermal properties of materials.
+6. Demonstrate transferable skills.
+
+**Course contents**
+Atomic structure and bonding, including the electron-orbital model and types of bonding; crystal structures and defects; properties of materials and methods used to quantify them; free-electron motion in static electric and magnetic fields; electronic structure of matter; conductivity in crystalline solids; energy-band theory in conductors, insulators and semiconductors; electrons in metals and electron emissions; charge carriers and transport phenomena in semiconductors. Further course text continues beyond the source excerpt inspected in this pass.
