@@ -1562,3 +1562,144 @@ The course record above is based on the detailed source block at printed pp.181�
 ### 9. Programme-identity guardrail
 The EEE, TEL and ELE prefixes overlap in the broader Engineering CCMAS document and are not globally unique. Each code must remain associated with the programme section in which the source course table places it. Course-code equality alone is not sufficient evidence that two records are the same course.
 
+
+
+## Further programme-specific records — additional course pass
+
+### 1. Aerospace Engineering — AAE 503
+**Source:** printed pp.64–65; 3 units, C, LH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Discuss fundamentals of rotor aerodynamics.
+2. Explain blade-element analysis.
+3. Discuss blade motion and rotor-control concepts.
+4. Describe general performance considerations for rotary-wing aircraft.
+5. Describe conceptual design considerations for helicopters.
+6. Explain unsteady-aerodynamics concepts.
+
+**Course contents**
+Introduction to rotary-wing aircraft and vertical/short take-off and landing categories; broad coverage of rotary-wing aerodynamics, vertical and forward flight, and conceptual aerodynamic design. Detailed rotor-design and operational parameters are not reproduced.
+
+### 2. Agricultural and Biosystems Engineering — ABE 308
+**Source:** printed pp.100–101; 2 units, elective, LH 30.
+
+**Learning outcomes**
+After taking this course, students should be able to:
+1. Identify engineering infrastructure needed in rural communities.
+2. Plan and design rural infrastructure such as roads, earth dams, electricity and irrigation projects.
+3. Develop and implement rural water schemes.
+
+**Course contents**
+Integrated rural-development planning and implementation; rural-infrastructure problems; agricultural construction surveying; rural-road networks, design, construction and maintenance; erosion of earth roads and minor road crossings; small-scale irrigation; rural electricity; rural water supply and sanitation. Practical/field content includes a levelling survey exercise and visits to relevant infrastructure projects.
+
+### 3. Biomedical Engineering — BME 213
+**Source:** printed pp.173–174; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students should be able to:
+1. Demonstrate knowledge of terminology, concepts and relationships in human anatomy and physiology.
+2. Apply anatomical relationships and physiological principles to analysis and synthesis involving human physiology and pathophysiology.
+3. Evaluate scientific information relevant to personal health, clinical applications and physiological research.
+4. Describe measurement of physiological parameters in human and animal preparations.
+5. Explain homeostatic mechanisms and functions of human organs and organ systems.
+6. Interpret basic physiological data.
+7. Apply basic physiological principles to their professional areas.
+
+**Course contents**
+Basic human physiology; cellular physiology; homeostasis; musculoskeletal, cardiovascular, respiratory and urinary systems.
+
+### 4. Chemical Engineering — TCH 304
+**Source:** printed p.222; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Explain principles of flow, temperature, pressure and liquid-level measurement.
+2. Explain principles of analytical instruments used in physical and chemical characterisation of materials.
+3. Identify instruments appropriate to particular characterisation tasks.
+4. Interpret and analyse data from analytical instruments.
+
+**Course contents**
+Measurement instruments for level, pressure, flow, temperature and physical properties; chemical-composition analysers; sampling systems; current analytical-instrumentation categories including gas chromatography, mass spectrometry, atomic spectroscopy, infrared spectroscopy, high-performance liquid chromatography and scanning electron microscopy.
+
+### 5. Computer Engineering — CPE 501
+**Source:** printed pp.299–300; 2 units, C, LH 30.
+
+**Learning outcomes**
+Upon successful completion, students should be able to:
+1. Apply engineering techniques to prevent or reduce the frequency of failures.
+2. Identify and correct causes of failures in engineering systems.
+3. Apply techniques to estimate reliability of new designs and analyse reliability data.
+4. Predict expected life of components, products or systems and establish risk analysis and quality control.
+
+**Course contents**
+Reliability, maintainability and availability; elementary reliability theory; applications to power systems and electronic components; test characteristics and fault types; design for higher reliability; packaging, mounting and ventilation; protection against humidity and dust.
+
+### 6. Agricultural and Biosystems Engineering — ABE 502
+**Source:** printed pp.104–105; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students should be able to:
+1. Appreciate fish farming, its machinery and integration with crop/livestock enterprises.
+2. Design mechanised fish ponds, conserve water and manage pond waste.
+3. Design fish-drying facilities at a conceptual engineering level.
+4. Explain practice and management of agroponic agriculture.
+
+**Course contents**
+Aquaculture; types of fish ponds; pond design and construction; integrated fish farming; water quality, conservation and waste management; fish-farm machinery; pollution control; ecological reuse and disposal of water; harvesting, sorting and processing; fish-drying systems; agroponic farming systems and prospects in Nigeria; soil and water management; economics; aquaponics and hydroponics. The course includes a student plant-growth exercise and a fish-farm visit.
+
+### 7. Chemical Engineering — TCH 307
+**Source:** printed pp.223–224; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Explain macromolecules, their building blocks and relevance to chemical engineering.
+2. Interpret microbial growth fundamentals and principles of enzyme and cell kinetics.
+3. Calculate cell-growth and enzyme-kinetics quantities.
+4. Perform mass balances on cell and enzyme systems.
+
+**Course contents**
+Introduction to microbiology and biochemistry; classification and growth characteristics of microorganisms; enzyme engineering and enzyme kinetics; aerobic and anaerobic respiration; metabolic pathways; cell-growth kinetics and models. This remains a conceptual academic summary, not a biological process protocol.
+
+### 8. Chemical Engineering — TCH 308
+**Source:** printed p.223; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Apply numerical methods to problems in heat and mass transfer, chemical reactions, thermodynamics, fluid mechanics and molecular simulations.
+2. Apply numerical methods to different categories of mathematical equations.
+3. Apply numerical methods including Runge–Kutta, Newton–Raphson and Taylor-series methods to ODEs and PDEs.
+4. Perform numerical integration and differentiation.
+
+**Course contents**
+Numerical methods for problems in heat and mass transfer, fluid mechanics, thermodynamics and chemical reactions; numerical solution of ordinary and partial differential equations; numerical integration and differentiation. The source lists specific methods, retained above as course topics.
+
+### 9. Electronic Engineering — ELE 324
+**Source:** printed pp.373–374; 3 units, elective, LH 45.
+
+**Learning outcomes**
+On successful completion, students should be able to:
+1. Analyse communication systems in time and frequency domains.
+2. Describe amplitude- and angle-modulation principles and analyse performance in the presence of noise.
+3. Explain source coding and its relationship to information theory and Shannon’s theorem.
+4. Describe digital-modulation principles and properties, including bandwidth, channel capacity, band-limited transmission, inter-symbol interference, demodulation and error performance.
+5. Explain fundamentals of photogeneration, photodetection and lightwave propagation for optical communications.
+
+**Course contents**
+Telecommunication-system models and information volume; analogue audio/video signal characteristics; amplitude and angle modulation; frequency-division multiplexing; analogue-signal digitisation; binary arithmetic; pulse-code modulation, sampling, quantisation and coding; delta and differential pulse-code modulation; synchronous/asynchronous and static/dynamic time-division multiplexing; digital hierarchy. The source continues into further communication topics.
+
+### 10. Computer Engineering — CPE 511
+**Source:** printed pp.300–301; 3 units, C, LH 45.
+
+**Learning outcomes**
+On successful completion, students should be able to:
+1. Identify dataset characteristics and compare conventional and big-data contexts.
+2. Select and implement suitable machine-learning techniques and computing environments.
+3. Solve problems associated with batch and online learning, high dimensionality, dynamically growing data and scalability.
+4. Apply techniques for scaling machine-learning methods and associated computing.
+5. Select suitable model parameters for different machine-learning techniques.
+6. Integrate machine-learning libraries with mathematical/statistical tools and technologies such as Hadoop and MapReduce.
+
+**Course contents**
+Introduction to machine learning; introduction to R or Python for machine learning; statistics and data handling; machine-learning models and applications; computational techniques for large and dynamically growing datasets. The source contents continue beyond the excerpt inspected in this pass.
+
