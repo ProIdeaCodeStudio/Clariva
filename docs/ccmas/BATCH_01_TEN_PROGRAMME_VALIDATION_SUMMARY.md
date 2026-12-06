@@ -28,7 +28,7 @@ The ten programme-specific structure files were reopened from the base branch an
 ## Working documents
 
 1. `PROGRAMME_COURSE_CONTENTS_OUTCOMES_BATCH_01.md` — programme-specific course records, source discrepancies, partial records and restricted-scope notes.
-2. `SHARED_COURSE_CONTENTS_OUTCOMES_BATCH_01.md` — shared course catalogue for ten general/common courses, with occurrence counts across the ten programme structures.
+2. `SHARED_COURSE_CONTENTS_OUTCOMES_BATCH_01.md` — shared-course working catalogue with 43 numbered entries representing 38 distinct course codes; five repeated code headings are retained as separate source-reconciliation entries pending deduplication. Occurrence counts are recorded for the listed shared-course candidates.
 3. The existing programme structure files remain on the base branch and have not been modified.
 
 ## Validation status
@@ -38,7 +38,7 @@ The ten programme-specific structure files were reopened from the base branch an
 | Ten programme identities | Complete for this batch | Distinguishes Electrical, Electronic and Electrical and Electronic Engineering as separate programmes |
 | Programme-specific course-code coverage | Complete as an inventory check | 140/140 codes represented in the working extraction |
 | Programme-specific learning outcomes and contents | In progress | Some entries are full transcriptions/summaries; others are partial or explicitly pending |
-| Shared-course catalogue | Partial | 38 shared-course records/entries captured across two passes; additional shared codes remain |
+| Shared-course catalogue | Partial | 43 numbered entries representing 38 distinct course codes; five repeated code headings remain to be consolidated; additional shared codes remain |
 | Programme-to-shared-course mapping | In progress | Occurrence counts recorded for the ten shared-course records; full mapping for every common course remains |
 | Source page-image verification | Blocked/not complete | The PDF screenshot endpoint returned an inaccessible-source error; no page-image verification is claimed. Text-layer checks do not substitute for rendered-page checks |
 | Source discrepancies | Logged | Course-code, title, credit-unit, contact-hour and duplicate-block conflicts are retained rather than silently resolved |
@@ -68,4 +68,4 @@ This branch contains documentation/extraction work only. It has not been merged 
 
 
 ## Latest verification result
-The ten programme structure files were reopened and their programme-prefix course-code rows were re-counted. The total is **140 programme-specific course codes**. Every one of those 140 codes is represented in the working programme-content document by a course record or an explicit pending/restricted-source note. This is not equivalent to 140 complete course-content transcriptions.
+The ten programme structure files were reopened and their programme-prefix course-code rows were re-counted. The total is **140 programme-specific course codes**. Every one of those 140 codes is represented in the working programme-content document by a course record or an explicit pending/restricted-source note. The shared-course catalogue contains **43 numbered entries representing 38 distinct course codes**; five repeated code headings remain a documentation-reconciliation item. Neither figure is equivalent to complete course-content transcription.
