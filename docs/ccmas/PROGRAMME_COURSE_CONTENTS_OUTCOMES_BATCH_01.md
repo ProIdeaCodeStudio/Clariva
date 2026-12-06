@@ -486,3 +486,147 @@ Single-stage transistor amplifiers using BJT and FET; equivalent circuits and ca
 - Ten programme sections now each have a programme-specific introductory course record and a further programme-specific course record.
 - This is still a partial course-level extraction, not a complete transcription of every listed course in the ten programmes.
 - Outstanding source work includes the remaining course records in each programme, full capture of truncated sections, shared-course records and mappings, source-page image checks, and reconciliation of duplicate/mismatched entries listed above.
+
+
+## Further programme-specific records — advanced-course pass
+
+### 1. Aerospace Engineering — AAE 501
+**Source:** printed pp.64–65. The global course table lists 2 units, C, PH 90; the detailed course heading lists 3 units, C, LH 45. **Credit/contact mismatch flagged.**
+
+**Learning outcomes (safe academic scope)**
+The NUC frames this as a senior-level capstone intended to develop open-ended engineering design, engineering judgement, communication, teamwork, leadership and professional/ethical responsibility, and understanding of how aerospace disciplines interact in an integrated design.
+
+**Course contents (safe academic scope)**
+The source describes detailed design of aircraft/spacecraft subsystems and related support systems. Operational launch/manufacturing details and sensitive propulsion/trajectory content are not reproduced in this extraction. The course record is therefore explicitly partial pending a safe, approved academic scope.
+
+### 2. Agricultural and Biosystems Engineering — ABE 501
+**Source:** printed p.104; 2 units, C, LH 30.
+
+**Learning outcomes**
+After taking this course, students should be able to:
+1. Determine and measure the environmental impacts and consequences of agricultural projects.
+2. Explain local environmental policies and regulations.
+3. Analyse projects and decide whether they have positive or negative environmental impacts.
+4. Design remediation for projects with negative impacts.
+
+**Course contents**
+Environmental and social consequences/dimensions of development projects; impact-analysis methods; physical, sociological, legal, economic, environmental and public-health implications of human activities; effects of changed environments on people; impact-assessment examples, particularly in developing countries; role of environmental engineering in preventing or reducing environmental stress; environmental and social management plans; planning, policy, administration and organisation of natural-resource development and public health; land-use planning and landscape design; monitoring and evaluation of projects for ESIA compliance. Practical content: students undertake an environmental and social impact analysis of an ongoing campus project.
+
+### 3. Automotive Engineering — TAE 505
+**Source:** printed p.147; the global table lists 2 units, E, LH 30; the detailed heading lists 3 units, C, LH 45. **Credit/status/contact mismatch flagged.**
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Appreciate vehicle aerodynamic stability during use.
+2. Apply ergonomics and vehicle-stability design concepts.
+
+**Course contents**
+Automotive vehicle dynamics and safety; vehicle dynamics during normal road operation and impact/crash scenarios; vehicle handling, stability and control, tyre dynamics, suspension design, braking performance, automotive safety, impact dynamics, road-safety engineering and safety regulations.
+
+### 4. Biomedical Engineering — BME 401
+**Source:** printed pp.183–184; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students should be able to:
+1. Demonstrate knowledge of mathematical concepts applied in biomedical engineering, including linear relations/functions and systems of inequalities.
+2. Apply suitable mathematical methods to bioengineering problems.
+3. Formulate bioengineering problems using appropriate mathematical models.
+4. Analyse biological data using appropriate mathematical methods.
+5. Evaluate model outputs in relation to underlying biological processes.
+6. Manipulate experimental data using mathematical methods.
+7. Assess mathematical-analysis outputs for bioengineering problems.
+
+**Course contents**
+Advanced mathematical concepts: linear relations and functions; systems of equations and inequalities; polar coordinates and complex numbers; exponential and logarithmic functions; iteration; statistics and data analysis; limits, derivatives and integrals, including applications. Mathematical methods and models: numerical methods, finite differences, differential-equation solutions, and models in biology and medicine. Computer simulations to study physiological systems.
+
+### 5. Chemical Engineering — TCH 401
+**Source:** printed p.224; 3 units, C, LH 15, PH 90.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Identify a relevant and valuable chemical process or product requiring application of chemical-engineering principles.
+2. Develop a design/production strategy, including milestones.
+3. Develop a project budget and market analysis.
+4. Write a proposal for development/production of the process or product.
+5. Apply principles for starting a chemical-engineering business successfully.
+6. Package the product for market where possible.
+7. Present the process orally and in writing.
+
+**Course contents**
+Open-ended chemical-engineering problems/projects requiring students to design a process or product. Teams generate and filter ideas; identify use cases and objectives; evaluate and select a design strategy; develop a project budget; schedule milestones and tasks; and write a proposal with supporting documentation. Projects must meet specified requirements for societal impact, budget, duration, person-hours, environmental impact, safety and ethics. Principles of chemical-engineering business start-ups.
+
+### 6. Civil Engineering — CEE 406
+**Source:** printed p.260; 3 units, C, LH 30, PH 45.
+
+**Learning outcomes**
+Upon completion, students should be able to:
+1. Use photogrammetry for surveying.
+2. Use topographical surveys to prepare contour maps.
+3. Use contour maps.
+4. Compute areas and volumes of earthwork.
+5. Set out engineering works.
+
+**Course contents**
+Further work on contours and contouring; methods of contouring; contour interpolation and uses of contour plans/maps; areas and volumes; setting out engineering works; elementary topographical surveying; elements of photogrammetry; photogrammetric equipment and measurement errors.
+
+### 7. Computer Engineering — CPE 401
+**Source:** printed pp.295–296; 3 units, C, LH 45.
+
+**Learning outcomes**
+Upon successful completion, students should be able to:
+1. Develop an assembly-language programme (ALP) for the 8085 microprocessor using its internal organisation for a given specification.
+2. Describe the architecture and functional blocks of the 8051 microcontroller.
+3. Develop embedded C and ALP for the 8051 microcontroller using its internal functional blocks for a given specification.
+4. Explain peripheral devices listed in the source.
+5. Explain microcontroller applications and basic architectures of PIC, ARM and ATMEGA processors.
+
+**Course contents**
+Basic microprocessor-system subsystems (CPU, memory, I/O and buses); fetch-and-execute cycle; architectures and features of typical 8-bit and 16-bit microprocessors; real-mode programming model, registers, memory and addressing modes; interrupt-system organisation, vectors and external interrupts; protected-mode programming model, memory management and address translation, descriptor/page tables, system-control instructions, multitasking and memory protection; memory interfacing and address decoding; I/O interfacing and peripheral-device interfacing. The source continues with detailed peripheral interfaces; this summary preserves the safe conceptual scope without turning it into device-operation instructions.
+
+### 8. Electrical Engineering — TEL 401
+**Source:** printed pp.338–339; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Interpret energy sources.
+2. Understand energy, energy types and adverse consequences of greenhouse gases.
+3. Understand various energy sources in Nigeria.
+4. Interpret solar energy.
+5. Explain solar-energy power plants and collectors.
+6. Interpret wind energy.
+7. Explain electricity generation from wind energy.
+8. Explain energy production from hydrogen.
+9. Design standalone and grid-connected electric power from renewable sources.
+
+**Course contents**
+Energy and civilisation; fossil-fuel availability and depletion; nuclear energy; global warming; green and renewable energy sources; energy-cost estimates; components of the electric grid; electricity outlook in Nigeria; generation and distribution technologies and economics; fundamentals of solar power systems and photovoltaic conversion. The source continues beyond the excerpt inspected; remaining content is pending extraction.
+
+### 9. Electronic Engineering — ELE 403
+**Source:** printed pp.374–375; 3 units, C, LH 45.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Solve second-order differential equations.
+2. Solve partial differential equations.
+3. Solve linear integral equations.
+4. Relate integral transforms to solutions of differential and integral equations.
+5. Explain and apply interpolation formulas.
+6. Apply Runge–Kutta and similar methods to solve ODEs and PDEs.
+
+**Course contents**
+Series solutions of second-order linear differential equations with variable coefficients; Bessel and Legendre equations; equations with variable coefficients; Sturm–Liouville boundary-value problems; solutions in two and three dimensions by separation of variables; eigenvalue problems; operators in solving partial differential equations and linear integral equations; integral transforms and inverses including Fourier, Laplace, Mellin and Hankel transforms; convolution and Hilbert transforms; finite-difference calculus and equations; interpolation formulae; Runge–Kutta and other methods for ODE/PDE solutions; numerical integration and differentiation.
+
+### 10. Electrical and Electronic Engineering — EEE 403
+**Source:** printed p.1256; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Explain the Fourier transform and its application in networks.
+2. Synthesise analogue and digital filters from network functions.
+3. Explain basic image-processing concepts.
+
+**Course contents**
+Discrete signals and Z-transform; digital Fourier transform; fast Fourier transform; approximation in network theory; synthesis of low-pass filters; spectral transforms and their application in high-pass and band-pass filter synthesis; digital filtering and digital transfer-function aliasing; one-dimensional recursive and non-recursive filters; computer techniques in filter synthesis; hardware/software realisation of filters; basic image-processing concepts.
+
+## Batch-01 work register — advanced-course pass
+Each of the ten programme sections now has multiple source-derived course records across introductory, intermediate and advanced levels. This remains an incremental extraction, not a complete inventory of every course in any programme. Course tables, course-content sections, shared courses and all duplicate/mismatched source records still require a complete row-by-row reconciliation and page-image verification before the batch can be marked complete.
