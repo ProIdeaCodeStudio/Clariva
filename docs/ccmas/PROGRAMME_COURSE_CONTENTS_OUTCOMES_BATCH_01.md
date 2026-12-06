@@ -163,6 +163,10 @@ Students will be able to:
 **Course contents**
 History of Electrical Engineering; evolution of EEE; duties of EE Engineers; areas of specialisation and work environment; skill requirements (soft and hard); qualities for EE Engineers; careers related to EEE; typical course modules; job outlook/opportunities for EE Engineers; future of EEE; professional registration (NSE, COREN, IEEE, IET); passive components (R, L, C, transformers): descriptive features, including values and colour codes, and uses in electrical circuits; DC and AC signal parameters.
 
+## Programme identity correction — Electrical and Electronic Engineering
+
+The separate source file `EEE_PROGRAMME_EXTRACTION.md` confirms that the tenth programme in this batch is Electrical and Electronic Engineering. Its source-specific codes include EEE 102, EEE 202, EEE 204, EEE 311, EEE 321, EEE 322, EEE 324, EEE 326, EEE 593 and EEE 594. Do not borrow TEL-prefix or EEE-coded rows from the separate Electrical Engineering, Computer Engineering or Telecommunications Engineering programme sections merely because code prefixes overlap.
+
 ## Batch-01 validation register — open items
 1. This file contains the programme-specific introductory course record for each of the ten programme sections. It does **not** yet contain all course records from all ten programmes.
 2. Page-image verification remains outstanding for all ten programme sections.
@@ -309,20 +313,14 @@ Upon successful completion, students should be able to:
 **Course contents**
 Review of microelectronic devices (diode, BJT, JFET and MOSFET); large- and small-signal models; single-transistor amplifiers; biasing and small-signal characteristics; circuit simulation using pSpice; multitransistor amplifiers; frequency response and gain/phase plots; negative feedback; inverting and non-inverting operational amplifiers; passive and active filters (low-pass, high-pass, band-pass and band-reject); nonlinear circuit topics including rectifiers, peak detectors and oscillators.
 
-### 10. Electrical and Electronic Engineering — EEE 208
-**Source:** printed pp.327–328; 3 units, C, LH 45.
+### 10. Electrical and Electronic Engineering — EEE 204
+**Source:** printed p.390; 3 units, C, LH 45.
 
-**Learning outcomes**
-On successful completion, students should be able to:
-1. Describe the internal structure of atoms and molecules.
-2. Describe types of crystals and defects, and explain how defects affect mechanical and magnetic properties of materials.
-3. Discuss how bonding within materials affects material properties.
-4. Carry out standard tests to determine mechanical and magnetic properties of materials.
-5. Describe electrical and thermal properties of materials.
-6. Demonstrate transferable skills.
+**Programme placement**
+The EEE global course table lists EEE 204 — Electrical Engineering Materials as a 200-Level programme course.
 
-**Course contents**
-Atomic structure and bonding, including the electron-orbital model and types of bonding; crystal structures and defects; properties of materials and methods used to quantify them; free-electron motion in static electric and magnetic fields; electronic structure of matter; conductivity in crystalline solids; energy-band theory in conductors, insulators and semiconductors; electrons in metals and electron emissions; charge carriers and transport phenomena in semiconductors. Further course text continues beyond the source excerpt inspected in this pass.
+**Course-content status**
+The detailed EEE programme course-content section for EEE 204 has not yet been captured. Do not substitute the similarly titled EEE 208 course from the separate Electrical Engineering programme. This is a source-identity correction; the EEE 204 outcome/content record remains pending.
 
 
 ## Further programme-specific records — next pass
@@ -469,18 +467,19 @@ Upon successful completion, students should be able to:
 Introduction to computing systems; switch design; Boolean algebra; gate design and simplification; building blocks; number systems and arithmetic; latches and registers; counters; state machines; memory; datapaths; introductory assembly programming. Laboratory projects include use of a PC-based CAD environment supporting schematic design.
 
 ### 10. Electrical and Electronic Engineering — EEE 321
-**Source:** printed pp.293–294; global table gives 2 units, C, LH 30; a detailed block elsewhere labels it 3 units, C, LH 30, PH 45. **Credit/contact mismatch flagged.**
+**Source:** printed pp.410–411; 2 units, C, LH 30.
 
 **Learning outcomes**
-In the detailed block, students should be able to:
-1. Understand basics of semiconductor devices and their applications.
-2. Understand biasing techniques for operating transistors, FETs, MOSFETs and operational amplifiers in different modes.
-3. Analyse outputs in different operating modes of semiconductor devices.
-
-A separate repeated block states students should be able to classify, describe and discuss FET/BJT operation and applications; calculate amplifier parameters; and design simple BJT/FET amplifiers to given specifications.
+Students will be able to:
+1. Classify, describe and discuss the principles of operation and applications of FETs and BJTs.
+2. Calculate amplifier parameters.
+3. Design simple amplifiers using BJTs and FETs to given specifications.
 
 **Course contents**
-Single-stage transistor amplifiers using BJT and FET; equivalent circuits and calculation of current gain, voltage gain, power gain, input and output impedance; operational amplifiers, parameters and applications; feedback; broadband and narrowband amplifiers; power amplifiers; voltage/current stabilising circuits; voltage amplifiers and multistage amplifiers using BJTs and FETs.
+Single-stage transistor amplifiers using BJTs and FETs; equivalent circuits and calculation of current gain, voltage gain, power gain, input and output impedance; operational amplifiers, their parameters and applications; feedback; broadband and narrowband amplifiers; power amplifiers; voltage and current stabilising circuits; voltage amplifiers; multistage amplifiers using BJTs and FETs.
+
+**Identity note**
+The separate Computer Engineering programme also contains a course with the code EEE 321, but the EEE programme-specific course block is the 2-unit record above. The 3-unit variant encountered in another programme's section is not applied to this EEE programme record.
 
 ## Batch-01 work register update
 - Ten programme sections now each have a programme-specific introductory course record and a further programme-specific course record.
@@ -616,17 +615,14 @@ At the end of the course, students should be able to:
 **Course contents**
 Series solutions of second-order linear differential equations with variable coefficients; Bessel and Legendre equations; equations with variable coefficients; Sturm–Liouville boundary-value problems; solutions in two and three dimensions by separation of variables; eigenvalue problems; operators in solving partial differential equations and linear integral equations; integral transforms and inverses including Fourier, Laplace, Mellin and Hankel transforms; convolution and Hilbert transforms; finite-difference calculus and equations; interpolation formulae; Runge–Kutta and other methods for ODE/PDE solutions; numerical integration and differentiation.
 
-### 10. Electrical and Electronic Engineering — EEE 403
-**Source:** printed p.1256; 2 units, C, LH 30.
+### 10. Electrical and Electronic Engineering — EEE 593 and EEE 594
+**Source:** printed p.391; 500-Level global course table lists EEE 593 Final Year Project I (3 units, C) and EEE 594 Final Year Project II (3 units, C).
 
-**Learning outcomes**
-At the end of the course, students should be able to:
-1. Explain the Fourier transform and its application in networks.
-2. Synthesise analogue and digital filters from network functions.
-3. Explain basic image-processing concepts.
+**Detailed course-content status**
+The programme-specific detailed course-content block for these two project courses has not yet been captured. No project outcomes or content are inferred from similarly named project courses in other programmes.
 
-**Course contents**
-Discrete signals and Z-transform; digital Fourier transform; fast Fourier transform; approximation in network theory; synthesis of low-pass filters; spectral transforms and their application in high-pass and band-pass filter synthesis; digital filtering and digital transfer-function aliasing; one-dimensional recursive and non-recursive filters; computer techniques in filter synthesis; hardware/software realisation of filters; basic image-processing concepts.
+**Identity correction**
+EEE 403 — Digital Signal Processing was located in a different programme section and is not assigned to Electrical and Electronic Engineering on the basis of that occurrence.
 
 ## Batch-01 work register — advanced-course pass
 Each of the ten programme sections now has multiple source-derived course records across introductory, intermediate and advanced levels. This remains an incremental extraction, not a complete inventory of every course in any programme. Course tables, course-content sections, shared courses and all duplicate/mismatched source records still require a complete row-by-row reconciliation and page-image verification before the batch can be marked complete.
