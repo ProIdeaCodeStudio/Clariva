@@ -731,3 +731,52 @@ The Electrical and Electronic Engineering course-structure extract contains fina
 - AAE 506 has a course-table row but no detailed course-content block captured yet.
 - Biomedical BME 521 detailed contents require completion beyond the captured outcomes.
 - Programme-specific records are not yet exhaustive. This pass does not close Batch 01.
+
+
+### Electrical and Electronic Engineering — additional verified course records
+
+#### EEE 202 — Applied Electricity II
+**Source:** printed pp.403–404; 3 units, C, LH 45 (the global course table displays LH 30 and PH 45; the detailed heading displays LH 45). **Contact-hour discrepancy flagged.**
+
+**Learning outcomes**
+Students will be able to:
+1. Differentiate between various DC and AC machines.
+2. Explain principles of operation of machines.
+3. Explain operation of basic semiconductor devices and their basic applications.
+4. Explain principles of operation of communication systems with examples.
+
+**Course contents**
+Basic machines: DC machines, synchronous alternators and transformers, including equivalent circuits; three-phase balanced circuits; PN-junction diodes, BJTs, FETs and thyristors; communications fundamentals; introduction to TV, radio and telephone systems.
+
+#### EEE 204 — Electrical Engineering Materials
+**Source:** printed p.404; 3 units, C, LH 45.
+
+**Learning outcomes**
+Students will be able to:
+1. Discuss electron-conduction mechanisms in semiconductors.
+2. Explain transport phenomena in semiconductors.
+3. Describe semiconductor-device fabrication techniques.
+
+**Course contents**
+Free-electron motion in static electric and magnetic fields; electronic structure of matter; conductivity in crystalline solids; energy-band theory in conductors, insulators and semiconductors; electrons in metals and electron emissions; carriers and transport phenomena in semiconductors; characteristics of electronic components including resistors, diodes, transistors, photocells and light-emitting diodes; elementary discrete-device fabrication techniques and integrated-circuit technology.
+
+#### EEE 322 — Digital Electronic Circuits
+**Source:** printed pp.410–411; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students will be able to:
+1. Classify, describe and discuss logic gates, flip-flops and multivibrators.
+2. Design simple logic and sequential circuits using logic gates and flip-flops.
+
+**Course contents**
+Number systems and codes; logic-gate simplification using Boolean algebra and Karnaugh methods; combinational-circuit design; flip-flops and their application in counters, registers and timers; switching and wave-shaping circuits; generation of non-sinusoidal signals using multivibrators; introduction to ADC and DAC; logic-gate design; sequential circuits; introduction to microprocessors.
+
+#### EEE 593 and EEE 594 — Final Year Project I and II
+**Source:** printed pp.391 and 414; 3 units each in the global structure (6 units combined). The detailed course heading combines the pair as 6 units, C, LH 270.
+
+**Learning outcome**
+Students develop a technology and/or system to solve a known and significant electronic-engineering problem, design it and, where possible/practicable, build or produce relevant hardware/device(s) using skills acquired in the programme.
+
+**Course contents**
+Individual or group projects to deepen knowledge, strengthen practical experience and encourage creativity, entrepreneurship and independent/team work. The project concludes with a comprehensive written report and an oral presentation/defence before a panel of assessors, including an assessor external to the awarding university.
+
