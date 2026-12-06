@@ -1337,3 +1337,112 @@ Introduction to AI, intelligent agents and applications; knowledge representatio
 ### 10. Electrical and Electronic Engineering — programme-specific course record already covered in this pass
 The EEE programme-specific 300-Level programme courses in the NUC source are EEE 311, EEE 321, EEE 322, EEE 324 and elective EEE 326. Their source-derived course records are included above. EEE 593/594 are the programme's final-year project courses and are also included above. No TEL- or TEE-prefix course is assigned to the EEE programme merely because it appears in another programme's section.
 
+
+
+## Further programme-specific records — additional course pass
+
+### 1. Aerospace Engineering — restricted-content handling note
+The remaining 400-Level AAE course table includes AAE 405 and AAE 407, whose titles and surrounding source text concern propulsion technology and propulsion laboratory work. Those operational details are outside this extraction's safe scope and are not reproduced. The global course-table rows remain part of the source inventory; the detailed outcomes/contents are marked **restricted-content omission**, not missing through oversight. AAE 401 and AAE 403 are covered above.
+
+### 2. Agricultural and Biosystems Engineering — ABE 306
+**Source:** printed p.100; 2 units, C, LH 30 in the detailed course heading; the global table lists 2 units, C, LH 15, PH 45. **Contact-hour discrepancy flagged.**
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Undertake cadastral, levelling and topographic surveys relevant to soil-erosion interventions.
+2. Conduct levelling surveys for road construction and farmstead planning.
+3. Use GIS for contour mapping in contour farming and gully reclamation.
+
+**Course contents**
+Definitions; distance measurement; minor instruments; random errors; chain surveying; bearings of lines; levelling; topographic surveys; traversing and theodolite traversing; plane-table surveying; triangulation; land shaping and earthwork; map reading; photogrammetry; aerial photography; geographical information systems.
+
+### 3. Biomedical Engineering — BME 316
+**Source:** printed pp.180–181; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students should be able to:
+1. Demonstrate understanding of basic pharmacological principles, mechanisms of action and drug classification.
+2. Describe fundamental drug–receptor interactions.
+3. Explain the general processes of absorption, distribution, metabolism and excretion, including broad toxicokinetic concepts.
+4. Identify molecular targets and pathways relevant to pharmacology.
+5. Explain pharmacodynamic and pharmacokinetic principles at a conceptual level.
+6. Integrate pharmacology principles into evaluation of efficacy, safety and quality.
+7. Apply drug-evaluation principles to general concepts such as generics and biosimilars.
+
+**Course contents**
+General pharmacology; historical development and divisions of pharmacology; terminology and the general concept of drugs; pharmacodynamics; pharmacokinetics; drug classification and its significance. This record intentionally remains at the conceptual curriculum level and does not provide drug selection, dosing, procurement or use guidance.
+
+### 4. Chemical Engineering — TCH 303
+**Source:** printed pp.222–223; 2 units, C, LH 15, PH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Identify, analyse and solve engineering problems involving phase separation.
+2. Estimate stage requirements for absorption, stripping and liquid-liquid extraction systems.
+3. Estimate stages, feed plate, product rates and reflux ratios for binary distillation systems using McCabe–Thiele and Ponchon–Savarit methods.
+
+**Course contents**
+Stage-wise and continuous-contact equipment; isothermal gas absorption; binary distillation; flash distillation; distillation-system types, condensers and reboilers; plate versus packed columns; reflux ratio; binary-mixture distillation; rectifying and stripping sections; feed plate; McCabe–Thiele and Ponchon–Savarit methods.
+
+### 5. Civil Engineering — CEE 308
+**Source:** printed p.259; 2 units, C, LH 15, PH 45 in the global course table; detailed heading marks the course elective.
+
+**Learning outcomes**
+Upon completion, students should be able to:
+1. Survey sites using chain surveying and compass.
+2. Obtain levels at site locations and produce contour maps.
+3. Conduct traverses to establish site boundaries.
+4. Explain principles of geodetic levelling and photogrammetry.
+
+**Course contents**
+Chain surveying; compass-surveying methods; contours and their uses; traversing methods and applications; levelling and geodetic levelling; errors and adjustments; applications; tachometry; methods of heighting; self-adjusting and electromagnetic methods; introduction to photogrammetry.
+
+### 6. Computer Engineering — CPE 505
+**Source:** printed pp.300–301; 2 units, C, LH 30.
+
+**Learning outcomes**
+On completion, students should be able to:
+1. Explain VHDL as a programming language.
+2. Design combinational and sequential logic circuits using VHDL.
+3. Design programmable logic devices and networks of arithmetic operations.
+4. Use VHDL software to solve problems involving digital logic circuits.
+
+**Course contents**
+Finite-state machines; Mealy and Moore models; state diagrams, state tables and transition tables; sequential-circuit design using flip-flops; asynchronous and synchronous circuit design; algorithmic state machines; structured design and design levels; geometry-based interchange formats; computer-aided electronic-system design; schematic capture; hardware-description languages; simulation and synthesis; VHDL abstractions, hierarchy, components, source files, data types and statements; structural, register-transfer, datapath and algorithmic modelling; ASIC and FPGA architectures; VHDL design flow, verification, simulation, synthesis, optimisation and mapping.
+
+### 7. Electrical Engineering — TEL 423
+**Source:** printed pp.340–341; 2 units, C, LH 30.
+
+**Learning outcomes**
+On completion, students should be able to:
+1. Understand power control by switching, benefits of switched-mode circuits and commonly used semiconductor switching devices.
+2. Analyse operation principles of DC–DC converters and develop design equations for component selection.
+3. Explain steady-state AC voltage/current relationships in power circuits using phasor analysis.
+4. Quantify active, reactive and apparent power.
+5. Explain rectifier operating principles and analyse their general electrical characteristics.
+6. Understand H-bridge inverter concepts and general control methods, including power exchange with a grid-connected system.
+
+**Course contents**
+Three-phase circuit fundamentals; connections; voltage and current analysis; real and reactive power calculations; power-electronic conversion and switching concepts; DC–DC conversion; rectifier and inverter systems. The summary is limited to academic principles and does not provide build instructions for high-power electrical equipment.
+
+### 8. Electronic Engineering — ELE 507
+**Source:** printed pp.379–380; 3 units, C, LH 45.
+
+**Learning outcomes**
+On successful completion, students should be able to:
+1. Specify sampling, quantisation and signal-conditioning requirements for a DSP application.
+2. Identify DSP-hardware components and describe programming of a DSP processor.
+3. Estimate spectra of discrete-time signals using FFT methods and interpret results.
+4. Determine and interpret Z-domain transfer functions and design discrete-time filters using pole-zero methods.
+5. Design FIR and IIR discrete-time filters for low-pass, high-pass, band-pass, band-stop and other frequency-response requirements.
+6. Implement filter designs in software and on DSP hardware.
+7. Analyse filter banks and multirate signal-processing systems.
+
+**Course contents**
+The inspected source covers discrete-time signals and systems; sampling and quantisation; DSP hardware architecture; discrete Fourier and fast Fourier transforms; Z-domain transfer functions; FIR and IIR filters; filter design and implementation; filter banks and multirate signal processing. The full contents continue beyond the excerpt inspected in this pass.
+
+### 9. Electrical and Electronic Engineering — EEE programme coverage check
+The EEE programme-specific course table contains ten programme-prefix course codes. All ten now have corresponding course records or explicit source-status notes in this document: EEE 102, 202, 204, 311, 321, 322, 324, 326, 593 and 594. This is a code-coverage check only; it does not replace full page-image verification or shared-course mapping.
+
+### 10. Automotive Engineering — course coverage check
+The programme-specific TAE course list contains nine codes. The records now cover TAE 102, 302, 403, 405, 407, 409, 502 and 505; TAE 555 remains a project row whose detailed outcome/content block was not located in the inspected source text. Its detail is still pending.
