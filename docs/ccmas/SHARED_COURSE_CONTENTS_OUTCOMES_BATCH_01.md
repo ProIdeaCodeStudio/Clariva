@@ -483,3 +483,119 @@ The global course tables confirm the course code, title, units and lecture hours
 **Detailed content status**
 The global course tables confirm the course code, title, units and lecture hours. The detailed learning-outcome/course-content block has not yet been captured in this pass. Do not substitute legal topics from a different law course.
 
+
+
+## Additional shared-course records — engineering science and design
+
+### 31. GET 203 — Engineering Graphics and Solid Modelling II
+**Units/contact:** 3 units, C, LH 30, PH 45 in the detailed course heading. Some programme tables show 2 units; retain programme-specific table values where they differ.  
+**Programme occurrence:** appears in selected programme structures; exact mapping remains in the programme files.
+
+**Learning outcomes**
+Students should be able to:
+1. Apply projections to prepare detailed working drawings of objects and designs.
+2. Use parametric design to specify materials and systems to meet needs.
+3. Analyse and optimise designs for strength and material minimisation.
+4. Understand the theoretical basis of design analysis and optimisation.
+5. Translate design concepts into shop drawings for multidisciplinary designs.
+
+**Course contents**
+Projection of lines; auxiliary and mixed views; detailed production drawings; semi-detailed drawings and conventions; solid, surface and shell modelling; faces, bodies and surface intersections; component-based design and assembly; motion constraints and animation; introductory electronics modelling; electronics-board layouts, component libraries and schematic design; parametric and adaptive design; simulation for material optimisation; design for manufacturing; additive/subtractive manufacturing; 3D-printing and laser-cutting contexts; CNC machinery as a manufacturing topic.
+
+### 32. GET 205 — Fundamentals of Fluid Mechanics
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** appears in multiple programme structures; preserve programme-specific inclusion.
+
+**Learning outcomes**
+Students should be able to:
+1. Explain properties of fluids.
+2. Determine forces in static fluids and fluids in motion.
+3. Determine stability of floating bodies.
+4. Explain effects of pipe fittings on flow.
+5. Measure flow parameters using standard measurement concepts.
+6. Apply mass, momentum and energy conservation.
+7. Perform dimensional analysis and simple fluid-modelling problems.
+8. Identify suitable pump and turbine types/capacities for engineering applications.
+
+**Course contents**
+Fluid properties; hydrostatics; fluid dynamics using mass, momentum and energy conservation from a control-volume approach; flow measurement; dimensional analysis and similitude; two-dimensional flows; hydropower systems.
+
+### 33. GET 207 — Applied Mechanics
+**Units/contact:** 3 units, C, LH 45 in the common course detail; some programme tables mark it elective.  
+**Programme occurrence:** appears in multiple programme structures.
+
+**Learning outcomes**
+Students should be able to:
+1. Explain fundamental applied-mechanics principles, particularly equilibrium, friction, kinematics and momentum.
+2. Identify, formulate and solve engineering problems using engineering, science, mathematics and applied mechanics.
+3. Combine Newtonian physics with static analysis to determine forces, shears, torques and bending moments on structural members and joints.
+4. Apply engineering-design principles while considering public health, safety, welfare and global, cultural, social, environmental and economic factors.
+
+**Course contents**
+Forces, moments and couples; equilibrium of simple structures and machine parts; friction; first and second moments of area; centroids; kinematics of particles and rigid bodies in plane motion; Newton’s laws; kinetic energy and momentum.
+
+### 34. GET 208 — Strength of Materials
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** appears in multiple programme structures.
+
+**Learning outcomes**
+Students should be able to:
+1. Recognise stable structural systems in equilibrium.
+2. Determine stress–strain relationships for single and composite members using Hooke’s law.
+3. Estimate stresses and strains due to temperature changes.
+4. Evaluate shear-force and bending-moment distributions in beams.
+5. Determine bending stresses, slopes and deflections.
+6. Use Mohr’s circle to evaluate and transform normal and shear stresses/strains.
+7. Evaluate stresses and strains due to torsion in circular members.
+8. Determine buckling loads for columns under different end conditions.
+
+**Course contents**
+Equilibrium; composite members; stress–strain relationships; generalised Hooke’s law; stresses and strains due to loading and temperature changes; torsion of circular members; shear force, bending moments and bending stresses; stress/strain transformations and Mohr’s circle; elastic buckling of columns.
+
+### 35. ENT 211 — Entrepreneurship and Innovation
+**Units/contact:** 2 units, C, LH 30.  
+**Programme occurrence:** appears in multiple programme structures.
+
+**Learning outcomes**
+Students should be able to:
+1. Explain entrepreneurship, intrapreneurship, opportunity seeking, new-value creation and risk-taking.
+2. State characteristics of an entrepreneur.
+3. Analyse the role of micro and small businesses in wealth creation, employment and financial independence.
+4. Engage in entrepreneurial thinking.
+5. Identify key elements of innovation.
+6. Describe enterprise formation, partnership, networking and business planning.
+7. Describe contemporary entrepreneurial issues in Nigeria, Africa and globally.
+8. State basic principles of e-commerce.
+
+**Course contents**
+Entrepreneurship concepts, theories and relevance; intrapreneurship; opportunity- and necessity-based entrepreneurship; creative destruction; entrepreneur characteristics; critical, reflective and creative thinking; innovation; enterprise formation; business plans; ownership, registration, alliances and joint ventures; intellectual property; virtual offices and networking; entrepreneurship in Nigeria; support institutions; e-commerce.
+
+### 36. GET 301 — Engineering Mathematics III
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** appears in multiple programme structures.
+
+**Learning outcomes**
+The source text gives broad outcomes: students should demonstrate breadth of knowledge in the course area and in-depth knowledge that provides a foundation for advanced mathematical topics. The detailed outcome list is repeated with wording/numbering variations across programme sections.
+
+**Detailed contents status**
+The full detailed GET 301 contents block was not captured in this pass. Do not infer a syllabus from the course title or substitute a different university's Engineering Mathematics III outline. Further extraction is required.
+
+### 37. GET 302 — Engineering Mathematics IV
+**Units/contact:** 3 units, C, LH 45 in programme tables.  
+**Programme occurrence:** appears in multiple programme structures.
+
+**Detailed content status**
+The code, title and units are confirmed in programme tables. A matching detailed GET 302 course-content/outcome heading was not located in the inspected source text. This record remains pending.
+
+### 38. GET 402 — Engineering Project I
+**Units/contact:** 2 units, C, PH 90 in the detailed course heading.  
+**Programme occurrence:** appears in selected programme structures; verify exact programme applicability from each source table.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Complete the design phase of a complex engineering problem sourced from industry or community during SIWES III.
+2. Demonstrate the connection between engineering product-making and theoretical courses, following applicable industry best practices.
+
+**Course contents**
+In second semester of 400 Level, students, preferably in groups, work from the university on an identified industry/organisation problem. Theoretical issues may be provided by academic staff or industry experts. During the vacation, students work with the organisation/industry on the project as part of SIWES III. Multidisciplinary work may be undertaken. Literature survey and review of existing systems are required.
+
