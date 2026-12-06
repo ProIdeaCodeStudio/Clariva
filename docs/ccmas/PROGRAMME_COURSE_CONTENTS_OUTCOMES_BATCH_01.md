@@ -2034,3 +2034,8 @@ On completion, students should be able to:
 **Course contents**
 Introduction to microcomputers and embedded systems; processor architectures; microcontrollers used in embedded systems; CPU, memory and input/output units; interrupts; hardware-level programming concepts; assembly and C programming; embedded-software development platforms; microcomputer interfaces including digital and serial I/O, timers, analogue-to-digital conversion and pulse-width modulation.
 
+
+
+## Related batch documents
+- [Shared Course Contents and Learning Outcomes — Batch 01](SHARED_COURSE_CONTENTS_OUTCOMES_BATCH_01.md): shared course records and verified occurrence counts across the ten programme structures.
+- [Batch 01 Ten-Programme Validation Summary](BATCH_01_TEN_PROGRAMME_VALIDATION_SUMMARY.md): 140 programme-specific course-code inventory, coverage and outstanding validation requirements.
