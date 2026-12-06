@@ -323,3 +323,166 @@ On successful completion, students should be able to:
 
 **Course contents**
 Atomic structure and bonding, including the electron-orbital model and types of bonding; crystal structures and defects; properties of materials and methods used to quantify them; free-electron motion in static electric and magnetic fields; electronic structure of matter; conductivity in crystalline solids; energy-band theory in conductors, insulators and semiconductors; electrons in metals and electron emissions; charge carriers and transport phenomena in semiconductors. Further course text continues beyond the source excerpt inspected in this pass.
+
+
+## Further programme-specific records — next pass
+
+### 1. Aerospace Engineering — AAE 301
+**Source:** printed pp.58–59; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Demonstrate knowledge of modern aerospace structural materials and their selection for aircraft components.
+2. Use engineering-science tools such as advanced mathematics and stress analysis.
+3. Perform stress and deformation analysis on common structural forms found in aerospace structures.
+4. Demonstrate knowledge of failure criteria for engineering materials.
+5. Design simple aerospace structures to support mechanical loads.
+
+**Course contents**
+General concepts of stress and strain; one-, two- and three-dimensional stress and strain; elastic deformation of metals; stresses and strains in metals; complex stresses on two planes at right angles; Mohr’s circle; principal stresses and strains; maximum shear stresses; distortion-energy and yield criteria; stress/strain tensor analysis; tensile response of materials; simple tensile and shear structures; mechanical properties of materials used in aircraft structures; material failure and structural inspection; properties of aluminium alloys, titanium steels and composite materials; fracture, fatigue, corrosion and non-destructive testing; material selection for aircraft structures.
+
+### 2. Agricultural and Biosystems Engineering — ABE 302
+**Source:** printed p.99; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Appreciate the basic science of animal production.
+2. Apply engineering interventions in livestock housing, waste management and dairy production.
+3. Implement mechanisation strategies in livestock production.
+
+**Course contents**
+Types of livestock (for eggs, milk, meat, wool, etc.); distribution of livestock in Nigeria; livestock housing; livestock processing equipment.
+
+### 3. Automotive Engineering — TAE 403
+**Source:** printed p.144; 3 units, C, LH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Carry out the design of an engine block.
+2. Identify the chassis.
+3. Develop a steering system.
+4. Explain a mechanical transmission system.
+
+**Course contents**
+Automotive engine design; design of steering systems; design of transmission systems.
+
+### 4. Biomedical Engineering — BME 334
+**Source:** printed pp.181–182; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students will have demonstrated the ability to:
+1. Explain physical and medical principles of biomedical instrumentation.
+2. Describe different types of electrical medical equipment.
+3. Analyse and solve problems related to the design of biomedical measurement instruments.
+4. Describe underlying physical phenomena, architecture, employed materials and operational modes of devices/instrumentation.
+5. Identify and use basic biomedical instrumentation.
+6. Classify medical instruments by principles and applications (diagnostic, therapeutic, imaging and analytical), physiological parameter and biopotential, biological system, and hospital department.
+7. Illustrate types of medical transducers used for body temperature, blood pressure and respiration rate.
+8. Comprehend the physics of biomedical transducers such as electrodes, displacement transducers, thermocouples, thermistors and flow meters.
+
+**Course contents**
+The source section begins “Introduction to biomedical instrumentation: basic biomedical instrumentation system. General …” and continues beyond the text excerpt inspected in this pass. **Remainder pending source extraction; no completion inferred.**
+
+### 5. Chemical Engineering — TCH 301
+**Source:** printed pp.221–222; 2 units, C, LH 15, PH 45.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Derive the heat-diffusion equation and use it to predict temperature profiles across solid bodies transferring heat by conduction.
+2. Derive equations of heat transfer by convection and use them to predict steady-state heat loss under natural and forced convection.
+3. Derive equations of heat loss by radiation and use them to predict steady-state heat loss.
+4. Perform procedural design of a heat exchanger for defined process requirements.
+5. Derive equations of mass transfer by molecular diffusion and use them to predict flow rates and output-stream composition from a mass-transfer operation under steady-state conditions.
+6. Determine heat-exchanger performance and size using different methods.
+7. Perform pressure-drop calculations and procedural design of heat exchangers for defined process requirements.
+
+**Course contents**
+Steady-state conduction; forced and natural convection; Reynolds’ analogy; heat-transfer film-coefficient correlations; LMTD heat-transfer design; fouling factors; radiation, blackbody radiation and emission from real surfaces; Kirchhoff’s law; unsteady-state and two-dimensional conduction; fundamentals of mass transfer; similarity of momentum, heat and mass transfer; convective mass transfer; general, molecular and turbulent diffusion equations; Fick’s law; molecular diffusion in gases, liquids and solids.
+
+### 6. Civil Engineering — CEE 301
+**Source:** printed pp.256–257; 3 units, C, LH 30, PH 45.
+
+**Learning outcomes**
+The source contains two CEE 301 blocks in different parts of the PDF. The earlier block states that students should be able to:
+1. Distinguish laminar, transitional and turbulent flows using Reynolds number.
+2. Use boundary-layer theory to estimate lift and drag.
+3. Derive velocity and shear-stress distributions for laminar and turbulent flow past flat plates and in circular conduits, and use them to obtain total flow and head loss.
+4. Undertake similitude, develop physical hydraulic models and scale results from model to prototype.
+5. Analyse ideal-fluid flow involving sources, sinks, circular and ellipsoidal bodies, doublets and flow nets.
+6. Analyse pipe flow in series, parallel and networks that may include pumps.
+7. Obtain simplified estimates of forces caused by rapid valve closure/opening and understand surge tanks as a means of reducing those forces.
+
+A later repeated CEE 301 block in the PDF gives a shorter outcome list: describe boundary-layer theory and applications in pipe/open-channel flow; analyse and design pipe-network systems; explain unsteady flow in pipes and open channels; analyse and design open channels for rigid and non-rigid flows; explain hydraulic structures. **Both source blocks are preserved as a duplicate/variant requiring reconciliation; neither is silently selected.**
+
+**Course contents (earlier block)**
+Introduction to incompressible viscous flow; laminar and turbulent flows; Reynolds number; boundary-layer flow, lift and drag; laminar flow in pipes and between parallel plates; turbulent flow along a plate, in ducts and pipes; physical hydraulic models; interconnected pipes and pipe-network analysis; potential flows and flow nets; steady and unsteady flow in closed conduits; water hammer and surge tanks.
+
+### 7. Computer Engineering — CPE 302
+**Source:** printed pp.292–293; 3 units, C, LH 30, PH 45.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Analyse performance characteristics of instruments.
+2. Analyse basic meters such as voltmeters and ammeters.
+3. Explain different types of signal analysers.
+4. Explain basic features of oscilloscopes and different oscilloscope types.
+5. Apply knowledge of electronics instruments and transducers to measure physical quantities in science, engineering and technology.
+
+**Course contents**
+Transducers and applications; general instrumentation; basic meters in DC and AC measurement; rectifier, voltmeter, electrodynamometer and wattmeter; instrument transformers; DC and AC bridges and their applications; general form of AC bridge and universal impedance bridge; electronic instruments for measuring voltage, current, resistance and other circuit parameters; electronic voltmeters; AC voltmeters using rectifiers; electronic multimeters; digital voltmeters; oscilloscope vertical and horizontal deflection systems and probes; sampling CRO; electronic function generators.
+
+### 8. Electrical Engineering — TEL 303
+**Source:** printed pp.334–335; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students will be able to:
+1. Identify linear systems and represent them schematically.
+2. Apply Kirchhoff’s current and voltage laws and Ohm’s law to circuit problems.
+3. Simplify circuits using series/parallel equivalents and Thevenin/Norton equivalents.
+4. Perform nodal and loop analyses and set them up in standard matrix form.
+5. Identify and model first- and second-order electric systems involving capacitors and inductors.
+6. Predict transient behaviour of first- and second-order circuits.
+7. Analyse important electronic circuits (amplifiers, active filters and oscillators).
+8. Use simulation software (SPICE).
+9. Build, measure, test and troubleshoot electronic circuits.
+10. Design important electronic circuits, including amplifiers, active filters and oscillators.
+
+**Course contents**
+The inspected source block begins with basic concepts (units, charge/current, voltage, power/energy and circuit elements); basic laws (Ohm’s law, nodes, branches, loops and Kirchhoff’s laws); series/parallel resistors and voltage/current division; wye-delta transformations; nodal and mesh analysis; circuit theorems including linearity, superposition and source transformation. The remainder continues beyond this excerpt and remains to be captured.
+
+### 9. Electronic Engineering — ELE 318
+**Source:** printed p.372; 2 units, C, LH 30.
+
+**Learning outcomes**
+Upon successful completion, students should be able to:
+1. Perform base-2, base-8, base-16 and BCD calculations.
+2. Design a minimal combinatorial logic circuit for binary logical tasks.
+3. Design a minimal sequential circuit for binary logical tasks.
+4. Describe the structure of a logic gate.
+5. Explain principles of programmable circuits.
+6. Explain analogue-to-digital and digital-to-analogue conversion.
+7. Design synchronous networks with sequential flow charts.
+8. Design sequential circuits for programmable-logic-device circuits.
+9. Program a PLD-type field-programmable gate array (FPGA).
+
+**Course contents**
+Introduction to computing systems; switch design; Boolean algebra; gate design and simplification; building blocks; number systems and arithmetic; latches and registers; counters; state machines; memory; datapaths; introductory assembly programming. Laboratory projects include use of a PC-based CAD environment supporting schematic design.
+
+### 10. Electrical and Electronic Engineering — EEE 321
+**Source:** printed pp.293–294; global table gives 2 units, C, LH 30; a detailed block elsewhere labels it 3 units, C, LH 30, PH 45. **Credit/contact mismatch flagged.**
+
+**Learning outcomes**
+In the detailed block, students should be able to:
+1. Understand basics of semiconductor devices and their applications.
+2. Understand biasing techniques for operating transistors, FETs, MOSFETs and operational amplifiers in different modes.
+3. Analyse outputs in different operating modes of semiconductor devices.
+
+A separate repeated block states students should be able to classify, describe and discuss FET/BJT operation and applications; calculate amplifier parameters; and design simple BJT/FET amplifiers to given specifications.
+
+**Course contents**
+Single-stage transistor amplifiers using BJT and FET; equivalent circuits and calculation of current gain, voltage gain, power gain, input and output impedance; operational amplifiers, parameters and applications; feedback; broadband and narrowband amplifiers; power amplifiers; voltage/current stabilising circuits; voltage amplifiers and multistage amplifiers using BJTs and FETs.
+
+## Batch-01 work register update
+- Ten programme sections now each have a programme-specific introductory course record and a further programme-specific course record.
+- This is still a partial course-level extraction, not a complete transcription of every listed course in the ten programmes.
+- Outstanding source work includes the remaining course records in each programme, full capture of truncated sections, shared-course records and mappings, source-page image checks, and reconciliation of duplicate/mismatched entries listed above.
