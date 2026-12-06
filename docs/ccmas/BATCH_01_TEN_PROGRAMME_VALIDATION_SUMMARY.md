@@ -38,9 +38,9 @@ The ten programme-specific structure files were reopened from the base branch an
 | Ten programme identities | Complete for this batch | Distinguishes Electrical, Electronic and Electrical and Electronic Engineering as separate programmes |
 | Programme-specific course-code coverage | Complete as an inventory check | 140/140 codes represented in the working extraction |
 | Programme-specific learning outcomes and contents | In progress | Some entries are full transcriptions/summaries; others are partial or explicitly pending |
-| Shared-course catalogue | Partial | Ten common course records captured; additional shared codes remain |
+| Shared-course catalogue | Partial | 38 shared-course records/entries captured across two passes; additional shared codes remain |
 | Programme-to-shared-course mapping | In progress | Occurrence counts recorded for the ten shared-course records; full mapping for every common course remains |
-| Source page-image verification | Not complete | Text-layer checks do not substitute for checking the rendered NUC pages |
+| Source page-image verification | Blocked/not complete | The PDF screenshot endpoint returned an inaccessible-source error; no page-image verification is claimed. Text-layer checks do not substitute for rendered-page checks |
 | Source discrepancies | Logged | Course-code, title, credit-unit, contact-hour and duplicate-block conflicts are retained rather than silently resolved |
 | Production import | Not started | No production data or database schema changes made |
 
@@ -55,13 +55,17 @@ The working course-content document explicitly marks these source details as pen
 
 ## Required before Batch 01 can be called academically complete
 
-1. Finish all pending and partial course-content/outcome passages.
+1. Finish all pending and partial course-content/outcome passages, including course entries currently marked pending or restricted-scope.
 2. Extract the remaining shared courses once and map their occurrence to each of the ten programme structures.
 3. Check every programme-specific course row against the detailed course-content section, retaining exceptions and source anomalies.
-4. Verify all relevant pages against rendered PDF page images.
+4. Retry page-image verification through a supported PDF/image workflow; do not mark it complete until rendered pages are actually inspected.
 5. Reconcile course title, code, credit-unit, lecture-hour and practical-hour discrepancies only after image verification.
 6. Have the completed extraction reviewed before any import into Clariva's production catalogue or use as a source for CBT generation.
 
 ## Scope and release boundary
 
 This branch contains documentation/extraction work only. It has not been merged to `main`, deployed, imported into production or used to generate CBT questions. AI-generated question content must remain clearly labelled as AI-generated and subject to academic review before approval.
+
+
+## Latest verification result
+The ten programme structure files were reopened and their programme-prefix course-code rows were re-counted. The total is **140 programme-specific course codes**. Every one of those 140 codes is represented in the working programme-content document by a course record or an explicit pending/restricted-source note. This is not equivalent to 140 complete course-content transcriptions.
