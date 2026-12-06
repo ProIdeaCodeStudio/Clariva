@@ -1999,3 +1999,38 @@ Theoretical and empirical perspectives on individual and industrial energy deman
 **Detailed content status**
 A matching detailed TEL 402 course-content and learning-outcome block has not yet been located in the inspected source text. The course is confirmed in the global structure, but its outcomes and contents remain pending. Do not substitute a similarly named course from another programme.
 
+
+
+## Electronic Engineering — remaining programme-specific 500-Level records
+
+### ELE 512 — Industrial Electronic Design
+**Source:** printed pp.379–380; 3 units, C, LH 45.
+
+**Learning outcomes**
+Upon successful completion, students should be able to:
+1. Explain basic elements of industrial motor control and the roles of control devices and motor starters.
+2. Understand fundamental power-electronic elements, including rectification, harmonics, power-factor distortion and semiconductor switching concepts.
+3. Explain broad principles of AC-to-AC conversion.
+4. Analyse DC–DC and DC–AC conversion concepts and pulse-width-modulation methods.
+5. Understand electronic control of AC and DC motors.
+
+**Course contents**
+Solid-state devices and circuits; programmable controllers; thyristors; lasers and fibre optics; power supplies; operational-amplifier circuits; open- and closed-loop systems; input/output devices; AC and DC motors; motor-control systems; robotics and motion-control systems; data communications. The source is recorded as academic scope, not as instructions for constructing or operating industrial power equipment.
+
+### ELE 513 — Embedded Systems Design and Programming
+**Source:** printed p.380; 2 units, C, LH 30.
+
+**Learning outcomes**
+On completion, students should be able to:
+1. Analyse and explain basic embedded-hardware building blocks.
+2. Identify components and building blocks relevant to embedded solutions.
+3. Evaluate embedded-system architectures.
+4. Describe hardware and software architectures of processors used in embedded systems.
+5. Use embedded-system development platforms and environments.
+6. Specify embedded-system requirements such as memory, processor speed and energy consumption.
+7. Develop experience in assembly and C programming.
+8. Build embedded-system solutions using common hardware-interface units.
+
+**Course contents**
+Introduction to microcomputers and embedded systems; processor architectures; microcontrollers used in embedded systems; CPU, memory and input/output units; interrupts; hardware-level programming concepts; assembly and C programming; embedded-software development platforms; microcomputer interfaces including digital and serial I/O, timers, analogue-to-digital conversion and pulse-width modulation.
+
