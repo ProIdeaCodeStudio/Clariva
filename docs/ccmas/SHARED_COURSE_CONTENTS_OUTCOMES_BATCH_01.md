@@ -599,3 +599,65 @@ At the end of the course, students should be able to:
 **Course contents**
 In second semester of 400 Level, students, preferably in groups, work from the university on an identified industry/organisation problem. Theoretical issues may be provided by academic staff or industry experts. During the vacation, students work with the organisation/industry on the project as part of SIWES III. Multidisciplinary work may be undertaken. Literature survey and review of existing systems are required.
 
+
+
+## Additional shared-course records — advanced mathematics and valuation
+
+### 39. GET 301 — Engineering Mathematics III
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** included in the ten programme structures; source variants in course tables are retained.
+
+**Learning outcomes**
+The NUC outcomes state that students should:
+1. Demonstrate a clear understanding and breadth of knowledge in the course area.
+2. Possess in-depth knowledge that provides a foundation for advanced mathematical topics.
+
+The source repeats this generic outcome wording across programme sections, with some variations in numbering and phrasing. It is retained as written rather than expanded from a typical university syllabus.
+
+**Course contents**
+The detailed source text associated with GET 301 includes advanced calculus and vector analysis topics such as line and surface integrals, vector derivatives, gradient, flux and curl of vector fields, and applications of Gauss, Green’s and Stokes’ theorems. It also lists singular- and multivalued functions, analytic functions, Cauchy–Riemann equations, singularities and zeros, contour integration, Cauchy integral theorems and bilinear transformations. The source content should be rechecked against the relevant page images because the extracted block appears adjacent to the preceding entrepreneurship course text.
+
+### 40. GET 302 — Engineering Mathematics IV
+**Units/contact:** 3 units, C, LH 45.  
+**Programme occurrence:** included in selected programme structures; exact inclusion is determined by each programme table.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Solve second-order differential equations.
+2. Solve partial differential equations.
+3. Solve linear integral equations.
+4. Relate integral transforms to solutions of differential and integral equations.
+5. Explain and apply interpolation formulae.
+6. Apply Runge–Kutta and similar methods to solve ordinary and partial differential equations.
+
+**Course contents**
+The source course material includes differential and integral equations, integral transforms, interpolation formulae, numerical solution methods, and advanced vector/complex analysis topics. The precise division of content between GET 301 and GET 302 requires page-image review because the extracted text layer places some topic text immediately before the GET 302 heading.
+
+### 41. GET 404 — Engineering Valuation and Appraisal
+**Units/contact:** 2 units, C, LH 30.  
+**Programme occurrence:** included in the SIWES/valuation course tables for the ten programme structures.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Identify objectives of engineering valuation, the valuer's primary duty/responsibility and valuation terminology.
+2. Describe obligations of a valuer to clients, other valuers and society.
+3. Demonstrate engineering valuation methods, standards and practices.
+4. Prepare and review engineering valuation/appraisal reports.
+5. Discuss expert witnessing and ethics in valuation.
+6. Determine price, cost, value, depreciation and obsolescence in real property, personal property, machinery/equipment, and specified resource-sector valuation contexts.
+
+**Course contents**
+The course concerns engineering valuation and appraisal, professional duties and ethics, valuation terminology and standards, valuation methods, report preparation/review, expert witnessing, and valuation of property, equipment and related assets.
+
+### 42. GET 501 — Engineering Project Management
+**Units/contact:** 3 units, C, LH 45 in programme course tables.
+
+**Detailed course-content status**
+The code/title/unit row is confirmed in the NUC global programme tables. The detailed GET 501 learning-outcome and course-content block was not located in the inspected source text. It remains pending; do not invent a generic project-management syllabus.
+
+### 43. GET 502 — Engineering Law
+**Units/contact:** 2 units, C, LH 30 in programme course tables.
+
+**Detailed course-content status**
+The code/title/unit row is confirmed in the NUC global programme tables. The detailed GET 502 learning-outcome and course-content block was not located in the inspected source text. It remains pending; do not substitute another engineering-law course or general legal outline.
+
