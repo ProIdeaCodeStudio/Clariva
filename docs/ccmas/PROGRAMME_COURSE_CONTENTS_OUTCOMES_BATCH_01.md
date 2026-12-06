@@ -1209,3 +1209,131 @@ The source states students should be able to:
 **Course contents**
 Non-linear circuit analysis; network functions and locus diagrams; realisability criteria; Foster and Cauer synthesis of RC, RL, LC and RLC circuits; low-pass, high-pass and band-pass filters; Butterworth and Chebyshev filter design; active-network analysis and synthesis.
 
+
+
+## Further programme-specific records — applied and specialist-course pass
+
+### 1. Aerospace Engineering — AAE 403
+**Source:** printed pp.61–62; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Take an active role in product design, development and prototyping.
+2. Model 3D parts and assemblies using SolidWorks.
+3. Analyse part designs using computational methods such as stress analysis.
+4. Demonstrate understanding of computer-aided manufacturing concepts and associated processes.
+
+**Course contents**
+Computer-aided manufacturing operations and sequencing; planning; machine definition; numerical-control sequences and post-processing; finite-element analysis concepts, mesh types, constraints, loads, processing and interpretation of results; data transfer; manufacturing techniques; maximum-material-condition concepts, limits and fits; assembly drawings and parts lists; computer-aided design and production drawings from 2D/3D CAD systems.
+
+### 2. Agricultural and Biosystems Engineering — ABE 305
+**Source:** printed pp.99–100; 2 units, C, LH 30.
+
+**Learning outcomes**
+After taking this course, students should be able to:
+1. Apply soil-pedology, nutrient and nutrient-exchange knowledge to soil-fertility management.
+2. Apply organic and inorganic fertiliser types appropriately to different soil types.
+3. Explain soil pedology, mineralogy and classification.
+4. Undertake soil surveys and mapping.
+5. Manage soils for agricultural production.
+
+**Course contents**
+Origin and formation of soils; physical properties; basic soil pedology; soil colloids; soil reaction and mineralogy; soil organic matter; soil survey and mapping; soil classification; soil fertility and fertilisers; particle-size distribution/sieve analysis; properties and management of Nigerian soils.
+
+### 3. Automotive Engineering — TAE 502
+**Source:** printed p.147; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Identify materials available for automotive parts.
+2. Select suitable materials for automotive applications.
+
+**Course contents**
+Metals, ceramics and composites used in the automotive industry; selection of materials for applications based on properties, manufacturability and expected service environment; case studies of materials in automotive-part design; mechanics of complex practical situations through appropriate boundary-value problems.
+
+### 4. Biomedical Engineering — BME 332
+**Source:** printed pp.181–182; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students should be able to:
+1. Discuss the history of biomedical electronics.
+2. Describe standard biomedical electronic devices and systems.
+3. Explain precautions against hazards associated with electromedical devices.
+4. Recognise biomedical signals and their detection/processing requirements.
+5. Identify building blocks required for a biomedical system.
+6. Design circuits and systems for a given biomedical-system specification.
+7. Perform safety testing and troubleshooting of electromedical equipment.
+
+**Course contents**
+Overview and history of biomedical electronics; bioelectronics and medical electronics; intersection areas; introduction to bioelectronics and medical electronics; common biomedical equipment and systems such as thermometers, stethoscopes, pulse oximeters, patient monitors, telemetry and ambulatory systems; hazards of electromedical devices and physiological effects of electricity; medical-device safety checks and testing; troubleshooting; biomedical-circuit design; computer applications in biology and medicine.
+
+### 5. Chemical Engineering — TCH 302
+**Source:** printed pp.221–222; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Calculate heat effects for industrial reactions as functions of temperature, with or without phase change.
+2. Use enthalpy-concentration and related diagrams to analyse heat effects in industrial reactions.
+3. Calculate equilibrium constants for reversible reactions.
+4. Calculate effects of temperature and pressure on equilibrium constants and conversions for gas-phase, liquid-phase and heterogeneous reactions.
+
+**Course contents**
+Heat effects; heat capacities as functions of temperature; specific heats of liquids and solids; heat effects accompanying phase change; Clausius–Clapeyron equation; standard heats of reaction, formation and combustion; temperature effects on heat of reaction; heat of mixing and solution; enthalpy-concentration diagrams; partial enthalpies; chemical-reaction equilibria; standard free-energy change and equilibrium constants; evaluation of equilibrium constants; effects of temperature and pressure on equilibrium constants; conversion calculations for gas-phase, liquid-phase and heterogeneous reactions.
+
+### 6. Civil Engineering — CEE 307
+**Source:** printed pp.258–259; 2 units, elective, LH 45 in the detailed course heading. The global course table's units/contact columns appear misaligned; **table/detail mismatch flagged.**
+
+**Learning outcomes**
+Upon completion, students should be able to:
+1. Explain statical determinacy of structures.
+2. Estimate forces and deflections in statically determinate trusses.
+3. Estimate shear forces, bending moments, slopes and deflections in statically determinate beams and portal frames.
+4. Derive influence lines for moving loads on trusses and beams.
+
+**Course contents**
+Analysis of determinate beams and trusses; structural-analysis theorems; graphical methods; application to simple determinate trusses; influence lines; Williot–Mohr diagram; deflection of statically determinate structures using unit-load, moment-area and strain-energy methods; introduction to statically indeterminate structures.
+
+### 7. Computer Engineering — CPE 502
+**Source:** printed pp.299–300; 3 units, C, LH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Understand Fourier, discrete Fourier, fast Fourier and Z-transforms used in digital signal processing.
+2. Become familiar with IIR and FIR system structures.
+3. Design and realise digital filters for digital signal processing.
+4. Understand DSP applications in speech processing and spectrum analysis.
+
+**Course contents**
+Discrete signals and Z-transform; digital and fast Fourier transforms; approximation in network theory; low-pass-filter synthesis; spectral transforms for high-pass and band-pass filters; digital filtering and transfer-function aliasing; one-dimensional recursive and non-recursive filters; computer techniques for filter synthesis; hardware/software realisation of filters; basic image-processing concepts.
+
+### 8. Electrical Engineering — TEL 322
+**Source:** printed pp.336–337; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Recognise the structure and operation of electricity generation, transmission and distribution systems and their societal/environmental impacts.
+2. Solve problems involving modelling, design and performance evaluation of power-transmission lines.
+3. Analyse power flow in transmission networks and apply results to simple planning problems.
+4. Calculate currents and voltages in faulted power systems under symmetrical and asymmetrical faults, and relate fault currents to circuit-breaker ratings.
+5. Analyse transient stability of simple power systems using the equal-area criterion.
+
+**Course contents**
+Electric-energy generation and energy sources; fuel heating values; thermal, hydroelectric and nuclear stations; economics of power supply and generation costs; load and load-duration curves; base, intermediate and peak loads; load factor, maximum demand and diversity factor; distribution-system components; feeders, distributors, service mains and radial/ring systems; voltage drop; per-unit quantities; overhead transmission conductors and insulators; transmission-line parameters; skin effect and corona; line sag and tension; short/long line representations; underground cable types and characteristics; circuit breakers and general principles of interruption. The source text includes more specialised system analysis; this summary remains conceptual.
+
+### 9. Electronic Engineering — ELE 505
+**Source:** printed pp.378–379; 3 units, C, LH 45.
+
+**Learning outcomes**
+Upon completion, students should be able to:
+1. Demonstrate fundamental understanding of AI history and foundations.
+2. Apply basic AI principles to problem-solving, inference, perception, knowledge representation and learning.
+3. Understand applications of AI techniques in intelligent agents, expert systems, neural networks and machine-learning models.
+4. Develop applications using an AI language, expert-system shell or data-mining tool.
+5. Apply scientific methods to machine-learning models.
+
+**Course contents**
+Introduction to AI, intelligent agents and applications; knowledge representation and reasoning; propositional and first-order logic; inference; forward/backward chaining and resolution; probabilistic reasoning, utility theory, hidden Markov models and Bayesian networks; supervised and unsupervised learning; decision trees and statistical learning models; learning with complete and hidden data; reinforcement learning; pattern recognition; principal-component analysis and linear discriminant analysis; nearest-neighbour, Bayes, support-vector-machine and k-means methods.
+
+### 10. Electrical and Electronic Engineering — programme-specific course record already covered in this pass
+The EEE programme-specific 300-Level programme courses in the NUC source are EEE 311, EEE 321, EEE 322, EEE 324 and elective EEE 326. Their source-derived course records are included above. EEE 593/594 are the programme's final-year project courses and are also included above. No TEL- or TEE-prefix course is assigned to the EEE programme merely because it appears in another programme's section.
+
