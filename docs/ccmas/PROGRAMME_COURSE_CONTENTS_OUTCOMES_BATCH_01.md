@@ -1060,3 +1060,19 @@ Students will be able to:
 **Course contents**
 Passive circuit elements (R, L, C and transformers); circuit theorems including Ohm’s law, KVL, KCL, loop-current and node-potential methods, and superposition; network responses to step, ramp and impulse inputs; network functions and responses to exponential and sinusoidal sources; Laplace transforms and transfer functions; pole-zero configurations and applications to circuit analysis; resonance; two-port analysis and parameters.
 
+
+
+### Biomedical Engineering — BME 214
+**Source:** printed pp.175–176; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students should be able to:
+1. Demonstrate understanding of fundamental biochemistry principles, including chemistry and biochemistry topics.
+2. Explain properties and biological functions of major biomolecules.
+3. Locate, critically analyse, interpret and discuss data, hypotheses, results, theories and explanations in primary literature.
+4. Design, carry out and record chemical/biochemical experiments using classical techniques, modern instruments and computers, analyse results and draw reasonable conclusions.
+5. Communicate biochemical concepts and experimental results effectively in writing and orally.
+6. Appreciate structure and function of sugars, proteins, lipids and nucleic acids, cellular metabolic pathways and their regulation.
+
+**Course contents**
+Review of general chemistry: chemical elements and the periodic table; electronic configuration, orbitals, atomic valency and chemical bonds; metals and non-metals; acids and bases, including Lewis conception; carbon, sp3 hybridisation, tetrahedral structure and covalent bonding; functional groups; water and its properties. Introduction to cells and the hierarchy of living organisation: macromolecules, organelles, cells, tissues, organs, systems and organisms. Amino acids and proteins; peptide bonds and polypeptides; proteins as biological catalysts, immune agents and structural molecules. Carbohydrates and glycosidic bonds; relationship of photosynthesis and tissue respiration; carbohydrates as energy-storage molecules. Fatty acids and lipids; ester bonds and triglycerides; fats as energy-storage molecules. Nucleic acids and nucleotides; DNA and RNA; phosphodiester bonds; genes, genetic information, transcription and translation.
