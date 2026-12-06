@@ -661,3 +661,49 @@ The code/title/unit row is confirmed in the NUC global programme tables. The det
 **Detailed course-content status**
 The code/title/unit row is confirmed in the NUC global programme tables. The detailed GET 502 learning-outcome and course-content block was not located in the inspected source text. It remains pending; do not substitute another engineering-law course or general legal outline.
 
+
+
+## Verified programme-occurrence counts for shared-course candidates
+Counts were recalculated from the ten programme course-structure files on `feature/ccmas-catalogue-extraction`. A count means the course code occurs as a course row in that many of the ten programme structures; it does not imply identical units, status, semester placement or delivery.
+
+| Course code | Occurrence |
+|---|---:|
+| GST 111 | 10/10 |
+| GST 112 | 10/10 |
+| MTH 101 | 10/10 |
+| MTH 102 | 10/10 |
+| PHY 101 | 10/10 |
+| PHY 103 | 10/10 |
+| PHY 107 | 10/10 |
+| PHY 108 | 10/10 |
+| GET 101 | 10/10 |
+| GET 102 | 10/10 |
+| GET 201 | 8/10 |
+| GET 202 | 7/10 |
+| GET 203 | 4/10 |
+| GET 204 | 9/10 |
+| GET 205 | 6/10 |
+| GET 206 | 8/10 |
+| GET 207 | 3/10 |
+| GET 208 | 2/10 |
+| GET 209 | 10/10 |
+| GET 210 | 9/10 |
+| GET 211 | 10/10 |
+| GST 212 | 10/10 |
+| ENT 211 | 9/10 |
+| GET 299 | 10/10 |
+| GET 301 | 7/10 |
+| GET 302 | 5/10 |
+| GST 312 | 10/10 |
+| ENT 312 | 10/10 |
+| GET 304 | 10/10 |
+| GET 305 | 9/10 |
+| GET 306 | 10/10 |
+| GET 307 | 9/10 |
+| GET 399 | 10/10 |
+| GET 402 | 9/10 |
+| GET 404 | 10/10 |
+| GET 499 | 10/10 |
+| GET 501 | 10/10 |
+| GET 502 | 10/10 |
+
