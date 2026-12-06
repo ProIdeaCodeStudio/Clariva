@@ -1,0 +1,67 @@
+# CCMAS Batch 01 — Ten-Programme Validation Summary
+
+**Working branch:** `feature/ccmas-course-content-outcomes-batch-01`  
+**Base branch:** `feature/ccmas-catalogue-extraction`  
+**Authority:** National Universities Commission (NUC)  
+**Primary source:** [Engineering and Technology CCMAS PDF](https://www.nuc.edu.ng/wp-content/uploads/2026/03/Engineering-Technology-CCMAS-2023-FINAL.pdf)
+
+## Programme coverage
+
+The ten programme-specific structure files were reopened from the base branch and their programme-prefixed course codes were compared against `PROGRAMME_COURSE_CONTENTS_OUTCOMES_BATCH_01.md`.
+
+| Programme | Prefix | Programme-specific course codes in structure | Code represented in batch document |
+|---|---:|---:|---:|
+| Aerospace Engineering | AAE | 15 | 15 |
+| Agricultural and Biosystems Engineering | ABE | 16 | 16 |
+| Automotive Engineering | TAE | 9 | 9 |
+| Biomedical Engineering | BME | 19 | 19 |
+| Chemical Engineering | TCH | 18 | 18 |
+| Civil Engineering | CEE | 10 | 10 |
+| Computer Engineering | CPE | 14 | 14 |
+| Electrical Engineering | TEL | 14 | 14 |
+| Electronic Engineering | ELE | 15 | 15 |
+| Electrical and Electronic Engineering | EEE | 10 | 10 |
+| **Total** |  | **140** | **140** |
+
+**Interpretation:** 140/140 programme-specific course codes have an entry or an explicit source-status note in the working extraction. This is a code-coverage result only. It does **not** mean all 140 course records have fully transcribed learning outcomes and contents.
+
+## Working documents
+
+1. `PROGRAMME_COURSE_CONTENTS_OUTCOMES_BATCH_01.md` — programme-specific course records, source discrepancies, partial records and restricted-scope notes.
+2. `SHARED_COURSE_CONTENTS_OUTCOMES_BATCH_01.md` — shared course catalogue for ten general/common courses, with occurrence counts across the ten programme structures.
+3. The existing programme structure files remain on the base branch and have not been modified.
+
+## Validation status
+
+| Validation area | Status | Notes |
+|---|---|---|
+| Ten programme identities | Complete for this batch | Distinguishes Electrical, Electronic and Electrical and Electronic Engineering as separate programmes |
+| Programme-specific course-code coverage | Complete as an inventory check | 140/140 codes represented in the working extraction |
+| Programme-specific learning outcomes and contents | In progress | Some entries are full transcriptions/summaries; others are partial or explicitly pending |
+| Shared-course catalogue | Partial | Ten common course records captured; additional shared codes remain |
+| Programme-to-shared-course mapping | In progress | Occurrence counts recorded for the ten shared-course records; full mapping for every common course remains |
+| Source page-image verification | Not complete | Text-layer checks do not substitute for checking the rendered NUC pages |
+| Source discrepancies | Logged | Course-code, title, credit-unit, contact-hour and duplicate-block conflicts are retained rather than silently resolved |
+| Production import | Not started | No production data or database schema changes made |
+
+## Known outstanding detailed records
+
+The working course-content document explicitly marks these source details as pending or incomplete:
+- AAE 506 detailed course-content block; AAE 405/407 operational content is scope-limited and not reproduced.
+- TAE 555 detailed project outcome/content block.
+- TEL 402 detailed course-content/outcome block.
+- Additional BME course records and some previously inspected records whose source passages were only partially captured.
+- Additional shared courses, including the mathematics, physics, chemistry, workshop-practice, computing, SIWES, engineering-project, law and valuation course families.
+
+## Required before Batch 01 can be called academically complete
+
+1. Finish all pending and partial course-content/outcome passages.
+2. Extract the remaining shared courses once and map their occurrence to each of the ten programme structures.
+3. Check every programme-specific course row against the detailed course-content section, retaining exceptions and source anomalies.
+4. Verify all relevant pages against rendered PDF page images.
+5. Reconcile course title, code, credit-unit, lecture-hour and practical-hour discrepancies only after image verification.
+6. Have the completed extraction reviewed before any import into Clariva's production catalogue or use as a source for CBT generation.
+
+## Scope and release boundary
+
+This branch contains documentation/extraction work only. It has not been merged to `main`, deployed, imported into production or used to generate CBT questions. AI-generated question content must remain clearly labelled as AI-generated and subject to academic review before approval.
