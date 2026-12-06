@@ -780,3 +780,142 @@ Students develop a technology and/or system to solve a known and significant ele
 **Course contents**
 Individual or group projects to deepen knowledge, strengthen practical experience and encourage creativity, entrepreneurship and independent/team work. The project concludes with a comprehensive written report and an oral presentation/defence before a panel of assessors, including an assessor external to the awarding university.
 
+
+
+## Further programme-specific records — additional course pass
+
+### 1. Aerospace Engineering — AAE 202
+**Source:** printed p.53; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Use MATLAB as a calculator for scalars and matrices.
+2. Use elementary functions, define variables, and construct simple scripts and functions.
+3. Use control structures (if-statements, for-loops and while-loops) in simple examples.
+4. Visualise computational results and data sets using explanatory graphics.
+5. Use the help system to learn new functions.
+
+**Course contents**
+MATLAB as an integrated computational, visualisation and programming environment; matrix-oriented computation; data structures; editing and debugging tools; object-oriented programming; built-in numerical routines and graphics; application of MATLAB toolboxes in engineering analysis. The source passage continues beyond the excerpt inspected; no unverified details are added.
+
+### 2. Agricultural and Biosystems Engineering — ABE 303
+**Source:** printed p.99; 2 units, C, LH 15, PH 45.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Appreciate agricultural farming systems, with emphasis on Nigerian small farms and climate-change impacts.
+2. Describe farm machinery used in crop production.
+3. Implement mechanical operations in crop production.
+4. Establish small-, medium- and large-scale mechanised farms.
+5. Apply appropriate fertiliser types for different crops.
+6. Plan and implement irrigated agriculture.
+7. Undertake post-harvest crop-processing activities.
+
+**Course contents**
+Classification and ecology of crops in Nigeria; plant nutrient requirements and mineral nutrition; manures and fertilisers; plant growth and development and growth stages; tillage and weed control; other cultural practices; cropping sequences and rotation; farming systems; production practices for specified crops; conservation agriculture and sustainability in tropical agriculture.
+
+### 3. Automotive Engineering — TAE 405
+**Source:** printed p.144; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Use finite-element methods.
+2. Explain SolidWorks and other software used in design.
+3. Identify simulation applications for automotive-engineering problems.
+
+**Course contents**
+Finite-element analysis for problems in solid mechanics, dynamics and heat transfer; practical use of finite-element analysis software, including ANSYS and MSC Nastran, to solve engineering problems.
+
+### 4. Biomedical Engineering — BME 435
+**Source:** printed pp.184–185; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Apply basic principles and concepts of biology, computer science and mathematics.
+2. Design, deploy and use electronic health-information systems.
+3. Simulate biomedical-system experimentation and design using computer systems.
+4. Explore and manipulate biological data using computer systems.
+5. Use existing software to extract information from large databases and use it in computer modelling.
+6. Develop problem-solving skills, including new algorithms and analysis methods.
+
+**Course contents**
+Introduction to biomedical informatics and its components; bioinformatics, biological data and information complexity; medical informatics and management information systems in biology and medicine, including data acquisition, storage, retrieval and processing; components and types of health-information systems; hospital computer networking and telemetry; e-health; software development in biology and medicine; computer applications in medical diagnosis and therapy; computer-aided simulation and experimentation.
+
+### 5. Chemical Engineering — TCH 402
+**Source:** printed pp.224–225; 3 units, C, LH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Calculate conversion in batch and flow systems.
+2. Size single-batch, continuous-stirred-tank and plug-flow reactors.
+3. Size real reactors in different flow regimes, including packed-bed, catalytic and unsteady-state reactors.
+4. Identify and determine parameters in kinetic-rate expressions for homogeneous reactions.
+5. Maximise product selectivity in systems involving multiple reactions.
+6. Use residence-time distributions to find conversions for non-ideal mixing.
+7. Use computer software packages to assist with reactor sizing.
+
+**Course contents**
+Introduction to chemical kinetics; concentration-versus-time equations for single irreversible and reversible reactions; conceptual design coverage of ideal plug-flow, continuous-stirred-tank, batch and semi-batch reactors, and CSTRs in series; real tubular reactors in laminar and turbulent flow; packed-bed and unsteady reactors; residence-time-distribution functions for non-ideal flow reactors.
+
+### 6. Civil Engineering — CEE 506
+**Source:** printed p.262; 3 units, C, LH 30, PH 45.
+
+**Learning outcomes**
+At the end of this course, students should be able to:
+1. Plan construction activities using appropriate combinations of equipment and manpower.
+2. Manage construction to achieve quality at minimum cost and within the least time.
+3. Procure appropriate finance and insurance for construction projects at least cost for the expected benefit.
+
+**Course contents**
+Construction practices and professional relations; earthworks; construction equipment and techniques; formwork design and component assembly; productivity and construction-practice improvement; safety; capital outlay and operating cost; project financing, insurance and bonding; contract terms; solutions to job-site and engineering problems in buildings and heavy construction in Nigeria.
+
+### 7. Computer Engineering — CPE 403
+**Source:** printed pp.295–296; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. State examples of simple control systems.
+2. State and explain stability criteria and compensation methods for linear control systems.
+3. Discuss non-linear control systems and their characteristics.
+
+**Course contents**
+Basic control-system concepts and examples; feedback; time-response analysis; stability; Routh–Hurwitz criterion; root-locus techniques; frequency-response analysis; polar and Bode plots; Nyquist stability criteria; Nichols chart; compensation techniques; introduction to non-linear systems.
+
+### 8. Electrical Engineering — TEL 421
+**Source:** printed pp.339–340; 2 units, C, LH 30.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Demonstrate working knowledge of process control.
+2. Model engineering processes from first principles and use step-response data.
+3. Design controllers for different process applications.
+4. Use process-control techniques, tools and skills, computer science and modern process-control engineering in practice.
+5. Communicate system-related concepts effectively.
+
+**Course contents**
+Feedback concepts and advantages; system classification and structures; mechanical, electronic, hydraulic, thermal and position-control components; transient analysis of servomechanisms; signal regulators and compensation techniques; series and parallel feedback controllers; system transfer functions; signal-flow graphs; stability and Routh–Hurwitz criteria.
+
+### 9. Electronic Engineering — ELE 405
+**Source:** printed pp.374–375; 3 units, C, LH 45.
+
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Understand modelling techniques in the hierarchy of knowledge about a system and apply them to study systems using available software.
+2. Explain different simulation techniques.
+3. Simulate models for software development and application.
+
+**Course contents**
+System, environment, input/output variables and state variables; static and dynamic systems; system-knowledge hierarchy and modelling strategy; physical modelling, dimensional analysis and similarity criteria; modelling systems with known structure; conservation laws and governing equations for heat, mass and momentum transfer; deterministic, distributed-parameter and lumped-parameter models; differential and difference equations; state-space models, transfer functions, block diagrams and subsystems; stability of transfer functions and modelling for control; neural-network models, architectures and learning algorithms; fuzzy sets, membership functions, inference systems and fuzzy controllers; optimisation and system design.
+
+### 10. Electrical and Electronic Engineering — EEE 324
+**Source:** printed pp.410–411; 2 units, C, LH 30.
+
+**Learning outcomes**
+Students should be able to:
+1. State and explain electromagnetic laws.
+2. Derive and explain Maxwell’s equations in rectangular coordinates.
+3. Explain wave propagation in conductors and unbounded dielectric media.
+
+**Course contents**
+Review of electromagnetic laws in integral form, including Gauss’s, Ampere’s and Faraday’s laws; electrostatic fields due to charge distributions; magnetic fields in and around current-carrying conductors; time-varying magnetic and electric fields; conduction and displacement current; Maxwell’s equations in rectangular coordinates and vector-calculus notation; electromagnetic potential and waves; Poynting vector; boundary conditions; wave propagation in good conductors and skin effect; plane waves in unbounded dielectric media.
+
