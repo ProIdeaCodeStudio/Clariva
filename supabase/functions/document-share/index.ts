@@ -66,8 +66,11 @@ Deno.serve(async (req: Request) => {
         .eq("id", resourceId).maybeSingle();
       if (error) throw error;
       if (!resource || resource.visibility !== true || !resource.file_url) return json({ error: "This document is not available for sharing." }, 404);
-      if (role === "student" && Number(resource.level) > Number(profile.Level)) {
-       return json({ error: "You cannot share a document outside your academic access." }, 403);
+      if (role === "student") {
+        const studentLevel = Number.parseInt(String(profile.Level || ""), 10);
+        if (!Number.isFinite(studentLevel) || Number(resource.level) > studentLevel) {
+          return json({ error: "You cannot share a document outside your academic access." }, 403);
+        }
       }
       const days = Math.min(30, Math.max(1, Number(body?.expires_in_days) || 7));
       const token = randomToken();
