@@ -11,8 +11,23 @@ const SUPABASE_KEY = 'sb_publishable_a3dhZzlwWPmFD9ixA6VuRg_MZC1X2Nj';
 let supabaseClient = null; // initialized before recovery-link handling begins
 let clarivaPendingConfirmationEmail = "";
 function getClarivaPendingShareToken() {
-  const token = new URLSearchParams(window.location.search).get('share') || '';
-  return /^[A-Za-z0-9_-]{40,60}$/.test(token) ? token : '';
+  const fromUrl = new URLSearchParams(window.location.search).get('share') || '';
+  if (/^[A-Za-z0-9_-]{40,60}$/.test(fromUrl)) {
+    try {
+      sessionStorage.setItem('clariva-pending-share-v1', JSON.stringify({
+        token: fromUrl,
+        savedAt: Date.now()
+      }));
+    } catch (_) {}
+    return fromUrl;
+  }
+  try {
+    const stored = JSON.parse(sessionStorage.getItem('clariva-pending-share-v1') || 'null');
+    if (stored?.token && /^[A-Za-z0-9_-]{40,60}$/.test(stored.token) &&
+        Date.now() - Number(stored.savedAt || 0) < 30 * 60 * 1000) return stored.token;
+    sessionStorage.removeItem('clariva-pending-share-v1');
+  } catch (_) {}
+  return '';
 }
 function getClarivaSharedDocumentRedirect() {
   const token = getClarivaPendingShareToken();
@@ -23,6 +38,7 @@ function getClarivaSharedDocumentRedirect() {
 function continueToPendingSharedDocument() {
   const token = getClarivaPendingShareToken();
   if (!token) return false;
+  try { sessionStorage.removeItem('clariva-pending-share-v1'); } catch (_) {}
   window.location.replace('SharedDocument.html?share=' + encodeURIComponent(token));
   return true;
 }
