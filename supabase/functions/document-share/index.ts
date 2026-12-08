@@ -114,7 +114,7 @@ Deno.serve(async (req: Request) => {
       if (resourceError) throw resourceError;
       if (!resource?.file_url) return json({ error: "This document is no longer available." }, 404);
       const { data: signed, error: signedError } = await admin.storage
-        .from("clariva-resources").createSignedUrl(resource.file_url, 300);
+        .from("clariva-resources").createSignedUrl(resource.file_url, 3600);
       if (signedError) throw signedError;
        return json({
         signed_url: signed.signedUrl,
