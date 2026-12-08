@@ -531,12 +531,45 @@
         const shareButton = document.createElement('button');
         shareButton.type = 'button';
         shareButton.className = 'student-resource-open student-resource-share';
-        shareButton.textContent = 'Share secure link';
-        shareButton.addEventListener('click', () => createSecureShareLink(resource, shareButton));
+        const existingShare = getStoredShareLink(resource.id);
+        shareButton.textContent = existingShare ? 'Revoke shared link' : 'Share secure link';
+        shareButton.addEventListener('click', () => existingShare
+          ? revokeSecureShareLink(resource, shareButton, existingShare)
+          : createSecureShareLink(resource, shareButton));
         card.appendChild(shareButton);
       }
     }
     return card;
+  }
+
+  function shareLinkStorageKey(resourceId) {
+    return 'clariva-share-link-v1:' + String(currentUserId || '') + ':' + String(resourceId || '');
+  }
+
+  function getStoredShareLink(resourceId) {
+    try { return JSON.parse(localStorage.getItem(shareLinkStorageKey(resourceId)) || 'null'); }
+    catch (_) { return null; }
+  }
+
+  async function revokeSecureShareLink(resource, button, shareRecord) {
+    const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Revoking link…';
+    try {
+      const { error } = await client.functions.invoke('document-share', {
+        body: { action: 'revoke', link_id: shareRecord.link_id }
+      });
+      if (error) throw error;
+      localStorage.removeItem(shareLinkStorageKey(resource.id));
+      button.textContent = 'Share secure link';
+      setLibraryStatus('The previously created sharing link has been revoked.', 'success');
+    } catch (error) {
+      console.error('Clariva share-link revocation failed:', error);
+      setLibraryStatus(error.message || 'Unable to revoke this sharing link.', 'error');
+      button.textContent = originalText;
+    } finally {
+      button.disabled = false;
+    }
   }
 
   async function createSecureShareLink(resource, button) {
@@ -552,8 +585,9 @@
         body: { action: 'create', resource_id: resource.id, expires_in_days: 7 }
       });
       if (error) throw error;
-      if (!data?.share_url) throw new Error('Clariva did not return a sharing link.');
-      const shareText = (resource.title || resource.file_name || 'Clariva document') + '\n' + data.share_url;
+      if (!data?.share_url || !data?.link_id) throw new Error('Clariva did not return a complete sharing link.');
+      localStorage.setItem(shareLinkStorageKey(resource.id), JSON.stringify({ link_id: data.link_id, expires_at: data.expires_at }));
+      button.textContent = 'Revoke shared link';
       if (navigator.share) {
         try {
           await navigator.share({ title: resource.title || 'Clariva document', text: 'Open this shared document on Clariva:', url: data.share_url });
