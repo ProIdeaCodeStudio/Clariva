@@ -47,10 +47,10 @@ The ten programme-specific structure files were reopened from the base branch an
 ## Known outstanding detailed records
 
 The working course-content document explicitly marks these source details as pending or incomplete:
-- AAE 506 detailed course-content block; AAE 405/407 operational content is scope-limited and not reproduced.
+- AAE 506: 4-unit compulsory Engineering Project II, PH 180, is confirmed in the Aerospace Engineering 500-Level table (printed p.40); targeted search did not locate a dedicated detailed outcome/content block, so it remains a table-confirmed project record without inferred content. AAE 405/407 operational content is scope-limited and not reproduced.
 - TAE 555 is confirmed as a 4-unit compulsory project with 180 practical hours in the 500-Level table (printed p.123); no dedicated TAE 555 outcome/content block was located in the inspected course-content section, so it remains a table-only project record.
 - TEL 402 outcomes and contents have now been extracted from printed p.339. Its practical hours differ between the global course table (60 PH) and detailed course heading (45 PH); retain this discrepancy pending rendered-page review.
-- Additional BME course records and some previously inspected records whose source passages were only partially captured.
+- BME 214 outcomes and contents have now been captured from printed pp.175–176. Other Biomedical Engineering records still require targeted completeness checks, including any truncated or partial records.
 - Additional shared courses, including the mathematics, physics, chemistry, workshop-practice, computing, SIWES, engineering-project, law and valuation course families.
 
 ## Required before Batch 01 can be called academically complete
@@ -69,3 +69,8 @@ This branch contains documentation/extraction work only. It has not been merged 
 
 ## Latest verification result
 A targeted recheck of the NUC source located the detailed TEL 402 learning outcomes and course contents on printed p.339 and confirmed a global-table versus detailed-heading practical-hour discrepancy (60 versus 45 PH). TAE 555 is confirmed in the Automotive Engineering 500-Level table as a 4-unit compulsory project with 180 practical hours; no dedicated TAE 555 course-content block was located in the inspected course-content section.\n\nThe ten programme structure files were reopened and their programme-prefix course-code rows were re-counted. The total is **140 programme-specific course codes**. Every one of those 140 codes is represented in the working programme-content document by a course record or an explicit pending/restricted-source note. The shared-course catalogue contains **43 numbered entries representing 38 distinct course codes**; five repeated code headings remain a documentation-reconciliation item. Neither figure is equivalent to complete course-content transcription.
+
+
+## Latest targeted extraction update
+
+The official NUC text layer was reopened for a targeted review. BME 214 (General Biochemistry I) learning outcomes and course contents are now captured from printed pp.175–176. AAE 506 is confirmed as Engineering Project II (4 units, compulsory, PH 180) in the Aerospace Engineering 500-Level table on printed p.40; a targeted search did not locate a separate detailed AAE 506 course block, so its outcomes and contents remain unreported rather than inferred. This updates the course-document status but does not change the 140/140 code-inventory figure or the incomplete page-image verification status.
