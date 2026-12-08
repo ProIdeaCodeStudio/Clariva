@@ -10,6 +10,23 @@ const SUPABASE_URL = 'https://euadmjyyjtbbdyjgnoqg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_a3dhZzlwWPmFD9ixA6VuRg_MZC1X2Nj';
 let supabaseClient = null; // initialized before recovery-link handling begins
 let clarivaPendingConfirmationEmail = "";
+function getClarivaPendingShareToken() {
+  const token = new URLSearchParams(window.location.search).get('share') || '';
+  return /^[A-Za-z0-9_-]{40,60}$/.test(token) ? token : '';
+}
+function getClarivaSharedDocumentRedirect() {
+  const token = getClarivaPendingShareToken();
+  return token
+    ? 'https://proideacodestudio.github.io/Clariva/SharedDocument.html?share=' + encodeURIComponent(token)
+    : 'https://proideacodestudio.github.io/Clariva/';
+}
+function continueToPendingSharedDocument() {
+  const token = getClarivaPendingShareToken();
+  if (!token) return false;
+  window.location.replace('SharedDocument.html?share=' + encodeURIComponent(token));
+  return true;
+}
+
 
 function openClarivaWebmail(email) {
   const emailDomain = String(email || "").split("@").pop().trim().toLowerCase();
@@ -597,6 +614,12 @@ async function initializeClarivaPage() {
     window.history.replaceState(window.history.state || {}, document.title, cleanUrl);
   } else {
     showStep('step-1');
+    if (getClarivaPendingShareToken()) {
+      const heading = document.querySelector('#step-1 h2, #step-1 h3');
+      if (heading) heading.textContent = 'Create an account to open this document';
+      const note = document.querySelector('#step-1 .gate-description, #step-1 p');
+      if (note) note.textContent = 'Create your Clariva account and verify your email. We will return you to the document shared with you.';
+    }
   }
 }
 
@@ -806,7 +829,7 @@ async function handleFormSubmit(e) {
     email: email,
     password: password,
     options: {
-  emailRedirectTo: 'https://proideacodestudio.github.io/Clariva/',
+  emailRedirectTo: getClarivaSharedDocumentRedirect(),
   data: {
     full_name: name,
     phone: phone,
@@ -998,6 +1021,7 @@ if (error) error.classList.remove('visible');
 
   if (studentData.Verified === true) {
     if (buttonLoading) buttonLoading.restore();
+    if (continueToPendingSharedDocument()) return;
     const role = String(studentData.Role || '').toLowerCase();
     if (role === 'owner') {
       window.location.replace('OwnerDashboard.html');
