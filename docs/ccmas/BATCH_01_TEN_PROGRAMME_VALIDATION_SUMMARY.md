@@ -37,7 +37,7 @@ The ten programme-specific structure files were reopened from the base branch an
 |---|---|---|
 | Ten programme identities | Complete for this batch | Distinguishes Electrical, Electronic and Electrical and Electronic Engineering as separate programmes |
 | Programme-specific course-code coverage | Complete as an inventory check | 140/140 codes represented in the working extraction |
-| Programme-specific learning outcomes and contents | In progress | Some entries are full transcriptions/summaries; others are partial or explicitly pending |
+| Programme-specific learning outcomes and contents | In progress | Some entries are full transcriptions/summaries; others are partial or explicitly pending. TEL 402 is no longer pending; its PH discrepancy remains open. TAE 555 is table-only, not a missing course row. |
 | Shared-course catalogue | Partial | 43 numbered entries representing 38 distinct course codes; five repeated code headings remain to be consolidated; additional shared codes remain |
 | Programme-to-shared-course mapping | In progress | Occurrence counts recorded for the ten shared-course records; full mapping for every common course remains |
 | Source page-image verification | Blocked/not complete | The PDF screenshot endpoint returned an inaccessible-source error; no page-image verification is claimed. Text-layer checks do not substitute for rendered-page checks |
@@ -48,14 +48,14 @@ The ten programme-specific structure files were reopened from the base branch an
 
 The working course-content document explicitly marks these source details as pending or incomplete:
 - AAE 506 detailed course-content block; AAE 405/407 operational content is scope-limited and not reproduced.
-- TAE 555 detailed project outcome/content block.
-- TEL 402 detailed course-content/outcome block.
+- TAE 555 is confirmed as a 4-unit compulsory project with 180 practical hours in the 500-Level table (printed p.123); no dedicated TAE 555 outcome/content block was located in the inspected course-content section, so it remains a table-only project record.
+- TEL 402 outcomes and contents have now been extracted from printed p.339. Its practical hours differ between the global course table (60 PH) and detailed course heading (45 PH); retain this discrepancy pending rendered-page review.
 - Additional BME course records and some previously inspected records whose source passages were only partially captured.
 - Additional shared courses, including the mathematics, physics, chemistry, workshop-practice, computing, SIWES, engineering-project, law and valuation course families.
 
 ## Required before Batch 01 can be called academically complete
 
-1. Finish all pending and partial course-content/outcome passages, including course entries currently marked pending or restricted-scope.
+1. Finish all pending and partial course-content/outcome passages, including course entries currently marked pending or restricted-scope. Treat TAE 555 as a table-only project record unless a dedicated source outcome block is identified.
 2. Extract the remaining shared courses once and map their occurrence to each of the ten programme structures.
 3. Check every programme-specific course row against the detailed course-content section, retaining exceptions and source anomalies.
 4. Retry page-image verification through a supported PDF/image workflow; do not mark it complete until rendered pages are actually inspected.
@@ -68,4 +68,4 @@ This branch contains documentation/extraction work only. It has not been merged 
 
 
 ## Latest verification result
-The ten programme structure files were reopened and their programme-prefix course-code rows were re-counted. The total is **140 programme-specific course codes**. Every one of those 140 codes is represented in the working programme-content document by a course record or an explicit pending/restricted-source note. The shared-course catalogue contains **43 numbered entries representing 38 distinct course codes**; five repeated code headings remain a documentation-reconciliation item. Neither figure is equivalent to complete course-content transcription.
+A targeted recheck of the NUC source located the detailed TEL 402 learning outcomes and course contents on printed p.339 and confirmed a global-table versus detailed-heading practical-hour discrepancy (60 versus 45 PH). TAE 555 is confirmed in the Automotive Engineering 500-Level table as a 4-unit compulsory project with 180 practical hours; no dedicated TAE 555 course-content block was located in the inspected course-content section.\n\nThe ten programme structure files were reopened and their programme-prefix course-code rows were re-counted. The total is **140 programme-specific course codes**. Every one of those 140 codes is represented in the working programme-content document by a course record or an explicit pending/restricted-source note. The shared-course catalogue contains **43 numbered entries representing 38 distinct course codes**; five repeated code headings remain a documentation-reconciliation item. Neither figure is equivalent to complete course-content transcription.
