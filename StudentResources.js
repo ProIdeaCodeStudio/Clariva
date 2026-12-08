@@ -503,7 +503,7 @@
 
     const isPdfResource = String(resource.file_name || '').toLowerCase().endsWith('.pdf') ||
       String(resource.resource_type || '').toLowerCase().includes('pdf');
-    if (['student', 'admin', 'owner'].includes(currentUserRole) && isPdfResource && resource.id) {
+    if (['student', 'admin', 'owner'].includes(currentUserRole) && isPdfResource && resource.id && resource.file_url) {
       const offlineButton = document.createElement('button');
       offlineButton.type = 'button';
       offlineButton.className = 'student-resource-open student-resource-offline';
@@ -547,8 +547,14 @@
   }
 
   function getStoredShareLink(resourceId) {
-    try { return JSON.parse(localStorage.getItem(shareLinkStorageKey(resourceId)) || 'null'); }
-    catch (_) { return null; }
+    try {
+      const record = JSON.parse(localStorage.getItem(shareLinkStorageKey(resourceId)) || 'null');
+      if (record?.expires_at && new Date(record.expires_at).getTime() <= Date.now()) {
+        localStorage.removeItem(shareLinkStorageKey(resourceId));
+        return null;
+      }
+      return record;
+    } catch (_) { return null; }
   }
 
   async function revokeSecureShareLink(resource, button, shareRecord) {
