@@ -8,7 +8,7 @@
 
 ## Catalogue reconciliation note
 
-This working file contains **43 numbered entries representing 38 distinct course codes**. Entries 39–43 repeat codes already represented earlier (GET 301, GET 302, GET 404, GET 501 and GET 502). They are retained temporarily because the later pass contains additional detail or a different status for those codes; they are not five additional courses. Before creating canonical course records, consolidate each repeated pair into one source-linked record while retaining all programme-specific title, unit, contact-hour and status variants.
+This working file contains **41 numbered entries representing 38 distinct course codes**. Entries 39–41 repeat codes already represented earlier (GET 301, GET 302 and GET 404). They remain separate for reconciliation and are not additional distinct courses. GET 501 and GET 502 details have been consolidated into their original entries below, reducing the earlier 43 numbered headings to 41 while retaining 38 distinct course codes.
 
 **GET 404 title variation:** programme tables use variants including “Engineering Valuation”, “Engineering Valuation and Costing” and “Engineering Valuation and Appraisal”. Do not choose one as the universal canonical title without checking the relevant programme table and detailed source heading. Keep the source title as a programme-scoped value.
 
@@ -478,17 +478,34 @@ The global course tables confirm the course title, code and units. A matching de
 
 ### 29. GET 501 — Engineering Project Management
 **Units/contact:** 3 units, C, LH 45.  
-**Programme occurrence:** 10/10 structures.
+**Programme occurrence:** 10/10 structures.  
+**Detailed source:** printed pp.63–64; course heading confirms 3 units, C, LH 45.
 
-**Detailed content status**
-The global course tables confirm the course code, title, units and lecture hours. The detailed course-content/outcome block has not yet been captured in this pass. A full project-management syllabus is not inferred from the course title.
+**Learning outcomes**
+At the end of the course, students should be able to:
+1. Explain the basics of project management as it relates to the Engineering discipline.
+2. Demonstrate knowledge and understanding of engineering, management and financial principles and apply these to their own work, as a member and/or leader in a team, to manage projects and in multi-disciplinary environments.
+3. Conduct, manage and execute projects in multi-disciplinary areas.
+4. Possess the skills needed for project management.
+5. Work within the budget when executing a project for proper management.
+
+**Course contents**
+Project-management fundamentals: definitions, project environment, nature and characteristics, development practice, management by objectives, and the centrality of engineering to projects, infrastructure, national and global development. Scope of project management: organisational, financial, planning and control, personnel management, labour and public relations, wages and salary administration, and resource management. Identification of project stakeholders, beneficiaries and impacted persons, including their functions, roles and responsibilities. Project-community relations, communication and change management. Project planning, control and timeliness; decision-making, forecasting, scheduling, work breakdown structure (WBS), deliverables and timelines, logical frameworks, risk analysis, subject-matter experts, role conflicts, Gantt charts, CPM and PERT. Optimisation and linear programming as decision aids; transport and materials handling. Monitoring and evaluation, including key performance indices and economic and technical evaluation. Industrial psychology, ergonomics/human factors and environmental-impact considerations in engineering project design and management. Project business cases covering financial, technical and sustainability considerations; case studies, site visits and invited industry-professional seminars. General management and appraisal techniques; management theory; production and maintenance management; training and manpower development; policy formulation, objective setting, planning, organising, controlling, motivation and appraisal of results.
 
 ### 30. GET 502 — Engineering Law
 **Units/contact:** 2 units, C, LH 30.  
-**Programme occurrence:** 10/10 structures.
+**Programme occurrence:** 10/10 structures.  
+**Detailed source:** printed pp.63–64; course heading confirms 2 units, C, LH 30.
 
-**Detailed content status**
-The global course tables confirm the course code, title, units and lecture hours. The detailed learning-outcome/course-content block has not yet been captured in this pass. Do not substitute legal topics from a different law course.
+**Learning outcomes**
+Students will be able to:
+1. Describe and explain the basic concept, sources and aspects of law.
+2. Describe and explain the major differences between the various categories of law, courts and legal jurisdictions.
+3. Describe and explain legal principles and their application in professional engineering design and management services and their professional-liability implications.
+4. Develop reasoned analysis of real-life or hypothetical engineering scenarios using legal principles; undertake critical analysis of reliable information; and develop and practically present technical reports for varying judicial/quasi-judicial settings, including as an expert witness.
+
+**Course contents**
+Common Law: history, definition, nature and division. Legislation, codification and interpretation. Equity: definition and main spheres. Law of contracts for engineers: forms of contract and criteria for selecting contractors; offer, acceptance, communication and termination of contract. Contract terms; suppliers' duties, damages and other remedies; termination/cancellation, liquidation and penalties; exemption clauses, safety and risk. Health and safety; duties of employers towards employees and duties imposed on employees; fire precautions; design for safety. General principles of criminal law. Law of torts: definition, classification and liabilities. Patents: requirements, application and infringement. Registered designs: application, requirements, types and infringement. Company law, labour law, industrial law and business registration.
 
 
 
@@ -656,17 +673,7 @@ At the end of the course, students should be able to:
 **Course contents**
 The course concerns engineering valuation and appraisal, professional duties and ethics, valuation terminology and standards, valuation methods, report preparation/review, expert witnessing, and valuation of property, equipment and related assets.
 
-### 42. GET 501 — Engineering Project Management
-**Units/contact:** 3 units, C, LH 45 in programme course tables.
 
-**Detailed course-content status**
-The code/title/unit row is confirmed in the NUC global programme tables. The detailed GET 501 learning-outcome and course-content block was not located in the inspected source text. It remains pending; do not invent a generic project-management syllabus.
-
-### 43. GET 502 — Engineering Law
-**Units/contact:** 2 units, C, LH 30 in programme course tables.
-
-**Detailed course-content status**
-The code/title/unit row is confirmed in the NUC global programme tables. The detailed GET 502 learning-outcome and course-content block was not located in the inspected source text. It remains pending; do not substitute another engineering-law course or general legal outline.
 
 
 
