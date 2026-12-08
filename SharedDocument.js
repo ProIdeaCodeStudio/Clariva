@@ -12,6 +12,7 @@
   let client = null;
   let refreshTimer = null;
   let lastSignedUrl = '';
+  let lastSignedUrlAt = 0;
 
   function showMessage(message, isWarning = false) {
     status.textContent = message;
@@ -34,8 +35,11 @@
     if (error) throw error;
     if (!data?.signed_url) throw new Error(data?.error || 'This sharing link is no longer available.');
     title.textContent = data.title || 'Shared document';
-    if (lastSignedUrl !== data.signed_url) {
+    // Keep the active viewer stable during normal heartbeat checks. Refresh
+    // its signed URL only before the one-hour Storage URL expires.
+    if (!lastSignedUrl || Date.now() - lastSignedUrlAt > 50 * 60 * 1000) {
       lastSignedUrl = data.signed_url;
+      lastSignedUrlAt = Date.now();
       frame.src = data.signed_url;
     }
     area.hidden = false;
@@ -74,7 +78,7 @@
         area.hidden = true;
         showMessage(error.message || 'Your access could not be renewed. Reconnect and try again.', true);
       });
-    }, 180000);
+    }, 30000);
   }
   document.getElementById('shared-refresh').addEventListener('click', () => {
     if (!client) { initialize().catch(error => showMessage(error.message, true)); return; }
