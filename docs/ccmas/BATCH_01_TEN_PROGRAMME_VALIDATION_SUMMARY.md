@@ -28,7 +28,7 @@ The ten programme-specific structure files were reopened from the base branch an
 ## Working documents
 
 1. `PROGRAMME_COURSE_CONTENTS_OUTCOMES_BATCH_01.md` — programme-specific course records, source discrepancies, partial records and restricted-scope notes.
-2. `SHARED_COURSE_CONTENTS_OUTCOMES_BATCH_01.md` — shared-course working catalogue with 43 numbered entries representing 38 distinct course codes; five repeated code headings are retained as separate source-reconciliation entries pending deduplication. Occurrence counts are recorded for the listed shared-course candidates.
+2. `SHARED_COURSE_CONTENTS_OUTCOMES_BATCH_01.md` — shared-course working catalogue with 41 numbered entries representing 38 distinct course codes; three repeated code headings remain for source reconciliation. Occurrence counts are recorded for the listed shared-course candidates.
 3. The existing programme structure files remain on the base branch and have not been modified.
 
 ## Validation status
@@ -38,7 +38,7 @@ The ten programme-specific structure files were reopened from the base branch an
 | Ten programme identities | Complete for this batch | Distinguishes Electrical, Electronic and Electrical and Electronic Engineering as separate programmes |
 | Programme-specific course-code coverage | Complete as an inventory check | 140/140 codes represented in the working extraction |
 | Programme-specific learning outcomes and contents | In progress | Some entries are full transcriptions/summaries; others are partial or explicitly pending. TEL 402 is no longer pending; its PH discrepancy remains open. TAE 555 is table-only, not a missing course row. |
-| Shared-course catalogue | Partial | 43 numbered entries representing 38 distinct course codes; five repeated code headings remain to be consolidated; additional shared codes remain |
+| Shared-course catalogue | Partial | 41 numbered entries representing 38 distinct course codes; three repeated code headings remain; additional shared codes remain |
 | Programme-to-shared-course mapping | In progress | Occurrence counts recorded for the ten shared-course records; full mapping for every common course remains |
 | Source page-image verification | Blocked/not complete | The PDF screenshot endpoint returned an inaccessible-source error; no page-image verification is claimed. Text-layer checks do not substitute for rendered-page checks |
 | Source discrepancies | Logged | Course-code, title, credit-unit, contact-hour and duplicate-block conflicts are retained rather than silently resolved |
@@ -51,7 +51,7 @@ The working course-content document explicitly marks these source details as pen
 - TAE 555 is confirmed as a 4-unit compulsory project with 180 practical hours in the 500-Level table (printed p.123); no dedicated TAE 555 outcome/content block was located in the inspected course-content section, so it remains a table-only project record.
 - TEL 402 outcomes and contents have now been extracted from printed p.339. Its practical hours differ between the global course table (60 PH) and detailed course heading (45 PH); retain this discrepancy pending rendered-page review.
 - BME 214 outcomes and contents have now been captured from printed pp.175–176. Other Biomedical Engineering records still require targeted completeness checks, including any truncated or partial records.
-- Additional shared courses, including the mathematics, physics, chemistry, workshop-practice, computing, SIWES, engineering-project, law and valuation course families.
+- GET 501 Engineering Project Management and GET 502 Engineering Law are no longer pending: detailed learning outcomes and course contents were located in the NUC source (printed pp.63–64) and consolidated into the original shared-course entries. Additional shared courses, including mathematics, physics, chemistry, workshop-practice and computing families, remain to be extracted.
 
 ## Required before Batch 01 can be called academically complete
 
@@ -68,9 +68,14 @@ This branch contains documentation/extraction work only. It has not been merged 
 
 
 ## Latest verification result
-A targeted recheck of the NUC source located the detailed TEL 402 learning outcomes and course contents on printed p.339 and confirmed a global-table versus detailed-heading practical-hour discrepancy (60 versus 45 PH). TAE 555 is confirmed in the Automotive Engineering 500-Level table as a 4-unit compulsory project with 180 practical hours; no dedicated TAE 555 course-content block was located in the inspected course-content section.\n\nThe ten programme structure files were reopened and their programme-prefix course-code rows were re-counted. The total is **140 programme-specific course codes**. Every one of those 140 codes is represented in the working programme-content document by a course record or an explicit pending/restricted-source note. The shared-course catalogue contains **43 numbered entries representing 38 distinct course codes**; five repeated code headings remain a documentation-reconciliation item. Neither figure is equivalent to complete course-content transcription.
+A targeted recheck of the NUC source located the detailed TEL 402 learning outcomes and course contents on printed p.339 and confirmed a global-table versus detailed-heading practical-hour discrepancy (60 versus 45 PH). TAE 555 is confirmed in the Automotive Engineering 500-Level table as a 4-unit compulsory project with 180 practical hours; no dedicated TAE 555 course-content block was located in the inspected course-content section.\n\nThe ten programme structure files were reopened and their programme-prefix course-code rows were re-counted. The total is **140 programme-specific course codes**. Every one of those 140 codes is represented in the working programme-content document by a course record or an explicit pending/restricted-source note. The shared-course catalogue now contains **41 numbered entries representing 38 distinct course codes**; three repeated code headings remain a documentation-reconciliation item. GET 501 and GET 502 are now fully extracted and their later duplicate placeholders have been consolidated. Neither figure is equivalent to complete course-content transcription.
 
 
 ## Latest targeted extraction update
 
 The official NUC text layer was reopened for a targeted review. BME 214 (General Biochemistry I) learning outcomes and course contents are now captured from printed pp.175–176. AAE 506 is confirmed as Engineering Project II (4 units, compulsory, PH 180) in the Aerospace Engineering 500-Level table on printed p.40; a targeted search did not locate a separate detailed AAE 506 course block, so its outcomes and contents remain unreported rather than inferred. This updates the course-document status but does not change the 140/140 code-inventory figure or the incomplete page-image verification status.
+
+
+## Latest shared-course extraction update
+
+The official NUC source was reopened at printed pp.63–64. GET 501 Engineering Project Management (3 units, compulsory, LH 45) and GET 502 Engineering Law (2 units, compulsory, LH 30) both have detailed learning-outcome and course-content blocks. These details are now recorded in the original shared-course entries; the duplicate pending entries have been removed. The shared catalogue has moved from 43 numbered headings to 41 while retaining 38 distinct course codes. Page-image verification remains incomplete.
