@@ -595,18 +595,26 @@
       if (!data?.share_url || !data?.link_id) throw new Error('Clariva did not return a complete sharing link.');
       localStorage.setItem(shareLinkStorageKey(resource.id), JSON.stringify({ link_id: data.link_id, expires_at: data.expires_at }));
       button.textContent = 'Revoke shared link';
+      let copied = false;
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(data.share_url);
+          copied = true;
+        } catch (clipboardError) {
+          console.warn('Clipboard access was unavailable for the share link:', clipboardError);
+        }
+      }
       if (navigator.share) {
         try {
           await navigator.share({ title: resource.title || 'Clariva document', text: 'Open this shared document on Clariva:', url: data.share_url });
         } catch (shareError) {
-          if (shareError?.name !== 'AbortError') await navigator.clipboard.writeText(data.share_url);
+          if (shareError?.name !== 'AbortError') console.warn('Native share sheet could not be opened:', shareError);
         }
-      } else if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(data.share_url);
-      } else {
-        window.prompt('Copy this secure Clariva link:', data.share_url);
       }
-      setLibraryStatus('Secure sharing link created. It expires in 7 days and requires the recipient to sign in or create and verify an account.', 'success');
+      if (!copied && !navigator.share) window.prompt('Copy this secure Clariva link:', data.share_url);
+      setLibraryStatus(copied
+        ? 'Secure link copied. It expires in 7 days and requires the recipient to sign in or create and verify an account.'
+        : 'Secure sharing link created. Use your device share options to send it; it expires in 7 days.', 'success');
     } catch (error) {
       console.error('Clariva secure document sharing failed:', error);
       setLibraryStatus(window.clarivaFriendlyError?.(error, error.message || 'Unable to create the sharing link.') || error.message || 'Unable to create the sharing link.', 'error');
