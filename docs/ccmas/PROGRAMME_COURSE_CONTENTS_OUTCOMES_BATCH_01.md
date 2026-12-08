@@ -631,7 +631,10 @@ Each of the ten programme sections now has multiple source-derived course record
 ## Final-year design, research and project records — pass
 
 ### 1. Aerospace Engineering — AAE 506
-**Source:** printed p.40; 4 units, C, PH 180. The detailed course text is not included in the excerpt inspected in this pass. The course is listed as “Engineering Project II” in the global structure. **Detailed learning outcomes and contents remain to be extracted.** The programme also contains AAE 501 Aircraft/Spacecraft Design; that record is separately scope-limited above.
+**Source:** printed p.40 (PDF text page 39); 4 units, compulsory, PH 180. The Aerospace Engineering 500-Level global course structure identifies the title as **Engineering Project II**.
+
+**Detailed course-content status**
+A targeted search of the NUC course-content section did not locate a dedicated `AAE 506` heading or a corresponding learning-outcome/course-content block. The course is therefore recorded as a **table-confirmed project course with detail not located in the inspected source text**. No generic project outcomes or contents are inferred. This is distinct from AAE 501 Aircraft/Spacecraft Design, whose separate record is scope-limited above.
 
 ### 2. Agricultural and Biosystems Engineering — ABE 599
 **Source:** printed pp.106–107. Global structure: 4 units, C, PH 180; detailed course heading: 3 units, C, LH 15, PH 90. **Unit/contact mismatch flagged.**
@@ -965,10 +968,19 @@ This course introduces students to:
 Inviscid and viscous fluid flow; laminar and turbulent flow in pipes and boundary layers; pipe-system losses; lift and drag on moving bodies and aerofoil theory; incompressible-flow machines; fundamentals of compressible flow; one-dimensional pipe flow; general compressible-flow topics and experimental techniques. Highly specialised operational details are not expanded beyond the source's academic outline.
 
 ### 4. Biomedical Engineering — BME 214
-**Source:** printed p.175; 2 units, C, LH 30.
+**Source:** printed pp.175–176; 2 units, C, LH 30.
 
-**Source status**
-The NUC course heading and placement are confirmed in the programme section. The detailed learning-outcome and contents text begins at printed p.175, but the full record was not captured in this pass. **Pending; no course content is inferred.**
+**Learning outcomes**
+Students should be able to:
+1. Demonstrate understanding of fundamental biochemistry principles, including chemistry and biochemistry topics.
+2. Explain properties and biological functions of major biomolecules.
+3. Locate, critically analyse, interpret and discuss data, hypotheses, results, theories and explanations in primary literature.
+4. Design, carry out and record chemical/biochemical experiments using classical techniques, modern instruments and computers, analyse results and draw reasonable conclusions.
+5. Communicate biochemical concepts and experimental results effectively in writing and orally.
+6. Appreciate structure and function of sugars, proteins, lipids and nucleic acids, cellular metabolic pathways and their regulation.
+
+**Course contents**
+Review of general chemistry: chemical elements and the periodic table; electronic configuration, orbitals, atomic valency and chemical bonds; metals and non-metals; acids and bases, including Lewis conception; carbon, sp3 hybridisation, tetrahedral structure and covalent bonding; functional groups; water and its properties. Introduction to cells and the hierarchy of living organisation: macromolecules, organelles, cells, tissues, organs, systems and organisms. Amino acids and proteins; peptide bonds and polypeptides; proteins as biological catalysts, immune agents and structural molecules. Carbohydrates and glycosidic bonds; relationship of photosynthesis and tissue respiration; carbohydrates as energy-storage molecules. Fatty acids and lipids; ester bonds and triglycerides; fats as energy-storage molecules. Nucleic acids and nucleotides; DNA and RNA; phosphodiester bonds; genes, genetic information, transcription and translation.
 
 ### 5. Chemical Engineering — TCH 202
 **Source:** printed p.215; 3 units, C, LH 45.
