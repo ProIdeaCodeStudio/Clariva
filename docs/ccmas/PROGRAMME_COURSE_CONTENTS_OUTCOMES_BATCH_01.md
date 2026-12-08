@@ -1445,7 +1445,7 @@ The inspected source covers discrete-time signals and systems; sampling and quan
 The EEE programme-specific course table contains ten programme-prefix course codes. All ten now have corresponding course records or explicit source-status notes in this document: EEE 102, 202, 204, 311, 321, 322, 324, 326, 593 and 594. This is a code-coverage check only; it does not replace full page-image verification or shared-course mapping.
 
 ### 10. Automotive Engineering — course coverage check
-The programme-specific TAE course list contains nine codes. The records now cover TAE 102, 302, 403, 405, 407, 409, 502 and 505; TAE 555 remains a project row whose detailed outcome/content block was not located in the inspected source text. Its detail is still pending.
+The programme-specific TAE course list contains nine codes. The records now cover TAE 102, 302, 403, 405, 407, 409, 502 and 505. TAE 555 is confirmed in the 500-Level table as **Project**, 4 units, compulsory, PH 180 (printed p.123). The inspected Automotive Engineering course-content section does not expose a dedicated TAE 555 learning-outcome/course-content block. Treat it as a **table-only project record**, not as a missing course row and not as permission to invent generic project outcomes.
 
 
 ## Further programme-specific records — additional research and systems pass
@@ -1994,10 +1994,24 @@ At the end of the course, students should be able to:
 Theoretical and empirical perspectives on individual and industrial energy demand; energy supply and markets; public policy affecting energy markets; oil, natural gas, electricity and nuclear-power sectors; energy taxation, price regulation and deregulation; energy efficiency; policies for controlling emissions.
 
 ### 10. Electrical Engineering — TEL 402
-**Source:** global course table, printed p.314; 2 units, C, LH 15, PH 60. The title is “Software/Computer Applications in Electrical Engineering”.
+**Source:** global course table, printed p.314; 2 units, C, LH 15, PH 60. The detailed course heading on printed p.339 gives 2 units, C, LH 15, PH 45. **Practical-hour discrepancy:** 60 PH in the global table versus 45 PH in the detailed heading. Preserve both source values pending authoritative page-image review.
 
-**Detailed content status**
-A matching detailed TEL 402 course-content and learning-outcome block has not yet been located in the inspected source text. The course is confirmed in the global structure, but its outcomes and contents remain pending. Do not substitute a similarly named course from another programme.
+**Learning outcomes**
+On completion, students should be able to:
+1. Analyse a control problem and suggest an appropriate system architecture.
+2. Analyse the need for information exchange and suggest appropriate information models and protocols.
+3. Develop simple software for a controller.
+4. Analyse the information needed for a given automation and control function for power systems.
+5. Create consistent information models for power systems control.
+6. Use MATLAB/Simulink for analysing performances of power systems.
+
+**Course contents**
+The source organises the course into three blocks, each comprising a project assignment, lectures and exercise sessions:
+- Block One: analysis and modelling of information exchange needs for power-system control; the project assignment implements a simple information model for exchanging power-system data.
+- Block Two: programming techniques and computer-science basics, focusing on machine-learning methods applied to power systems; the project assignment develops machine-learning algorithms for forecasting.
+- Block Three: an introduction to MATLAB for students who have already taken a programming course, covering the MATLAB environment, matrix manipulation and computation, MATLAB programming, writing functions and scripts, and producing 2D graphical output.
+
+**Extraction status:** Detailed learning outcomes and contents now captured from printed p.339 (PDF page 339 in the text-layer result). The practical-hour mismatch remains open.
 
 
 
