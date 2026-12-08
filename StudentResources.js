@@ -25,6 +25,29 @@
   let pdfRenderTask = null;
   let pdfJsLibraryPromise = null;
 
+  async function warmPdfJsForOffline(blob) {
+    // Saving a PDF should also prime the viewer library and its worker while
+    // the device is online. The service worker can then retain those assets
+    // for the next offline app launch.
+    try {
+      const pdfjs = await ensurePdfJsLoaded();
+      pdfjs.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const loadingTask = pdfjs.getDocument({
+        data: new Uint8Array(await blob.arrayBuffer()),
+        disableAutoFetch: false,
+        disableStream: false,
+        disableRange: false
+      });
+      const documentHandle = await loadingTask.promise;
+      await documentHandle.destroy();
+    } catch (error) {
+      // A viewer warm-up failure must not discard a successfully downloaded
+      // local PDF. The reader will retry the cached viewer when opened.
+      console.warn('Clariva could not pre-cache the offline PDF viewer:', error);
+    }
+  }
+
   function ensurePdfJsLoaded() {
     if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
     if (!pdfJsLibraryPromise) {
@@ -342,6 +365,7 @@
         throw new Error('The document download was empty or incomplete. Please try again.');
       }
       await writeOfflineDocument(resource, blob);
+      await warmPdfJsForOffline(blob);
       if (currentUserRole === 'student') {
         const { error: saveError } = await client.rpc('save_offline_resource', {
           resource_id_input: resource.id
@@ -1002,13 +1026,9 @@
       pdfHistoryEntryActive = true;
     }
 
-    // Offline-saved PDFs should open immediately in the browser's native
-    // viewer when PDF.js is not already available; do not fetch a CDN offline.
-    if (isLocalBlob && !window.pdfjsLib) {
-      showPdfInOfflineFrame(documentUrl, title);
-      return;
-    }
-
+    // A fresh app launch has no PDF.js object in memory. Try loading it from
+    // the service-worker cache before falling back to the browser's PDF iframe.
+    // Offline saves warm the library and worker while the device is connected.
     offlineFrame.hidden = true;
     offlineFrame.removeAttribute('src');
     reader.hidden = false;
