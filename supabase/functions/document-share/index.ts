@@ -67,7 +67,7 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       if (!resource || resource.visibility !== true || !resource.file_url) return json({ error: "This document is not available for sharing." }, 404);
       if (role === "student" && Number(resource.level) > Number(profile.Level)) {
-        return json({ error: "You cannot share a document outside your academic access." }, 403);
+       return json({ error: "You cannot share a document outside your academic access." }, 403);
       }
       const days = Math.min(30, Math.max(1, Number(body?.expires_in_days) || 7));
       const token = randomToken();
@@ -120,7 +120,7 @@ Deno.serve(async (req: Request) => {
         signed_url: signed.signedUrl,
         title: resource.title || resource.file_name || "Shared document",
         file_name: resource.file_name || "document.pdf",
-        expires_in: 300
+        expires_in: 3600
       });
     }
 
