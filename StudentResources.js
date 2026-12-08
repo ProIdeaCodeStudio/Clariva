@@ -604,17 +604,19 @@
           console.warn('Clipboard access was unavailable for the share link:', clipboardError);
         }
       }
+      let shared = false;
       if (navigator.share) {
         try {
           await navigator.share({ title: resource.title || 'Clariva document', text: 'Open this shared document on Clariva:', url: data.share_url });
+          shared = true;
         } catch (shareError) {
           if (shareError?.name !== 'AbortError') console.warn('Native share sheet could not be opened:', shareError);
         }
       }
-      if (!copied && !navigator.share) window.prompt('Copy this secure Clariva link:', data.share_url);
-      setLibraryStatus(copied
-        ? 'Secure link copied. It expires in 7 days and requires the recipient to sign in or create and verify an account.'
-        : 'Secure sharing link created. Use your device share options to send it; it expires in 7 days.', 'success');
+      if (!copied && !shared) window.prompt('Copy this secure Clariva link:', data.share_url);
+      setLibraryStatus(copied || shared
+        ? 'Secure link is ready to send. It expires in 7 days and requires the recipient to sign in or create and verify an account.'
+        : 'Secure sharing link created. Copy it from the prompt to send it; it expires in 7 days.', 'success');
     } catch (error) {
       console.error('Clariva secure document sharing failed:', error);
       setLibraryStatus(window.clarivaFriendlyError?.(error, error.message || 'Unable to create the sharing link.') || error.message || 'Unable to create the sharing link.', 'error');
