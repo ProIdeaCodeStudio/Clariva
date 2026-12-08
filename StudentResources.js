@@ -527,8 +527,52 @@
         offlineButton.disabled = true;
       });
       card.appendChild(offlineButton);
+      if (navigator.onLine && !window.clarivaOfflineMode) {
+        const shareButton = document.createElement('button');
+        shareButton.type = 'button';
+        shareButton.className = 'student-resource-open student-resource-share';
+        shareButton.textContent = 'Share secure link';
+        shareButton.addEventListener('click', () => createSecureShareLink(resource, shareButton));
+        card.appendChild(shareButton);
+      }
     }
     return card;
+  }
+
+  async function createSecureShareLink(resource, button) {
+    if (!navigator.onLine || !client) {
+      setLibraryStatus('Connect to the internet before creating a document-sharing link.', 'error');
+      return;
+    }
+    const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Creating secure link…';
+    try {
+      const { data, error } = await client.functions.invoke('document-share', {
+        body: { action: 'create', resource_id: resource.id, expires_in_days: 7 }
+      });
+      if (error) throw error;
+      if (!data?.share_url) throw new Error('Clariva did not return a sharing link.');
+      const shareText = (resource.title || resource.file_name || 'Clariva document') + '\n' + data.share_url;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: resource.title || 'Clariva document', text: 'Open this shared document on Clariva:', url: data.share_url });
+        } catch (shareError) {
+          if (shareError?.name !== 'AbortError') await navigator.clipboard.writeText(data.share_url);
+        }
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(data.share_url);
+      } else {
+        window.prompt('Copy this secure Clariva link:', data.share_url);
+      }
+      setLibraryStatus('Secure sharing link created. It expires in 7 days and requires the recipient to sign in or create and verify an account.', 'success');
+    } catch (error) {
+      console.error('Clariva secure document sharing failed:', error);
+      setLibraryStatus(window.clarivaFriendlyError?.(error, error.message || 'Unable to create the sharing link.') || error.message || 'Unable to create the sharing link.', 'error');
+    } finally {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
   }
 
   function renderResourceCards(container, items, emptyMessage) {
