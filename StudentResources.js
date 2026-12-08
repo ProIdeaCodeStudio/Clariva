@@ -531,11 +531,12 @@
         const shareButton = document.createElement('button');
         shareButton.type = 'button';
         shareButton.className = 'student-resource-open student-resource-share';
-        const existingShare = getStoredShareLink(resource.id);
-        shareButton.textContent = existingShare ? 'Revoke shared link' : 'Share secure link';
-        shareButton.addEventListener('click', () => existingShare
-          ? revokeSecureShareLink(resource, shareButton, existingShare)
-          : createSecureShareLink(resource, shareButton));
+        shareButton.textContent = getStoredShareLink(resource.id) ? 'Revoke shared link' : 'Share secure link';
+        shareButton.addEventListener('click', () => {
+          const existingShare = getStoredShareLink(resource.id);
+          if (existingShare) void revokeSecureShareLink(resource, shareButton, existingShare);
+          else void createSecureShareLink(resource, shareButton);
+        });
         card.appendChild(shareButton);
       }
     }
@@ -611,7 +612,7 @@
       setLibraryStatus(window.clarivaFriendlyError?.(error, error.message || 'Unable to create the sharing link.') || error.message || 'Unable to create the sharing link.', 'error');
     } finally {
       button.disabled = false;
-      button.textContent = originalText;
+      button.textContent = getStoredShareLink(resource.id) ? 'Revoke shared link' : 'Share secure link';
     }
   }
 
