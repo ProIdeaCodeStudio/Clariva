@@ -7,8 +7,7 @@ CREATE TABLE IF NOT EXISTS public.document_share_links (
   token_hash text NOT NULL UNIQUE,
   created_at timestamptz NOT NULL DEFAULT now(),
   expires_at timestamptz NOT NULL,
-  revoked_at timestamptz,
-  redemption_count bigint NOT NULL DEFAULT 0 CHECK (redemption_count >= 0)
+  revoked_at timestamptz
 );
 
 CREATE INDEX IF NOT EXISTS document_share_links_resource_id_idx
