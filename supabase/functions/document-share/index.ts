@@ -79,6 +79,7 @@ Deno.serve(async (req: Request) => {
       if (insertError) throw insertError;
       return json({
         share_url: "https://proideacodestudio.github.io/Clariva/SharedDocument.html?share=" + encodeURIComponent(token),
+        link_id: link.id,
         expires_at: link.expires_at,
         title: resource.title || resource.file_name || "Shared document"
       });
@@ -115,11 +116,7 @@ Deno.serve(async (req: Request) => {
       const { data: signed, error: signedError } = await admin.storage
         .from("clariva-resources").createSignedUrl(resource.file_url, 300);
       if (signedError) throw signedError;
-      const { error: countError } = await admin.from("document_share_links")
-        .update({ redemption_count: undefined }).eq("id", link.id);
-      // Count tracking is best-effort; it never affects document access.
-      if (countError) console.warn("Share redemption counter was not updated:", countError.message);
-      return json({
+       return json({
         signed_url: signed.signedUrl,
         title: resource.title || resource.file_name || "Shared document",
         file_name: resource.file_name || "document.pdf",
