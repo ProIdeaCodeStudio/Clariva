@@ -62,10 +62,13 @@ Deno.serve(async (req: Request) => {
       const resourceId = String(body?.resource_id || "");
       if (!/^[0-9a-f-]{36}$/i.test(resourceId)) return json({ error: "A valid document is required." }, 400);
       const { data: resource, error } = await admin.from("Resources")
-        .select("id, title, file_name, file_url, level, visibility")
+        .select("id, title, file_name, file_url, level, resource_type, visibility")
         .eq("id", resourceId).maybeSingle();
       if (error) throw error;
       if (!resource || resource.visibility !== true || !resource.file_url) return json({ error: "This document is not available for sharing." }, 404);
+      const isPdf = String(resource.file_name || "").toLowerCase().endsWith(".pdf") ||
+        String(resource.resource_type || "").toLowerCase().includes("pdf");
+      if (!isPdf) return json({ error: "Only PDF learning resources can be shared with a document link." }, 415);
       if (role === "student") {
         const studentLevel = Number.parseInt(String(profile.Level || ""), 10);
         if (!Number.isFinite(studentLevel) || Number(resource.level) > studentLevel) {
@@ -116,6 +119,9 @@ Deno.serve(async (req: Request) => {
         .eq("id", link.resource_id).eq("visibility", true).maybeSingle();
       if (resourceError) throw resourceError;
       if (!resource?.file_url) return json({ error: "This document is no longer available." }, 404);
+      const isPdf = String(resource.file_name || "").toLowerCase().endsWith(".pdf") ||
+        String(resource.resource_type || "").toLowerCase().includes("pdf");
+      if (!isPdf) return json({ error: "This shared item is not a PDF document." }, 415);
       const { data: signed, error: signedError } = await admin.storage
         .from("clariva-resources").createSignedUrl(resource.file_url, 3600);
       if (signedError) throw signedError;
