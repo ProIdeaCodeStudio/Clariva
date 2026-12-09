@@ -1,6 +1,6 @@
 CLARIVA — DEVELOPMENT HISTORY & CURRENT PRODUCT OVERVIEW
-Version: 3.6
-Prepared: 5 December 2026
+Version: 3.7
+Prepared: 9 December 2026
 Product: Clariva
 Product studio: Pro Idea
 Public website: https://proideacodestudio.github.io/Clariva/
@@ -59,8 +59,11 @@ DEVELOPMENT HISTORY
 - 5 December 2026: A follow-up app-shell cache refresh was merged so installed clients can retrieve the updated department-profile script across the student, administrator and owner dashboards. The existing offline-resource logic was not changed.
 - 5 December 2026: The Learning Hub route was corrected so it remains open after the shared account/session guard runs. Its spacing and typography were aligned with the shared Clariva design system. The service-worker cache and script asset versions were refreshed to deliver the corrections to installed clients.
 - 5 December 2026: The Owner Dashboard user-management experience was redesigned as a compact, non-horizontally-scrolling directory showing only account name and verification status. Owners can filter all accounts, admins, students or current course representatives, then select a name to view contact, login, creation and academic details. Course-representative status is based on appointments and does not change the account's role.
+- 8 December 2026: A saved-PDF offline-reader correction was merged in PR #115. It attempts to load the cached PDF.js viewer after a fresh app launch and warms the viewer and worker during an online save. Deployment workflow evidence and fresh-launch Android/PWA acceptance are not yet recorded.
+- 8 December 2026: Authenticated, revocable, time-limited document sharing entered implementation in draft PR #116. It is not a released feature; Supabase redirect configuration, production migration, Edge Function deployment and recipient-flow testing remain outstanding.
+- 6–8 December 2026: The first ten Engineering and Technology programme sections from the NUC CCMAS source were documented in draft PR #114. This is curriculum/course-content extraction for later question authoring, not a completed CBT question bank or production import.
 
-CURRENT PRODUCT POSITION — 5 DECEMBER 2026
+CURRENT PRODUCT POSITION — 9 DECEMBER 2026
 Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator and owner workspaces. Course representatives use their existing accounts with additional permissions limited to their active appointments. The role-based descriptions above explain the capabilities available to each account type.
 
 My Academic Details is available from navigation in the student, administrator and owner workspaces, allowing signed-in users to correct their own academic level and timeline. Changes are recorded; changing level resets the previous confirmation and revokes any current or scheduled course-representative appointment, which must then be renewed.
@@ -69,7 +72,7 @@ Clariva includes a web-app manifest, service-worker support, browser-specific in
 
 The current live resource-library experience remains the starting point for the wider product direction. Support for additional tertiary institutions and a distinct senior-secondary/SSCE experience is future expansion work.
 
-The Learning Hub foundation, its route/layout correction, the department-profile requirement, and the owner user-management redesign have been merged into the main codebase. Their required database migrations have been applied to the production Supabase project. The Learning Hub question bank currently contains no approved questions; therefore a working CBT question set is not yet available. The AI Study Assistant remains a placeholder. The updated frontend and follow-up app-shell cache refresh (v53) have been merged. The public Pages rollout and real-device acceptance of these newest changes have not been independently confirmed in this release record. Existing offline resource access remains a release-critical constraint.
+The Learning Hub foundation, its route/layout correction, the department-profile requirement, and the owner user-management redesign have been merged into the main codebase. Their required database migrations have been applied to the production Supabase project. The Learning Hub question bank currently contains no approved questions; therefore a working CBT question set is not yet available. The AI Study Assistant remains a placeholder. PR #115 subsequently merged an offline saved-PDF viewer correction and advanced the app-shell cache to v55. The merge is confirmed, but the workflow lookup returned no deployment run for the merge commit and fresh-launch device acceptance remains outstanding. The first ten CCMAS programme sections are being extracted and reconciled in draft PR #114; no question set has been imported or generated from this work. Secure document sharing is in draft PR #116 and is not available in production. Existing offline resource access remains a release-critical constraint.
 
 Notification push payloads now carry the notification identifier required for the new mark-as-read device action. The updated push Edge Function is active. The action still requires verification on the target Android/browser combination; unsupported clients should continue to use the normal notification-open behaviour.
 
