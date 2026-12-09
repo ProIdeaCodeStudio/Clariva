@@ -14,7 +14,7 @@
 - The Edge Function validates the caller's Supabase JWT and requires a verified Clariva profile for create, revoke and redeem.
 - Student creators may share only published resources within their own academic-level access. Admins and owners may share published resources.
 - Recipients must have a verified Clariva account. The share token is an explicit document grant and is not constrained by the recipient's course/level.
-- Signed Storage URLs expire after five minutes; the page revalidates the share token every 30 seconds while connected and refreshes the embedded Storage URL before it expires.
+- Signed Storage URLs expire after one hour; the page revalidates the share token every 30 seconds while connected and refreshes the embedded Storage URL before it expires.
 - Links expire after seven days by default. The endpoint bounds requested expiry to 1–30 days.
 - Revocation is restricted to the account that created the link.
 
