@@ -4,6 +4,10 @@ Status date: 9 December 2026
 Implementation PR: #116 — https://github.com/ProIdeaCodeStudio/Clariva/pull/116
 State: Open draft; not deployed to production.
 
+## Implementation review update — 9 December 2026
+
+A follow-up code review added server-side PDF-only validation to both link creation and redemption in draft PR #116. This prevents callers from bypassing the client-side PDF button and requesting share links for other resource types. The PR remains draft and the production prerequisites below remain outstanding.
+
 ## Planned behaviour in the draft implementation
 
 - Authenticated, revocable, time-limited links for published PDF resources.

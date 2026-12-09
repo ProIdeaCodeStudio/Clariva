@@ -20,7 +20,7 @@
 
 Draft PR #114 records the first ten Engineering and Technology programme sections from the NUC CCMAS source. The working extract accounts for 140 programme-prefixed course codes and includes a shared-course catalogue with 41 numbered entries representing 38 distinct codes. Detailed content/outcome records include TEL 402, BME 214, GET 501 and GET 502. TAE 555 and AAE 506 are identified in programme tables, but dedicated detailed course blocks were not located in the inspected sections. Three repeated shared-course headings, GET 404 title variants, partial records and page-image verification remain open.
 
-This is curriculum and learning-outcome extraction to inform later question authoring. It is not extraction of verified past examination questions. No production question import, AI question generation or publication has occurred. Keep PR #114 in draft until source reconciliation and verification are complete.
+This is curriculum and learning-outcome extraction to inform later question authoring. It is not extraction of verified past examination questions. No production question import, AI question generation or publication has occurred. Draft PR #118 adds ten Environmental Engineering course records in a separate batch; rendered-page verification and programme-specific reconciliation remain outstanding. Keep both batches in draft until source reconciliation and verification are complete.
 
 ## Not yet included
 

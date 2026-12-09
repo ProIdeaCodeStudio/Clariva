@@ -1,5 +1,5 @@
 CLARIVA — DEVELOPMENT HISTORY & CURRENT PRODUCT OVERVIEW
-Version: 3.7
+Version: 3.8
 Prepared: 9 December 2026
 Product: Clariva
 Product studio: Pro Idea
@@ -62,6 +62,8 @@ DEVELOPMENT HISTORY
 - 8 December 2026: A saved-PDF offline-reader correction was merged in PR #115. It attempts to load the cached PDF.js viewer after a fresh app launch and warms the viewer and worker during an online save. Deployment workflow evidence and fresh-launch Android/PWA acceptance are not yet recorded.
 - 8 December 2026: Authenticated, revocable, time-limited document sharing entered implementation in draft PR #116. It is not a released feature; Supabase redirect configuration, production migration, Edge Function deployment and recipient-flow testing remain outstanding.
 - 6–8 December 2026: The first ten Engineering and Technology programme sections from the NUC CCMAS source were documented in draft PR #114. This is curriculum/course-content extraction for later question authoring, not a completed CBT question bank or production import.
+- 9 December 2026: A second CCMAS extraction batch was opened as draft PR #118, adding ten Environmental Engineering course-content and learning-outcome records. Rendered-page verification and programme-scoped metadata reconciliation remain outstanding; the batch is not merged to the catalogue branch or production.
+- 9 December 2026: A code review follow-up for secure document sharing added server-side PDF-only checks to the draft PR #116 implementation. The feature remains undeployed pending Supabase redirect configuration, migration, Edge Function deployment and end-to-end acceptance.
 
 CURRENT PRODUCT POSITION — 9 DECEMBER 2026
 Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator and owner workspaces. Course representatives use their existing accounts with additional permissions limited to their active appointments. The role-based descriptions above explain the capabilities available to each account type.
