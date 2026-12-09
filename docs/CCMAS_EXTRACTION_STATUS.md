@@ -4,7 +4,7 @@ Status date: 9 December 2026
 Working PR: #114 — https://github.com/ProIdeaCodeStudio/Clariva/pull/114
 State: Open draft; not ready to merge.
 
-## Current batch
+## Current batch — PR #114
 
 - Ten Engineering and Technology programme sections have working extracts.
 - All 140 programme-prefixed course codes have a corresponding record or explicit status note.
@@ -24,3 +24,7 @@ This batch extracts and reconciles CCMAS programme structures, course contents a
 The planned workflow is to use verified curriculum material as source context, generate original AI-assisted practice questions, label them clearly as AI-generated, keep them as drafts, and require academic review before approval and publication. Never represent AI-generated questions as official NUC questions or verified past questions.
 
 Keep PR #114 in draft until outstanding course records, duplicate headings, title variants and source/page verification are resolved. Preserve source discrepancies rather than inferring missing content or outcomes.
+
+## Next batch — PR #118 (draft)
+
+Draft PR #118 adds ten Environmental Engineering course-content/outcome records: EVE 101, EVE 202, EVE 203, CEE 301, CEE 303, CEE 304, CEE 305, EVE 301, EVE 302 and EVE 401. The summaries use the official NUC text layer and retain programme-specific units/status values. Rendered-page verification is still pending. CEE 303/304/305 are flagged because their Environmental Engineering records differ from the corresponding Civil Engineering records. This batch is not merged, imported or deployed.
