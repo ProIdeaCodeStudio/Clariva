@@ -35,6 +35,12 @@ function getClarivaSharedDocumentRedirect() {
     ? 'https://proideacodestudio.github.io/Clariva/SharedDocument.html?share=' + encodeURIComponent(token)
     : 'https://proideacodestudio.github.io/Clariva/';
 }
+function getClarivaPasswordResetRedirect() {
+  const redirect = new URL('https://proideacodestudio.github.io/Clariva/reset-password.html');
+  const token = getClarivaPendingShareToken();
+  if (token) redirect.searchParams.set('share', token);
+  return redirect.toString();
+}
 function continueToPendingSharedDocument() {
   const token = getClarivaPendingShareToken();
   if (!token) return false;
@@ -1095,7 +1101,7 @@ async function handlePasswordReset() {
 
   try {
   const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-    redirectTo: "https://proideacodestudio.github.io/Clariva/reset-password.html"
+    redirectTo: getClarivaPasswordResetRedirect()
   });
 
   if (error) {
@@ -1164,7 +1170,7 @@ async function initializeResetPasswordPage() {
 
   const recoveryMarkerKey = "clariva-password-recovery";
   const pendingCompletionKey = "clariva-forced-reset-password-updated";
-  const redirectTo = "https://proideacodestudio.github.io/Clariva/reset-password.html";
+  const redirectTo = getClarivaPasswordResetRedirect();
   let activeRecoveryUserId = null;
   let passwordUpdatedInThisTab = false;
   let recoveryEventReceived = false;
