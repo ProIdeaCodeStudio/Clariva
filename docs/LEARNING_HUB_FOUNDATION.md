@@ -2,7 +2,7 @@
 
 **Merged:** 5 December 2026 (`#100`).  
 **Database:** Production migration applied successfully.  
-**Frontend:** Merged to `main`; route/layout correction merged in PR #106; asset/cache refresh merged in PR #109 (app-shell v53). Public Pages rollout and device acceptance are not independently verified here.  
+**Frontend:** Merged to `main`; route/layout correction merged in PR #106; asset/cache refresh merged in PR #109 (app-shell v53). The later offline PDF-viewer correction merged in PR #115 (app-shell v55); deployment and fresh-launch device acceptance are not yet confirmed.  
 **Scope:** Student Learning Hub, secure single-answer MCQ practice, quick quizzes, and personal flashcard decks.
 
 ## Included
@@ -15,6 +15,12 @@
 - Server-side scoring and post-submission explanations.
 - Per-user flashcard decks and cards protected by row-level security.
 - A student can practise only their current level or earlier levels; the database does not assume a particular curriculum applies to every institution.
+
+## CCMAS extraction progress — 9 December 2026
+
+Draft PR #114 records the first ten Engineering and Technology programme sections from the NUC CCMAS source. The working extract accounts for 140 programme-prefixed course codes and includes a shared-course catalogue with 41 numbered entries representing 38 distinct codes. Detailed content/outcome records include TEL 402, BME 214, GET 501 and GET 502. TAE 555 and AAE 506 are identified in programme tables, but dedicated detailed course blocks were not located in the inspected sections. Three repeated shared-course headings, GET 404 title variants, partial records and page-image verification remain open.
+
+This is curriculum and learning-outcome extraction to inform later question authoring. It is not extraction of verified past examination questions. No production question import, AI question generation or publication has occurred. Keep PR #114 in draft until source reconciliation and verification are complete.
 
 ## Not yet included
 
@@ -58,7 +64,7 @@ The Engineering and Technology CCMAS source includes course structures across 10
 
 ## Release status and remaining gates
 
-The foundation migration was applied to production on 5 December 2026. Production verification confirmed that the tables are present and that the approved-question count is currently zero. No questions were imported or published as part of this release.
+The foundation migration was applied to production on 5 December 2026. Production verification confirmed that the tables are present and that the approved-question count is currently zero. No questions were imported or published as part of this release. As of 9 December, CCMAS course-content/outcome extraction is underway in draft PR #114; the extracted material has not been transformed into a CBT question bank.
 
 Before treating CBT as ready for student use:
 1. Build the admin/reviewer authoring, approval, import and retirement workflow.
