@@ -37,10 +37,10 @@ The ten programme-specific structure files were reopened from the base branch an
 |---|---|---|
 | Ten programme identities | Complete for this batch | Distinguishes Electrical, Electronic and Electrical and Electronic Engineering as separate programmes |
 | Programme-specific course-code coverage | Complete as an inventory check | 140/140 codes represented in the working extraction |
-| Programme-specific learning outcomes and contents | In progress | Some entries are full transcriptions/summaries; others are partial or explicitly pending. TEL 402 is no longer pending; its PH discrepancy remains open. TAE 555 is table-only, not a missing course row. |
+| Programme-specific learning outcomes and contents | In progress | Additional source-text rechecks completed for EEE 204, BME 334, TEL 401, BME 521 and the combined EEE 593/594 final-year project. AAE 506 and TAE 555 remain table-confirmed project records without a matching detailed block located. TEL 402 retains its 60-versus-45 PH discrepancy. |
 | Shared-course catalogue | Partial | 41 numbered entries representing 38 distinct course codes; three repeated code headings remain; additional shared codes remain |
 | Programme-to-shared-course mapping | In progress | Occurrence counts recorded for the ten shared-course records; full mapping for every common course remains |
-| Source page-image verification | Blocked/not complete | The PDF screenshot endpoint returned an inaccessible-source error; no page-image verification is claimed. Text-layer checks do not substitute for rendered-page checks |
+| Source page-image verification | Blocked/not complete | The official NUC PDF text layer is accessible and has been rechecked, but its rendered-page screenshot endpoint still returns an inaccessible-source error. No page-image verification is claimed. Text-layer checks do not substitute for rendered-page checks. |
 | Source discrepancies | Logged | Course-code, title, credit-unit, contact-hour and duplicate-block conflicts are retained rather than silently resolved |
 | Production import | Not started | No production data or database schema changes made |
 
@@ -50,8 +50,8 @@ The working course-content document explicitly marks these source details as pen
 - AAE 506: 4-unit compulsory Engineering Project II, PH 180, is confirmed in the Aerospace Engineering 500-Level table (printed p.40); targeted search did not locate a dedicated detailed outcome/content block, so it remains a table-confirmed project record without inferred content. AAE 405/407 operational content is scope-limited and not reproduced.
 - TAE 555 is confirmed as a 4-unit compulsory project with 180 practical hours in the 500-Level table (printed p.123); no dedicated TAE 555 outcome/content block was located in the inspected course-content section, so it remains a table-only project record.
 - TEL 402 outcomes and contents have now been extracted from printed p.339. Its practical hours differ between the global course table (60 PH) and detailed course heading (45 PH); retain this discrepancy pending rendered-page review.
-- BME 214 outcomes and contents have now been captured from printed pp.175–176. Other Biomedical Engineering records still require targeted completeness checks, including any truncated or partial records.
-- GET 501 Engineering Project Management and GET 502 Engineering Law are no longer pending: detailed learning outcomes and course contents were located in the NUC source (printed pp.63–64) and consolidated into the original shared-course entries. Additional shared courses, including mathematics, physics, chemistry, workshop-practice and computing families, remain to be extracted.
+- BME 214 outcomes and contents have been captured from printed pp.175–176. BME 334 contents have now been completed from printed pp.182–183, and BME 521 contents from printed pp.187–188. Other Biomedical Engineering records still require targeted completeness checks.
+- EEE 204 Electrical Engineering Materials (printed p.403), TEL 401 Advanced Renewable Energy Systems (printed pp.339–340), and the combined EEE 593/594 final-year project (printed p.413) now have source-derived learning outcomes and contents. GET 501 Engineering Project Management and GET 502 Engineering Law remain consolidated in the shared catalogue. Additional shared courses and complete programme-to-shared-course mapping remain outstanding.
 
 ## Required before Batch 01 can be called academically complete
 
@@ -79,3 +79,15 @@ The official NUC text layer was reopened for a targeted review. BME 214 (General
 ## Latest shared-course extraction update
 
 The official NUC source was reopened at printed pp.63–64. GET 501 Engineering Project Management (3 units, compulsory, LH 45) and GET 502 Engineering Law (2 units, compulsory, LH 30) both have detailed learning-outcome and course-content blocks. These details are now recorded in the original shared-course entries; the duplicate pending entries have been removed. The shared catalogue has moved from 43 numbered headings to 41 while retaining 38 distinct course codes. Page-image verification remains incomplete.
+
+
+## Additional text-layer verification — 11 December 2026
+
+The official NUC PDF text layer was reopened and the following previously incomplete records were completed in the programme-specific working document:
+- EEE 204 — Electrical Engineering Materials: detailed course heading and contents located on printed p.403; global-table placement is printed p.390.
+- BME 334 — Biomedical Instrumentation: detailed contents located on printed pp.182–183.
+- TEL 401 — Advanced Renewable Energy Systems: detailed contents located on printed pp.339–340.
+- BME 521 — Biomedical Engineering Design: detailed contents located on printed pp.187–188.
+- EEE 593/594 — the detailed section groups the two table entries into a combined six-unit final-year project on printed p.413; the global table lists two separate three-unit entries on printed p.391.
+
+The NUC text layer still does not provide a dedicated detailed course block for AAE 506 or TAE 555 in the inspected sections; these remain table-confirmed project records without invented outcomes or contents. Page-image verification remains blocked, so discrepancies and metadata are not marked visually reconciled.
