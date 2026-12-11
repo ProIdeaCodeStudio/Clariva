@@ -1,6 +1,6 @@
 # Clariva owner analytics, presence and notification action plan
 
-Status: implementation foundation committed to draft PR #123. Nothing has been merged or deployed to production. The branch now contains the owner Metrics workspace, expanded owner directory RPC migration, private event and presence ledgers, dashboard-open instrumentation, heartbeat wiring, and the one-time background notification action flow. Database migration and Edge Function changes are versioned but not deployed.
+Status: implementation and production database/Edge Function rollout completed 11 December 2026. PR #123 contains the owner Metrics workspace, expanded owner directory RPC, private event and presence ledgers, dashboard-open instrumentation, heartbeat wiring, resource-view/offline-save instrumentation, and one-time background notification action flow. The migration is applied and clariva-push is deployed as version 13. GitHub merge and static-page publication remain separate release steps.
 
 ## 1. Owner Metrics page
 
@@ -114,3 +114,16 @@ The Supabase advisor currently flags `private.clariva_email_reminder_settings` b
 - Background mark-read tokens expire after seven days and are single-use. The Edge Function consumes the token before updating the exact notification row by both notification ID and recipient user ID. If the update fails after token consumption, the user can still mark it read in the in-app inbox.
 - The worker's normal notification-body click still opens the inbox; the explicit Mark as read action does not navigate. The browser/OS may still identify a web push as a Chrome notification; Clariva controls title/icon/badge, not Android's browser attribution label.
 - Required release validation: SQL migration test against a local/isolated Supabase database, function TypeScript check, signed-in owner/non-owner authorization tests, token replay/expiry tests, notification action while all Clariva windows are closed, offline action failure behaviour, Android installed-PWA and browser notification tests, and a Glo/low-bandwidth heartbeat regression test.
+
+
+## Production rollout update — 11 December 2026
+
+Migration `20261211180000_owner_metrics_presence_and_directory_v2.sql` was applied to production. Verified:
+- Private activity and presence tables exist with RLS enabled and no anon/authenticated SELECT privileges.
+- Notification action-token table exists with RLS enabled and no anon/authenticated SELECT privileges.
+- Activity and heartbeat RPCs are executable by authenticated users; owner directory and metrics RPCs are executable by authenticated callers but enforce verified-owner authorization inside the database.
+- `clariva-push` Edge Function deployed as version 13 with JWT verification disabled, preserving its existing custom authentication/dispatch model. Its mark-read action consumes a single-use, expiring token and updates only the bound recipient's notification.
+
+The production migration and Edge Function are deployed. GitHub Pages code is not yet merged/published, so the dashboard instrumentation and background action are not yet live from the website until PR #123 is merged and the static site deploy completes.
+
+The extraction reporting section remains separate and is supplied by PR #122. Extraction jobs are durably queued, but a PDF parser worker and scheduler are still outstanding.
