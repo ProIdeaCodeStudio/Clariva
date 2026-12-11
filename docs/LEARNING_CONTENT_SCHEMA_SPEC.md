@@ -40,8 +40,16 @@ Create `public.learning_resource_processing_jobs`:
 - resource_id UUID FK to Resources ON DELETE CASCADE;
 - job_type text (extract, reextract, ocr);
 - status text (queued, processing, completed, failed);
-- attempts integer default 0; available_at; locked_at; completed_at; failure_code; created_at; updated_at.
-- Idempotency key over resource_id, job_type and current source version/hash. Retry with bounded attempts and backoff.
+- attempts integer default 0; max_attempts integer; available_at timestamptz; locked_at timestamptz; lease_expires_at timestamptz; lease_token UUID; completed_at timestamptz; failure_code text; created_at; updated_at.
+- Unique idempotency key over resource_id, job_type and source_version_key (a stable key for the current source version/hash). Retry with bounded attempts and backoff. A claim RPC must atomically lock/lease jobs and create the attempt row; completion/failure writes must match the current lease token.
+
+Create `public.learning_resource_processing_attempts`:
+- id UUID primary key; job_id UUID FK to processing_jobs ON DELETE CASCADE;
+- attempt_number integer NOT NULL; started_at, finished_at;
+- outcome text constrained to succeeded, retryable_failure, terminal_failure;
+- failure_code text containing a safe machine-readable category only;
+- unique(job_id, attempt_number).
+- Do not store raw stack traces, document text, access tokens or provider secrets in attempt records.
 
 #### Upload-to-queue contract
 
@@ -55,6 +63,23 @@ Recommended implementation:
 5. Upload completion and extraction completion are separate statuses in the admin UI. The upload succeeds when the original file and resource metadata are saved, even if processing is still queued or later fails.
 
 Do not make the browser invoke a service-role endpoint. The trigger should only enqueue; a worker owns all privileged processing. If the queue insert cannot be made reliably transactional, use a durable outbox/reconciliation job that periodically finds resource rows without a corresponding processing record rather than making upload success depend on an external network call.
+
+#### Owner-only extraction reporting contract
+
+Extraction status is an internal operational metric. It must not appear in the upload queue, upload success messages, student interfaces, administrator interfaces or course-representative interfaces. Only the platform owner receives the dedicated Extraction Overview page.
+
+Record attempts at the individual processing-job level, not just the latest document status. Each attempt needs a start time, end time, outcome and safe failure code. A job should preserve the total attempt count and final outcome so the owner can distinguish:
+
+- **Completed first attempt:** extraction completed successfully with one attempt.
+- **Recovered after retry:** extraction ultimately completed successfully after one or more failed attempts.
+- **Failed after retries:** the configured retry limit was reached without successful extraction.
+- **Queued / processing:** work has not reached a terminal outcome.
+
+The overview should show total completed, first-attempt completions, recovered completions, failed-after-retries and queued/processing counts, plus a bounded recent-activity list with resource title, final status, attempt count and last-updated time. Do not expose extracted text, object paths, signed URLs, stack traces or provider secrets in this page.
+
+Implement an owner-only `private.owner_learning_extraction_overview()` (or an equivalently protected RPC) that aggregates counts server-side and returns a limited recent-activity list. It must verify the caller's owner role inside the function, use a fixed search path, avoid exposing the underlying job/document tables directly to authenticated users, and return aggregate metadata only. The client-side `OwnerDashboard.js` calls the RPC only after the existing `clarivaPageReady` owner route guard resolves. UI visibility is not an authorization boundary; the RPC must independently reject non-owners.
+
+A retry is not a separate completed extraction. Count each resource/job once in the terminal categories: first-pass success or recovered success or exhausted failure. Keep the raw attempt count separately for operational diagnosis. A reprocessing job for a new source version is a new job and must not rewrite historical outcomes for the previous version.
 
 #### Initial parser scope
 
@@ -151,8 +176,71 @@ Before writing/applying the actual migration:
 6. Back up or confirm existing legacy flashcard tables remain empty before any retirement. Do not drop them in the first migration.
 
 
-## Phase A migration implementation (2026-12-11)
+## Production inspection notes — 9 December 2026
 
-Migration `20261211170000_centrally_curated_learning_content.sql` has been added to the Phase A branch. It creates the shared deck/card/progress tables, enables RLS, grants students read-only access to published content within their academic level, and limits progress writes to the signed-in user's own records. It extends question provenance and publication statuses, adds source/version metadata, and updates the session RPC and learner question policy to support automatically validated `published` questions alongside legacy `approved` questions. The existing student-owned `flashcard_decks` and `flashcards` tables are retained without destructive changes.
+These findings were read from the connected production database. They are reference facts, not changes applied to production.
 
-This migration was applied to the production Supabase project on 11 December 2026. Post-application checks confirmed all three tables exist, RLS is enabled, anonymous SELECT is denied, shared content has no authenticated INSERT grant, and the question provenance/status constraints include the new values. Runtime testing with actual student/admin sessions and CBT answer-key isolation remains outstanding.
+### Resource ingestion boundary
+
+- `public."Resources"` currently has three non-internal triggers: `clariva_notify_resource_uploaded` (AFTER INSERT), `clariva_notify_resource_deleted` (AFTER DELETE), and `protect_course_rep_resource_updates` (BEFORE UPDATE).
+- Add extraction enqueueing as a separate, narrowly scoped AFTER INSERT trigger. Do not replace or edit the existing notification trigger.
+- The resource table already stores the UUID, object path, filename, size, MIME-independent academic metadata, uploader and visibility fields needed for a worker to look up the source. The worker must still re-read and validate these values; never trust a caller-supplied path.
+- The current production database has no `learning_resource_documents`, `learning_resource_chunks`, `learning_resource_processing_jobs` or `learning_resource_processing_attempts` tables.
+
+### Existing owner authorization contract
+
+- The production owner directory is `public.students`; the canonical role values are stored in `"Role"`, with `"Verified"` indicating verification.
+- The existing `private.is_clariva_admin_or_owner()` helper checks the signed-in user via `auth.uid()`, requires `"Verified" IS TRUE`, rejects accounts with `password_reset_required = true`, and allows only admin/owner roles.
+- The extraction overview must be stricter: verify `"Role" = 'owner'` (not admin), require verification, and enforce the password-reset gate. Perform this check inside the private RPC itself. Do not rely on the dashboard route guard or a caller-provided user ID.
+- The existing `private.owner_activity_overview()` is SECURITY DEFINER and checks the owner role in its body. It is a useful local pattern, but its configured search path is broader than the empty search path used by several newer private functions. The new RPC should use an empty/fixed search path and fully qualified object references.
+
+### CBT publication compatibility
+
+- The production learner SELECT policy on `public.learning_questions` currently permits only `review_status = 'approved'`.
+- `private.start_learning_session` independently selects only approved questions, checks verified account and academic-level access, and returns question stems/options without answer keys.
+- The migration that introduces `published` must update both the SELECT policy and session RPC in the same release. Keep answer keys in `private.learning_question_keys`; never add correct-option identifiers to the session response or student-readable question rows.
+- Preserve the session RPC's verified-user, role, level and course/topic filters. Add the new status as an additional allowed state rather than weakening those checks.
+
+### Queue and scheduler decision
+
+- Production currently has `pg_cron` and `pg_net`; `pgmq` was not present at inspection.
+- Do not assume Supabase Queues is ready or silently enable an extension as part of a feature migration. First compare enabling `pgmq` (and its operational setup) against the already-specified transactional job table plus atomic database claim RPC.
+- For the first Clariva implementation, retain the explicit `learning_resource_processing_jobs` and `learning_resource_processing_attempts` as the durable business/audit records regardless of transport. If using a custom job table, claim jobs in one atomic database function with row locking/lease expiry; never implement claim as a client-side SELECT followed by UPDATE.
+- Use `pg_cron` + `pg_net` only after the Edge Function endpoint, Vault-held invocation credentials and schedule have been reviewed. The worker must be idempotent because scheduled invocations can overlap or be retried.
+
+### Reminder-settings security finding
+
+- `private.clariva_email_reminder_settings` has RLS disabled and is flagged by the Supabase security advisor.
+- Direct table grants to `anon` and `authenticated` were not found during inspection. The SECURITY DEFINER function `public.claim_clariva_email_verification_reminders()` reads this settings row using its owner privileges, so a policy-free RLS enablement is expected to preserve that server-side read when the function owner bypasses RLS.
+- Do not make this unrelated change inside the learning-content migration. Track it as a separate security remediation: verify the function owner and grants, then enable RLS with no client policies if the owner/bypass assumptions are confirmed, and test the reminder claim flow before/after. Do not expose the settings table to client roles.
+
+### Parser and runtime scope
+
+- Keep the first extraction worker PDF-only and text-based. Record parser name/version, source hash and character/page counts. Treat image-only/scanned PDFs as `needs_ocr`; do not classify empty extraction as success.
+- Process small bounded batches and cap per-file bytes, page count, extracted characters and execution time. A failed parse must leave the original resource untouched.
+- Do not deploy a worker until a reproducible repository migration and local/isolated test path exist. The connected environment currently exposes Supabase database inspection and Edge Function listing, but no verified local CLI/Docker workflow; therefore no migration or production DDL has been applied as part of this work.
+
+
+### Versioned migration staged — 9 December 2026
+
+The first repository migration is now staged at `supabase/migrations/20261209130000_resource_extraction_job_ledger.sql` on the owner-extraction feature branch.
+
+It creates the durable job and attempt ledgers, indexes due jobs and expired leases, enables RLS, revokes direct client-role access, and adds a separate `AFTER INSERT` enqueue trigger for PDF resources. The existing resource-upload notification trigger is not replaced or modified.
+
+Important boundaries:
+- This migration creates the queue ledger only. It does not claim jobs, parse documents, create chunks, schedule a worker, or expose the owner RPC.
+- The source-version key is an idempotent enqueue fingerprint from resource identity/path/size/update time; it is not a content hash. The worker must calculate the verified SHA-256 after downloading the object.
+- Only resources with a non-empty `file_url` and a `.pdf` filename are queued in this first stage. Other accepted formats remain unaffected.
+- The migration is committed to the draft feature branch, but has not been applied to Supabase. Static source checks passed; local PostgreSQL/Supabase migration execution is still outstanding.
+
+
+## Extraction queue production rollout (2026-12-11)
+
+The following migrations have now been applied to production:
+- `20261209130000_resource_extraction_job_ledger.sql`: durable job/attempt ledger and separate AFTER INSERT enqueue trigger for PDF resources.
+- `20261211173000_owner_learning_extraction_overview.sql`: owner-only aggregate reporting RPC.
+- `20261211174000_learning_resource_leases_and_private_chunks.sql`: private document/chunk storage, full-text index, atomic service-role job claim with leases, and lease-token-checked completion/retry handling.
+
+Post-application verification confirms RLS is enabled on all job, attempt, document and chunk tables; anon/authenticated cannot SELECT these operational records; service_role can access them; and only service_role can execute the claim/finish RPCs. The owner overview RPC is executable by authenticated callers but checks verified owner role and password-reset state internally.
+
+**Not yet complete:** no PDF extraction Edge Function or scheduled invocation has been deployed. New PDF uploads are now durably queued, but will remain queued until the worker is implemented, deployed and scheduled. The private chunk tables are empty until that worker runs. Do not report the extraction pipeline as operational yet.
