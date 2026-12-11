@@ -448,11 +448,84 @@
     });
   }
 
+  function setExtractionMetric(id, value) {
+    const node = byId(id);
+    if (node) node.textContent = Number(value || 0).toLocaleString();
+  }
+
+  function displayExtractionDate(value) {
+    if (!value) return '—';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString(undefined, {dateStyle:'medium',timeStyle:'short'});
+  }
+
+  function renderExtractionRows(rows) {
+    const body = byId('owner-extraction-list');
+    if (!body) return;
+    body.replaceChildren();
+    if (!Array.isArray(rows) || !rows.length) {
+      const row = document.createElement('tr');
+      const cell = makeCell('No extraction activity has been recorded yet.');
+      cell.colSpan = 4;
+      row.appendChild(cell);
+      body.appendChild(row);
+      return;
+    }
+    rows.forEach(item => {
+      const row = document.createElement('tr');
+      row.append(
+        makeCell(item.resource_title || item.file_name || 'Untitled resource'),
+        makeCell(item.processing_status || item.status || 'Unknown'),
+        makeCell(item.attempt_count == null ? '—' : item.attempt_count),
+        makeCell(displayExtractionDate(item.updated_at || item.processed_at || item.created_at))
+      );
+      body.appendChild(row);
+    });
+  }
+
+  async function loadExtractionOverview() {
+    const refresh = byId('owner-refresh-extractions');
+    const status = byId('owner-extraction-status');
+    if (refresh) refresh.disabled = true;
+    if (status) {
+      status.textContent = 'Loading private extraction metrics…';
+      status.dataset.state = 'info';
+    }
+    try {
+      // This owner-only RPC is introduced with the extraction pipeline migration.
+      // It returns aggregate counts plus a limited recent-activity list; no raw
+      // extracted text, signed URLs or document contents are returned here.
+      const {data,error} = await supabaseClient.rpc('owner_learning_extraction_overview');
+      if (error) throw error;
+      const summary = Array.isArray(data) ? data[0] : data;
+      if (!summary) throw new Error('No extraction summary was returned.');
+      setExtractionMetric('owner-extract-completed', summary.completed_total);
+      setExtractionMetric('owner-extract-first-pass', summary.completed_first_attempt);
+      setExtractionMetric('owner-extract-recovered', summary.completed_after_retry);
+      setExtractionMetric('owner-extract-failed', summary.failed_after_retries);
+      setExtractionMetric('owner-extract-pending', summary.queued_or_processing);
+      renderExtractionRows(summary.recent_activity || []);
+      if (status) {
+        status.textContent = 'Extraction overview refreshed successfully.';
+        status.dataset.state = 'success';
+      }
+    } catch (error) {
+      console.error('Clariva owner extraction overview error:', error);
+      if (status) {
+        status.textContent = window.clarivaFriendlyError?.(error, 'Extraction reporting is not connected yet. The owner-only reporting RPC must be deployed with the processing pipeline.') || 'Extraction reporting is not connected yet.';
+        status.dataset.state = 'error';
+      }
+    } finally {
+      if (refresh) refresh.disabled = false;
+    }
+  }
+
   function initialize() {
     if (!byId('owner-dashboard')) return;
     initializeOwnerSectionNavigation();
     byId('owner-refresh-accounts')?.addEventListener('click', loadAccounts);
     byId('owner-refresh-activity')?.addEventListener('click', loadActivity);
+    byId('owner-refresh-extractions')?.addEventListener('click', loadExtractionOverview);
     byId('owner-account-search')?.addEventListener('input', renderAccounts);
     byId('owner-account-back')?.addEventListener('click', showDirectory);
     document.querySelectorAll('[data-owner-filter]').forEach(button => button.addEventListener('click', () => {
@@ -465,7 +538,7 @@
       renderAccounts();
     }));
     // Load owner-only data only after the shared route guard confirms access.
-    const loadOwnerDashboardData = () => { void loadAccounts(); void loadActivity(); };
+    const loadOwnerDashboardData = () => { void loadAccounts(); void loadActivity(); void loadExtractionOverview(); };
     const ready = window.clarivaPageReady;
     if (ready && typeof ready.then === 'function') {
       ready.then(loadOwnerDashboardData).catch(error => {
