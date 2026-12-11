@@ -9,7 +9,8 @@
 const SUPABASE_URL = 'https://euadmjyyjtbbdyjgnoqg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_a3dhZzlwWPmFD9ixA6VuRg_MZC1X2Nj';
 let supabaseClient = null; // initialized before recovery-link handling begins
-let clarivaPendingConfirmationEmail = "";\nfunction getClarivaPendingShareToken() {
+let clarivaPendingConfirmationEmail = "";
+function getClarivaPendingShareToken() {
   const fromUrl = new URLSearchParams(window.location.search).get('share') || '';
   if (/^[A-Za-z0-9_-]{40,60}$/.test(fromUrl)) {
     try {
