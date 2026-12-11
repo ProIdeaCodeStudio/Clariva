@@ -17,7 +17,7 @@ The private validator checks:
 Results are recorded in `private.learning_question_validation`. The audit ledger is not directly readable by browser roles.
 
 ## Mathematical review gate
-SQL structural validation cannot prove that a derivation, numerical answer or explanation is mathematically correct. Each question therefore remains unpublished until an authorized Clariva administrator or owner records a mathematical review with a substantive note. A content-version change invalidates the prior review.
+SQL structural validation cannot prove that a derivation, numerical answer or explanation is mathematically correct. Each question therefore remains unpublished until an authorized Clariva administrator or owner records a mathematical review with a substantive note. Any change to the stem, options, explanation, course metadata, difficulty, provenance or answer key changes a stored content fingerprint and invalidates the prior mathematical review, even if the numeric content-version field was not incremented.
 
 ## Publication
 The publication RPC re-runs structural validation and requires:
