@@ -51,10 +51,11 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const action = String(body?.action || "");
     const { data: profile, error: profileError } = await admin
-      .from("students").select('Verified, Role, Level')
+      .from("students").select('Verified, Role, Level, password_reset_required')
       .eq("user_id", userId).maybeSingle();
     if (profileError) throw profileError;
     if (!profile || profile.Verified !== true) return json({ error: "Verify your email address before sharing or opening shared documents." }, 403);
+    if (profile.password_reset_required === true) return json({ error: "Complete your required password update before sharing or opening shared documents." }, 403);
     const role = String(profile.Role || "").toLowerCase();
     if (!["student", "admin", "owner"].includes(role)) return json({ error: "This account cannot access shared documents." }, 403);
 
@@ -71,7 +72,8 @@ Deno.serve(async (req: Request) => {
       if (!isPdf) return json({ error: "Only PDF learning resources can be shared with a document link." }, 415);
       if (role === "student") {
         const studentLevel = Number.parseInt(String(profile.Level || ""), 10);
-        if (!Number.isFinite(studentLevel) || Number(resource.level) > studentLevel) {
+        const resourceLevel = Number(resource.level);
+        if (!Number.isFinite(studentLevel) || !Number.isFinite(resourceLevel) || resourceLevel > studentLevel) {
           return json({ error: "You cannot share a document outside your academic access." }, 403);
         }
       }
