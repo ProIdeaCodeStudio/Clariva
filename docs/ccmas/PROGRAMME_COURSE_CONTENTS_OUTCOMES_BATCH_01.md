@@ -319,8 +319,16 @@ Review of microelectronic devices (diode, BJT, JFET and MOSFET); large- and smal
 **Programme placement**
 The EEE global course table lists EEE 204 — Electrical Engineering Materials as a 200-Level programme course.
 
-**Course-content status**
-The detailed EEE programme course-content section for EEE 204 has not yet been captured. Do not substitute the similarly titled EEE 208 course from the separate Electrical Engineering programme. This is a source-identity correction; the EEE 204 outcome/content record remains pending.
+**Learning outcomes**
+Students should be able to:
+1. Explain electron-conduction mechanisms in semiconductors.
+2. Explain transport phenomena in semiconductors.
+3. Describe semiconductor-device fabrication techniques.
+
+**Course contents**
+Free-electron motion in static electric and magnetic fields; electronic structure of matter; conductivity in crystalline solids; energy-band theory for conductors, insulators and semiconductors; electron behaviour in metals and electron emission; semiconductor carriers and transport phenomena; characteristics of selected electronic components; introductory discrete-device fabrication and integrated-circuit technology.
+
+**Identity check:** this is the Electrical and Electronic Engineering programme's EEE 204 record, not the similarly named EEE 208 course in the separate Electrical Engineering programme. The NUC detailed heading is printed p.403 (PDF page 402); the global table is printed p.390.
 
 
 ## Further programme-specific records — next pass
@@ -379,7 +387,9 @@ Students will have demonstrated the ability to:
 8. Comprehend the physics of biomedical transducers such as electrodes, displacement transducers, thermocouples, thermistors and flow meters.
 
 **Course contents**
-The source section begins “Introduction to biomedical instrumentation: basic biomedical instrumentation system. General …” and continues beyond the text excerpt inspected in this pass. **Remainder pending source extraction; no completion inferred.**
+Biomedical-instrumentation systems and their design considerations; measurement errors; biological and bioelectric signals; biomedical sensors and transducers; physiological measurements across audiology, cardiac, gastrointestinal, neurological, ophthalmic, respiratory, urinary and vascular systems; blood-pressure, blood-flow, respiratory and ECG measurement; clinical laboratory instrumentation; electrical safety in instrumentation; introductory biomedical signal processing.
+
+**Source recheck:** the complete text-layer passage is present on printed pp.182–183 (PDF pp.181–182). The earlier “remainder pending” marker is now resolved at text-layer level; rendered-page review remains outstanding.
 
 ### 5. Chemical Engineering — TCH 301
 **Source:** printed pp.221–222; 2 units, C, LH 15, PH 45.
@@ -598,7 +608,9 @@ At the end of the course, students should be able to:
 9. Design standalone and grid-connected electric power from renewable sources.
 
 **Course contents**
-Energy and civilisation; fossil-fuel availability and depletion; nuclear energy; global warming; green and renewable energy sources; energy-cost estimates; components of the electric grid; electricity outlook in Nigeria; generation and distribution technologies and economics; fundamentals of solar power systems and photovoltaic conversion. The source continues beyond the excerpt inspected; remaining content is pending extraction.
+Energy and civilisation; availability and depletion of fossil fuels; nuclear energy; global warming; green and renewable energy sources; energy-cost estimates; electric-grid components; Nigeria's electricity outlook; generation and distribution technologies and economics; solar-power fundamentals, photovoltaic conversion and materials, modelling and design of photovoltaic systems, concentrated solar power; wind-power conversion, modelling and system design; hydrogen energy and storage; integration of renewable generation into the grid; converter and inverter concepts; effects of distributed generation on power-system operation, voltage variation, protection, ride-through, fault mitigation and power quality.
+
+**Source recheck:** the full course-content passage runs across printed pp.339–340. The earlier truncated-content marker is resolved at text-layer level; rendered-page review remains outstanding.
 
 ### 9. Electronic Engineering — ELE 403
 **Source:** printed pp.374–375; 3 units, C, LH 45.
@@ -618,8 +630,13 @@ Series solutions of second-order linear differential equations with variable coe
 ### 10. Electrical and Electronic Engineering — EEE 593 and EEE 594
 **Source:** printed p.391; 500-Level global course table lists EEE 593 Final Year Project I (3 units, C) and EEE 594 Final Year Project II (3 units, C).
 
-**Detailed course-content status**
-The programme-specific detailed course-content block for these two project courses has not yet been captured. No project outcomes or content are inferred from similarly named project courses in other programmes.
+**Learning outcomes**
+The combined project requires students to develop a technology or system that addresses a significant electronic-engineering problem, and, where practicable, design and produce relevant hardware or devices using programme-acquired skills.
+
+**Course contents**
+Individual or group projects intended to deepen knowledge, strengthen practical experience and encourage creativity, entrepreneurship and independent/team work. The work culminates in a comprehensive written report describing the developed system, product or service, followed by an oral presentation and defence before an assessment panel that includes an external assessor.
+
+**Source recheck:** the programme-specific detailed section groups EEE 593 and EEE 594 as a combined 6-unit Final Year Project with LH 270 on printed p.413 (PDF p.412), while the global 500-Level table lists each course separately as 3 units. Preserve the combined detailed-heading versus separate-table presentation.
 
 **Identity correction**
 EEE 403 — Digital Signal Processing was located in a different programme section and is not assigned to Electrical and Electronic Engineering on the basis of that occurrence.
@@ -662,7 +679,9 @@ Students should be able to:
 7. Fabricate biomedical devices using standard scientific methodologies.
 
 **Course contents**
-The source course record is a biomedical-engineering design course. The complete detailed contents section was not captured in the inspected excerpt; additional source extraction remains pending.
+Classical engineering design stages: identify the need, research the problem, develop and select solutions, prototype, test and evaluate, communicate and redesign. Biomedical-device design and design methodology; design tools and project-team management; project definition and specification; materials selection; prototyping, testing and optimisation; product documentation and presentation; manufacturing and quality control; intellectual-property management and regulation of biomedical devices.
+
+**Source recheck:** detailed contents are present on printed pp.187–188 (PDF pp.186–187). The earlier incomplete marker is resolved at text-layer level; rendered-page review remains outstanding.
 
 ### 5. Chemical Engineering — TCH 555
 **Source:** printed p.228; 4 units, C, PH 180. The NUC recommends that TCH 555 be taken/taught over both semesters of the final year.
