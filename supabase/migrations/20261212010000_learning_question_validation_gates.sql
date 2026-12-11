@@ -121,8 +121,8 @@ begin
     where other.id <> p_question_id
       and other.course_code = v_q.course_code
       and other.level = v_q.level
-      and lower(regexp_replace(btrim(other.stem), '\\s+', ' ', 'g')) =
-          lower(regexp_replace(btrim(v_q.stem), '\\s+', ' ', 'g'))
+      and lower(regexp_replace(btrim(other.stem), '\s+', ' ', 'g')) =
+          lower(regexp_replace(btrim(v_q.stem), '\s+', ' ', 'g'))
       and other.review_status not in ('retired','superseded','rejected')
   ) into v_duplicate;
   if v_duplicate then
