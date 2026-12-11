@@ -19,5 +19,5 @@ CREATE INDEX IF NOT EXISTS document_share_links_expiry_idx
   WHERE revoked_at IS NULL;
 
 ALTER TABLE public.document_share_links ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE public.document_share_links FROM anon, authenticated;
+REVOKE ALL ON TABLE public.document_share_links FROM PUBLIC, anon, authenticated;
 GRANT ALL ON TABLE public.document_share_links TO service_role;
