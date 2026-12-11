@@ -9,8 +9,7 @@
 const SUPABASE_URL = 'https://euadmjyyjtbbdyjgnoqg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_a3dhZzlwWPmFD9ixA6VuRg_MZC1X2Nj';
 let supabaseClient = null; // initialized before recovery-link handling begins
-let clarivaPendingConfirmationEmail = "";
-function getClarivaPendingShareToken() {
+let clarivaPendingConfirmationEmail = "";\nfunction getClarivaPendingShareToken() {
   const fromUrl = new URLSearchParams(window.location.search).get('share') || '';
   if (/^[A-Za-z0-9_-]{40,60}$/.test(fromUrl)) {
     try {
@@ -48,6 +47,8 @@ function continueToPendingSharedDocument() {
   window.location.replace('SharedDocument.html?share=' + encodeURIComponent(token));
   return true;
 }
+
+
 
 
 function openClarivaWebmail(email) {
@@ -486,6 +487,52 @@ async function initializeClarivaPage() {
           window.location.replace('index.html?sessionExpired=1');
           return;
         }
+
+        // Presence is deliberately separate from engagement. Heartbeats refresh
+        // online status but never count as an active-user engagement event.
+        if (document.visibilityState === 'visible') {
+          let presenceSessionId = null;
+          try { presenceSessionId = sessionStorage.getItem('clariva-presence-session-v1'); } catch (_) {}
+          if (!presenceSessionId) {
+            presenceSessionId = crypto.randomUUID();
+            try { sessionStorage.setItem('clariva-presence-session-v1', presenceSessionId); } catch (_) {}
+          }
+          const localDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos' }).format(new Date());
+          const activityKey = 'clariva-dashboard-open-v1:' + user.id + ':' + localDay;
+          let dailyEventKey = null;
+          try { dailyEventKey = localStorage.getItem(activityKey); } catch (_) {}
+          if (!dailyEventKey) {
+            dailyEventKey = crypto.randomUUID();
+            try { localStorage.setItem(activityKey, dailyEventKey); } catch (_) {}
+          }
+          try {
+            const { error: eventError } = await supabaseClient.rpc('clariva_record_activity', {
+              p_event_type: 'dashboard_open',
+              p_idempotency_key: dailyEventKey,
+              p_metadata: { source: currentPage || 'dashboard' }
+            });
+            if (eventError) console.warn('Clariva activity event was not recorded:', eventError);
+          } catch (eventError) {
+            // Analytics must never block dashboard access or offline reading.
+            console.warn('Clariva activity event request failed:', eventError);
+          }
+
+          const sendPresenceHeartbeat = async () => {
+            if (document.visibilityState !== 'visible' || !navigator.onLine) return;
+            try {
+              const { error } = await supabaseClient.rpc('clariva_presence_heartbeat', { p_session_id: presenceSessionId });
+              if (error) console.warn('Clariva presence heartbeat was not recorded:', error);
+            } catch (presenceError) {
+              console.warn('Clariva presence heartbeat was unavailable:', presenceError);
+            }
+          };
+          void sendPresenceHeartbeat();
+          const heartbeatTimer = window.setInterval(sendPresenceHeartbeat, 90000);
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') void sendPresenceHeartbeat();
+          });
+          window.addEventListener('pagehide', () => window.clearInterval(heartbeatTimer), { once: true });
+        }
         try {
           const cacheKey = 'clariva-offline-profile-v1:' + user.id;
           const cachedProfile = JSON.parse(localStorage.getItem(cacheKey) || 'null');
@@ -923,7 +970,7 @@ async function handleFormSubmit(e) {
 
   showNotification(
     "Confirm Your Email",
-    `We've sent a confirmation link to ${email}. Open your inbox and select the confirmation link to verify your email address. Once confirmed, you will be returned to the document shared with you.`,
+    `We've sent a confirmation link to ${email}. Open your inbox and select the confirmation link to verify your email address. Once confirmed, return here and sign in.`,
     "email-sent",
     "Check Your Email",
     () => openClarivaWebmail(email)
@@ -1049,7 +1096,6 @@ if (error) error.classList.remove('visible');
 
   if (studentData.Verified === true) {
     if (buttonLoading) buttonLoading.restore();
-    if (continueToPendingSharedDocument()) return;
     const role = String(studentData.Role || '').toLowerCase();
     if (role === 'owner') {
       window.location.replace('OwnerDashboard.html');

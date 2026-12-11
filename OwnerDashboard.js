@@ -40,6 +40,21 @@
     setMetric('owner-verified-accounts', accounts.filter(a => a.verified === true).length);
   }
 
+  function populateDirectoryFilters() {
+    const populate = (id, values, firstLabel) => {
+      const select = byId(id);
+      if (!select) return;
+      const previous = select.value || 'all';
+      const unique = [...new Set(values.map(value => String(value || '').trim()).filter(Boolean))]
+        .sort((a,b) => a.localeCompare(b, undefined, {numeric:true,sensitivity:'base'}));
+      select.replaceChildren(new Option(firstLabel, 'all'));
+      unique.forEach(value => select.add(new Option(value, value)));
+      select.value = unique.includes(previous) ? previous : 'all';
+    };
+    populate('owner-filter-level', accounts.map(a => a.level), 'All levels');
+    populate('owner-filter-department', accounts.map(a => a.department), 'All departments');
+  }
+
   function makeCell(text) {
     const cell = document.createElement('td');
     cell.textContent = text == null || text === '' ? '—' : String(text);
@@ -60,14 +75,32 @@
     const body = byId('owner-account-list');
     if (!body) return;
     const query = (byId('owner-account-search')?.value || '').trim().toLocaleLowerCase();
+    const verificationFilter = byId('owner-filter-verification')?.value || 'all';
+    const activityFilter = byId('owner-filter-activity')?.value || 'all';
+    const levelFilter = byId('owner-filter-level')?.value || 'all';
+    const departmentFilter = byId('owner-filter-department')?.value || 'all';
+    const now = Date.now();
     const filtered = accounts.filter(account => {
       const nameMatch = String(account.full_name || '').toLocaleLowerCase().includes(query);
       const role = String(account.role || 'student').toLowerCase();
-      const filterMatch = selectedFilter === 'all'
+      const roleMatch = selectedFilter === 'all'
         || (selectedFilter === 'admin' && role === 'admin')
         || (selectedFilter === 'student' && role === 'student')
         || (selectedFilter === 'course_rep' && account.has_course_rep_appointment === true);
-      return nameMatch && filterMatch;
+      const verificationMatch = verificationFilter === 'all'
+        || (verificationFilter === 'verified' && account.verified === true)
+        || (verificationFilter === 'unverified' && account.verified !== true);
+      const levelMatch = levelFilter === 'all' || String(account.level || '') === levelFilter;
+      const departmentMatch = departmentFilter === 'all' || String(account.department || '') === departmentFilter;
+      const lastActive = account.last_login_at ? new Date(account.last_login_at).getTime() : NaN;
+      const age = Number.isFinite(lastActive) ? now - lastActive : Infinity;
+      const activityMatch = activityFilter === 'all'
+        || (activityFilter === 'never' && !Number.isFinite(lastActive))
+        || (activityFilter === '24h' && age <= 24 * 60 * 60 * 1000)
+        || (activityFilter === '7d' && age <= 7 * 24 * 60 * 60 * 1000)
+        || (activityFilter === '30d' && age <= 30 * 24 * 60 * 60 * 1000)
+        || (activityFilter === 'inactive' && age > 30 * 24 * 60 * 60 * 1000);
+      return nameMatch && roleMatch && verificationMatch && levelMatch && departmentMatch && activityMatch;
     });
     body.replaceChildren();
 
@@ -242,10 +275,12 @@
       if (authError || !authData?.user) throw authError || new Error('Your session has expired.');
       currentUserId = authData.user.id;
 
-      const { data, error } = await supabaseClient.rpc('owner_list_accounts_directory');
+      const { data, error } = await supabaseClient.rpc('owner_list_accounts_directory_v2');
       if (error) throw error;
       accounts = Array.isArray(data) ? data : [];
       updateMetrics();
+      populateDirectoryFilters();
+      populateOwnerMetricsUsers();
       renderAccounts();
       setRoleStatus('Account directory is up to date.');
     } catch (error) {
@@ -520,13 +555,90 @@
     }
   }
 
+  function metricDateValue(date) {
+    const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');
+    return y+'-'+m+'-'+d;
+  }
+  function drawOwnerMetricChart(canvasId, rows, series) {
+    const canvas=byId(canvasId); if(!canvas) return;
+    const width=Math.max(320,canvas.clientWidth||600),height=canvasId==='owner-metrics-chart'?260:220;
+    const ratio=window.devicePixelRatio||1; canvas.width=width*ratio;canvas.height=height*ratio;
+    const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);ctx.clearRect(0,0,width,height);
+    const pad={l:34,r:12,t:14,b:30},plotW=width-pad.l-pad.r,plotH=height-pad.t-pad.b;
+    const max=Math.max(1,...rows.flatMap(r=>series.map(s=>Number(r[s.key]||0))));
+    ctx.font='11px sans-serif';ctx.fillStyle='#6f6655';ctx.strokeStyle='#d9cfbb';ctx.lineWidth=1;
+    for(let n=0;n<=4;n++){const y=pad.t+plotH*n/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(width-pad.r,y);ctx.stroke();ctx.fillText(String(Math.round(max*(4-n)/4)),2,y+4);}
+    const colors=['#E8941A','#74654e','#111008'];
+    series.forEach((s,si)=>{ctx.beginPath();ctx.strokeStyle=colors[si%colors.length];ctx.lineWidth=2;rows.forEach((r,i)=>{const x=pad.l+(rows.length<=1?plotW/2:i*plotW/(rows.length-1));const y=pad.t+plotH-(Number(r[s.key]||0)/max)*plotH;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();});
+    ctx.fillStyle='#6f6655';[0,Math.floor((rows.length-1)/2),rows.length-1].filter((v,i,a)=>v>=0&&a.indexOf(v)===i).forEach(i=>{const x=pad.l+(rows.length<=1?plotW/2:i*plotW/(rows.length-1));ctx.fillText(String(rows[i]?.day||'').slice(5),Math.max(0,x-17),height-8);});
+    ctx.fillStyle='#111008';ctx.fillText(series.map(s=>s.label).join('  •  '),pad.l,pad.t+9);
+  }
+  async function loadOwnerMetrics() {
+    const status=byId('owner-metrics-status'),start=byId('owner-metrics-start')?.value,end=byId('owner-metrics-end')?.value;
+    if(!start||!end||end<start){if(status)status.textContent='Choose a valid date range.';return;}
+    const days=(Date.parse(end)-Date.parse(start))/86400000;
+    if(days>397){if(status)status.textContent='Choose a date range of no more than 13 months.';return;}
+    if(status)status.textContent='Loading metrics…';
+    try{
+      const {data,error}=await supabaseClient.rpc('owner_metrics_daily',{p_start_date:start,p_end_date:end});
+      if(error)throw error;
+      const rows=Array.isArray(data)?data:[];
+      const sum=k=>rows.reduce((n,r)=>n+Number(r[k]||0),0);
+      setMetric('owner-metric-signups',sum('signups'));
+      setMetric('owner-metric-active',sum('active_users'));
+      setMetric('owner-metric-engagements',sum('engagements'));
+      setMetric('owner-metric-online',end===metricDateValue(new Date())&&rows.length?rows[rows.length-1].online_users:0);
+      drawOwnerMetricChart('owner-metrics-chart',rows,[{key:'signups',label:'Sign-ups'},{key:'active_users',label:'Active users'}]);
+      drawOwnerMetricChart('owner-engagement-chart',rows,[{key:'engagements',label:'Engagement events'}]);
+      if(status)status.textContent='Showing '+rows.length+' days. Event-based activity is available from the instrumentation release date; presence is a separate signal.';
+    }catch(error){console.error('Owner metrics load failed:',error);if(status)status.textContent=window.clarivaFriendlyError?.(error,'Metrics are not available until the database migration is deployed.')||'Metrics are not available yet.';}
+  }
+  async function loadOwnerUserMetrics() {
+    const userId=byId('owner-metrics-user')?.value,start=byId('owner-metrics-start')?.value,end=byId('owner-metrics-end')?.value;
+    if(!userId||!start||!end)return;
+    try{
+      const {data,error}=await supabaseClient.rpc('owner_metrics_user_daily',{p_user_id:userId,p_start_date:start,p_end_date:end});
+      if(error)throw error;
+      const rows=Array.isArray(data)?data:[];
+      setMetric('owner-user-active-days',rows.filter(r=>r.active).length);
+      setMetric('owner-user-engagements',rows.reduce((n,r)=>n+Number(r.engagements||0),0));
+      drawOwnerMetricChart('owner-user-metrics-chart',rows,[{key:'engagements',label:'Engagements'}]);
+    }catch(error){console.error('Owner user metrics load failed:',error);}
+  }
+  function populateOwnerMetricsUsers() {
+    const select=byId('owner-metrics-user');if(!select)return;
+    const previous=select.value;select.replaceChildren(new Option('Select a user',''));
+    accounts.forEach(a=>select.add(new Option(a.full_name+' · '+a.role,a.user_id)));
+    if(accounts.some(a=>a.user_id===previous))select.value=previous;
+  }
+
+  async function loadOwnerOverviewActiveUsers() {
+    const end=new Date(),start=new Date(end);start.setDate(end.getDate()-6);
+    try {
+      const {data,error}=await supabaseClient.rpc('owner_metrics_daily',{
+        p_start_date:metricDateValue(start),p_end_date:metricDateValue(end)
+      });
+      if(error)throw error;
+      const rows=Array.isArray(data)?data:[];
+      setMetric('owner-overview-dau',rows.length?rows[rows.length-1].active_users:0);
+      drawOwnerMetricChart('owner-overview-dau-chart',rows,[{key:'active_users',label:'Daily active users'}]);
+    } catch(error) {
+      console.warn('Daily active-user overview is not available yet:',error);
+      const node=byId('owner-overview-dau');if(node)node.textContent='—';
+    }
+  }
+
   function initialize() {
     if (!byId('owner-dashboard')) return;
     initializeOwnerSectionNavigation();
     byId('owner-refresh-accounts')?.addEventListener('click', loadAccounts);
     byId('owner-refresh-activity')?.addEventListener('click', loadActivity);
     byId('owner-refresh-extractions')?.addEventListener('click', loadExtractionOverview);
+    byId('owner-metrics-refresh')?.addEventListener('click', loadOwnerMetrics);
+    byId('owner-metrics-user')?.addEventListener('change', loadOwnerUserMetrics);
     byId('owner-account-search')?.addEventListener('input', renderAccounts);
+    ['owner-filter-verification','owner-filter-activity','owner-filter-level','owner-filter-department']
+      .forEach(id => byId(id)?.addEventListener('change', renderAccounts));
     byId('owner-account-back')?.addEventListener('click', showDirectory);
     document.querySelectorAll('[data-owner-filter]').forEach(button => button.addEventListener('click', () => {
       selectedFilter = button.dataset.ownerFilter || 'all';
@@ -538,7 +650,11 @@
       renderAccounts();
     }));
     // Load owner-only data only after the shared route guard confirms access.
-    const loadOwnerDashboardData = () => { void loadAccounts(); void loadActivity(); void loadExtractionOverview(); };
+    const loadOwnerDashboardData = () => { void loadAccounts(); void loadActivity(); void loadExtractionOverview(); void loadOwnerOverviewActiveUsers();
+      const today=new Date(), start=new Date(today);start.setDate(today.getDate()-29);
+      if(byId('owner-metrics-start'))byId('owner-metrics-start').value=metricDateValue(start);
+      if(byId('owner-metrics-end'))byId('owner-metrics-end').value=metricDateValue(today);
+    };
     const ready = window.clarivaPageReady;
     if (ready && typeof ready.then === 'function') {
       ready.then(loadOwnerDashboardData).catch(error => {

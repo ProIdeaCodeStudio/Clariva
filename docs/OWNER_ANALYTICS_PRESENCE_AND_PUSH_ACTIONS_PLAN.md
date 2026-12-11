@@ -1,0 +1,129 @@
+# Clariva owner analytics, presence and notification action plan
+
+Status: implementation and production database/Edge Function rollout completed 11 December 2026. PR #123 contains the owner Metrics workspace, expanded owner directory RPC, private event and presence ledgers, dashboard-open instrumentation, heartbeat wiring, resource-view/offline-save instrumentation, and one-time background notification action flow. The migration is applied and clariva-push is deployed as version 13. GitHub merge and static-page publication remain separate release steps.
+
+## 1. Owner Metrics page
+
+Add a distinct owner-only **Metrics** section and navigation item. Keep the existing Platform Overview section and its resource-view statistics. Platform Overview gains a daily active-user summary and trend; Metrics is the deeper analytics workspace.
+
+### Date-range behaviour
+- Owner can choose a start date and end date; reject invalid ranges and cap query windows to a documented maximum (initially 13 months).
+- All daily grouping and date labels use `Africa/Lagos` so the charts align with the audience's local calendar.
+- Show daily time-series graphs and numerical totals/averages for the selected period.
+- Empty days must appear as zero rather than disappearing from the graph.
+- Show the selected date range and the metric definition beside each chart.
+
+### Core measures
+- Sign-ups: count distinct account IDs by `students.created_at`.
+- Daily active users (DAU): distinct signed-in users with at least one qualifying activity event that day. Presence heartbeats alone do not make a user a DAU.
+- Engagements: count qualifying events, with separate event-type breakdowns so a burst of heartbeats cannot inflate engagement.
+- Resource views: continue to use the existing `private.resource_views` source; do not count the denormalized `Resources.view_count` as daily activity.
+- Additional useful counts: sessions started, resource downloads, offline saves, CBT attempts started/submitted, searches and share-link creation. Only instrument an event when the relevant action is actually implemented and has a reliable server/client event boundary.
+- Show unique engaged users separately from total engagement events.
+
+### Individual user activity
+- Provide an owner-only user selector/search and a per-user daily activity graph for the same date range.
+- Include a small numerical summary (active days, sessions, resource views, downloads/offline saves, CBT attempts where available).
+- Keep the overall site graph available above or alongside the individual view, similar to an Android data-usage report with an aggregate view and a selected-app/user drill-down.
+- Do not expose private content, document text, search terms, notification message bodies, IP addresses, device fingerprints or authentication secrets in the analytics UI.
+- Individual analytics are owner-only and should be auditable; never accept a client-supplied user ID as proof of access.
+
+### Event model and data quality
+- Introduce a server-owned event ledger with immutable event ID, user ID, event type, event timestamp, source/session ID, and small allow-listed metadata.
+- Use idempotency keys for events that can be retried. Avoid duplicate page-view events on reload/reconnect.
+- Enforce event allow-lists and size limits. Never store arbitrary client JSON.
+- Aggregate daily counts by distinct user and event type. Use existing resource-view rows as the historical source for resource-view charts, but do not fabricate historical page views or engagement data.
+- New event coverage starts at the instrumented release date. Label the start date clearly; do not backfill unknown events.
+- Keep raw events and daily rollups in non-public schemas or tables with RLS and no direct client read access. Expose narrowly scoped owner-only RPCs that verify the signed-in user against `public.students` (`Role='owner'`, `Verified=true`, and `password_reset_required IS NOT TRUE`). Do not rely on a hidden navigation item.
+- Retention and deletion policy must be documented before deployment; aggregate totals may be retained longer than identifiable event rows.
+
+## 2. Reliable daily active-user tracking and presence
+
+Presence is a separate signal from analytics:
+- Authenticated dashboard pages send a lightweight heartbeat while the page is visible and the session is active. Target a 60–90 second interval, send immediately on dashboard entry and on visibility restoration, and stop while hidden.
+- Batch/avoid unnecessary network calls; tolerate intermittent connectivity and do not block page rendering or offline resource access.
+- Store one current presence record per user/session (user ID, session ID, last_seen_at, expires_at). Use a server-side upsert/heartbeat RPC; never accept a user ID from the browser as the identity.
+- Suggested states: **Online** when last seen within 2 minutes; **Recently active** within 15 minutes; **Offline** after 15 minutes; **Never active** when no dashboard session exists. These are presence indicators, not proof that a person is looking at the screen.
+- Expire stale session records automatically. Multiple tabs/devices should not cause a user to appear offline while another session is active.
+- DAU uses qualifying engagement events, not heartbeats. This prevents a page left open overnight from inflating engagement.
+- Show the daily active-user count and trend on Platform Overview, alongside—not instead of—resource views. The Metrics page can show DAU and presence separately.
+
+## 3. User Management filters
+
+The new advanced controls are wired to `owner_list_accounts_directory_v2()` in this branch. Its versioned migration returns level, department, creation date and last dashboard login in addition to the existing directory fields. Until that migration is applied, the new RPC will not resolve and the directory will display its existing load error; no fallback to a reduced dataset is intended.
+
+Required directory RPC fields:
+- `level`, `department`, `created_at`
+- `last_login_at` derived from `private.clariva_dashboard_sessions` (maximum `last_dashboard_login_at` per user)
+- optionally a normalized activity state derived from the same authoritative last-login timestamp
+
+Required filters, combined with the existing name search and role/course-rep chips:
+- verification: all / verified / unverified
+- activity: any / active in 24h / 7d / 30d / inactive over 30d / never active
+- academic level: all levels and every level represented in the directory
+- department: all departments and every department represented in the directory
+- retain role and course-representative filters
+
+The table's columns and row structure must not change when filters are selected. Filters only change which account rows are visible. All filters must combine (AND semantics), and reset to All if a selected value is no longer present after refresh.
+
+## 4. Notification action: Mark as read without opening Clariva
+
+### Confirmed current defect
+The current production `service-worker.js` notification-click handler converts the action into a `markNotificationRead` query parameter, then navigates/focuses an existing Clariva window or opens a new one. The draft branch replaces this with a one-time opaque token stored only as a hash server-side; the worker posts the token to the push Edge Function and returns without opening or focusing a window. This remains unverified until the migration and updated Edge Function are deployed together.
+
+### Required behaviour
+- Tapping **Mark as read** must close the OS notification and perform a background request that marks only the referenced notification row read for its owning user.
+- It must not navigate, focus, or open a Clariva tab/PWA window.
+- Normal notification-body clicks may continue to open the relevant in-app destination.
+- The action endpoint must not trust a notification ID alone. A service worker has no dependable live Supabase user session when the app is closed, so issue a short-lived, single-use, signed action token when dispatching each notification. Bind it to notification ID, recipient user ID, action, expiry and nonce; validate it server-side, update only the matching user's notification, and reject replay/expired tokens. Keep the signing secret in Edge Function secrets, never in the browser or notification payload in plain form.
+- If the background action fails due to connectivity, do not open the site as a fallback. The notification can be retried by the user from the inbox later; record safe delivery/action telemetry without logging tokens.
+
+## 5. Notification identity and delivery investigation
+
+The current push path uses the service worker's `showNotification()`, with Clariva title text and Clariva icon/badge assets. The browser/operating system still owns the notification surface and may identify the browser (for example Chrome) in system settings or notification grouping, especially when the site is not installed as a PWA. A browser-rendered notification is not by itself evidence that Clariva's push service failed.
+
+Investigate and verify:
+- service worker registration scope and active controller on the root website and installed PWA;
+- whether the site and installed PWA use the same origin/scope and push subscription endpoint;
+- whether multiple old service workers or subscriptions are active;
+- notification title, icon, badge, tag and payload consistency;
+- permission and subscription state after browser restart and when all Clariva windows are closed;
+- Edge Function dispatch logs and `notifications.push_sent_at` compared with actual device receipt;
+- Android notification channel/site settings and whether the device groups website push under Chrome.
+
+Do not send duplicate native notifications from both a page-level `Notification()` call and the service worker. Web Push should be delivered through the registered service worker so it can arrive while the page is closed. Keep a single authoritative service-worker registration and avoid changing the origin/scope without a migration plan.
+
+## 6. Extraction pipeline continuation and release gates
+
+Continue PR #122's extraction queue foundation. Before applying its migration, validate it against the exact production `Resources` columns and trigger definitions. The current production table confirms `id`, `file_url`, `file_name`, `file_size` and `updated_at` exist, and the three existing resource triggers must remain untouched.
+
+The extraction job/attempt tables remain service-side only. Next stages are the atomic claim/lease RPC, source validation, PDF text extraction, chunk persistence, owner-only reporting RPC, scheduled worker and end-to-end tests. No migration or worker has been deployed.
+
+## 7. Security finding that remains open
+
+The Supabase advisor currently flags `private.clariva_email_reminder_settings` because RLS is disabled. Direct client grants were not present in the earlier inspection, but the advisor still requires a deliberate remediation decision. Do not silently enable RLS or change reminder function behaviour in the analytics migration; test the reminder claim flow separately after deciding the intended access model.
+
+
+## 8. Implementation snapshot (2026-12-11)
+- Owner Metrics page markup and daily/per-user chart rendering are present in PR #123. The daily metrics RPC supplies sign-ups, distinct event-active users, engagement-event counts, event-type breakdowns and current presence counts. The graph separates sign-ups/active users from engagement counts so different scales do not flatten one another.
+- Platform Overview now includes a seven-day DAU trend and today's active-user count.
+- Shared `script.js` records one `dashboard_open` event per user per Africa/Lagos calendar day (idempotent key) and sends a visible-page heartbeat every 90 seconds. It pauses effective heartbeats while hidden/offline and refreshes on visibility restoration.
+- Important current coverage limitation: only dashboard-open events are instrumented by this first stage. Resource views, downloads, offline saves, CBT starts/submissions, searches and share-link creation must be instrumented at their respective action boundaries before the engagement chart represents those categories. Existing resource-view history remains separate.
+- The current chart's “active user-days” total is the sum of daily active users, not a deduplicated unique-user count across the whole selected period.
+- Presence states should be described as approximate recent activity, not proof that the user is looking at the screen.
+- Background mark-read tokens expire after seven days and are single-use. The Edge Function consumes the token before updating the exact notification row by both notification ID and recipient user ID. If the update fails after token consumption, the user can still mark it read in the in-app inbox.
+- The worker's normal notification-body click still opens the inbox; the explicit Mark as read action does not navigate. The browser/OS may still identify a web push as a Chrome notification; Clariva controls title/icon/badge, not Android's browser attribution label.
+- Required release validation: SQL migration test against a local/isolated Supabase database, function TypeScript check, signed-in owner/non-owner authorization tests, token replay/expiry tests, notification action while all Clariva windows are closed, offline action failure behaviour, Android installed-PWA and browser notification tests, and a Glo/low-bandwidth heartbeat regression test.
+
+
+## Production rollout update — 11 December 2026
+
+Migration `20261211180000_owner_metrics_presence_and_directory_v2.sql` was applied to production. Verified:
+- Private activity and presence tables exist with RLS enabled and no anon/authenticated SELECT privileges.
+- Notification action-token table exists with RLS enabled and no anon/authenticated SELECT privileges.
+- Activity and heartbeat RPCs are executable by authenticated users; owner directory and metrics RPCs are executable by authenticated callers but enforce verified-owner authorization inside the database.
+- `clariva-push` Edge Function deployed as version 13 with JWT verification disabled, preserving its existing custom authentication/dispatch model. Its mark-read action consumes a single-use, expiring token and updates only the bound recipient's notification.
+
+The production migration and Edge Function are deployed. GitHub Pages code is not yet merged/published, so the dashboard instrumentation and background action are not yet live from the website until PR #123 is merged and the static site deploy completes.
+
+The extraction reporting section remains separate and is supplied by PR #122. Extraction jobs are durably queued, but a PDF parser worker and scheduler are still outstanding.
