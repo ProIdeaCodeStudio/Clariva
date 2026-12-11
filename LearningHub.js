@@ -23,18 +23,18 @@ async function initialise(){
  $('learning-profile-line').textContent=(profile.Level||'Academic profile')+' · '+(role==='student'?'Student account':'Administrative preview');
  $('learning-level').value=String(currentLevel);
  Array.from($('learning-level').options).forEach(o=>o.disabled=Number(o.value)>currentLevel);
- await Promise.all([loadAvailableCourses(currentLevel),loadDecks()]);
+ await Promise.all([loadAvailableCourses(currentLevel),loadDecks(currentLevel)]);
 }
 async function loadAvailableCourses(maxLevel){
- panelStatus('Checking the approved question bank…');
- const {data,error}=await state.client.from('learning_questions').select('course_code,course_title,level,topic').eq('review_status','approved').lte('level',maxLevel).order('course_code');
+ panelStatus('Checking the available question bank…');
+ const {data,error}=await state.client.from('learning_questions').select('course_code,course_title,level,topic').in('review_status',['approved','published']).lte('level',maxLevel).order('course_code');
  if(error){panelStatus('The question bank could not be loaded yet. Please try again later.',true);console.warn(error);return;}
  const unique=new Map();(data||[]).forEach(r=>{const k=String(r.course_code||'').toUpperCase();if(k&&!unique.has(k))unique.set(k,r);});
  const select=$('learning-course');select.replaceChildren(new Option('All available courses',''));
  [...unique.values()].forEach(c=>select.add(new Option(c.course_title?c.course_code+' — '+c.course_title:c.course_code,c.course_code)));
  const pill=document.querySelector('.learning-status-pill');
- if(unique.size){pill.textContent=unique.size+' course'+(unique.size===1?'':'s')+' available';panelStatus('Approved questions are available in '+unique.size+' course'+(unique.size===1?'':'s')+'.');}
- else{pill.textContent='Question bank in preparation';panelStatus('No approved questions are available yet. The CBT engine is ready; course question sets will appear here as they are reviewed and published.');}
+ if(unique.size){pill.textContent=unique.size+' course'+(unique.size===1?'':'s')+' available';panelStatus('Published practice questions are available in '+unique.size+' course'+(unique.size===1?'':'s')+'.');}
+ else{pill.textContent='Question bank in preparation';panelStatus('No practice questions are available for this level yet. Course question sets will appear automatically when generated content passes the publication checks.');}
 }
 async function startSession(event){
  event.preventDefault();if(state.attemptId)return;
@@ -76,31 +76,45 @@ function renderResults(result,timeExpired){
  const explanation=document.createElement('p');explanation.textContent=r?.explanation||'No explanation has been added for this question yet.';article.append(title,answer,explanation);box.append(article);});
  const retry=document.createElement('button');retry.type='button';retry.className='learning-primary-action';retry.textContent='Start another session';retry.addEventListener('click',()=>{box.hidden=true;$('learning-session-form').hidden=false;state.questions=[];state.answers={};});box.append(retry);
 }
-async function loadDecks(){
- const {data,error}=await state.client.from('flashcard_decks').select('id,title,course_code,created_at').eq('user_id',state.user.id).eq('is_archived',false).order('updated_at',{ascending:false});
- if(error){$('learning-flashcard-status').textContent='Your decks could not be loaded.';return;}state.decks=data||[];
- ['learning-deck-select','learning-review-deck'].forEach(id=>{const s=$(id),previous=s.value;s.replaceChildren(new Option('Choose a deck',''));state.decks.forEach(d=>s.add(new Option(d.title,d.id)));if(state.decks.some(d=>d.id===previous))s.value=previous;});
- if(!state.decks.length){$('learning-flashcard-empty').textContent='You have no flashcard decks yet. Create one to get started.';$('learning-flashcard').hidden=true;}
-}
-async function createDeck(e){
- e.preventDefault();const title=$('learning-deck-title').value.trim();if(!title)return;
- const {error}=await state.client.from('flashcard_decks').insert({user_id:state.user.id,title,course_code:$('learning-deck-course').value.trim()||null});
- if(error){$('learning-flashcard-status').textContent=error.message||'The deck could not be created.';return;}
- $('learning-deck-form').reset();$('learning-flashcard-status').textContent='Deck created.';await loadDecks();
-}
-async function createFlashcard(e){
- e.preventDefault();const deckId=$('learning-deck-select').value,front=$('learning-card-front').value.trim(),back=$('learning-card-back').value.trim();if(!deckId||!front||!back)return;
- const {error}=await state.client.from('flashcards').insert({deck_id:deckId,user_id:state.user.id,front,back,position:state.cards.length});
- if(error){$('learning-flashcard-status').textContent=error.message||'The flashcard could not be saved.';return;}
- $('learning-card-form').reset();$('learning-flashcard-status').textContent='Flashcard saved.';
- if($('learning-review-deck').value===deckId)await loadReviewDeck(deckId);
+async function loadDecks(maxLevel){
+ const {data,error}=await state.client.from('learning_content_decks')
+  .select('id,title,course_code,course_title,level,semester,topic,description')
+  .eq('is_published',true).lte('level',maxLevel)
+  .order('level').order('semester').order('course_code').order('title');
+ if(error){$('learning-flashcard-status').textContent='Curated flashcards are being prepared. Please try again later.';console.warn('Curated deck query failed:',error);return;}
+ state.decks=data||[];
+ const select=$('learning-review-deck'),previous=select.value;
+ select.replaceChildren(new Option('Choose a course deck',''));
+ state.decks.forEach(d=>{
+  const label=[d.course_code,d.course_title,d.topic,d.title].filter(Boolean).join(' — ');
+  select.add(new Option(label,d.id));
+ });
+ if(state.decks.some(d=>d.id===previous))select.value=previous;
+ if(state.decks.length){
+  $('learning-flashcard-empty').textContent='Choose a course deck to begin reviewing centrally prepared flashcards.';
+  if(select.value)await loadReviewDeck(select.value);
+ }else{
+  $('learning-flashcard').hidden=true;
+  $('learning-flashcard-empty').textContent='Course flashcards are being prepared. They will appear here automatically when available.';
+ }
 }
 async function loadReviewDeck(deckId){
  if(!deckId){state.cards=[];$('learning-flashcard').hidden=true;$('learning-flashcard-empty').hidden=false;return;}
- const {data,error}=await state.client.from('flashcards').select('id,front,back,position,review_count').eq('deck_id',deckId).eq('user_id',state.user.id).order('position');
- if(error){status('Flashcards could not be loaded.',true);return;}
- state.cards=data||[];state.cardIndex=0;state.showingBack=false;$('learning-flashcard-empty').hidden=state.cards.length>0;$('learning-flashcard').hidden=state.cards.length===0;$('learning-shuffle').disabled=state.cards.length<2;
- if(state.cards.length)renderFlashcard();else $('learning-flashcard-empty').textContent='This deck has no cards yet. Add your first card using the form.';
+ const {data,error}=await state.client.from('learning_content_cards')
+  .select('id,front,back,position,deck_id').eq('deck_id',deckId).eq('is_published',true).order('position');
+ if(error){status('Flashcards could not be loaded.',true);console.warn(error);return;}
+ const cards=data||[];
+ const {data:progress,error:progressError}=await state.client.from('learning_card_progress')
+  .select('card_id,review_count,last_reviewed_at').eq('user_id',state.user.id).in('card_id',cards.map(c=>c.id));
+ if(progressError){status('Your flashcard review progress could not be loaded.',true);console.warn(progressError);return;}
+ const progressByCard=new Map((progress||[]).map(p=>[p.card_id,p]));
+ state.cards=cards.map(c=>({...c,review_count:progressByCard.get(c.id)?.review_count||0}));
+ state.cardIndex=0;state.showingBack=false;
+ $('learning-flashcard-empty').hidden=state.cards.length>0;
+ $('learning-flashcard').hidden=state.cards.length===0;
+ $('learning-shuffle').disabled=state.cards.length<2;
+ if(state.cards.length)renderFlashcard();
+ else $('learning-flashcard-empty').textContent='There are no published cards in this course deck yet.';
 }
 function renderFlashcard(){
  const c=state.cards[state.cardIndex];if(!c)return;$('learning-card-counter').textContent='CARD '+(state.cardIndex+1)+' OF '+state.cards.length;
@@ -109,14 +123,24 @@ function renderFlashcard(){
  $('learning-card-prev').disabled=state.cardIndex===0;$('learning-card-next').textContent=state.cardIndex===state.cards.length-1?'Start again':'Next card';
 }
 async function flipFlashcard(){
- state.showingBack=!state.showingBack;renderFlashcard();if(state.showingBack){const c=state.cards[state.cardIndex];await state.client.from('flashcards').update({review_count:(c.review_count||0)+1,last_reviewed_at:new Date().toISOString()}).eq('id',c.id).eq('user_id',state.user.id);c.review_count=(c.review_count||0)+1;}
+ state.showingBack=!state.showingBack;renderFlashcard();
+ if(state.showingBack){
+  const c=state.cards[state.cardIndex],now=new Date().toISOString();
+  const nextCount=(c.review_count||0)+1;
+  const {error}=await state.client.from('learning_card_progress').upsert(
+   {user_id:state.user.id,card_id:c.id,review_count:nextCount,last_reviewed_at:now},
+   {onConflict:'user_id,card_id'}
+  );
+  if(error){console.warn('Flashcard progress could not be saved:',error);$('learning-flashcard-status').textContent='Card shown, but review progress could not be saved.';}
+  else{c.review_count=nextCount;}
+ }
 }
 function shuffleCards(){for(let i=state.cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.cards[i],state.cards[j]]=[state.cards[j],state.cards[i]];}state.cardIndex=0;state.showingBack=false;renderFlashcard();}
 function bindEvents(){
  document.querySelectorAll('.learning-tab').forEach(b=>b.addEventListener('click',()=>switchPanel(b.dataset.panel)));
  $('learning-mode').addEventListener('change',()=>$('learning-duration-wrap').hidden=$('learning-mode').value!=='cbt');
  $('learning-session-form').addEventListener('submit',startSession);$('learning-previous').addEventListener('click',()=>moveQuestion(-1));$('learning-next').addEventListener('click',()=>moveQuestion(1));$('learning-submit').addEventListener('click',()=>submitSession(false));
- $('learning-deck-form').addEventListener('submit',createDeck);$('learning-card-form').addEventListener('submit',createFlashcard);$('learning-review-deck').addEventListener('change',e=>loadReviewDeck(e.target.value));
+ $('learning-review-deck').addEventListener('change',e=>loadReviewDeck(e.target.value));
  $('learning-card-flip').addEventListener('click',flipFlashcard);$('learning-card-prev').addEventListener('click',()=>{if(state.cardIndex>0){state.cardIndex--;state.showingBack=false;renderFlashcard();}});
  $('learning-card-next').addEventListener('click',()=>{state.cardIndex=state.cardIndex===state.cards.length-1?0:state.cardIndex+1;state.showingBack=false;renderFlashcard();});
  $('learning-shuffle').addEventListener('click',shuffleCards);$('learning-sign-out').addEventListener('click',async()=>{await state.client.auth.signOut();window.location.replace('index.html#step-1');});
