@@ -4,6 +4,7 @@
 create table if not exists private.learning_question_validation (
   question_id uuid primary key references public.learning_questions(id) on delete cascade,
   content_version integer not null,
+  content_fingerprint text not null,
   structural_status text not null default 'pending'
     check (structural_status in ('pending','passed','failed')),
   structural_errors jsonb not null default '[]'::jsonb
@@ -42,6 +43,8 @@ declare
   v_key_exists boolean := false;
   v_duplicate boolean := false;
   v_old_version integer;
+  v_fingerprint text;
+  v_old_fingerprint text;
 begin
   if not private.is_clariva_admin_or_owner() then
     raise exception 'Only a verified Clariva administrator or owner can validate question content.';
@@ -126,18 +129,21 @@ begin
     v_errors := v_errors || jsonb_build_array('A duplicate or near-identical normalized stem already exists for this course and level.');
   end if;
 
-  select content_version into v_old_version
+  v_fingerprint := md5(concat_ws('|',v_q.stem,v_q.options::text,v_q.explanation,
+    v_q.course_code,v_q.level::text,v_q.semester::text,v_q.difficulty,v_q.provenance_class,v_key));
+
+  select content_version,content_fingerprint into v_old_version,v_old_fingerprint
   from private.learning_question_validation
   where question_id = p_question_id;
 
   insert into private.learning_question_validation (
-    question_id,content_version,structural_status,structural_errors,
+    question_id,content_version,content_fingerprint,structural_status,structural_errors,
     mathematical_review_status,verification_note,verified_by,verified_at,validated_at,updated_at
   ) values (
-    p_question_id,v_q.content_version,
+    p_question_id,v_q.content_version,v_fingerprint,
     case when jsonb_array_length(v_errors)=0 then 'passed' else 'failed' end,
     v_errors,
-    case when v_old_version = v_q.content_version then
+    case when v_old_version = v_q.content_version and v_old_fingerprint = v_fingerprint then
       coalesce((select mathematical_review_status from private.learning_question_validation where question_id=p_question_id),'pending')
     else 'pending' end,
     case when v_old_version = v_q.content_version then
@@ -150,6 +156,7 @@ begin
   )
   on conflict (question_id) do update set
     content_version=excluded.content_version,
+    content_fingerprint=excluded.content_fingerprint,
     structural_status=excluded.structural_status,
     structural_errors=excluded.structural_errors,
     mathematical_review_status=excluded.mathematical_review_status,
@@ -163,7 +170,7 @@ begin
     'question_id',p_question_id,
     'structural_status',case when jsonb_array_length(v_errors)=0 then 'passed' else 'failed' end,
     'errors',v_errors,
-    'mathematical_review_status',case when v_old_version=v_q.content_version then
+    'mathematical_review_status',case when v_old_version=v_q.content_version and v_old_fingerprint=v_fingerprint then
       coalesce((select mathematical_review_status from private.learning_question_validation where question_id=p_question_id),'pending')
       else 'pending' end
   );
