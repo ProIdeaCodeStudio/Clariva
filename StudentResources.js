@@ -503,7 +503,7 @@
 
     const isPdfResource = String(resource.file_name || '').toLowerCase().endsWith('.pdf') ||
       String(resource.resource_type || '').toLowerCase().includes('pdf');
-    if (['student', 'admin', 'owner'].includes(currentUserRole) && isPdfResource && resource.id) {
+    if (['student', 'admin', 'owner'].includes(currentUserRole) && isPdfResource && resource.id && resource.file_url) {
       const offlineButton = document.createElement('button');
       offlineButton.type = 'button';
       offlineButton.className = 'student-resource-open student-resource-offline';
@@ -527,8 +527,103 @@
         offlineButton.disabled = true;
       });
       card.appendChild(offlineButton);
+      if (navigator.onLine && !window.clarivaOfflineMode) {
+        const shareButton = document.createElement('button');
+        shareButton.type = 'button';
+        shareButton.className = 'student-resource-open student-resource-share';
+        shareButton.textContent = getStoredShareLink(resource.id) ? 'Revoke shared link' : 'Share secure link';
+        shareButton.addEventListener('click', () => {
+          const existingShare = getStoredShareLink(resource.id);
+          if (existingShare) void revokeSecureShareLink(resource, shareButton, existingShare);
+          else void createSecureShareLink(resource, shareButton);
+        });
+        card.appendChild(shareButton);
+      }
     }
     return card;
+  }
+
+  function shareLinkStorageKey(resourceId) {
+    return 'clariva-share-link-v1:' + String(currentUserId || '') + ':' + String(resourceId || '');
+  }
+
+  function getStoredShareLink(resourceId) {
+    try {
+      const record = JSON.parse(localStorage.getItem(shareLinkStorageKey(resourceId)) || 'null');
+      if (record?.expires_at && new Date(record.expires_at).getTime() <= Date.now()) {
+        localStorage.removeItem(shareLinkStorageKey(resourceId));
+        return null;
+      }
+      return record;
+    } catch (_) { return null; }
+  }
+
+  async function revokeSecureShareLink(resource, button, shareRecord) {
+    const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Revoking link…';
+    try {
+      const { error } = await client.functions.invoke('document-share', {
+        body: { action: 'revoke', link_id: shareRecord.link_id }
+      });
+      if (error) throw error;
+      localStorage.removeItem(shareLinkStorageKey(resource.id));
+      button.textContent = 'Share secure link';
+      setLibraryStatus('The previously created sharing link has been revoked.', 'success');
+    } catch (error) {
+      console.error('Clariva share-link revocation failed:', error);
+      setLibraryStatus(error.message || 'Unable to revoke this sharing link.', 'error');
+      button.textContent = originalText;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function createSecureShareLink(resource, button) {
+    if (!navigator.onLine || !client) {
+      setLibraryStatus('Connect to the internet before creating a document-sharing link.', 'error');
+      return;
+    }
+    const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Creating secure link…';
+    try {
+      const { data, error } = await client.functions.invoke('document-share', {
+        body: { action: 'create', resource_id: resource.id, expires_in_days: 7 }
+      });
+      if (error) throw error;
+      if (!data?.share_url || !data?.link_id) throw new Error('Clariva did not return a complete sharing link.');
+      localStorage.setItem(shareLinkStorageKey(resource.id), JSON.stringify({ link_id: data.link_id, expires_at: data.expires_at }));
+      button.textContent = 'Revoke shared link';
+      let copied = false;
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(data.share_url);
+          copied = true;
+        } catch (clipboardError) {
+          console.warn('Clipboard access was unavailable for the share link:', clipboardError);
+        }
+      }
+      let shared = false;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: resource.title || 'Clariva document', text: 'Open this shared document on Clariva:', url: data.share_url });
+          shared = true;
+        } catch (shareError) {
+          if (shareError?.name !== 'AbortError') console.warn('Native share sheet could not be opened:', shareError);
+        }
+      }
+      if (!copied && !shared) window.prompt('Copy this secure Clariva link:', data.share_url);
+      setLibraryStatus(copied || shared
+        ? 'Secure link is ready to send. It expires in 7 days and requires the recipient to sign in or create and verify an account.'
+        : 'Secure sharing link created. Copy it from the prompt to send it; it expires in 7 days.', 'success');
+    } catch (error) {
+      console.error('Clariva secure document sharing failed:', error);
+      setLibraryStatus(window.clarivaFriendlyError?.(error, error.message || 'Unable to create the sharing link.') || error.message || 'Unable to create the sharing link.', 'error');
+    } finally {
+      button.disabled = false;
+      button.textContent = getStoredShareLink(resource.id) ? 'Revoke shared link' : 'Share secure link';
+    }
   }
 
   function renderResourceCards(container, items, emptyMessage) {
