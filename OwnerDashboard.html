@@ -21,7 +21,7 @@
   <!-- Load EmailJS and Supabase first, then the site script (deferred) -->
   <!-- <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script> -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="script.js?v=20261208-1" defer></script>
+  <script src="script.js?v=20261211-3" defer></script>
   <script src="PWAInstall.js?v=20261128-1" defer></script>
   <script src="notifications.js?v=20261205-2" defer></script>
   <script src="ProfileMenu.js?v=20261205-1" defer></script>
@@ -38,7 +38,7 @@
     };
   </script>
   <script src="AdminDashboard.js?v=20261130-1" defer></script>
-  <script src="OwnerDashboard.js?v=20261205-1" defer></script>
+  <script src="OwnerDashboard.js?v=20261211-1" defer></script>
 
   <style>
     /* ============================================================
@@ -672,6 +672,12 @@
     .owner-directory-search-label{font-size:var(--text-sm);font-weight:700;color:var(--deep-ink)}
     #owner-account-search{width:100%;max-width:520px;min-height:44px;margin:0;padding:11px 13px;border:1px solid var(--parchment);border-radius:var(--radius-sm);background:var(--cream);color:var(--deep-ink);font:var(--text-sm) var(--font-body)}
     .owner-account-filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+    .owner-metrics-chart-wrap{width:100%;min-height:220px;margin:12px 0 24px;padding:12px;border:1px solid var(--parchment);border-radius:var(--radius-sm);background:var(--cream);overflow:hidden}
+    .owner-metrics-chart-wrap canvas{display:block;width:100%;max-width:100%;height:260px}
+    .owner-directory-advanced-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+    .owner-directory-advanced-filters label{display:grid;gap:5px;color:var(--ember-text);font:600 var(--text-sm) var(--font-body)}
+    .owner-directory-advanced-filters select{width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid var(--parchment);border-radius:var(--radius-sm);background:var(--cream);color:var(--deep-ink);font:var(--text-sm) var(--font-body)}
+    @media(max-width:560px){.owner-directory-advanced-filters{grid-template-columns:1fr}}
     .owner-filter{min-height:38px;padding:8px 14px;border:1px solid var(--parchment);border-radius:var(--radius-sm);background:var(--cream);color:var(--deep-ink);font:600 var(--text-sm) var(--font-body);cursor:pointer}
     .owner-filter.is-active{background:var(--deep-ink);border-color:var(--deep-ink);color:var(--warm-white)}
     .owner-account-table-wrap{width:100%;overflow-x:hidden;border:1px solid var(--parchment);border-radius:var(--radius-md);background:var(--cream);margin:12px 0 16px}
@@ -736,6 +742,8 @@
             <a href="#owner-overview">Owner overview</a>
             <a href="#owner-controls">User management</a>
             <a href="#owner-activity">Owner activity</a>
+            <a href="#owner-extraction-overview">Extraction Overview</a>
+            <a href="#owner-metrics">Metrics</a>
             <div class="clariva-menu-divider"></div>
             <a href="#upload-resource">Upload resource</a>
             <a href="#manage-resources">Manage resources</a>
@@ -845,6 +853,59 @@
 </section>
 
 
+
+    <section class="admin-panel" id="owner-metrics" hidden>
+      <p class="admin-section-kicker">Platform intelligence</p>
+      <h2>Metrics</h2>
+      <p class="admin-panel-intro">Daily sign-ups, active users and recorded engagements. Dates follow Nigeria time. Activity tracking begins when the new event instrumentation is deployed.</p>
+      <div class="admin-form-grid">
+        <div class="admin-field"><label for="owner-metrics-start">From</label><input id="owner-metrics-start" type="date"></div>
+        <div class="admin-field"><label for="owner-metrics-end">To</label><input id="owner-metrics-end" type="date"></div>
+      </div>
+      <div class="admin-actions"><button class="admin-button" id="owner-metrics-refresh" type="button">Apply date range</button></div>
+      <p id="owner-metrics-status" class="admin-muted" role="status" aria-live="polite">Choose a date range to view platform metrics.</p>
+      <div class="admin-stat-grid admin-stat-grid-wide" aria-label="Selected period totals">
+        <div class="admin-stat"><span class="admin-stat-label">Sign-ups</span><span class="admin-stat-value" id="owner-metric-signups">—</span></div>
+        <div class="admin-stat"><span class="admin-stat-label">Active user-days</span><span class="admin-stat-value" id="owner-metric-active">—</span></div>
+        <div class="admin-stat"><span class="admin-stat-label">Engagement events</span><span class="admin-stat-value" id="owner-metric-engagements">—</span></div>
+        <div class="admin-stat"><span class="admin-stat-label">Online now · if range includes today</span><span class="admin-stat-value" id="owner-metric-online">—</span></div>
+      </div>
+      <h3 class="admin-overview-subtitle">Daily sign-ups and active users</h3>
+      <div class="owner-metrics-chart-wrap"><canvas id="owner-metrics-chart" height="260" role="img" aria-label="Daily sign-ups and active user graph"></canvas></div>
+      <h3 class="admin-overview-subtitle">Daily engagement events</h3>
+      <div class="owner-metrics-chart-wrap"><canvas id="owner-engagement-chart" height="260" role="img" aria-label="Daily engagement event graph"></canvas></div>
+      <h3 class="admin-overview-subtitle">Individual user activity</h3>
+      <div class="admin-field"><label for="owner-metrics-user">Select account</label><select id="owner-metrics-user"><option value="">Select a user</option></select></div>
+      <div class="admin-stat-grid">
+        <div class="admin-stat"><span class="admin-stat-label">Active days</span><span class="admin-stat-value" id="owner-user-active-days">—</span></div>
+        <div class="admin-stat"><span class="admin-stat-label">Engagements</span><span class="admin-stat-value" id="owner-user-engagements">—</span></div>
+      </div>
+      <div class="owner-metrics-chart-wrap"><canvas id="owner-user-metrics-chart" height="220" role="img" aria-label="Selected user's daily engagement graph"></canvas></div>
+    </section>
+
+    <section class="admin-panel" id="owner-extraction-overview">
+      <p class="admin-section-kicker">Private operations</p>
+      <h2>Extraction Overview</h2>
+      <p class="admin-panel-intro">Owner-only monitoring of resource extraction. This information is not shown on the upload page or to students, administrators or course representatives.</p>
+      <div class="admin-stat-grid admin-stat-grid-wide" aria-label="Extraction summary">
+        <div class="admin-stat"><span class="admin-stat-label">Completed</span><span class="admin-stat-value" id="owner-extract-completed">—</span></div>
+        <div class="admin-stat"><span class="admin-stat-label">Completed first attempt</span><span class="admin-stat-value" id="owner-extract-first-pass">—</span></div>
+        <div class="admin-stat"><span class="admin-stat-label">Recovered after retry</span><span class="admin-stat-value" id="owner-extract-recovered">—</span></div>
+        <div class="admin-stat"><span class="admin-stat-label">Failed after retries</span><span class="admin-stat-value" id="owner-extract-failed">—</span></div>
+        <div class="admin-stat"><span class="admin-stat-label">Queued / processing</span><span class="admin-stat-value" id="owner-extract-pending">—</span></div>
+      </div>
+      <p id="owner-extraction-status" class="admin-muted" role="status" aria-live="polite">Extraction reporting is being connected.</p>
+      <div class="admin-actions">
+        <button class="admin-button admin-button-secondary" id="owner-refresh-extractions" type="button">Refresh extraction overview</button>
+      </div>
+      <h3 class="admin-overview-subtitle">Recent extraction activity</h3>
+      <div class="owner-account-table-wrap">
+        <table class="owner-account-compact-table">
+          <thead><tr><th scope="col">Resource</th><th scope="col">Result</th><th scope="col">Attempts</th><th scope="col">Last updated</th></tr></thead>
+          <tbody id="owner-extraction-list"><tr><td colspan="4">Extraction history will appear here when the processing pipeline is connected.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
 
     <section class="admin-panel" id="upload-resource" hidden>
       <p class="admin-section-kicker">Add to library</p>
@@ -1124,6 +1185,11 @@
       <p class="admin-section-kicker">Platform activity</p>
       <h2 id="platform-overview-title">Platform Overview</h2>
       <p class="admin-panel-intro">Library totals and recent activity.</p>
+      <div class="admin-stat-grid">
+        <div class="admin-stat"><span class="admin-stat-label">Active users today</span><span class="admin-stat-value" id="owner-overview-dau">—</span></div>
+      </div>
+      <h3 class="admin-overview-subtitle">Daily active users · last 7 days</h3>
+      <div class="owner-metrics-chart-wrap"><canvas id="owner-overview-dau-chart" height="220" role="img" aria-label="Daily active users for the last seven days"></canvas></div>
       
       <div class="admin-overview-columns">
         <div>
@@ -1154,6 +1220,35 @@
             <button type="button" class="owner-filter" data-owner-filter="admin" aria-pressed="false">Admins</button>
             <button type="button" class="owner-filter" data-owner-filter="student" aria-pressed="false">Students</button>
             <button type="button" class="owner-filter" data-owner-filter="course_rep" aria-pressed="false">Course reps</button>
+          </div>
+          <div class="owner-directory-advanced-filters" aria-label="Additional account filters">
+            <label>Verification
+              <select id="owner-filter-verification" class="admin-input">
+                <option value="all">All verification statuses</option>
+                <option value="verified">Verified</option>
+                <option value="unverified">Unverified</option>
+              </select>
+            </label>
+            <label>Last active
+              <select id="owner-filter-activity" class="admin-input">
+                <option value="all">Any activity</option>
+                <option value="24h">Active in last 24 hours</option>
+                <option value="7d">Active in last 7 days</option>
+                <option value="30d">Active in last 30 days</option>
+                <option value="inactive">Inactive for over 30 days</option>
+                <option value="never">Never active</option>
+              </select>
+            </label>
+            <label>Academic level
+              <select id="owner-filter-level" class="admin-input">
+                <option value="all">All levels</option>
+              </select>
+            </label>
+            <label>Department
+              <select id="owner-filter-department" class="admin-input">
+                <option value="all">All departments</option>
+              </select>
+            </label>
           </div>
         </div>
         <p id="owner-account-status" class="admin-muted" role="status" aria-live="polite">Loading account directory…</p>

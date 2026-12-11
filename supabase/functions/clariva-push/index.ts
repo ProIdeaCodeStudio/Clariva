@@ -64,6 +64,22 @@ Deno.serve(async (req: Request) => {
     return roles;
   };
 
+  const hashActionToken = async (value: string) => {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  };
+  const createMarkReadToken = async (notificationId: string, recipientId: string) => {
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    const raw = btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    const tokenHash = await hashActionToken(raw);
+    const { error } = await admin.from("clariva_notification_action_tokens").insert({
+      token_hash: tokenHash, notification_id: notificationId, user_id: recipientId,
+      expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+    });
+    if (error) throw error;
+    return raw;
+  };
+
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return json({ error: "Invalid request body." }, 400); }
   const action = String(body.action || "");
@@ -72,6 +88,25 @@ Deno.serve(async (req: Request) => {
   const isServiceDispatch = action === "dispatch_pending"
     && constantTimeEqual(suppliedDispatchSecret, dispatchSecret)
     && dispatchSecret.length >= 32;
+
+  if (action === "mark_read_action") {
+    const actionToken = String(body.actionToken || "");
+    if (!/^[A-Za-z0-9_-]{40,60}$/.test(actionToken)) return json({ error: "Invalid notification action." }, 400);
+    const tokenHash = await hashActionToken(actionToken);
+    const now = new Date().toISOString();
+    const { data: claimed, error: claimError } = await admin.from("clariva_notification_action_tokens")
+      .update({ used_at: now }).eq("token_hash", tokenHash).is("used_at", null).gt("expires_at", now)
+      .select("notification_id,user_id").maybeSingle();
+    if (claimError) return json({ error: "Unable to process notification action." }, 500);
+    if (!claimed) return json({ error: "This notification action has expired or was already used." }, 410);
+    const { error: updateError } = await admin.from("notifications")
+      .update({ read_at: now }).eq("id", claimed.notification_id).eq("user_id", claimed.user_id).is("read_at", null);
+    if (updateError) {
+      console.error("Background notification read update failed:", updateError);
+      return json({ error: "Unable to mark notification as read." }, 500);
+    }
+    return json({ ok: true, read: true });
+  }
 
   let userId: string | null = null;
   if (action === "dispatch_pending") {
@@ -126,6 +161,11 @@ Deno.serve(async (req: Request) => {
     let failed = 0;
     let noSubscription = 0;
 
+    const markReadTokens = new Map<string, string>();
+    for (const notification of pending as Array<{ notification_id: string; user_id: string }>) {
+      markReadTokens.set(notification.notification_id, await createMarkReadToken(notification.notification_id, notification.user_id));
+    }
+
     const deliveryTasks = (pending as Array<{
       notification_id: string; user_id: string; title: string; message: string; destination: string;
     }>).flatMap(notification => {
@@ -149,7 +189,8 @@ Deno.serve(async (req: Request) => {
             body: notification.message,
             url: dashboardInboxUrl(roleByUserId.get(notification.user_id), notification.destination),
             tag: ("clariva-event-" + notification.notification_id).slice(0, 80),
-            notificationId: notification.notification_id
+            notificationId: notification.notification_id,
+            markReadToken: markReadTokens.get(notification.notification_id)
           }), { TTL: 60 * 60 * 24 });
           sent++;
           sentNotificationIds.add(notification.notification_id);
@@ -266,12 +307,14 @@ Deno.serve(async (req: Request) => {
     if (notification.push_sent_at) return json({ ok: true, sent: 0, alreadySent: true });
     notificationIdForDispatch = notification.id;
     targetIds = [userId];
+    const markReadToken = await createMarkReadToken(notification.id, userId);
     payload = {
       title: notification.title,
       body: notification.message,
       url: notification.destination,
       tag: ("clariva-event-" + notification.id).slice(0, 80),
-      notificationId: notification.id
+      notificationId: notification.id,
+      markReadToken
     };
   }
 
