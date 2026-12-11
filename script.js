@@ -10,6 +10,45 @@ const SUPABASE_URL = 'https://euadmjyyjtbbdyjgnoqg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_a3dhZzlwWPmFD9ixA6VuRg_MZC1X2Nj';
 let supabaseClient = null; // initialized before recovery-link handling begins
 let clarivaPendingConfirmationEmail = "";
+function getClarivaPendingShareToken() {
+  const fromUrl = new URLSearchParams(window.location.search).get('share') || '';
+  if (/^[A-Za-z0-9_-]{40,60}$/.test(fromUrl)) {
+    try {
+      sessionStorage.setItem('clariva-pending-share-v1', JSON.stringify({
+        token: fromUrl,
+        savedAt: Date.now()
+      }));
+    } catch (_) {}
+    return fromUrl;
+  }
+  try {
+    const stored = JSON.parse(sessionStorage.getItem('clariva-pending-share-v1') || 'null');
+    if (stored?.token && /^[A-Za-z0-9_-]{40,60}$/.test(stored.token) &&
+        Date.now() - Number(stored.savedAt || 0) < 30 * 60 * 1000) return stored.token;
+    sessionStorage.removeItem('clariva-pending-share-v1');
+  } catch (_) {}
+  return '';
+}
+function getClarivaSharedDocumentRedirect() {
+  const token = getClarivaPendingShareToken();
+  return token
+    ? 'https://proideacodestudio.github.io/Clariva/SharedDocument.html?share=' + encodeURIComponent(token)
+    : 'https://proideacodestudio.github.io/Clariva/';
+}
+function getClarivaPasswordResetRedirect() {
+  const redirect = new URL('https://proideacodestudio.github.io/Clariva/reset-password.html');
+  const token = getClarivaPendingShareToken();
+  if (token) redirect.searchParams.set('share', token);
+  return redirect.toString();
+}
+function continueToPendingSharedDocument() {
+  const token = getClarivaPendingShareToken();
+  if (!token) return false;
+  try { sessionStorage.removeItem('clariva-pending-share-v1'); } catch (_) {}
+  window.location.replace('SharedDocument.html?share=' + encodeURIComponent(token));
+  return true;
+}
+
 
 function openClarivaWebmail(email) {
   const emailDomain = String(email || "").split("@").pop().trim().toLowerCase();
@@ -596,7 +635,19 @@ async function initializeClarivaPage() {
     const cleanUrl = window.location.pathname + (pageParams.toString() ? '?' + pageParams.toString() : '') + window.location.hash;
     window.history.replaceState(window.history.state || {}, document.title, cleanUrl);
   } else {
-    showStep('step-1');
+    const hasShareIntent = Boolean(getClarivaPendingShareToken());
+    showStep(hasShareIntent && window.location.hash === '#step-3' ? 'step-3' : 'step-1');
+    if (hasShareIntent) {
+      const heading = document.querySelector('#step-1 h2, #step-1 h3');
+      if (heading) heading.textContent = 'Create an account to open this document';
+      const note = document.querySelector('#step-1 .gate-description, #step-1 p');
+      if (note) note.textContent = 'Create your Clariva account and verify your email. We will return you to the document shared with you.';
+      const loginError = document.getElementById('login-error');
+      if (window.location.hash === '#step-3' && loginError) {
+        loginError.textContent = 'Sign in to continue to the shared document.';
+        loginError.classList.add('visible');
+      }
+    }
   }
 }
 
@@ -806,7 +857,7 @@ async function handleFormSubmit(e) {
     email: email,
     password: password,
     options: {
-  emailRedirectTo: 'https://proideacodestudio.github.io/Clariva/',
+  emailRedirectTo: getClarivaSharedDocumentRedirect(),
   data: {
     full_name: name,
     phone: phone,
@@ -872,7 +923,7 @@ async function handleFormSubmit(e) {
 
   showNotification(
     "Confirm Your Email",
-    `We've sent a confirmation link to ${email}. Open your inbox and select the confirmation link to verify your email address. Once confirmed, return here and sign in.`,
+    `We've sent a confirmation link to ${email}. Open your inbox and select the confirmation link to verify your email address. Once confirmed, you will be returned to the document shared with you.`,
     "email-sent",
     "Check Your Email",
     () => openClarivaWebmail(email)
@@ -998,6 +1049,7 @@ if (error) error.classList.remove('visible');
 
   if (studentData.Verified === true) {
     if (buttonLoading) buttonLoading.restore();
+    if (continueToPendingSharedDocument()) return;
     const role = String(studentData.Role || '').toLowerCase();
     if (role === 'owner') {
       window.location.replace('OwnerDashboard.html');
@@ -1049,7 +1101,7 @@ async function handlePasswordReset() {
 
   try {
   const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-    redirectTo: "https://proideacodestudio.github.io/Clariva/reset-password.html"
+    redirectTo: getClarivaPasswordResetRedirect()
   });
 
   if (error) {
@@ -1118,7 +1170,7 @@ async function initializeResetPasswordPage() {
 
   const recoveryMarkerKey = "clariva-password-recovery";
   const pendingCompletionKey = "clariva-forced-reset-password-updated";
-  const redirectTo = "https://proideacodestudio.github.io/Clariva/reset-password.html";
+  const redirectTo = getClarivaPasswordResetRedirect();
   let activeRecoveryUserId = null;
   let passwordUpdatedInThisTab = false;
   let recoveryEventReceived = false;
