@@ -29,10 +29,18 @@ The programme-specific course structures are already documented in the correspon
 
 - CEE 303, CEE 304 and CEE 305 have programme-scoped differences between the Environmental Engineering section and the Civil Engineering section. The Environmental Engineering values are retained for this batch.
 - The source's separate SIWES/Engineering Valuation scheduling block is not treated as additional core course content.
-- Rendered-page verification is still pending.
+- Text-layer rechecks confirm the ten detailed records and programme-table metadata. Rendered-page verification is still pending because the official PDF page-image endpoint is inaccessible through the available viewer.
 - No production import, database migration, deployment or CBT question generation has occurred.
 - The records are not verified past examination questions. Future AI-assisted practice questions must be labelled as AI-generated and reviewed before approval.
 
 ## Merge gate
 
 Keep this batch in draft until page-image checks and the programme-scoped course metadata reconciliation are complete.
+
+
+## Additional source-text recheck — 11 December 2026
+
+The official NUC PDF text layer was reopened for the detailed Environmental Engineering section (printed pp.430–447). All ten course headings and their detailed metadata are present. One additional discrepancy has been recorded:
+- **EVE 401 — Fundamentals of GIS and Remote Sensing:** the Environmental Engineering 400-Level course table (printed p.423) lists 3 units, compulsory, LH 40, PH 45; the detailed course heading (printed p.446) lists 3 units, compulsory, LH 30, PH 45. The working course record now preserves both values.
+
+The programme-scoped differences for CEE 303, CEE 304 and CEE 305 remain recorded. The text layer supports the current structured summaries, but no rendered-page check is claimed. This batch remains in draft pending visual source verification and reconciliation of the listed metadata discrepancies.
