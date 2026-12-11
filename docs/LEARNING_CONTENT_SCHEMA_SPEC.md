@@ -232,3 +232,15 @@ Important boundaries:
 - The source-version key is an idempotent enqueue fingerprint from resource identity/path/size/update time; it is not a content hash. The worker must calculate the verified SHA-256 after downloading the object.
 - Only resources with a non-empty `file_url` and a `.pdf` filename are queued in this first stage. Other accepted formats remain unaffected.
 - The migration is committed to the draft feature branch, but has not been applied to Supabase. Static source checks passed; local PostgreSQL/Supabase migration execution is still outstanding.
+
+
+## Extraction queue production rollout (2026-12-11)
+
+The following migrations have now been applied to production:
+- `20261209130000_resource_extraction_job_ledger.sql`: durable job/attempt ledger and separate AFTER INSERT enqueue trigger for PDF resources.
+- `20261211173000_owner_learning_extraction_overview.sql`: owner-only aggregate reporting RPC.
+- `20261211174000_learning_resource_leases_and_private_chunks.sql`: private document/chunk storage, full-text index, atomic service-role job claim with leases, and lease-token-checked completion/retry handling.
+
+Post-application verification confirms RLS is enabled on all job, attempt, document and chunk tables; anon/authenticated cannot SELECT these operational records; service_role can access them; and only service_role can execute the claim/finish RPCs. The owner overview RPC is executable by authenticated callers but checks verified owner role and password-reset state internally.
+
+**Not yet complete:** no PDF extraction Edge Function or scheduled invocation has been deployed. New PDF uploads are now durably queued, but will remain queued until the worker is implemented, deployed and scheduled. The private chunk tables are empty until that worker runs. Do not report the extraction pipeline as operational yet.
