@@ -161,7 +161,7 @@ Introduction to risk assessment and relevant legal context; hazard, exposure and
 
 ## 10. EVE 401 — Fundamentals of GIS and Remote Sensing
 
-**Source metadata:** 3 units; compulsory; LH 30; PH 45; printed pp.446–447.
+**Source metadata:** 3 units; compulsory; the detailed course heading on printed p.446 gives LH 30; PH 45. The Environmental Engineering 400-Level course table on printed p.423 lists LH 40; PH 45. **Lecture-hour discrepancy: 40 LH in the global programme table versus 30 LH in the detailed course heading. Preserve both values pending rendered-page review.**
 
 **Learning outcomes — structured summary**
 
@@ -185,6 +185,7 @@ Electromagnetic radiation and its interaction with matter; electromagnetic senso
 3. **CEE 305:** Environmental Engineering shows 2 units, elective, LH 15, PH 45. The separate Civil Engineering detailed record differs in its credit/status presentation. Preserve the Environmental Engineering values for this programme.
 4. The Environmental Engineering structure contains a separate SIWES/valuation schedule. Those entries must not be double-counted in core course totals.
 5. Source text-layer extraction does not establish page-image accuracy. Verify printed pp.430–447 against rendered pages before marking the batch fully validated.
+6. **EVE 401 contact-hour discrepancy:** the Environmental Engineering 400-Level course table (printed p.423) lists 3 units, compulsory, LH 40, PH 45; the detailed course heading (printed p.446) lists 3 units, compulsory, LH 30, PH 45. Retain both source values until the rendered pages are checked.
 6. The extracted records are curriculum content/outcomes, not question-bank content. No exam questions have been created, imported or published in this batch.
 
 ## Next extraction boundary
