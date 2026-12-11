@@ -10,8 +10,8 @@
 
 ## Security model
 - Raw bearer tokens are generated once and never stored in the database.
-- Share records are inaccessible to `anon` and `authenticated` roles; only the Edge Function's service-role client accesses them.
-- The Edge Function validates the caller's Supabase JWT and requires a verified Clariva profile for create, revoke and redeem.
+- Share records are inaccessible to `PUBLIC`, `anon` and `authenticated` roles; only the Edge Function's service-role client accesses them.
+- The Edge Function validates the caller's Supabase JWT and requires a verified Clariva profile with no outstanding required password reset for create, revoke and redeem.
 - Student creators may share only published resources within their own academic-level access. Admins and owners may share published resources.
 - Recipients must have a verified Clariva account. The share token is an explicit document grant and is not constrained by the recipient's course/level.
 - Signed Storage URLs expire after one hour; the page revalidates the share token every 30 seconds while connected and refreshes the embedded Storage URL before it expires.
