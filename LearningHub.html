@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="Stylesheet.css">
   <link rel="stylesheet" href="LearningHub.css?v=20261205-1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="script.js?v=20261208-1" defer></script>
-  <script src="LearningHub.js?v=20261205-1" defer></script>
+  <script src="script.js?v=20261205-2" defer></script>
+  <script src="LearningHub.js?v=20261209-1" defer></script>
 </head>
 <body class="clariva-dashboard-page">
   <header id="header">
@@ -33,7 +33,7 @@
     <section class="learning-hero">
       <p class="features-label">Your personal study space</p>
       <h1 class="features-title">Learning Hub</h1>
-      <p>Practise what you know, build your own revision cards and track your learning.</p>
+      <p>Practise course-based questions, review curated flashcards and track your learning.</p>
       <p id="learning-profile-line" class="learning-profile-line">Checking your account…</p>
     </section>
 
@@ -48,7 +48,7 @@
         <div><p class="features-label">Test your understanding</p><h2>Practice sessions</h2></div>
         <span class="learning-status-pill">Question bank loading</span>
       </div>
-      <p class="learning-copy">Choose a course and practise with approved questions. Your score and explanations appear after submission.</p>
+      <p class="learning-copy">Choose a course and practise with published questions. AI-generated practice is clearly labelled; scores and explanations appear after submission.</p>
       <div id="learning-question-status" class="learning-status" role="status" aria-live="polite">Checking available questions…</div>
       <form id="learning-session-form" class="learning-form-grid">
         <label>Practice type
@@ -92,40 +92,22 @@
     </section>
 
     <section id="panel-flashcards" class="learning-panel" role="tabpanel" aria-labelledby="tab-flashcards" hidden>
-      <div class="learning-section-heading"><div><p class="features-label">Active recall</p><h2>Your flashcards</h2></div></div>
-      <p class="learning-copy">Create personal decks for definitions, formulas, concepts and facts. Your decks are saved to your Clariva account.</p>
-      <div class="learning-flashcard-layout">
-        <div class="learning-card-form">
-          <h3>Create a deck</h3>
-          <form id="learning-deck-form">
-            <label>Deck title<input id="learning-deck-title" required maxlength="100" placeholder="e.g. MTS 201 — Key formulas"></label>
-            <label>Course code (optional)<input id="learning-deck-course" maxlength="30" placeholder="e.g. MTS 201"></label>
-            <button class="learning-primary-action" type="submit">Create deck</button>
-          </form>
-          <hr>
-          <h3>Add a flashcard</h3>
-          <form id="learning-card-form">
-            <label>Deck<select id="learning-deck-select" required><option value="">Create or select a deck</option></select></label>
-            <label>Front — question or prompt<textarea id="learning-card-front" required maxlength="2000" rows="3" placeholder="What do you want to remember?"></textarea></label>
-            <label>Back — answer or explanation<textarea id="learning-card-back" required maxlength="4000" rows="4" placeholder="Write the answer in your own words…"></textarea></label>
-            <button class="learning-primary-action" type="submit">Save flashcard</button>
-          </form>
-          <p id="learning-flashcard-status" class="learning-inline-status" role="status" aria-live="polite"></p>
+      <div class="learning-section-heading"><div><p class="features-label">Active recall</p><h2>Course flashcards</h2></div></div>
+      <p class="learning-copy">Flashcards are prepared centrally from course materials and curriculum information. Choose your course deck, reveal each answer and track your revision progress.</p>
+      <p id="learning-flashcard-status" class="learning-inline-status" role="status" aria-live="polite"></p>
+      <div class="learning-review-area">
+        <div class="learning-review-toolbar">
+          <label>Course deck<select id="learning-review-deck"><option value="">Choose a course deck</option></select></label>
+          <button id="learning-shuffle" class="learning-secondary-action" type="button" disabled>Shuffle</button>
         </div>
-        <div class="learning-review-area">
-          <div class="learning-review-toolbar">
-            <label>Review deck<select id="learning-review-deck"><option value="">Choose a deck</option></select></label>
-            <button id="learning-shuffle" class="learning-secondary-action" type="button" disabled>Shuffle</button>
-          </div>
-          <div id="learning-flashcard" class="learning-flashcard" hidden>
-            <span id="learning-card-counter" class="learning-card-counter"></span>
-            <button id="learning-card-flip" class="learning-card-face" type="button" aria-label="Reveal flashcard answer">
-              <span class="learning-card-side-label">PROMPT</span><span id="learning-card-text"></span><span class="learning-card-hint">Tap to reveal answer</span>
-            </button>
-            <div class="learning-review-actions"><button id="learning-card-prev" class="learning-secondary-action" type="button">Previous</button><button id="learning-card-next" class="learning-primary-action" type="button">Next card</button></div>
-          </div>
-          <div id="learning-flashcard-empty" class="learning-empty-state">Create a deck and add flashcards to begin reviewing.</div>
+        <div id="learning-flashcard" class="learning-flashcard" hidden>
+          <span id="learning-card-counter" class="learning-card-counter"></span>
+          <button id="learning-card-flip" class="learning-card-face" type="button" aria-label="Reveal flashcard answer">
+            <span class="learning-card-side-label">PROMPT</span><span id="learning-card-text"></span><span class="learning-card-hint">Tap to reveal answer</span>
+          </button>
+          <div class="learning-review-actions"><button id="learning-card-prev" class="learning-secondary-action" type="button">Previous</button><button id="learning-card-next" class="learning-primary-action" type="button">Next card</button></div>
         </div>
+        <div id="learning-flashcard-empty" class="learning-empty-state">Course flashcards will appear here when available.</div>
       </div>
     </section>
 
