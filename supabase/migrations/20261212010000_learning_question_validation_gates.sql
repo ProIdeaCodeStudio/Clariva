@@ -148,14 +148,14 @@ begin
   select exists (
     select 1 from public.learning_questions other
     where other.id <> p_question_id
-      and other.course_code = v_q.course_code
+      and upper(btrim(other.course_code)) = upper(btrim(v_q.course_code))
       and other.level = v_q.level
       and lower(regexp_replace(btrim(other.stem), '\s+', ' ', 'g')) =
           lower(regexp_replace(btrim(v_q.stem), '\s+', ' ', 'g'))
       and other.review_status not in ('retired','superseded','rejected')
   ) into v_duplicate;
   if v_duplicate then
-    v_errors := v_errors || jsonb_build_array('A duplicate or near-identical normalized stem already exists for this course and level.');
+    v_errors := v_errors || jsonb_build_array('An exact normalized duplicate stem already exists for this course and level.');
   end if;
 
   -- JSONB array serialization avoids delimiter ambiguity and covers all
