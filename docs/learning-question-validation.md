@@ -40,7 +40,7 @@ A verified review requires a substantive note of at least 20 characters. A rejec
 
 The content fingerprint includes the question text, options, explanation, answer key, course and curriculum metadata, source references/page range, provenance, generation metadata and content version. A change to any included field invalidates the previous mathematical review, even if the numeric content version was not incremented.
 
-If a reviewer account is deleted, its foreign-key action clears the reviewer identity and automatically returns the mathematical review to `pending`. This avoids both a stranded verified record and a deletion failure caused by the review-consistency constraint. The question must be reviewed again before publication.
+If a reviewer account is deleted, its foreign-key action clears the reviewer identity and a narrowly scoped, fixed-search-path trigger automatically returns the mathematical review to `pending`. The trigger function is not directly executable by browser roles. This avoids both a stranded verified record and a deletion failure caused by the review-consistency constraint. The question must be reviewed again before publication.
 
 ## RPC contract
 
