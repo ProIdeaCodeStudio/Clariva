@@ -154,7 +154,7 @@ The counts in the live ledger at inspection were 5 dashboard opens, 4 resource v
 ### Current event coverage
 
 The event table accepts a wider allow-list, but an allowed event type is not evidence that the application currently records it. At this snapshot, actual client instrumentation covers:
-- dashboard opens (at most one event per user per Africa/Lagos day using a client-side idempotency key, with a database uniqueness guard);
+- dashboard opens (the client reuses a stored idempotency key for that user's Africa/Lagos day, and the database rejects retries with the same key; clearing browser storage can generate a new key and may therefore create another dashboard-open event that day);
 - successful resource views;
 - successful offline saves.
 
