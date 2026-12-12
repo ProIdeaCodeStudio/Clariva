@@ -33,6 +33,7 @@ revoke all on private.learning_question_validation from public, anon, authentica
 create or replace function private.clear_deleted_learning_question_reviewer()
 returns trigger
 language plpgsql
+security definer
 set search_path = ''
 as $function$
 begin
