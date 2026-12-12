@@ -87,8 +87,8 @@ begin
   if v_q.level not in (100,200,300,400,500) then
     v_errors := v_errors || jsonb_build_array('Academic level is invalid.');
   end if;
-  if v_q.semester is not null and v_q.semester not in (1,2) then
-    v_errors := v_errors || jsonb_build_array('Semester must be 1 or 2.');
+  if v_q.semester is null or v_q.semester not in (1,2) then
+    v_errors := v_errors || jsonb_build_array('Semester is required and must be 1 or 2.');
   end if;
   if length(btrim(coalesce(v_q.course_code,''))) = 0 then
     v_errors := v_errors || jsonb_build_array('Course code is required.');
@@ -146,11 +146,11 @@ begin
     case when v_old_version = v_q.content_version and v_old_fingerprint = v_fingerprint then
       coalesce((select mathematical_review_status from private.learning_question_validation where question_id=p_question_id),'pending')
     else 'pending' end,
-    case when v_old_version = v_q.content_version then
+    case when v_old_version = v_q.content_version and v_old_fingerprint = v_fingerprint then
       (select verification_note from private.learning_question_validation where question_id=p_question_id) else null end,
-    case when v_old_version = v_q.content_version then
+    case when v_old_version = v_q.content_version and v_old_fingerprint = v_fingerprint then
       (select verified_by from private.learning_question_validation where question_id=p_question_id) else null end,
-    case when v_old_version = v_q.content_version then
+    case when v_old_version = v_q.content_version and v_old_fingerprint = v_fingerprint then
       (select verified_at from private.learning_question_validation where question_id=p_question_id) else null end,
     now(),now()
   )
