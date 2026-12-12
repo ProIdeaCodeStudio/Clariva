@@ -1,31 +1,78 @@
 # CBT question validation and publication gates
 
 ## Purpose
-Clariva question publication is gated so that a structurally valid question is not automatically treated as mathematically correct.
 
-## Automated structural checks
+Clariva separates automated content-shape checks from human mathematical review. Passing structural validation does **not** establish that a question, answer or explanation is mathematically correct.
+
+This workflow applies to centrally curated CBT questions in `public.learning_questions`. It does not replace the existing CBT attempt, answer-key or student-access workflow.
+
+## Existing workflow preserved
+
+- Questions remain in the existing `public.learning_questions` table.
+- Correct answers remain in `private.learning_question_keys`; browser roles receive no direct access to that table.
+- Student-facing CBT continues to use the existing `start_learning_session` and `submit_learning_session` RPCs.
+- Only questions whose `review_status` is `approved` or `published` are eligible for a new session, subject to the existing verified-account and academic-level checks.
+- The new validation ledger is private and does not alter existing attempts, responses, flashcards or historical records.
+- No question content is imported or published by this migration.
+
+## Automated structural validation
+
 The private validator checks:
-- question stem is present and meaningful;
-- exactly four options are supplied;
-- every option has a unique, non-empty ID and display text;
-- a meaningful explanation exists;
-- level, semester, course code and difficulty are valid;
-- provenance is explicitly `AI_GENERATED`;
-- a private answer key exists and matches one of the option IDs;
-- normalized duplicate stems are not already present for the same course and level.
 
-Results are recorded in `private.learning_question_validation`. The audit ledger is not directly readable by browser roles.
+- a meaningful question stem;
+- exactly four options;
+- a unique, non-empty option ID and display text for every option;
+- a meaningful explanation;
+- valid academic level, semester, course code and difficulty;
+- `AI_GENERATED` provenance for this ingestion path;
+- a private answer key that matches one of the option IDs;
+- an exact normalized duplicate stem is not already present for the same course and level.
 
-## Mathematical review gate
-SQL structural validation cannot prove that a derivation, numerical answer or explanation is mathematically correct. Each question therefore remains unpublished until an authorized Clariva administrator or owner records a mathematical review with a substantive note. Any change to the stem, options, explanation, course metadata, difficulty, provenance or answer key changes a stored content fingerprint and invalidates the prior mathematical review, even if the numeric content-version field was not incremented.
+The duplicate check normalizes case and repeated whitespace. It detects normalized exact duplicates; it is **not** a semantic or AI-based near-duplicate detector.
 
-## Publication
-The publication RPC re-runs structural validation and requires:
-1. structural status = passed for the current content version;
-2. mathematical review status = verified;
-3. private answer key still exists.
+Results are recorded in `private.learning_question_validation`. The ledger has RLS enabled and no direct browser-role table privileges.
 
-It then changes `review_status` to `published`. The student-facing question query remains unchanged and continues to exclude drafts.
+## Mathematical review
+
+SQL cannot prove a derivation or numerical answer. Each question must therefore pass structural validation and receive a separate mathematical review from a verified Clariva administrator or owner.
+
+A verified review requires a substantive note of at least 20 characters. A rejected review also requires a note.
+
+The content fingerprint includes the question text, options, explanation, answer key, course and curriculum metadata, source references/page range, provenance, generation metadata and content version. A change to any included field invalidates the previous mathematical review, even if the numeric content version was not incremented.
+
+If a reviewer account is deleted, its foreign-key action clears the reviewer identity and automatically returns the mathematical review to `pending`. This avoids both a stranded verified record and a deletion failure caused by the review-consistency constraint. The question must be reviewed again before publication.
+
+## RPC contract
+
+Browser code should call the public RPC wrappers through the existing Supabase client. Authorization is enforced again inside the private security-definer functions; a hidden dashboard route or caller-supplied user ID is not treated as authorization.
+
+1. `validate_learning_question(p_question_id)` — run structural validation and return its status/errors.
+2. `record_learning_question_math_review(p_question_id, p_status, p_verification_note)` — record `verified` or `rejected` after structural validation passes.
+3. `publish_learning_question(p_question_id)` — revalidate the current content and publish only if structural status passes, the current fingerprint has a verified mathematical review, and the private answer key exists.
+
+The public wrappers are `SECURITY INVOKER`; the private functions perform the privileged work and independently check the signed-in user's verified admin/owner role. Only authenticated users receive execute permission, and the private ledger remains inaccessible directly.
+
+## Publication and CBT compatibility
+
+Publication changes the existing question row's `review_status` to `published` and records the reviewer and review timestamp in the existing review fields. The existing CBT session RPC already selects `approved` and `published` questions, so the new state is compatible with the current session flow.
+
+The publication function re-runs validation immediately before changing status. If content changed after review, the fingerprint mismatch resets mathematical review to `pending` and publication is refused.
+
+## MTS 201 pilot batch 01
+
+`docs/mts201-cbt-batch-01.md` contains ten original draft questions. Their answer calculations have been manually checked, but the batch is not yet imported into the question bank and has not passed the database validation workflow.
+
+The batch currently covers introductory Laplace transforms, bisection and Newton–Raphson. It does not constitute full MTS 201 coverage; interpolation, Z-transforms and Fourier topics remain for subsequent batches after source alignment.
+
+## Operational and release safeguards
+
+- Keep this migration in version control and validate it against an isolated/test database before production.
+- Do not apply it to production as part of this PR.
+- Do not merge or publish questions merely because structural validation passes.
+- Do not expose the private answer-key table or validation ledger to browser roles.
+- Test verified-admin/owner access, non-admin denial, missing/mismatched answer keys, invalid options, duplicate stems, metadata edits after review, reviewer deletion, publication refusal and successful CBT session creation after publication.
+- Keep the PR in draft until migration and integration tests pass.
 
 ## Current limitation
-This migration adds validation gates; it does not create a question-generation provider or populate the MTS 201 bank. AI-generated question content must be independently checked before the math-review gate is recorded.
+
+This migration supplies the database validation and publication gates. It does not yet add a question-generation provider, bulk-import the MTS 201 batch or provide a complete owner-dashboard review interface. The public RPC contract is available for that interface to be connected without changing the existing CBT session/submission contract.
