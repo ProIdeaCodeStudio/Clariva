@@ -43,6 +43,11 @@ begin
     new.mathematical_review_status := 'pending';
     new.verification_note := null;
     new.verified_at := null;
+    update public.learning_questions
+    set review_status='draft',reviewed_by=null,reviewed_at=null,updated_at=now()
+    where id=new.question_id
+      and provenance_class='AI_GENERATED'
+      and review_status='published';
   end if;
   return new;
 end;
@@ -54,6 +59,59 @@ drop trigger if exists learning_question_validation_reviewer_deleted
 create trigger learning_question_validation_reviewer_deleted
 before update of verified_by on private.learning_question_validation
 for each row execute function private.clear_deleted_learning_question_reviewer();
+
+-- Keep already-published AI-generated content out of student CBT if any
+-- question meaning, answer, provenance or curriculum/source metadata changes.
+-- Legacy non-AI question workflows are intentionally unaffected.
+create or replace function private.draft_changed_ai_learning_question()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if old.provenance_class = 'AI_GENERATED'
+     and old.review_status in ('approved','published')
+     and (
+       new.department is distinct from old.department
+       or new.level is distinct from old.level
+       or new.semester is distinct from old.semester
+       or new.course_code is distinct from old.course_code
+       or new.course_title is distinct from old.course_title
+       or new.topic is distinct from old.topic
+       or new.stem is distinct from old.stem
+       or new.options is distinct from old.options
+       or new.explanation is distinct from old.explanation
+       or new.difficulty is distinct from old.difficulty
+       or new.provenance_class is distinct from old.provenance_class
+       or new.source_reference is distinct from old.source_reference
+       or new.curriculum_framework is distinct from old.curriculum_framework
+       or new.curriculum_version is distinct from old.curriculum_version
+       or new.source_resource_id is distinct from old.source_resource_id
+       or new.source_page_start is distinct from old.source_page_start
+       or new.source_page_end is distinct from old.source_page_end
+       or new.generation_model is distinct from old.generation_model
+       or new.generated_at is distinct from old.generated_at
+       or new.content_version is distinct from old.content_version
+     ) then
+    new.review_status := 'draft';
+    new.reviewed_by := null;
+    new.reviewed_at := null;
+  end if;
+  return new;
+end;
+$function$;
+revoke all on function private.draft_changed_ai_learning_question() from public, anon, authenticated;
+
+drop trigger if exists learning_questions_draft_changed_ai_content
+  on public.learning_questions;
+create trigger learning_questions_draft_changed_ai_content
+before update of department, level, semester, course_code, course_title, topic,
+  stem, options, explanation, difficulty, provenance_class, source_reference,
+  curriculum_framework, curriculum_version, source_resource_id, source_page_start,
+  source_page_end, generation_model, generated_at, content_version
+on public.learning_questions
+for each row execute function private.draft_changed_ai_learning_question();
 
 
 create or replace function private.validate_learning_question(p_question_id uuid)
@@ -269,6 +327,12 @@ begin
 
   if not found then
     raise exception 'Structural validation must pass before mathematical review can be recorded.';
+  end if;
+
+  if p_status = 'rejected' then
+    update public.learning_questions
+    set review_status='rejected',reviewed_by=auth.uid(),reviewed_at=now(),updated_at=now()
+    where id=p_question_id and review_status in ('approved','published');
   end if;
 
   return jsonb_build_object('question_id',p_question_id,'mathematical_review_status',p_status);
