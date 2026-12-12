@@ -27,6 +27,34 @@ create table if not exists private.learning_question_validation (
 alter table private.learning_question_validation enable row level security;
 revoke all on private.learning_question_validation from public, anon, authenticated;
 
+
+-- If a reviewer account is deleted, invalidate that review rather than leaving
+-- a verified record with no reviewer identity or blocking account deletion.
+create or replace function private.clear_deleted_learning_question_reviewer()
+returns trigger
+language plpgsql
+set search_path = ''
+as $function$
+begin
+  if old.verified_by is not null
+     and new.verified_by is null
+     and old.mathematical_review_status = 'verified' then
+    new.mathematical_review_status := 'pending';
+    new.verification_note := null;
+    new.verified_at := null;
+  end if;
+  return new;
+end;
+$function$;
+revoke all on function private.clear_deleted_learning_question_reviewer() from public, anon, authenticated;
+
+drop trigger if exists learning_question_validation_reviewer_deleted
+  on private.learning_question_validation;
+create trigger learning_question_validation_reviewer_deleted
+before update of verified_by on private.learning_question_validation
+for each row execute function private.clear_deleted_learning_question_reviewer();
+
+
 create or replace function private.validate_learning_question(p_question_id uuid)
 returns jsonb
 language plpgsql
@@ -129,8 +157,31 @@ begin
     v_errors := v_errors || jsonb_build_array('A duplicate or near-identical normalized stem already exists for this course and level.');
   end if;
 
-  v_fingerprint := md5(concat_ws('|',v_q.stem,v_q.options::text,v_q.explanation,
-    v_q.course_code,v_q.level::text,v_q.semester::text,v_q.difficulty,v_q.provenance_class,v_key));
+  -- JSONB array serialization avoids delimiter ambiguity and covers all
+  -- fields that can change question meaning, provenance or curriculum context.
+  v_fingerprint := md5(jsonb_build_array(
+    v_q.department,
+    v_q.level,
+    v_q.semester,
+    v_q.course_code,
+    v_q.course_title,
+    v_q.topic,
+    v_q.stem,
+    v_q.options,
+    v_q.explanation,
+    v_q.difficulty,
+    v_q.provenance_class,
+    v_q.source_reference,
+    v_q.curriculum_framework,
+    v_q.curriculum_version,
+    v_q.source_resource_id,
+    v_q.source_page_start,
+    v_q.source_page_end,
+    v_q.generation_model,
+    v_q.generated_at,
+    v_q.content_version,
+    v_key
+  )::text);
 
   select content_version,content_fingerprint into v_old_version,v_old_fingerprint
   from private.learning_question_validation
@@ -193,7 +244,7 @@ begin
   if not private.is_clariva_admin_or_owner() then
     raise exception 'Only a verified Clariva administrator or owner can record a mathematical review.';
   end if;
-  if p_status not in ('verified','rejected') then
+  if p_status is null or p_status not in ('verified','rejected') then
     raise exception 'Review status must be verified or rejected.';
   end if;
   if length(btrim(coalesce(p_verification_note,''))) < 20 then
@@ -270,3 +321,45 @@ grant execute on function private.publish_learning_question(uuid) to authenticat
 
 comment on table private.learning_question_validation is
 'Private validation ledger. Structural checks are automated; mathematical correctness requires an explicit review record before publication.';
+
+-- Public RPC wrappers preserve the existing Supabase client convention:
+-- browser code calls public RPCs; authorization remains inside the private functions.
+create or replace function public.validate_learning_question(p_question_id uuid)
+returns jsonb
+language sql
+security invoker
+set search_path = pg_catalog, public, private
+as $function$
+  select private.validate_learning_question(p_question_id);
+$function$;
+
+create or replace function public.record_learning_question_math_review(
+  p_question_id uuid,
+  p_status text,
+  p_verification_note text
+)
+returns jsonb
+language sql
+security invoker
+set search_path = pg_catalog, public, private
+as $function$
+  select private.record_learning_question_math_review(
+    p_question_id, p_status, p_verification_note
+  );
+$function$;
+
+create or replace function public.publish_learning_question(p_question_id uuid)
+returns jsonb
+language sql
+security invoker
+set search_path = pg_catalog, public, private
+as $function$
+  select private.publish_learning_question(p_question_id);
+$function$;
+
+revoke all on function public.validate_learning_question(uuid) from public, anon;
+revoke all on function public.record_learning_question_math_review(uuid,text,text) from public, anon;
+revoke all on function public.publish_learning_question(uuid) from public, anon;
+grant execute on function public.validate_learning_question(uuid) to authenticated;
+grant execute on function public.record_learning_question_math_review(uuid,text,text) to authenticated;
+grant execute on function public.publish_learning_question(uuid) to authenticated;
