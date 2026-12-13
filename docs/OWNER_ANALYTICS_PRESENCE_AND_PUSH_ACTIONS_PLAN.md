@@ -1,6 +1,6 @@
 # Clariva owner analytics, presence and notification action plan
 
-Status: implementation and production database/Edge Function rollout completed 11 December 2026. PR #123 contains the owner Metrics workspace, expanded owner directory RPC, private event and presence ledgers, dashboard-open instrumentation, heartbeat wiring, resource-view/offline-save instrumentation, and one-time background notification action flow. The migration is applied and clariva-push is deployed as version 13. GitHub merge and static-page publication remain separate release steps.
+Status: implementation and production database/Edge Function rollout completed 11 December 2026. PR #123 contains the owner Metrics workspace, expanded owner directory RPC, private event and presence ledgers, dashboard-open instrumentation, heartbeat wiring, resource-view/offline-save instrumentation, and one-time background notification action flow. The migration is applied, clariva-push is deployed as version 13, PR #123 is merged, and the GitHub Pages deployment was subsequently verified. Production event recording is confirmed from 12 December 2026; see Section 9 for the observed event window.
 
 ## 1. Owner Metrics page
 
@@ -108,7 +108,7 @@ The Supabase advisor currently flags `private.clariva_email_reminder_settings` b
 - Owner Metrics page markup and daily/per-user chart rendering are present in PR #123. The daily metrics RPC supplies sign-ups, distinct event-active users, engagement-event counts, event-type breakdowns and current presence counts. The graph separates sign-ups/active users from engagement counts so different scales do not flatten one another.
 - Platform Overview now includes a seven-day DAU trend and today's active-user count.
 - Shared `script.js` records one `dashboard_open` event per user per Africa/Lagos calendar day (idempotent key) and sends a visible-page heartbeat every 90 seconds. It pauses effective heartbeats while hidden/offline and refreshes on visibility restoration.
-- Important current coverage limitation: only dashboard-open events are instrumented by this first stage. Resource views, downloads, offline saves, CBT starts/submissions, searches and share-link creation must be instrumented at their respective action boundaries before the engagement chart represents those categories. Existing resource-view history remains separate.
+- Current verified event coverage is dashboard opens, successful resource views and successful offline saves. Standalone downloads, CBT starts/submissions, searches, share-link creation and notification opens are not yet instrumented and must not be interpreted as tracked engagement categories. Existing resource-view history remains separate.
 - The current chart's “active user-days” total is the sum of daily active users, not a deduplicated unique-user count across the whole selected period.
 - Presence states should be described as approximate recent activity, not proof that the user is looking at the screen.
 - Background mark-read tokens expire after seven days and are single-use. The Edge Function consumes the token before updating the exact notification row by both notification ID and recipient user ID. If the update fails after token consumption, the user can still mark it read in the in-app inbox.
@@ -124,7 +124,7 @@ Migration `20261211180000_owner_metrics_presence_and_directory_v2.sql` was appli
 - Activity and heartbeat RPCs are executable by authenticated users; owner directory and metrics RPCs are executable by authenticated callers but enforce verified-owner authorization inside the database.
 - `clariva-push` Edge Function deployed as version 13 with JWT verification disabled, preserving its existing custom authentication/dispatch model. Its mark-read action consumes a single-use, expiring token and updates only the bound recipient's notification.
 
-The production migration and Edge Function are deployed. GitHub Pages code is not yet merged/published, so the dashboard instrumentation and background action are not yet live from the website until PR #123 is merged and the static site deploy completes.
+The production migration and Edge Function are deployed. PR #123 has been merged and the GitHub Pages deployment was subsequently verified. The dashboard instrumentation and background notification action are therefore live from the website; the production activity ledger's first observed event is recorded separately in Section 9.
 
 The extraction reporting section remains separate and is supplied by PR #122. Extraction jobs are durably queued, but a PDF parser worker and scheduler are still outstanding.
 
