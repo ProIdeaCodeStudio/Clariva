@@ -7,7 +7,7 @@
 - Eligible AI-generated questions are available for practice once they are present in the question bank.
 - AI-generated questions must remain clearly identified as AI-generated; they must never be described as official NUC questions or verified past questions.
 - The CBT interface displays a persistent accuracy notice: some questions or answers may contain errors. Students should confirm important information against course materials and lecturer guidance.
-- Existing approved legacy questions remain available.
+- Existing approved or published legacy questions remain available.
 - Retired, superseded, rejected and quarantined content is excluded from student practice.
 - Existing verified-account, password-setup and academic-level access rules continue to apply.
 

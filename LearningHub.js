@@ -27,7 +27,7 @@ async function initialise(){
 }
 async function loadAvailableCourses(maxLevel){
  panelStatus('Checking the available question bank…');
- const {data,error}=await state.client.from('learning_questions').select('course_code,course_title,level,topic').or('review_status.eq.approved,and(provenance_class.eq.AI_GENERATED,review_status.not.in.(retired,superseded,rejected,quarantined))').lte('level',maxLevel).order('course_code');
+ const {data,error}=await state.client.from('learning_questions').select('course_code,course_title,level,topic').or('review_status.in.(approved,published),and(provenance_class.eq.AI_GENERATED,review_status.not.in.(retired,superseded,rejected,quarantined))').lte('level',maxLevel).order('course_code');
  if(error){panelStatus('The question bank could not be loaded yet. Please try again later.',true);console.warn(error);return;}
  const unique=new Map();(data||[]).forEach(r=>{const k=String(r.course_code||'').toUpperCase();if(k&&!unique.has(k))unique.set(k,r);});
  const select=$('learning-course');select.replaceChildren(new Option('All available courses',''));

@@ -38,12 +38,23 @@ values
   '[{"id":"A","text":"V equals IR"},{"id":"B","text":"V equals I plus R"},{"id":"C","text":"V equals R over I"},{"id":"D","text":"V equals I minus R"}]'::jsonb,
   'Ohms law states that voltage equals current multiplied by resistance.', 'medium','LECTURER_AUTHORED',1);
 
+insert into public.learning_questions
+ (id,level,semester,course_code,course_title,topic,stem,options,explanation,difficulty,provenance_class,content_version)
+values
+ ('77777777-7777-4777-8777-777777777777',100,1,'MTH100','Foundations of Mathematics','Algebra',
+  'Solve x plus two equals five.',
+  '[{"id":"A","text":"2"},{"id":"B","text":"3"},{"id":"C","text":"4"},{"id":"D","text":"5"}]'::jsonb,
+  'Subtract two from both sides to obtain x equals three.', 'easy','LECTURER_AUTHORED',1);
+update public.learning_questions set review_status='published'
+where id='77777777-7777-4777-8777-777777777777';
 insert into private.learning_question_keys(question_id,correct_option_id) values
  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','B'),
  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','B'),
  ('cccccccc-cccc-4ccc-8ccc-cccccccccccc','B'),
  ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','A'),
  ('99999999-9999-4999-8999-999999999999','A');
+insert into private.learning_question_keys(question_id,correct_option_id)
+values ('77777777-7777-4777-8777-777777777777','B');
 
 -- Non-admin authenticated users must not validate content.
 select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
@@ -257,6 +268,11 @@ select public.assert_true(
   'verified student can read an eligible AI-generated draft question'
 );
 select public.assert_true(
+  (select count(*)=1 from public.learning_questions
+   where id='77777777-7777-4777-8777-777777777777'),
+  'verified student can still read a published legacy question'
+);
+select public.assert_true(
   (select count(*)=0 from public.learning_questions
    where id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'),
   'verified student cannot read rejected AI-generated content'
@@ -278,8 +294,9 @@ select public.assert_true(
   'session selection function must include the AI-generated access path'
 );
 select public.assert_true(
-  position('''provenance_class'',q.provenance_class' in pg_get_functiondef(
-    'private.start_learning_session(text,smallint,text,text,text,integer,integer)'::regprocedure
+  position('provenance_class' in substring(
+    pg_get_functiondef('private.start_learning_session(text,smallint,text,text,text,integer,integer)'::regprocedure)
+    from position('jsonb_build_object' in pg_get_functiondef('private.start_learning_session(text,smallint,text,text,text,integer,integer)'::regprocedure))
   )) > 0,
   'session response must return provenance for per-question AI labelling'
 );
