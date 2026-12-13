@@ -4,16 +4,16 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - "supabase/migrations/20261212010000_learning_question_validation_gates.sql"
       - "supabase/migrations/20261213203544_learning_question_validation_gates.sql"
       - "supabase/tests/**"
+      - ".github/workflows/learning-question-validation.yml"
   push:
     branches:
       - main
     paths:
-      - "supabase/migrations/20261212010000_learning_question_validation_gates.sql"
       - "supabase/migrations/20261213203544_learning_question_validation_gates.sql"
       - "supabase/tests/**"
+      - ".github/workflows/learning-question-validation.yml"
 
 permissions:
   contents: read
@@ -51,10 +51,6 @@ jobs:
         run: psql --set ON_ERROR_STOP=1 --file supabase/tests/learning_question_validation_fixture.sql
       - name: Apply CBT validation migration to disposable PostgreSQL
         run: |
-          MIGRATION_FILE="supabase/migrations/20261213203544_learning_question_validation_gates.sql"
-          if [ ! -f "$MIGRATION_FILE" ]; then
-            MIGRATION_FILE="supabase/migrations/20261212010000_learning_question_validation_gates.sql"
-          fi
-          psql --set ON_ERROR_STOP=1 --file "$MIGRATION_FILE"
+          psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261213203544_learning_question_validation_gates.sql
       - name: Run validation and security regression tests
         run: psql --set ON_ERROR_STOP=1 --file supabase/tests/learning_question_validation.test.sql
