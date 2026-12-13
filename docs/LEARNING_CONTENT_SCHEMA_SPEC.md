@@ -163,7 +163,7 @@ A server-side rule may quarantine an item when it crosses a carefully chosen rep
 - The client may read published shared decks/cards but may only upsert the signed-in student's own progress.
 - The student-facing create-deck and create-card controls are removed.
 - CBT lists both `approved` legacy questions and `published` automatically validated questions. Database RLS and the session RPC must be updated in the matching schema migration before this frontend change is deployed.
-- Until the migration and content tables exist, the feature branch is intentionally not production-ready and must not be merged or deployed.
+- The shared-content and extraction schema foundations are now present in production. This does not mean the extraction worker or new AI-question validation flow is complete: the extraction worker is not deployed, and PR #125's validation migration remains unmerged pending runtime tests.
 
 ## Original migration implementation gate (historical)
 
