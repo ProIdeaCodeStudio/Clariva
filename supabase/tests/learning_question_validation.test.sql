@@ -228,6 +228,9 @@ select public.assert_true(
  (select review_status='draft' from public.learning_questions where id='88888888-8888-4888-8888-888888888888'),
  'transition into AI_GENERATED must prevent direct publication'
 );
+update public.learning_questions
+set review_status='quarantined'
+where id='88888888-8888-4888-8888-888888888888';
 
 -- Browser roles must not directly read private answer keys or the validation ledger.
 select public.assert_true(
@@ -257,6 +260,11 @@ select public.assert_true(
   (select count(*)=0 from public.learning_questions
    where id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'),
   'verified student cannot read rejected AI-generated content'
+);
+select public.assert_true(
+  (select count(*)=0 from public.learning_questions
+   where id='88888888-8888-4888-8888-888888888888'),
+  'verified student cannot read quarantined AI-generated content'
 );
 select public.assert_true(
   not has_table_privilege('authenticated','private.learning_question_keys','SELECT'),
