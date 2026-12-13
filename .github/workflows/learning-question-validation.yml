@@ -1,0 +1,54 @@
+name: CBT question validation PostgreSQL tests
+
+on:
+  pull_request:
+    paths:
+      - "supabase/migrations/20261212010000_learning_question_validation_gates.sql"
+      - "supabase/tests/**"
+      - ".github/workflows/learning-question-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "supabase/migrations/20261212010000_learning_question_validation_gates.sql"
+      - "supabase/tests/**"
+      - ".github/workflows/learning-question-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-regression:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: clariva_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d clariva_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: clariva_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Create minimal fixture matching the production contracts
+        run: psql --set ON_ERROR_STOP=1 --file supabase/tests/learning_question_validation_fixture.sql
+      - name: Apply CBT validation migration to disposable PostgreSQL
+        run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261212010000_learning_question_validation_gates.sql
+      - name: Run validation and security regression tests
+        run: psql --set ON_ERROR_STOP=1 --file supabase/tests/learning_question_validation.test.sql
