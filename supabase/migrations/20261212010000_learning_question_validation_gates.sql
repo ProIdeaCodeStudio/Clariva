@@ -70,34 +70,51 @@ language plpgsql
 security definer
 set search_path = ''
 as $function$
+declare
+  v_content_changed boolean;
 begin
-  if old.provenance_class = 'AI_GENERATED'
-     and old.review_status in ('approved','published')
-     and (
-       new.department is distinct from old.department
-       or new.level is distinct from old.level
-       or new.semester is distinct from old.semester
-       or new.course_code is distinct from old.course_code
-       or new.course_title is distinct from old.course_title
-       or new.topic is distinct from old.topic
-       or new.stem is distinct from old.stem
-       or new.options is distinct from old.options
-       or new.explanation is distinct from old.explanation
-       or new.difficulty is distinct from old.difficulty
-       or new.provenance_class is distinct from old.provenance_class
-       or new.source_reference is distinct from old.source_reference
-       or new.curriculum_framework is distinct from old.curriculum_framework
-       or new.curriculum_version is distinct from old.curriculum_version
-       or new.source_resource_id is distinct from old.source_resource_id
-       or new.source_page_start is distinct from old.source_page_start
-       or new.source_page_end is distinct from old.source_page_end
-       or new.generation_model is distinct from old.generation_model
-       or new.generated_at is distinct from old.generated_at
-       or new.content_version is distinct from old.content_version
-     ) then
-    new.review_status := 'draft';
-    new.reviewed_by := null;
-    new.reviewed_at := null;
+  v_content_changed := (
+    new.department is distinct from old.department
+    or new.level is distinct from old.level
+    or new.semester is distinct from old.semester
+    or new.course_code is distinct from old.course_code
+    or new.course_title is distinct from old.course_title
+    or new.topic is distinct from old.topic
+    or new.stem is distinct from old.stem
+    or new.options is distinct from old.options
+    or new.explanation is distinct from old.explanation
+    or new.difficulty is distinct from old.difficulty
+    or new.provenance_class is distinct from old.provenance_class
+    or new.source_reference is distinct from old.source_reference
+    or new.curriculum_framework is distinct from old.curriculum_framework
+    or new.curriculum_version is distinct from old.curriculum_version
+    or new.source_resource_id is distinct from old.source_resource_id
+    or new.source_page_start is distinct from old.source_page_start
+    or new.source_page_end is distinct from old.source_page_end
+    or new.generation_model is distinct from old.generation_model
+    or new.generated_at is distinct from old.generated_at
+    or new.content_version is distinct from old.content_version
+  );
+
+  if old.provenance_class = 'AI_GENERATED' and v_content_changed then
+    -- Invalidate the ledger in the same transaction as the content edit.
+    -- A later failed publication attempt must not roll this reset back.
+    update private.learning_question_validation
+    set structural_status='pending',
+        structural_errors='[]'::jsonb,
+        mathematical_review_status='pending',
+        verification_note=null,
+        verified_by=null,
+        verified_at=null,
+        validated_at=null,
+        updated_at=now()
+    where question_id=old.id;
+
+    if old.review_status in ('submitted','approved','published','rejected') then
+      new.review_status := 'draft';
+      new.reviewed_by := null;
+      new.reviewed_at := null;
+    end if;
   end if;
   return new;
 end;
