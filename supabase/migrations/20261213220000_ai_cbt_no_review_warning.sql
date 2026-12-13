@@ -10,7 +10,7 @@ using (
     review_status = 'approved'
     or (
       provenance_class = 'AI_GENERATED'
-      and review_status not in ('retired','superseded','rejected')
+      and review_status not in ('retired','superseded','rejected','quarantined')
     )
   )
   and exists (
@@ -76,7 +76,7 @@ begin
         q.review_status = 'approved'
         or (
           q.provenance_class = 'AI_GENERATED'
-          and q.review_status not in ('retired','superseded','rejected')
+          and q.review_status not in ('retired','superseded','rejected','quarantined')
         )
       )
       and q.level=p_level
