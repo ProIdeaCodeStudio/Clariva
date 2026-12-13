@@ -245,7 +245,7 @@ The six repository migration filenames now match these production version identi
 
 Post-application read-only verification confirms RLS is enabled on all job, attempt, document and chunk tables in the `public` schema; `anon` and `authenticated` have no direct table grants; `service_role` has operational table privileges; and only `service_role` can execute the claim/finish RPCs. The owner overview RPC is executable by authenticated callers but checks verified owner role and password-reset state internally.
 
-**Current state (13 December 2026):** no PDF extraction Edge Function or scheduled invocation has been deployed. Production currently has zero extraction jobs, attempts, documents and chunks. The queue foundation is live, but no PDF extraction has run. Do not report the extraction pipeline as operational yet.
+**Current state (13 December 2026):** no PDF extraction Edge Function or scheduled invocation has been deployed. Production currently has zero extraction jobs, attempts, documents and chunks. A read-only count found 26 existing `Resources` rows with a `.pdf` filename and non-empty `file_url`; these predate the `AFTER INSERT` enqueue trigger and have not been backfilled. The queue foundation is live, but no PDF extraction has run. Do not report the extraction pipeline as operational yet. Do not enqueue the historical resources until the worker is ready and the bounded backfill/reconciliation path has been tested.
 
 
 ## Current centrally curated learning-content rollout — 13 December 2026
