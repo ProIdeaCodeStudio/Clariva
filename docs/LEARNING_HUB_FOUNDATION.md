@@ -36,7 +36,7 @@ The first release exposed a shared-route issue: the Learning Hub was not registe
 
 Offline navigation continues to return users to the Resource Library; the Learning Hub itself is not an offline flashcard/CBT experience.
 
-## Question provenance and review policy
+## Question provenance and labelling policy
 
 Question provenance must be retained as one of:
 - `NUC_ALIGNED_ORIGINAL`
@@ -60,7 +60,7 @@ The Engineering and Technology CCMAS source includes course structures across 10
 - Session creation and scoring are performed by authenticated RPCs that check the caller's identity and verified Clariva profile.
 - Attempts and responses are readable only by their owner.
 - Flashcard decks and cards are owner-scoped through RLS.
-- Eligible AI-generated practice questions are available without manual approval; approved legacy questions remain supported. Retired, superseded and rejected content is excluded.
+- Eligible AI-generated practice questions are available without manual approval; approved legacy questions remain supported. Retired, superseded, rejected and quarantined content is excluded.
 
 ## Release status and remaining gates
 
