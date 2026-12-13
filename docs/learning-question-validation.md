@@ -66,12 +66,12 @@ The batch currently covers introductory Laplace transforms, bisection and Newton
 
 ## Operational and release safeguards
 
-- Keep this migration in version control and validate it with a no-cost local PostgreSQL test harness or an already-available test database before production. Do not create a paid Supabase development branch for this work. If no safe test runtime is available, keep the migration unmerged rather than testing it against production.
+- The migration has passed the PostgreSQL 16 regression suite in the disposable GitHub Actions database (run [#49160372121](https://github.com/ProIdeaCodeStudio/Clariva/actions/runs/49160372121)); the fixture and suite cover the production table/function contracts used by this migration. No paid Supabase development branch was created. Before production, complete a final review against the full live Supabase schema/auth/RLS configuration and the application integration; do not treat the disposable fixture as a full Supabase integration environment.
 - Do not apply it to production as part of this PR.
 - Do not merge or publish questions merely because structural validation passes.
 - Do not expose the private answer-key table or validation ledger to browser roles.
 - Test verified-admin/owner access, non-admin denial, missing/mismatched answer keys, invalid options, duplicate stems, metadata edits after review (including immediate ledger reset before any later RPC), transition from legacy provenance into `AI_GENERATED`, answer-key update/deletion after review (including withdrawal of published AI questions), automatic withdrawal of edited published AI questions, a verified-to-rejected transition (which must remain `rejected` rather than being reset to `pending`), reviewer deletion/withdrawal, publication refusal and successful CBT session creation after publication.
-- Keep the PR in draft until migration and integration tests pass.
+- Keep the migration unmerged until the full-schema/auth/RLS review and application integration checks are complete; the PostgreSQL regression suite has passed, but production release approval is still outstanding.
 
 ## Current limitation
 
