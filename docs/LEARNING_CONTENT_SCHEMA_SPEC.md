@@ -194,12 +194,14 @@ These findings were read from the connected production database. They are refere
 - The extraction overview must be stricter: verify `"Role" = 'owner'` (not admin), require verification, and enforce the password-reset gate. Perform this check inside the private RPC itself. Do not rely on the dashboard route guard or a caller-provided user ID.
 - The existing `private.owner_activity_overview()` is SECURITY DEFINER and checks the owner role in its body. It is a useful local pattern, but its configured search path is broader than the empty search path used by several newer private functions. The new RPC should use an empty/fixed search path and fully qualified object references.
 
-### CBT publication compatibility
+### CBT access policy (updated 13 December 2026)
 
-- The production learner SELECT policy on `public.learning_questions` currently permits only `review_status = 'approved'`.
-- `private.start_learning_session` independently selects only approved questions, checks verified account and academic-level access, and returns question stems/options without answer keys.
-- The migration that introduces `published` must update both the SELECT policy and session RPC in the same release. Keep answer keys in `private.learning_question_keys`; never add correct-option identifiers to the session response or student-readable question rows.
-- Preserve the session RPC's verified-user, role, level and course/topic filters. Add the new status as an additional allowed state rather than weakening those checks.
+- Verified learners may use approved legacy questions and eligible AI-generated practice questions without a separate human-review approval step.
+- Retired, superseded and rejected content remains excluded from student practice.
+- Existing verified-account, completed-password-setup, role and academic-level restrictions remain in force.
+- Student-facing question content does not include the correct-answer key. Scoring and answer explanations remain part of the established post-submission workflow.
+- The CBT interface must show a persistent notice that some questions or answers may be wrong, including AI-generated content.
+- Internal database structures, privileged function definitions, access-control expressions and production operating procedures are intentionally maintained outside viewer-facing documentation. Contact the platform owner for privileged operational information.
 
 ### Queue and scheduler decision
 
