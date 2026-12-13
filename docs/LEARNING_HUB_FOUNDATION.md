@@ -64,7 +64,7 @@ The Engineering and Technology CCMAS source includes course structures across 10
 
 ## Release status and remaining gates
 
-The foundation migration was applied to production on 5 December 2026. Production verification confirmed that the tables are present and that the approved-question count is currently zero. No questions were imported or published as part of this release. As of 9 December, CCMAS course-content/outcome extraction is underway in draft PR #114; the extracted material has not been transformed into a CBT question bank.
+The foundation migration was applied to production on 5 December 2026. The no-review AI-question access policy and student-facing accuracy notice were deployed on 13 December 2026. Production currently contains no CBT question records; the policy change did not import or generate a question bank. As of 9 December, CCMAS course-content/outcome extraction is underway in draft PR #114; the extracted material has not been transformed into a CBT question bank.
 
 Before treating CBT as ready for student use:
 1. Establish the controlled question authoring/import process; a separate reviewer approval interface is not required.

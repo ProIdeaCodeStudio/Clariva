@@ -5,7 +5,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "supabase/migrations/20261213203544_learning_question_validation_gates.sql"
-      - "supabase/migrations/20261213220000_ai_cbt_no_review_warning.sql"
+      - "supabase/migrations/20261213205435_ai_cbt_no_review_warning.sql"
       - "supabase/tests/**"
       - ".github/workflows/learning-question-validation.yml"
   push:
@@ -13,7 +13,7 @@ on:
       - main
     paths:
       - "supabase/migrations/20261213203544_learning_question_validation_gates.sql"
-      - "supabase/migrations/20261213220000_ai_cbt_no_review_warning.sql"
+      - "supabase/migrations/20261213205435_ai_cbt_no_review_warning.sql"
       - "supabase/tests/**"
       - ".github/workflows/learning-question-validation.yml"
 
@@ -56,6 +56,6 @@ jobs:
           psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261213203544_learning_question_validation_gates.sql
       - name: Apply no-review CBT access migration to disposable PostgreSQL
         run: |
-          psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261213220000_ai_cbt_no_review_warning.sql
+          psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261213205435_ai_cbt_no_review_warning.sql
       - name: Run validation and security regression tests
         run: psql --set ON_ERROR_STOP=1 --file supabase/tests/learning_question_validation.test.sql

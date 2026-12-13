@@ -35,7 +35,7 @@ Outstanding:
 
 These batches extract and reconcile CCMAS programme structures, course contents and learning outcomes. They are not past examination questions and are not a CBT question bank.
 
-The separate CBT validation work was merged in [PR #136](https://github.com/ProIdeaCodeStudio/Clariva/pull/136). Its database migration is applied to production as version `20261213203544`, and the PostgreSQL 16 regression suite passed. Production still has no question records. The ten-question MTS 201 pilot batch remains draft-only and has not been imported or published.
+The earlier CBT validation infrastructure was deployed to production, but the later product policy no longer requires human mathematical review for eligible AI-generated practice questions. The no-review access policy and student-facing accuracy notice were deployed on 13 December 2026, with PostgreSQL 16 regression tests passing. Production still has no question records. The ten-question MTS 201 pilot batch remains draft-only and has not been imported.
 
 The planned workflow is to use curriculum material as source context and generate original AI-assisted practice questions. Eligible AI-generated questions may be used without a separate human-review approval step, but must be clearly labelled and accompanied by an accuracy notice. Never represent AI-generated questions as official NUC questions or verified past questions. The no-review access policy does not imply that a question bank has already been imported or populated.
 
