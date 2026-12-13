@@ -66,7 +66,7 @@ The batch currently covers introductory Laplace transforms, bisection and Newton
 
 ## Operational and release safeguards
 
-- Keep this migration in version control and validate it against an isolated/test database before production.
+- Keep this migration in version control and validate it with a no-cost local PostgreSQL test harness or an already-available test database before production. Do not create a paid Supabase development branch for this work. If no safe test runtime is available, keep the migration unmerged rather than testing it against production.
 - Do not apply it to production as part of this PR.
 - Do not merge or publish questions merely because structural validation passes.
 - Do not expose the private answer-key table or validation ledger to browser roles.
