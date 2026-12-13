@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="LearningHub.css?v=20261205-1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="script.js?v=20261211-3" defer></script>
-  <script src="LearningHub.js?v=20261213-1" defer></script>
+  <script src="LearningHub.js?v=20261213-2" defer></script>
 </head>
 <body class="clariva-dashboard-page">
   <header id="header">
@@ -80,6 +80,7 @@
       <section id="learning-session" class="learning-session" hidden aria-live="polite">
         <div class="learning-session-top"><span id="learning-progress">Question 1 of 10</span><strong id="learning-timer"></strong></div>
         <div class="learning-progress-track"><span id="learning-progress-bar"></span></div>
+        <p id="learning-question-provenance" class="learning-inline-status" hidden></p>
         <h3 id="learning-question-stem"></h3>
         <div id="learning-options" class="learning-options"></div>
         <div class="learning-session-actions">
