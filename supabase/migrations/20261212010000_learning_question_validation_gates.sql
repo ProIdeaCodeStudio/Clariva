@@ -39,7 +39,8 @@ as $function$
 begin
   if old.verified_by is not null
      and new.verified_by is null
-     and old.mathematical_review_status = 'verified' then
+     and old.mathematical_review_status = 'verified'
+     and new.mathematical_review_status = 'verified' then
     new.mathematical_review_status := 'pending';
     new.verification_note := null;
     new.verified_at := null;
