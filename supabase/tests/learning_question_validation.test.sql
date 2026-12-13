@@ -29,10 +29,6 @@ values
   'Select the correct numerical result for this two-option test.',
   '[{"id":"A","text":"2"},{"id":"B","text":"3"}]'::jsonb,
   'This explanation is long enough for the structural validator.', 'medium','AI_GENERATED',1),
- ('ffffffff-ffff-4fff-8fff-ffffffffffff',100,1,'GET201','Engineering Mathematics','Differentiation',
-  '  FIND   THE derivative of x squared at x equals three. ',
-  '[{"id":"A","text":"3"},{"id":"B","text":"6"},{"id":"C","text":"9"},{"id":"D","text":"12"}]'::jsonb,
-  'Differentiate x squared to obtain two x, then substitute x equals three.', 'medium','AI_GENERATED',1),
  ('99999999-9999-4999-8999-999999999999',100,1,'MTH105','Mathematics V','Coordinate geometry',
   'Determine the slope of a straight line through two points.',
   '[{"id":"A","text":"rise over run"},{"id":"B","text":"run over rise"},{"id":"C","text":"product"},{"id":"D","text":"sum"}]'::jsonb,
@@ -43,7 +39,6 @@ insert into private.learning_question_keys(question_id,correct_option_id) values
  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','B'),
  ('cccccccc-cccc-4ccc-8ccc-cccccccccccc','B'),
  ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','A'),
- ('ffffffff-ffff-4fff-8fff-ffffffffffff','B'),
  ('99999999-9999-4999-8999-999999999999','A');
 
 -- Non-admin authenticated users must not validate content.
@@ -146,6 +141,17 @@ select public.assert_true(
  (select mathematical_review_status='pending' from private.learning_question_validation where question_id='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'),
  'content edit must invalidate mathematical review before publication'
 );
+
+-- Add the duplicate only after the original question has passed its own review path.
+insert into public.learning_questions
+ (id,level,semester,course_code,course_title,topic,stem,options,explanation,difficulty,provenance_class,content_version)
+values
+ ('ffffffff-ffff-4fff-8fff-ffffffffffff',100,1,'GET201','Engineering Mathematics','Differentiation',
+  '  FIND   THE derivative of x cubed at x equals three. ',
+  '[{"id":"A","text":"3"},{"id":"B","text":"6"},{"id":"C","text":"9"},{"id":"D","text":"12"}]'::jsonb,
+  'Differentiate x cubed to obtain three x squared, then substitute x equals three.', 'medium','AI_GENERATED',1);
+insert into private.learning_question_keys(question_id,correct_option_id)
+values ('ffffffff-ffff-4fff-8fff-ffffffffffff','B');
 
 -- A normalized exact duplicate in the same course/level must fail.
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
