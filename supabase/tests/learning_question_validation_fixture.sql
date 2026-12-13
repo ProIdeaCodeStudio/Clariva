@@ -52,6 +52,8 @@ grant usage on schema auth, private to authenticated;
 grant execute on function auth.uid() to public;
 grant execute on function private.is_clariva_admin_or_owner() to authenticated;
 
+grant select on public.students to authenticated;
+
 create table public.learning_questions (
   id uuid primary key default gen_random_uuid(),
   department text,
