@@ -30,8 +30,7 @@ The existing site root redirect must remain allowed. The share token is carried 
 ## Deployment record and remaining verification
 The implementation is merged in PR #116. The production migration is recorded under version `20261211182755` and the Edge Function `document-share` is active at version 1 with JWT verification enabled. `SharedDocument.html` and `SharedDocument.js` are on `main`.
 
-The Auth redirect allow-list still needs an independent read-back, followed by end-to-end tests with a verified creator, an existing recipient, a newly registered recipient, an unverified recipient, an expired link, a revoked link, and a student whose level would not normally expose the document.
-6. Test sign-in and email-confirmation links on Android Chrome and the installed PWA.
+The Auth redirect allow-list still needs an independent read-back, followed by end-to-end tests with a verified creator, an existing recipient, a newly registered recipient, an unverified recipient, an expired link, a revoked link, and a student whose level would not normally expose the document. Also test sign-in and email-confirmation links on Android Chrome and the installed PWA.
 
 ## Important limitation
 The shared PDF is intentionally not available offline. The route hides the viewer on browser offline events and revalidates the share token every 30 seconds. The underlying Storage URL remains valid for up to one hour after issue, so revocation blocks renewal and hides the in-app viewer, but a previously copied signed URL may remain usable until its one-hour expiry. A browser may also retain already-rendered PDF content in memory; the application does not promise DRM-style prevention of screenshots, copying, or saving by an authenticated recipient.
