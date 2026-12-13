@@ -125,7 +125,7 @@ This narrows the immediate exposure compared with a table that has direct browse
 
 ## Production rollout update — 11 December 2026
 
-Migration `20261211180000_owner_metrics_presence_and_directory_v2.sql` was applied to production. Verified:
+Migration `20261211184322_owner_metrics_presence_and_directory_v2.sql` was applied to production. Verified:
 - Private activity and presence tables exist with RLS enabled and no anon/authenticated SELECT privileges.
 - Notification action-token table exists with RLS enabled and no anon/authenticated SELECT privileges.
 - Activity and heartbeat RPCs are executable by authenticated users; owner directory and metrics RPCs are executable by authenticated callers but enforce verified-owner authorization inside the database.
