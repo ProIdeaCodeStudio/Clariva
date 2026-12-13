@@ -1,6 +1,6 @@
 # CBT question validation and publication gates
 
-**Production status (13 December 2026):** the validation migration is applied under production version `20261213203544` (`learning_question_validation_gates`). Read-back confirms the private ledger, public RPC wrappers and three invalidation/reviewer triggers exist. The PostgreSQL 16 regression suite passed in GitHub Actions. Production has no CBT questions or validation-ledger rows yet; the MTS 201 pilot remains a draft and has not been imported or published.
+**Production status (13 December 2026):** migration file `supabase/migrations/20261213203544_learning_question_validation_gates.sql` matches the production version `20261213203544` (`learning_question_validation_gates`). Read-back confirms the private ledger, public RPC wrappers and three invalidation/reviewer triggers exist. The PostgreSQL 16 regression suite passed in GitHub Actions. Production has no CBT questions or validation-ledger rows yet; the MTS 201 pilot remains a draft and has not been imported or published.
 
 ## Purpose
 
