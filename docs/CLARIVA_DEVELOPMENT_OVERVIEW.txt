@@ -1,6 +1,6 @@
 CLARIVA — DEVELOPMENT HISTORY & CURRENT PRODUCT OVERVIEW
-Version: 3.8
-Prepared: 9 December 2026
+Version: 3.9
+Prepared: 13 December 2026
 Product: Clariva
 Product studio: Pro Idea
 Public website: https://proideacodestudio.github.io/Clariva/
@@ -60,23 +60,25 @@ DEVELOPMENT HISTORY
 - 5 December 2026: The Learning Hub route was corrected so it remains open after the shared account/session guard runs. Its spacing and typography were aligned with the shared Clariva design system. The service-worker cache and script asset versions were refreshed to deliver the corrections to installed clients.
 - 5 December 2026: The Owner Dashboard user-management experience was redesigned as a compact, non-horizontally-scrolling directory showing only account name and verification status. Owners can filter all accounts, admins, students or current course representatives, then select a name to view contact, login, creation and academic details. Course-representative status is based on appointments and does not change the account's role.
 - 8 December 2026: A saved-PDF offline-reader correction was merged in PR #115. It attempts to load the cached PDF.js viewer after a fresh app launch and warms the viewer and worker during an online save. Deployment workflow evidence and fresh-launch Android/PWA acceptance are not yet recorded.
-- 8 December 2026: Authenticated, revocable, time-limited document sharing entered implementation in draft PR #116. It is not a released feature; Supabase redirect configuration, production migration, Edge Function deployment and recipient-flow testing remain outstanding.
+- 8–11 December 2026: Authenticated, revocable, time-limited document sharing was implemented and deployed. End-to-end recipient-flow and device acceptance testing remains outstanding.
 - 6–8 December 2026: The first ten Engineering and Technology programme sections from the NUC CCMAS source were documented in draft PR #114. This is curriculum/course-content extraction for later question authoring, not a completed CBT question bank or production import.
 - 9 December 2026: A second CCMAS extraction batch was opened as draft PR #118, adding ten Environmental Engineering course-content and learning-outcome records. Rendered-page verification and programme-scoped metadata reconciliation remain outstanding; the batch is not merged to the catalogue branch or production.
-- 9 December 2026: A code review follow-up for secure document sharing added server-side PDF-only checks to the draft PR #116 implementation. The feature remains undeployed pending Supabase redirect configuration, migration, Edge Function deployment and end-to-end acceptance.
+- 13 December 2026: CBT access was updated so eligible AI-generated questions can be used without a separate human-review approval step. The student interface labels each AI-generated question and displays an accuracy notice. Verified-account, academic-level and answer-key confidentiality safeguards remain in place. The production question bank is still empty; no MTS 201 pilot questions have been imported.
 
-CURRENT PRODUCT POSITION — 9 DECEMBER 2026
-Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator and owner workspaces. Course representatives use their existing accounts with additional permissions limited to their active appointments. The role-based descriptions above explain the capabilities available to each account type.
+CURRENT PRODUCT POSITION — 13 DECEMBER 2026
+Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator, course-representative and owner experiences, with permissions scoped to each account's role and any active appointment.
 
-My Academic Details is available from navigation in the student, administrator and owner workspaces, allowing signed-in users to correct their own academic level and timeline. Changes are recorded; changing level resets the previous confirmation and revokes any current or scheduled course-representative appointment, which must then be renewed.
+The Student Resource Library remains the central live learning experience. It supports browsing academic resources, online PDF reading and eligible saved-resource access. The offline saved-PDF viewer correction was merged, but fresh-launch device acceptance remains a separate validation item. Expanded low-bandwidth behaviour and additional offline capabilities remain under development.
 
-Clariva includes a web-app manifest, service-worker support, browser-specific installation guidance, role-aware push-notification handling and offline access to eligible saved learning resources. The Student Resource Library now supports browser/device Back navigation through its level, semester and course views. iOS installation acceptance testing remains outstanding. These capabilities do not mean every aspect of offline operation or every device installation path has been fully validated. Expanded low-bandwidth behaviour and additional offline capabilities remain areas for continued development and validation.
+The Learning Hub now supports CBT practice and course-based revision. Eligible AI-generated questions do not require a separate human-review approval step. Each such question is labelled as AI-generated, and a notice at the bottom of the CBT panel explains that some questions or answers may be wrong. Existing account verification and academic-level restrictions remain in place. The production question bank is currently empty, and the MTS 201 pilot batch has not been imported. The AI Study Assistant and automated question-generation/import pipeline remain separate development work.
 
-The current live resource-library experience remains the starting point for the wider product direction. Support for additional tertiary institutions and a distinct senior-secondary/SSCE experience is future expansion work.
+Secure document sharing has been merged and deployed. It supports controlled, time-limited sharing of selected online PDF resources with verified Clariva accounts. End-to-end acceptance testing across recipient signup, verification, expiry, revocation and multiple devices remains outstanding. It should not be described as fully acceptance-tested.
 
-The Learning Hub foundation, its route/layout correction, the department-profile requirement, and the owner user-management redesign have been merged into the main codebase. Their required database migrations have been applied to the production Supabase project. The Learning Hub question bank currently contains no approved questions; therefore a working CBT question set is not yet available. The AI Study Assistant remains a placeholder. PR #115 subsequently merged an offline saved-PDF viewer correction and advanced the app-shell cache to v55. The merge is confirmed, but the workflow lookup returned no deployment run for the merge commit and fresh-launch device acceptance remains outstanding. The first ten CCMAS programme sections are being extracted and reconciled in draft PR #114; no question set has been imported or generated from this work. Secure document sharing is in draft PR #116 and is not available in production. Existing offline resource access remains a release-critical constraint.
+NUC CCMAS curriculum alignment is ongoing. Detailed programme-level extraction and source reconciliation are maintained in owner-controlled documentation. No CBT questions have been imported from that work.
 
-Notification push payloads now carry the notification identifier required for the new mark-as-read device action. The updated push Edge Function is active. The action still requires verification on the target Android/browser combination; unsupported clients should continue to use the normal notification-open behaviour.
+The Owner Dashboard includes account-management and platform-oversight capabilities. Privileged account changes and internal operational procedures remain restricted to the project owner or explicitly authorised personnel.
+
+Clariva continues to expand its offline experience, notification reliability, learning support and institutional coverage. iOS installation acceptance and several device-specific behaviours remain outstanding; feature availability should not be confused with completed cross-device validation.
 
 PRODUCT OWNERSHIP AND SUPPORT
 Clariva is developed and maintained by Pro Idea. This public document intentionally does not explain how the website is implemented, how its internal services are configured, how access controls are enforced, how privileged operations are performed, or how technical faults are diagnosed.
