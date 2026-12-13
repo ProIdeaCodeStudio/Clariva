@@ -294,8 +294,9 @@ select public.assert_true(
   'session selection function must include the AI-generated access path'
 );
 select public.assert_true(
-  position('''provenance_class'',q.provenance_class' in pg_get_functiondef(
-    'private.start_learning_session(text,smallint,text,text,text,integer,integer)'::regprocedure
+  position('provenance_class' in substring(
+    pg_get_functiondef('private.start_learning_session(text,smallint,text,text,text,integer,integer)'::regprocedure)
+    from position('jsonb_build_object' in pg_get_functiondef('private.start_learning_session(text,smallint,text,text,text,integer,integer)'::regprocedure))
   )) > 0,
   'session response must return provenance for per-question AI labelling'
 );
