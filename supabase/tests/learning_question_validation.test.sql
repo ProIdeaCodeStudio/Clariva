@@ -32,7 +32,11 @@ values
  ('99999999-9999-4999-8999-999999999999',100,1,'MTH105','Mathematics V','Coordinate geometry',
   'Determine the slope of a straight line through two points.',
   '[{"id":"A","text":"rise over run"},{"id":"B","text":"run over rise"},{"id":"C","text":"product"},{"id":"D","text":"sum"}]'::jsonb,
-  'The slope is the change in y divided by the change in x.', 'medium','AI_GENERATED',1);
+  'The slope is the change in y divided by the change in x.', 'medium','AI_GENERATED',1),
+ ('88888888-8888-4888-8888-888888888888',100,1,'EEE101','Electrical Engineering','Basic circuits',
+  'Identify the relationship between voltage current and resistance.',
+  '[{"id":"A","text":"V equals IR"},{"id":"B","text":"V equals I plus R"},{"id":"C","text":"V equals R over I"},{"id":"D","text":"V equals I minus R"}]'::jsonb,
+  'Ohms law states that voltage equals current multiplied by resistance.', 'medium','LECTURER_AUTHORED',1);
 
 insert into private.learning_question_keys(question_id,correct_option_id) values
  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','B'),
@@ -211,6 +215,18 @@ select public.assert_true(
  (select mathematical_review_status='pending' and verified_by is null and verified_at is null
   from private.learning_question_validation where question_id='cccccccc-cccc-4ccc-8ccc-cccccccccccc'),
  'reviewer deletion must reset mathematical review'
+);
+
+-- A transition from a legacy non-AI provenance into AI_GENERATED must not bypass review gates.
+update public.learning_questions
+set review_status='approved'
+where id='88888888-8888-4888-8888-888888888888';
+update public.learning_questions
+set provenance_class='AI_GENERATED',review_status='published'
+where id='88888888-8888-4888-8888-888888888888';
+select public.assert_true(
+ (select review_status='draft' from public.learning_questions where id='88888888-8888-4888-8888-888888888888'),
+ 'transition into AI_GENERATED must prevent direct publication'
 );
 
 -- Browser roles must not directly read private answer keys or the validation ledger.
