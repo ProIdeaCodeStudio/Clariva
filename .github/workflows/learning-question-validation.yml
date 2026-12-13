@@ -2,6 +2,7 @@ name: CBT question validation PostgreSQL tests
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "supabase/migrations/20261212010000_learning_question_validation_gates.sql"
       - "supabase/tests/**"
