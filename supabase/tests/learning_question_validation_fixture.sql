@@ -27,6 +27,7 @@ create table public.students (
   user_id uuid primary key references auth.users(id) on delete cascade,
   "Role" text,
   "Verified" boolean,
+  "Level" text default '100 Level',
   password_reset_required boolean
 );
 
@@ -91,7 +92,8 @@ create table public.learning_questions (
 );
 
 alter table public.learning_questions enable row level security;
-revoke all on public.learning_questions from public, anon, authenticated;
+revoke all on public.learning_questions from public, anon;
+grant select on public.learning_questions to authenticated;
 
 create table private.learning_question_keys (
   question_id uuid primary key references public.learning_questions(id) on delete cascade,
