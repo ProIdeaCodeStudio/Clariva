@@ -70,7 +70,7 @@ The batch currently covers introductory Laplace transforms, bisection and Newton
 - Do not apply it to production as part of this PR.
 - Do not merge or publish questions merely because structural validation passes.
 - Do not expose the private answer-key table or validation ledger to browser roles.
-- Test verified-admin/owner access, non-admin denial, missing/mismatched answer keys, invalid options, duplicate stems, metadata edits after review, automatic withdrawal of edited published AI questions, rejected reviews, reviewer deletion/withdrawal, publication refusal and successful CBT session creation after publication.
+- Test verified-admin/owner access, non-admin denial, missing/mismatched answer keys, invalid options, duplicate stems, metadata edits after review, automatic withdrawal of edited published AI questions, a verified-to-rejected transition (which must remain `rejected` rather than being reset to `pending`), reviewer deletion/withdrawal, publication refusal and successful CBT session creation after publication.
 - Keep the PR in draft until migration and integration tests pass.
 
 ## Current limitation
