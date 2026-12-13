@@ -277,5 +277,11 @@ select public.assert_true(
   )) > 0,
   'session selection function must include the AI-generated access path'
 );
+select public.assert_true(
+  position('''provenance_class'',q.provenance_class' in pg_get_functiondef(
+    'private.start_learning_session(text,smallint,text,text,text,integer,integer)'::regprocedure
+  )) > 0,
+  'session response must return provenance for per-question AI labelling'
+);
 
 select 'learning-question-validation tests passed' as result;

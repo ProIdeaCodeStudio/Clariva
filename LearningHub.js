@@ -50,7 +50,7 @@ async function startSession(event){
 }
 function renderQuestion(){
  const q=state.questions[state.currentIndex];if(!q)return;const total=state.questions.length;
- $('learning-progress').textContent='Question '+(state.currentIndex+1)+' of '+total;$('learning-progress-bar').style.width=((state.currentIndex+1)/total*100)+'%';$('learning-question-stem').textContent=q.stem;
+ $('learning-progress').textContent='Question '+(state.currentIndex+1)+' of '+total;$('learning-progress-bar').style.width=((state.currentIndex+1)/total*100)+'%';const provenance=$('learning-question-provenance');const isAiGenerated=q.provenance_class==='AI_GENERATED';provenance.hidden=!isAiGenerated;provenance.textContent=isAiGenerated?'AI-generated practice question':'';$('learning-question-stem').textContent=q.stem;
  const box=$('learning-options');box.replaceChildren();
  (Array.isArray(q.options)?q.options:[]).forEach(o=>{const id=optionId(o),label=document.createElement('label');label.className='learning-option';const input=document.createElement('input');input.type='radio';input.name='learning-answer';input.value=id;input.checked=state.answers[q.id]===id;input.addEventListener('change',()=>state.answers[q.id]=id);const text=document.createElement('span');text.textContent=optionText(o);label.append(input,text);box.append(label);});
  $('learning-previous').disabled=state.currentIndex===0;$('learning-next').hidden=state.currentIndex===total-1;$('learning-submit').hidden=state.currentIndex!==total-1;
