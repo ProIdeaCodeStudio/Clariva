@@ -36,13 +36,6 @@ For question-bank imports, privileged changes, security incidents or access to i
 
 ## Release and test status
 
-The earlier validation migration remains present as historical infrastructure. Its mathematical-review state is no longer a prerequisite for student access to eligible AI-generated questions. The updated access policy must be deployed together with the student-facing notice and tested against:
-- a verified student accessing their current or an earlier level;
-- an unverified or password-reset-required account being denied;
-- an AI-generated draft question being available when otherwise eligible;
-- rejected, retired and superseded questions remaining unavailable;
-- legacy approved questions continuing to work;
-- correct-answer data remaining unavailable before submission;
-- scoring, explanations and existing attempt ownership remaining unchanged.
+The no-review access policy and student-facing accuracy notice were merged and deployed to production on 13 December 2026. The PostgreSQL 16 regression suite passed against the migration chain, including learner visibility for AI-generated draft questions, exclusion of rejected/quarantined content, and continued answer-key isolation. The deployed policy preserves the verified-account, completed-password-setup and academic-level checks.
 
-The MTS 201 pilot batch remains a draft source batch until its content is imported through the controlled content process. No production question count or import completion is implied by this policy document.
+Production currently contains no CBT question records or private answer-key records. This release changes eligibility rules; it does not create or import a question bank. The MTS 201 pilot batch remains a draft source batch until its content is imported through the controlled content process.
