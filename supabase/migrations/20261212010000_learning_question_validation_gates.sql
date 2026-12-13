@@ -96,7 +96,7 @@ begin
     or new.content_version is distinct from old.content_version
   );
 
-  if old.provenance_class = 'AI_GENERATED' and v_content_changed then
+  if (old.provenance_class = 'AI_GENERATED' or new.provenance_class = 'AI_GENERATED') and v_content_changed then
     -- Invalidate the ledger in the same transaction as the content edit.
     -- A later failed publication attempt must not roll this reset back.
     update private.learning_question_validation
