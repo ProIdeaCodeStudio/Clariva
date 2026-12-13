@@ -12,6 +12,7 @@ on:
       - main
     paths:
       - "supabase/migrations/20261212010000_learning_question_validation_gates.sql"
+      - "supabase/migrations/20261213203544_learning_question_validation_gates.sql"
       - "supabase/tests/**"
 
 permissions:
