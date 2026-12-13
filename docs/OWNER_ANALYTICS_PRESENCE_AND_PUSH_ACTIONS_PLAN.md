@@ -101,7 +101,14 @@ The extraction job/attempt tables remain service-side only. Next stages are the 
 
 ## 7. Security finding that remains open
 
-The Supabase advisor currently flags `private.clariva_email_reminder_settings` because RLS is disabled. Direct client grants were not present in the earlier inspection, but the advisor still requires a deliberate remediation decision. Do not silently enable RLS or change reminder function behaviour in the analytics migration; test the reminder claim flow separately after deciding the intended access model.
+The Supabase advisor continues to flag `private.clariva_email_reminder_settings` because RLS is disabled. A read-only production recheck on 13 December 2026 found:
+
+- The table has only the singleton `id boolean` and `activated_at timestamptz` columns.
+- No RLS policies are defined.
+- The only explicit table grants returned by `information_schema.role_table_grants` are for `postgres`; no `anon` or `authenticated` table grants were found.
+- The table is read by `public.claim_clariva_email_verification_reminders()`, a `SECURITY DEFINER` SQL function owned by `postgres` with an empty search path. The function uses the setting to restrict reminders to accounts created after the configured activation timestamp.
+
+This narrows the immediate exposure compared with a table that has direct browser-role grants, but the disabled-RLS advisor finding remains unresolved and must not be dismissed. Do not apply `ALTER TABLE private.clariva_email_reminder_settings ENABLE ROW LEVEL SECURITY` automatically. First confirm the intended function-owner/bypass behaviour and exercise the scheduled reminder claim flow with RLS enabled in a no-cost test environment or existing safe test setup. Then apply a narrowly scoped remediation and verify reminders still run. Do not change reminder eligibility, cadence, recipient selection or send behaviour as part of unrelated analytics work.
 
 
 ## 8. Implementation snapshot (2026-12-11)
