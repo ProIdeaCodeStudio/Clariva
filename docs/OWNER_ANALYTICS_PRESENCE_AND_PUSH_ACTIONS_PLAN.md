@@ -1,6 +1,6 @@
 # Clariva owner analytics, presence and notification action plan
 
-Status: implementation and production database/Edge Function rollout completed 11 December 2026. PR #123 contains the owner Metrics workspace, expanded owner directory RPC, private event and presence ledgers, dashboard-open instrumentation, heartbeat wiring, resource-view/offline-save instrumentation, and one-time background notification action flow. The migration is applied and clariva-push is deployed as version 13. GitHub merge and static-page publication remain separate release steps.
+Status: implementation and production database/Edge Function rollout completed 11 December 2026. PR #123 contains the owner Metrics workspace, expanded owner directory RPC, private event and presence ledgers, dashboard-open instrumentation, heartbeat wiring, resource-view/offline-save instrumentation, and one-time background notification action flow. The migration is applied, clariva-push is deployed as version 13, PR #123 is merged, and the GitHub Pages deployment was subsequently verified. Production event recording is confirmed from 12 December 2026; see Section 9 for the observed event window.
 
 ## 1. Owner Metrics page
 
@@ -108,7 +108,7 @@ The Supabase advisor currently flags `private.clariva_email_reminder_settings` b
 - Owner Metrics page markup and daily/per-user chart rendering are present in PR #123. The daily metrics RPC supplies sign-ups, distinct event-active users, engagement-event counts, event-type breakdowns and current presence counts. The graph separates sign-ups/active users from engagement counts so different scales do not flatten one another.
 - Platform Overview now includes a seven-day DAU trend and today's active-user count.
 - Shared `script.js` records one `dashboard_open` event per user per Africa/Lagos calendar day (idempotent key) and sends a visible-page heartbeat every 90 seconds. It pauses effective heartbeats while hidden/offline and refreshes on visibility restoration.
-- Important current coverage limitation: only dashboard-open events are instrumented by this first stage. Resource views, downloads, offline saves, CBT starts/submissions, searches and share-link creation must be instrumented at their respective action boundaries before the engagement chart represents those categories. Existing resource-view history remains separate.
+- Current verified event coverage is dashboard opens, successful resource views and successful offline saves. Standalone downloads, CBT starts/submissions, searches, share-link creation and notification opens are not yet instrumented and must not be interpreted as tracked engagement categories. Existing resource-view history remains separate.
 - The current chart's “active user-days” total is the sum of daily active users, not a deduplicated unique-user count across the whole selected period.
 - Presence states should be described as approximate recent activity, not proof that the user is looking at the screen.
 - Background mark-read tokens expire after seven days and are single-use. The Edge Function consumes the token before updating the exact notification row by both notification ID and recipient user ID. If the update fails after token consumption, the user can still mark it read in the in-app inbox.
@@ -124,6 +124,44 @@ Migration `20261211180000_owner_metrics_presence_and_directory_v2.sql` was appli
 - Activity and heartbeat RPCs are executable by authenticated users; owner directory and metrics RPCs are executable by authenticated callers but enforce verified-owner authorization inside the database.
 - `clariva-push` Edge Function deployed as version 13 with JWT verification disabled, preserving its existing custom authentication/dispatch model. Its mark-read action consumes a single-use, expiring token and updates only the bound recipient's notification.
 
-The production migration and Edge Function are deployed. GitHub Pages code is not yet merged/published, so the dashboard instrumentation and background action are not yet live from the website until PR #123 is merged and the static site deploy completes.
+The production migration and Edge Function are deployed. PR #123 has been merged and the GitHub Pages deployment was subsequently verified. The dashboard instrumentation and background notification action are therefore live from the website; the production activity ledger's first observed event is recorded separately in Section 9.
 
 The extraction reporting section remains separate and is supplied by PR #122. Extraction jobs are durably queued, but a PDF parser worker and scheduler are still outstanding.
+
+## 9. Production metrics definitions and observed data window (12 December 2026)
+
+### What each dashboard metric measures
+
+- **Sign-ups:** accounts counted from `public.students.created_at`. This is historical account-creation data and can predate the analytics instrumentation. It is not limited to the activity-event launch date.
+- **Daily active users:** distinct users with at least one row in `private.clariva_activity_events` on that Africa/Lagos calendar day. It is a daily unique-user count, not a count of sessions or heartbeats.
+- **Active user-days:** the owner dashboard sums the daily active-user counts across the selected dates. A person active on five different days contributes five user-days. This is not a deduplicated unique-user count for the entire selected period.
+- **Engagement events:** total rows in `private.clariva_activity_events` for the selected period. The event-type breakdown identifies which actions contributed to the total.
+- **Online now:** distinct users with an unexpired presence heartbeat. Presence expires after 15 minutes and is a best-effort signal, not proof that a person is actively viewing the screen.
+
+### Time zone and recording dates
+
+All daily event and signup grouping uses `Africa/Lagos`. Database timestamps are stored as timestamptz; the reporting RPC converts them to Nigerian calendar dates.
+
+The owner analytics migration was applied to production on 11 December 2026. The website instrumentation was merged in PR #123 on 11 December 2026. However, the production event ledger's earliest observed event is **12 December 2026 at 01:06 WAT** (a `dashboard_open`). Therefore, engagement and event-based DAU charts have no historical activity before 12 December in the currently observed production data. This is the first observed event timestamp, not an assertion that the migration itself was applied that day.
+
+A read-only production inspection on 12 December 2026 found:
+- `dashboard_open`: first observed 12 December 2026 at 01:06 WAT;
+- `resource_view`: first observed 12 December 2026 at 07:27 WAT;
+- `offline_save`: first observed 12 December 2026 at 07:28 WAT.
+
+The counts in the live ledger at inspection were 5 dashboard opens, 4 resource views and 5 offline saves. These counts are a point-in-time observation and will increase as the site is used; they are not permanent totals.
+
+### Current event coverage
+
+The event table accepts a wider allow-list, but an allowed event type is not evidence that the application currently records it. At this snapshot, actual client instrumentation covers:
+- dashboard opens (the client reuses a stored idempotency key for that user's Africa/Lagos day, and the database rejects retries with the same key; clearing browser storage can generate a new key and may therefore create another dashboard-open event that day);
+- successful resource views;
+- successful offline saves.
+
+The following event types are allowed by the database but are **not yet instrumented**: standalone downloads, CBT attempt starts/submissions, searches, share-link creation and notification opens. They must not be interpreted as tracked metrics until their real action boundaries are instrumented and verified.
+
+Presence heartbeats run separately at approximately 90-second intervals while a dashboard is visible and the browser is online. Heartbeats are not engagement events and do not make a user a DAU by themselves.
+
+### Interpreting a chart that begins recently
+
+A recent first data point in the engagement or DAU chart is expected when the event ledger has only recently started receiving events. It does not mean Clariva accounts or sign-ups began on that date. Use the sign-up metric for historical account creation, and use the event chart only from the first observed instrumentation date onward. Do not backfill unknown historical engagements or infer old activity from current account records.
