@@ -8,7 +8,7 @@
 - AI-generated questions must remain clearly identified as AI-generated; they must never be described as official NUC questions or verified past questions.
 - The CBT interface displays a persistent accuracy notice: some questions or answers may contain errors. Students should confirm important information against course materials and lecturer guidance.
 - Existing approved legacy questions remain available.
-- Retired, superseded and rejected content is excluded from student practice.
+- Retired, superseded, rejected and quarantined content is excluded from student practice.
 - Existing verified-account, password-setup and academic-level access rules continue to apply.
 
 ## Scoring and answer confidentiality
