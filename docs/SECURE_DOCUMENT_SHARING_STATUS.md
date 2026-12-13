@@ -7,7 +7,7 @@ State: **Merged and deployed; end-to-end device acceptance testing remains outst
 ## Confirmed implementation and production rollout
 
 - PR #116 is merged into `main`.
-- Production migration `20261208180000_secure_document_share_links.sql` is recorded as applied on 11 December 2026.
+- Production migration `20261211182755_secure_document_share_links.sql` is recorded as applied on 11 December 2026.
 - Production table `public.document_share_links` exists with RLS enabled. The table is intended for Edge Function/service-role access; browser roles must not read bearer-token hashes or share records directly.
 - Supabase Edge Function `document-share` is ACTIVE at version 1 with JWT verification enabled.
 - `SharedDocument.html` and `SharedDocument.js` are present on `main`.
