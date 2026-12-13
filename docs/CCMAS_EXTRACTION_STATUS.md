@@ -37,6 +37,6 @@ These batches extract and reconcile CCMAS programme structures, course contents 
 
 The separate CBT validation work was merged in [PR #136](https://github.com/ProIdeaCodeStudio/Clariva/pull/136). Its database migration is applied to production as version `20261213203544`, and the PostgreSQL 16 regression suite passed. Production still has no question records. The ten-question MTS 201 pilot batch remains draft-only and has not been imported or published.
 
-The planned workflow is to use verified curriculum material as source context, generate original AI-assisted practice questions, label them clearly as AI-generated, keep them as drafts, and require academic review before approval and publication. Never represent AI-generated questions as official NUC questions or verified past questions.
+The planned workflow is to use curriculum material as source context and generate original AI-assisted practice questions. Eligible AI-generated questions may be used without a separate human-review approval step, but must be clearly labelled and accompanied by an accuracy notice. Never represent AI-generated questions as official NUC questions or verified past questions. The no-review access policy does not imply that a question bank has already been imported or populated.
 
 Preserve source discrepancies rather than inferring missing content or outcomes. Do not merge PR #114 or #118, import the batches or generate CBT questions from them until the remaining source-reconciliation and page-image gates are resolved.

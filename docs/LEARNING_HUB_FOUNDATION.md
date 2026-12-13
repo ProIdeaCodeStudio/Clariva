@@ -10,8 +10,8 @@
 - Student-only navigation entry from the Undergraduate Resource Library.
 - A separate Learning Hub page, preserving the existing Resource Library and offline PDF workflow.
 - CBT and quiz session setup with course, topic, academic level, question count, and optional timer.
-- Server-side question selection from approved items only.
-- Correct-answer keys stored in the private schema and not returned by the question query before submission.
+- Server-side question selection from approved legacy items and eligible AI-generated practice questions, without a separate human-review gate.
+- Correct-answer keys remain isolated from student-readable question content and are not returned before submission.
 - Server-side scoring and post-submission explanations.
 - Per-user flashcard decks and cards protected by row-level security.
 - A student can practise only their current level or earlier levels; the database does not assume a particular curriculum applies to every institution.
@@ -36,7 +36,7 @@ The first release exposed a shared-route issue: the Learning Hub was not registe
 
 Offline navigation continues to return users to the Resource Library; the Learning Hub itself is not an offline flashcard/CBT experience.
 
-## Question provenance and review policy
+## Question provenance and labelling policy
 
 Question provenance must be retained as one of:
 - `NUC_ALIGNED_ORIGINAL`
@@ -45,7 +45,7 @@ Question provenance must be retained as one of:
 - `VERIFIED_PAST_QUESTION`
 - `EXTERNAL_LICENSED`
 
-AI-generated questions must be labelled as AI-generated, remain drafts until academic review, and must never be described as verified past questions. Student submissions and unverified source material must not be published as authoritative.
+AI-generated questions must be labelled as AI-generated and must never be described as official NUC questions or verified past questions. Student submissions and unverified source material must not be presented as authoritative.
 
 ## Curriculum handling
 
@@ -60,15 +60,15 @@ The Engineering and Technology CCMAS source includes course structures across 10
 - Session creation and scoring are performed by authenticated RPCs that check the caller's identity and verified Clariva profile.
 - Attempts and responses are readable only by their owner.
 - Flashcard decks and cards are owner-scoped through RLS.
-- Question publication is restricted to records with `review_status = 'approved'`.
+- Eligible AI-generated practice questions are available without manual approval; approved legacy questions remain supported. Retired, superseded, rejected and quarantined content is excluded.
 
 ## Release status and remaining gates
 
 The foundation migration was applied to production on 5 December 2026. Production verification confirmed that the tables are present and that the approved-question count is currently zero. No questions were imported or published as part of this release. As of 9 December, CCMAS course-content/outcome extraction is underway in draft PR #114; the extracted material has not been transformed into a CBT question bank.
 
 Before treating CBT as ready for student use:
-1. Build the admin/reviewer authoring, approval, import and retirement workflow.
-2. Import only properly sourced material. AI-generated questions must be explicitly labelled, remain drafts until academic review, and never be described as verified past questions.
+1. Establish the controlled question authoring/import process; a separate reviewer approval interface is not required.
+2. Import only properly sourced material. AI-generated questions must be explicitly labelled, carry the CBT accuracy notice, and never be described as official NUC questions or verified past questions.
 3. Add automated tests for session ownership, answer-key confidentiality, expiry, scoring, RLS and flashcard isolation.
 4. Test the Learning Hub on mobile and desktop, including low-network behaviour and preservation of the existing offline Resource Library.
 5. Revisit editing, deletion, spaced repetition and offline flashcard sync as separate follow-up features.

@@ -27,14 +27,14 @@ async function initialise(){
 }
 async function loadAvailableCourses(maxLevel){
  panelStatus('Checking the available question bank…');
- const {data,error}=await state.client.from('learning_questions').select('course_code,course_title,level,topic').in('review_status',['approved','published']).lte('level',maxLevel).order('course_code');
+ const {data,error}=await state.client.from('learning_questions').select('course_code,course_title,level,topic').or('review_status.eq.approved,and(provenance_class.eq.AI_GENERATED,review_status.not.in.(retired,superseded,rejected,quarantined))').lte('level',maxLevel).order('course_code');
  if(error){panelStatus('The question bank could not be loaded yet. Please try again later.',true);console.warn(error);return;}
  const unique=new Map();(data||[]).forEach(r=>{const k=String(r.course_code||'').toUpperCase();if(k&&!unique.has(k))unique.set(k,r);});
  const select=$('learning-course');select.replaceChildren(new Option('All available courses',''));
  [...unique.values()].forEach(c=>select.add(new Option(c.course_title?c.course_code+' — '+c.course_title:c.course_code,c.course_code)));
  const pill=document.querySelector('.learning-status-pill');
- if(unique.size){pill.textContent=unique.size+' course'+(unique.size===1?'':'s')+' available';panelStatus('Published practice questions are available in '+unique.size+' course'+(unique.size===1?'':'s')+'.');}
- else{pill.textContent='Question bank in preparation';panelStatus('No practice questions are available for this level yet. Course question sets will appear automatically when generated content passes the publication checks.');}
+ if(unique.size){pill.textContent=unique.size+' course'+(unique.size===1?'':'s')+' available';panelStatus('Available practice questions are listed in '+unique.size+' course'+(unique.size===1?'':'s')+'.');}
+ else{pill.textContent='Question bank in preparation';panelStatus('No practice questions are available for this level yet. Questions will appear here when they are added to the question bank.');}
 }
 async function startSession(event){
  event.preventDefault();if(state.attemptId)return;
