@@ -223,7 +223,7 @@ These findings were read from the connected production database. They are refere
 
 ### Initial migration staging record — 9 December 2026 (historical)
 
-The first repository migration was originally staged at `supabase/migrations/20261209130000_resource_extraction_job_ledger.sql` on the owner-extraction feature branch. Its filename is being aligned to the production-recorded version `20261211183750` in the migration-history reconciliation PR.
+The first repository migration was originally staged at `supabase/migrations/20261209130000_resource_extraction_job_ledger.sql` on the owner-extraction feature branch. Its repository filename is now `20261211183750_resource_extraction_job_ledger.sql`, matching the version recorded in production after PR #128. The SQL file content was preserved byte-for-byte.
 
 It creates the durable job and attempt ledgers, indexes due jobs and expired leases, enables RLS, revokes direct client-role access, and adds a separate `AFTER INSERT` enqueue trigger for PDF resources. The existing resource-upload notification trigger is not replaced or modified.
 
@@ -241,7 +241,7 @@ The following production migration versions are recorded in `supabase_migrations
 - `20261211183752` (`owner_learning_extraction_overview`): owner-only aggregate reporting RPC.
 - `20261211184258` (`learning_resource_leases_and_private_chunks`): document/chunk storage, full-text index, atomic service-role job claim with leases, and lease-token-checked completion/retry handling.
 
-The repository migration files are being renamed to match these production version identifiers in the migration-history reconciliation PR. Do not run a CLI migration push until the PR is merged and local/remote migration lists match.
+The six repository migration filenames now match these production version identifiers after PR #128; their SQL contents were preserved byte-for-byte. The connected environment still has no local Supabase CLI, so a full `supabase migration list` check has not been run. Before any future `db push`, run that command locally and confirm the entire local/remote history is aligned.
 
 Post-application read-only verification confirms RLS is enabled on all job, attempt, document and chunk tables in the `public` schema; `anon` and `authenticated` have no direct table grants; `service_role` has operational table privileges; and only `service_role` can execute the claim/finish RPCs. The owner overview RPC is executable by authenticated callers but checks verified owner role and password-reset state internally.
 
@@ -250,4 +250,4 @@ Post-application read-only verification confirms RLS is enabled on all job, atte
 
 ## Current centrally curated learning-content rollout — 13 December 2026
 
-The centrally curated content migration is recorded in production as version `20261211183545` (`centrally_curated_learning_content`). The matching repository migration filename is being aligned to that version in the migration-history reconciliation PR. Production includes the shared-content decks/cards and learner progress foundation. The existing CBT question bank remains empty; the separate AI-question validation migration in PR #125 is not applied.
+The centrally curated content migration is recorded in production as version `20261211183545` (`centrally_curated_learning_content`). The repository filename is now `20261211183545_centrally_curated_learning_content.sql`, matching the production version after PR #128; the SQL contents were unchanged. Production includes the shared-content decks/cards and learner progress foundation. The existing CBT question bank remains empty; the separate AI-question validation migration in PR #125 is not applied.
