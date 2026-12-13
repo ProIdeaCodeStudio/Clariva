@@ -7,6 +7,7 @@ on:
       - "supabase/migrations/20261213203544_learning_question_validation_gates.sql"
       - "supabase/migrations/20261213205435_ai_cbt_no_review_warning.sql"
       - "supabase/migrations/20261213210216_ai_question_provenance_label.sql"
+      - "supabase/migrations/20261213211000_preserve_published_legacy_cbt.sql"
       - "supabase/tests/**"
       - ".github/workflows/learning-question-validation.yml"
   push:
@@ -16,6 +17,7 @@ on:
       - "supabase/migrations/20261213203544_learning_question_validation_gates.sql"
       - "supabase/migrations/20261213205435_ai_cbt_no_review_warning.sql"
       - "supabase/migrations/20261213210216_ai_question_provenance_label.sql"
+      - "supabase/migrations/20261213211000_preserve_published_legacy_cbt.sql"
       - "supabase/tests/**"
       - ".github/workflows/learning-question-validation.yml"
 
@@ -62,5 +64,8 @@ jobs:
       - name: Apply AI question provenance response migration to disposable PostgreSQL
         run: |
           psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261213210216_ai_question_provenance_label.sql
+      - name: Apply published legacy question compatibility migration to disposable PostgreSQL
+        run: |
+          psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261213211000_preserve_published_legacy_cbt.sql
       - name: Run validation and security regression tests
         run: psql --set ON_ERROR_STOP=1 --file supabase/tests/learning_question_validation.test.sql
