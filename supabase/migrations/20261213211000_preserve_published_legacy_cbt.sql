@@ -100,7 +100,7 @@ begin
 
   select jsonb_agg(jsonb_build_object(
     'id',q.id,'course_code',q.course_code,'course_title',q.course_title,
-    'topic',q.topic,'stem',q.stem,'options',q.options,'difficulty',q.difficulty
+    'topic',q.topic,'provenance_class',q.provenance_class,'stem',q.stem,'options',q.options,'difficulty',q.difficulty
   ) order by array_position(v_question_ids,q.id))
   into v_questions
   from public.learning_questions q where q.id=any(v_question_ids);
