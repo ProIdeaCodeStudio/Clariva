@@ -123,6 +123,11 @@ select public.assert_true(
  (select review_status='draft' from public.learning_questions where id='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'),
  'editing published AI content must withdraw it to draft'
 );
+select public.assert_true(
+ (select structural_status='pending' and mathematical_review_status='pending' and verified_by is null
+  from private.learning_question_validation where question_id='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'),
+ 'content edit must reset both review gates in the same transaction'
+);
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
 set role authenticated;
 do $$
