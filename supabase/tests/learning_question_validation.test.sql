@@ -243,4 +243,31 @@ select public.assert_true(
  'authenticated must not execute trigger function'
 );
 
+
+-- AI-generated draft questions are student-usable without human review.
+-- Rejected content remains excluded, and the private answer key remains inaccessible.
+select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
+set role authenticated;
+select public.assert_true(
+  (select count(*)=1 from public.learning_questions
+   where id='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'),
+  'verified student can read an eligible AI-generated draft question'
+);
+select public.assert_true(
+  (select count(*)=0 from public.learning_questions
+   where id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'),
+  'verified student cannot read rejected AI-generated content'
+);
+select public.assert_true(
+  not has_table_privilege('authenticated','private.learning_question_keys','SELECT'),
+  'no-review access must not expose private answer keys'
+);
+reset role;
+select public.assert_true(
+  position('provenance_class' in pg_get_functiondef(
+    'private.start_learning_session(text,smallint,text,text,text,integer,integer)'::regprocedure
+  )) > 0,
+  'session selection function must include the AI-generated access path'
+);
+
 select 'learning-question-validation tests passed' as result;
