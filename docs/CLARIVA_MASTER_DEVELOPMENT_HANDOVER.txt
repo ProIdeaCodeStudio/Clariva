@@ -1,23 +1,40 @@
 CLARIVA — RESTRICTED TECHNICAL DOCUMENTATION NOTICE
-Revision: 2.6
-Date: 5 December 2026
+Revision: 2.7
+Date: 13 December 2026
 
-This file does not publish technical implementation or operational instructions.
+This public repository contains product-level documentation only. It does not
+publish implementation or privileged operating instructions.
 
-The current public product overview is available in:
+The current public product overview is:
 docs/CLARIVA_DEVELOPMENT_OVERVIEW.txt
 
-The public product record was updated on 5 December 2026 to include the Learning Hub foundation, department profile requirement, notification action update, Learning Hub routing/layout correction, owner user-management redesign and the v52 app-shell refresh. The Learning Hub, department-profile and owner-directory database migrations have been applied to the production project. The push Edge Function is active at version 12. The public Pages rollout and real-device acceptance of the newest frontend changes remain subject to verification. The Learning Hub has no approved questions yet; AI Study Support and the question-authoring/review workflow remain incomplete.
+Current public product status:
+- Clariva's Student Resource Library remains the central live learning
+  experience.
+- The Learning Hub CBT access policy is deployed. Eligible AI-generated
+  practice questions do not require separate human-review approval. Each
+  AI-generated question is labelled and the CBT panel displays an accuracy
+  notice. The production question bank is still empty.
+- Secure document sharing is merged and deployed; end-to-end recipient and
+  device acceptance testing remains outstanding.
+- Automated PDF extraction is not yet operational; the worker and scheduler
+  are not deployed.
+- Detailed curriculum extraction and draft CBT content are not published
+  here. The MTS 201 pilot batch has not been imported into production.
 
-This repository document intentionally does not disclose:
-- How Clariva is implemented or how its internal services work.
-- Source-code structure, database design, security policies or privileged operations.
-- Deployment, maintenance, diagnostic and troubleshooting procedures.
-- Internal account, role-management or recovery workflows.
-- Private operational records, credentials, configuration values or service access details.
+This repository intentionally excludes:
+- Source-code structure and detailed database design.
+- Security policies, access-control implementation and privileged RPCs.
+- Deployment, maintenance, diagnostics and troubleshooting procedures.
+- Internal account, role-management and recovery workflows.
+- Private working records, draft question content, credentials, tokens,
+  configuration values and service-access details.
 
-For technical questions, suspected faults, account-access issues requiring intervention, security concerns or change requests, contact the project owner directly:
+For technical questions, account-access issues requiring intervention,
+security concerns, authorised access to internal records or change requests,
+contact the project owner directly:
 
-Email: proidea2025@gmail.com
+Email: Proidea2025@gmail.com
 
-Do not attempt to derive technical operating procedures from public project documentation. Technical investigation and privileged changes are reserved for the project owner or a developer explicitly authorised by the owner.
+Technical investigation and privileged changes are reserved for the project
+owner or a developer explicitly authorised by the owner.
