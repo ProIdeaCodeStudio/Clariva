@@ -1,5 +1,7 @@
 # CBT question validation and publication gates
 
+**Production status (13 December 2026):** migration file `supabase/migrations/20261213203544_learning_question_validation_gates.sql` matches the production version `20261213203544` (`learning_question_validation_gates`). Read-back confirms the private ledger, public RPC wrappers and three invalidation/reviewer triggers exist. The PostgreSQL 16 regression suite passed in GitHub Actions. Production has no CBT questions or validation-ledger rows yet; the MTS 201 pilot remains a draft and has not been imported or published.
+
 ## Purpose
 
 Clariva separates automated content-shape checks from human mathematical review. Passing structural validation does **not** establish that a question, answer or explanation is mathematically correct.
@@ -66,12 +68,12 @@ The batch currently covers introductory Laplace transforms, bisection and Newton
 
 ## Operational and release safeguards
 
-- The migration has passed the PostgreSQL 16 regression suite in the disposable GitHub Actions database (run [#49160372121](https://github.com/ProIdeaCodeStudio/Clariva/actions/runs/49160372121)); the fixture and suite cover the production table/function contracts used by this migration. No paid Supabase development branch was created. Before production, complete a final review against the full live Supabase schema/auth/RLS configuration and the application integration; do not treat the disposable fixture as a full Supabase integration environment.
-- Do not apply it to production as part of this PR.
+- The migration passed the PostgreSQL 16 regression suite in the disposable GitHub Actions database (run [#49160372121](https://github.com/ProIdeaCodeStudio/Clariva/actions/runs/49160372121)). A read-only production preflight confirmed the relevant columns/constraints, admin/owner authorization helper, private answer-key table protections and absence of conflicting triggers. The migration was then applied to production as version `20261213203544` and its tables, RPCs and triggers were read back successfully. No paid Supabase development branch was created.
+- Do not import or publish the MTS 201 batch until each question has passed structural validation and a separate mathematical review.
 - Do not merge or publish questions merely because structural validation passes.
 - Do not expose the private answer-key table or validation ledger to browser roles.
 - Test verified-admin/owner access, non-admin denial, missing/mismatched answer keys, invalid options, duplicate stems, metadata edits after review (including immediate ledger reset before any later RPC), transition from legacy provenance into `AI_GENERATED`, answer-key update/deletion after review (including withdrawal of published AI questions), automatic withdrawal of edited published AI questions, a verified-to-rejected transition (which must remain `rejected` rather than being reset to `pending`), reviewer deletion/withdrawal, publication refusal and successful CBT session creation after publication.
-- Keep the migration unmerged until the full-schema/auth/RLS review and application integration checks are complete; the PostgreSQL regression suite has passed, but production release approval is still outstanding.
+- The database gates are live; the owner-facing question review interface and end-to-end student CBT question flow still need application-level integration and acceptance testing before any question is published.
 
 ## Current limitation
 
