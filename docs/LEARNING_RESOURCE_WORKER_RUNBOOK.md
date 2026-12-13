@@ -1,8 +1,8 @@
 # Clariva Resource Extraction Worker — Implementation Runbook
 
-**Status:** design only; not deployed.  
-**Scope:** first release handles text-based PDF extraction only.  
-**Related:** `LEARNING_CONTENT_SCHEMA_SPEC.md`.
+**Status:** database queue/schema foundation deployed on 11 December 2026; PDF extraction worker and scheduler are not deployed.  
+**Scope:** planned first release handles text-based PDF extraction only.  
+**Related:** `LEARNING_CONTENT_SCHEMA_SPEC.md`, PR #122.
 
 ## 1. Release boundaries
 
@@ -132,8 +132,11 @@ Do not create a production schedule before the function, secrets, lease behavior
 
 ## 10. Current implementation blockers
 
-- No extraction schema or worker is deployed.
-- No `pgmq` extension is installed; do not assume it.
-- The project migration history has no extraction migration.
-- A local Supabase CLI/Docker workflow has not been verified in the current development environment. Create the actual migration using the CLI's `supabase migration new` workflow and validate it against a local/isolated database before any production deployment.
+- The queue/schema foundation is deployed through PR #122. Production migrations recorded on 11 December 2026: `20261211183750_resource_extraction_job_ledger`, `20261211183752_owner_learning_extraction_overview`, and `20261211184258_learning_resource_leases_and_private_chunks`.
+- Production tables currently reside in the `public` schema (`learning_resource_processing_jobs`, `learning_resource_processing_attempts`, `learning_resource_documents`, `learning_resource_chunks`) with RLS enabled. Read-only production inspection confirms no direct `anon` or `authenticated` table grants; `service_role` has the operational table privileges. Treat these as service-only operational records even though the schema name is `public`.
+- Production currently has zero extraction jobs, zero attempts, zero extracted documents and zero chunks. The enqueue function and resource trigger are present, but the absence of queued jobs means there has not yet been an extraction run.
+- Production has no deployed PDF extraction Edge Function. The active Edge Function list contains `clariva-push`, `verify-group-code`, `clariva-email-reminders` and `document-share`; no extraction worker is present.
+- The current `pg_cron` schedule contains featured-resource expiry, push dispatch and email-verification reminders. There is no extraction-worker schedule.
+- No `pgmq` extension was installed at the last inspection; do not assume it.
+- The worker and scheduler remain a separate implementation/release. Use a no-cost local/test path where available; do not create a paid Supabase branch. Do not schedule or deploy a worker until source validation, bounded parsing, lease-token handling, retries, idempotent chunk replacement, service-only access and acceptance tests have been verified.
 - AI provider selection is not part of PDF extraction. Do not send student/resource content to a model until provider age terms, privacy, data handling, costs and minors-audience eligibility are resolved.
