@@ -1,16 +1,16 @@
 # Learning Content Schema and Access-Control Specification
 
-This specification accompanies the Phase A Learning Hub refactor. It is not a production migration and must not be applied directly.
+This is the reference specification for the Phase A Learning Hub and extraction work. It is not itself a production migration. Several schema components described below have since been deployed; the dated production snapshots near the end of this document distinguish design-time facts from the current rollout state.
 
 ## Existing production facts
 
 - `public."Resources".id` is UUID; `file_url` is the object path in private Storage bucket `clariva-resources`.
 - That bucket is private, has a 50 MiB file limit, and accepts PDF, DOCX, DOC and PowerPoint formats.
 - Resource visibility is already governed by academic-level, verification and scoped course-representative RLS policies.
-- `learning_questions.review_status` currently permits draft, submitted, approved, rejected, retired and superseded. The student SELECT policy and `private.start_learning_session` currently expose only approved questions.
-- Existing `flashcard_decks` and `flashcards` are student-owned. The Learning Hub currently writes to those tables. Both tables were empty when checked in production.
+- `learning_questions.review_status` includes `draft`, `submitted`, `approved`, `rejected`, `retired`, `superseded`, `published` and `quarantined`. The learner SELECT policy and student-facing session RPC allow legacy `approved` and centrally published `published` questions, while preserving verification and academic-level checks.
+- Existing `flashcard_decks` and `flashcards` are student-owned. The Learning Hub currently writes to those tables. Both legacy tables were empty when checked in production. Centrally curated decks/cards and per-user progress tables were added by the 11 December 2026 production migration.
 
-## New shared-content tables
+## Shared-content and resource-processing tables
 
 ### 1. Resource processing
 
@@ -165,7 +165,7 @@ A server-side rule may quarantine an item when it crosses a carefully chosen rep
 - CBT lists both `approved` legacy questions and `published` automatically validated questions. Database RLS and the session RPC must be updated in the matching schema migration before this frontend change is deployed.
 - Until the migration and content tables exist, the feature branch is intentionally not production-ready and must not be merged or deployed.
 
-## Migration implementation gate
+## Original migration implementation gate (historical)
 
 Before writing/applying the actual migration:
 1. Generate it using the installed Supabase CLI workflow (`supabase migration new`) and confirm migration ordering.
@@ -221,9 +221,9 @@ These findings were read from the connected production database. They are refere
 - Do not deploy a worker until a reproducible repository migration and local/isolated test path exist. The connected environment currently exposes Supabase database inspection and Edge Function listing, but no verified local CLI/Docker workflow; therefore no migration or production DDL has been applied as part of this work.
 
 
-### Versioned migration staged — 9 December 2026
+### Initial migration staging record — 9 December 2026 (historical)
 
-The first repository migration is now staged at `supabase/migrations/20261209130000_resource_extraction_job_ledger.sql` on the owner-extraction feature branch.
+The first repository migration was originally staged at `supabase/migrations/20261209130000_resource_extraction_job_ledger.sql` on the owner-extraction feature branch. Its filename is being aligned to the production-recorded version `20261211183750` in the migration-history reconciliation PR.
 
 It creates the durable job and attempt ledgers, indexes due jobs and expired leases, enables RLS, revokes direct client-role access, and adds a separate `AFTER INSERT` enqueue trigger for PDF resources. The existing resource-upload notification trigger is not replaced or modified.
 
@@ -236,11 +236,18 @@ Important boundaries:
 
 ## Extraction queue production rollout (2026-12-11)
 
-The following migrations have now been applied to production:
-- `20261209130000_resource_extraction_job_ledger.sql`: durable job/attempt ledger and separate AFTER INSERT enqueue trigger for PDF resources.
-- `20261211173000_owner_learning_extraction_overview.sql`: owner-only aggregate reporting RPC.
-- `20261211174000_learning_resource_leases_and_private_chunks.sql`: private document/chunk storage, full-text index, atomic service-role job claim with leases, and lease-token-checked completion/retry handling.
+The following production migration versions are recorded in `supabase_migrations.schema_migrations`:
+- `20261211183750` (`resource_extraction_job_ledger`): durable job/attempt ledger and separate AFTER INSERT enqueue trigger for PDF resources.
+- `20261211183752` (`owner_learning_extraction_overview`): owner-only aggregate reporting RPC.
+- `20261211184258` (`learning_resource_leases_and_private_chunks`): document/chunk storage, full-text index, atomic service-role job claim with leases, and lease-token-checked completion/retry handling.
 
-Post-application verification confirms RLS is enabled on all job, attempt, document and chunk tables; anon/authenticated cannot SELECT these operational records; service_role can access them; and only service_role can execute the claim/finish RPCs. The owner overview RPC is executable by authenticated callers but checks verified owner role and password-reset state internally.
+The repository migration files are being renamed to match these production version identifiers in the migration-history reconciliation PR. Do not run a CLI migration push until the PR is merged and local/remote migration lists match.
 
-**Not yet complete:** no PDF extraction Edge Function or scheduled invocation has been deployed. New PDF uploads are now durably queued, but will remain queued until the worker is implemented, deployed and scheduled. The private chunk tables are empty until that worker runs. Do not report the extraction pipeline as operational yet.
+Post-application read-only verification confirms RLS is enabled on all job, attempt, document and chunk tables in the `public` schema; `anon` and `authenticated` have no direct table grants; `service_role` has operational table privileges; and only `service_role` can execute the claim/finish RPCs. The owner overview RPC is executable by authenticated callers but checks verified owner role and password-reset state internally.
+
+**Current state (13 December 2026):** no PDF extraction Edge Function or scheduled invocation has been deployed. Production currently has zero extraction jobs, attempts, documents and chunks. The queue foundation is live, but no PDF extraction has run. Do not report the extraction pipeline as operational yet.
+
+
+## Current centrally curated learning-content rollout — 13 December 2026
+
+The centrally curated content migration is recorded in production as version `20261211183545` (`centrally_curated_learning_content`). The matching repository migration filename is being aligned to that version in the migration-history reconciliation PR. Production includes the shared-content decks/cards and learner progress foundation. The existing CBT question bank remains empty; the separate AI-question validation migration in PR #125 is not applied.
