@@ -231,7 +231,7 @@ Important boundaries:
 - This migration creates the queue ledger only. It does not claim jobs, parse documents, create chunks, schedule a worker, or expose the owner RPC.
 - The source-version key is an idempotent enqueue fingerprint from resource identity/path/size/update time; it is not a content hash. The worker must calculate the verified SHA-256 after downloading the object.
 - Only resources with a non-empty `file_url` and a `.pdf` filename are queued in this first stage. Other accepted formats remain unaffected.
-- The migration is committed to the draft feature branch, but has not been applied to Supabase. Static source checks passed; local PostgreSQL/Supabase migration execution is still outstanding.
+- Historical snapshot as of the initial 9 December draft: the migration had been committed to a feature branch but was not yet applied. It was subsequently deployed to production on 11 December 2026; see the production rollout section below.
 
 
 ## Extraction queue production rollout (2026-12-11)
@@ -250,4 +250,4 @@ Post-application read-only verification confirms RLS is enabled on all job, atte
 
 ## Current centrally curated learning-content rollout — 13 December 2026
 
-The centrally curated content migration is recorded in production as version `20261211183545` (`centrally_curated_learning_content`). The repository filename is now `20261211183545_centrally_curated_learning_content.sql`, matching the production version after PR #128; the SQL contents were unchanged. Production includes the shared-content decks/cards and learner progress foundation. The existing CBT question bank remains empty; the separate AI-question validation migration in PR #125 is not applied.
+The centrally curated content migration is recorded in production as version `20261211183545` (`centrally_curated_learning_content`). The repository filename is now `20261211183545_centrally_curated_learning_content.sql`, matching the production version after PR #128; the SQL contents were unchanged. Production includes the shared-content decks/cards and learner progress foundation. The existing CBT question bank remains unchanged; the separate AI-question validation migration is under review in [PR #136](https://github.com/ProIdeaCodeStudio/Clariva/pull/136). Its PostgreSQL 16 regression suite passes, but the migration has not been applied to production.
