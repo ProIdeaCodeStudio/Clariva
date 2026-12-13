@@ -115,6 +115,60 @@ on public.learning_questions
 for each row execute function private.draft_changed_ai_learning_question();
 
 
+-- A private answer-key change also changes the meaning of the question.
+-- Invalidate prior structural/math review and withdraw published AI content.
+create or replace function private.invalidate_learning_question_key_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_question_id uuid;
+begin
+  if tg_op = 'DELETE' then
+    v_question_id := old.question_id;
+  else
+    if new.correct_option_id is not distinct from old.correct_option_id then
+      return new;
+    end if;
+    v_question_id := new.question_id;
+  end if;
+
+  update private.learning_question_validation
+  set structural_status='pending',
+      structural_errors='[]'::jsonb,
+      mathematical_review_status='pending',
+      verification_note=null,
+      verified_by=null,
+      verified_at=null,
+      validated_at=null,
+      updated_at=now()
+  where question_id=v_question_id;
+
+  update public.learning_questions
+  set review_status='draft',
+      reviewed_by=null,
+      reviewed_at=null,
+      updated_at=now()
+  where id=v_question_id
+    and provenance_class='AI_GENERATED'
+    and review_status in ('approved','published');
+
+  if tg_op = 'DELETE' then return old; end if;
+  return new;
+end;
+$function$;
+revoke all on function private.invalidate_learning_question_key_change() from public, anon, authenticated;
+
+drop trigger if exists learning_question_key_change_invalidates_review
+  on private.learning_question_keys;
+create trigger learning_question_key_change_invalidates_review
+after update of correct_option_id or delete
+on private.learning_question_keys
+for each row execute function private.invalidate_learning_question_key_change();
+
+
 create or replace function private.validate_learning_question(p_question_id uuid)
 returns jsonb
 language plpgsql
