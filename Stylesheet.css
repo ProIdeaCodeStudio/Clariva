@@ -1383,3 +1383,33 @@ body:not(.clariva-dashboard-page) #header {
 .course-rep-search-dropdown[hidden]{display:none}
 .course-rep-search-option{display:block;width:100%;width:100%;padding:11px 13px;border:0;border-bottom:1px solid #e5dcc9;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
 .course-rep-search-option:hover,.course-rep-search-option:focus{background:#f1e8d5;outline:2px solid #8a7a5a;outline-offset:-2px}
+
+
+/* Clariva document-sharing dialog */
+.document-share-dialog{width:min(560px,calc(100vw - 28px));max-width:560px;max-height:min(88dvh,760px);margin:auto;padding:0;overflow:hidden;border:1px solid var(--parchment);border-radius:16px;background:var(--warm-white);color:var(--deep-ink);box-shadow:0 24px 70px rgba(17,16,8,.28)}
+.document-share-dialog::backdrop{background:rgba(17,16,8,.62);backdrop-filter:blur(3px)}
+.document-share-panel{max-height:min(88dvh,760px);overflow-y:auto;padding:clamp(18px,4vw,28px);font-family:var(--font-body)}
+.document-share-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--parchment)}
+.document-share-heading .student-resource-meta{margin:0 0 8px;color:var(--ember-text);font:10px var(--font-label);letter-spacing:2px}
+.document-share-heading h2{margin:0;overflow-wrap:anywhere;color:var(--deep-ink);font:700 clamp(21px,4vw,28px)/1.2 var(--font-display)}
+.document-share-close{display:grid;flex:0 0 38px;width:38px;height:38px;place-items:center;border:1px solid var(--parchment);border-radius:50%;background:transparent;color:var(--deep-ink);font:24px/1 var(--font-body);cursor:pointer}
+.document-share-status{margin:16px 0;padding:12px 14px;border:1px solid var(--parchment);border-radius:9px;background:var(--cream);color:var(--ember-text);font-size:13px;line-height:1.55}
+.document-share-result{margin:16px 0;padding:16px;border:1px solid var(--parchment);border-radius:11px;background:var(--cream)}
+.document-share-result[hidden]{display:none}
+.document-share-result label{display:block;margin-bottom:8px;color:var(--deep-ink);font-size:12px;font-weight:700}
+.document-share-result input{display:block;width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--parchment);border-radius:8px;background:var(--warm-white);color:var(--deep-ink);font:12px var(--font-body)}
+.document-share-actions,.document-share-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.document-share-action{min-height:42px;padding:10px 15px;border:1px solid var(--amber);border-radius:8px;background:var(--amber);color:var(--deep-ink);font:700 12px var(--font-body);cursor:pointer}
+.document-share-action:hover{border-color:var(--burnt-ember);background:var(--burnt-ember);color:white}
+.document-share-action.secondary{border-color:var(--parchment);background:transparent;color:var(--deep-ink)}
+.document-share-action.secondary:hover{border-color:var(--amber);background:var(--amber-05);color:var(--deep-ink)}
+.document-share-action.text{border-color:transparent;background:transparent;color:var(--ember-text)}
+.document-share-action:disabled{opacity:.55;cursor:not-allowed}
+.document-share-existing{margin:20px 0 0}
+.document-share-existing h3{margin:0 0 10px;color:var(--deep-ink);font:700 16px var(--font-display)}
+.document-share-empty{margin:0;padding:12px;border:1px dashed var(--parchment);border-radius:8px;color:var(--ember-text);font-size:13px}
+.document-share-links-list{display:grid;gap:9px}
+.document-share-link-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--parchment);border-radius:9px;background:var(--cream)}
+.document-share-link-detail{display:block;color:var(--ember-text);font-size:12px;line-height:1.5}
+.document-share-note{margin:16px 0 0;color:var(--ember-text);font-size:11px;line-height:1.6}
+@media(max-width:480px){.document-share-dialog{width:calc(100vw - 20px);max-height:90dvh;border-radius:13px}.document-share-panel{max-height:90dvh;padding:17px}.document-share-actions .document-share-action{flex:1}.document-share-footer{justify-content:space-between}.document-share-link-row{align-items:flex-start;flex-direction:column}}
