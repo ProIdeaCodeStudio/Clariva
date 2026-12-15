@@ -311,14 +311,14 @@ declare
 begin
   perform set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
   begin
-    perform private.start_learning_session('cbt',100,null,null,null,20,null);
+    perform private.start_learning_session('cbt',100::smallint,null,null,null,20,null);
     raise exception 'Expected CBT question-count validation to reject 20.';
   exception when others then
     get stacked diagnostics v_message = message_text;
     if v_message not like 'CBT supports 40, 45, 50 or 60 questions.%' then raise; end if;
   end;
   begin
-    perform private.start_learning_session('quiz',100,null,null,null,45,null);
+    perform private.start_learning_session('quiz',100::smallint,null,null,null,45,null);
     raise exception 'Expected Quick Quiz question-count validation to reject 45.';
   exception when others then
     get stacked diagnostics v_message = message_text;
