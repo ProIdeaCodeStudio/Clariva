@@ -5,7 +5,7 @@ const html = readFileSync('LearningHub.html', 'utf8');
 const js = readFileSync('LearningHub.js', 'utf8');
 const learningCss = readFileSync('LearningHub.css', 'utf8');
 const globalCss = readFileSync('Stylesheet.css', 'utf8');
-const migration = readFileSync('supabase/migrations/20261215110000_learning_mode_question_counts_and_automatic_timing.sql', 'utf8');
+const migration = readFileSync('supabase/migrations/20261215202838_learning_mode_question_counts_and_automatic_timing.sql', 'utf8');
 
 for (const [id, label] of [
   ['learning-mode', 'Select practice type'],
