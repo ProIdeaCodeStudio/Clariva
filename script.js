@@ -70,6 +70,38 @@ function openClarivaWebmail(email) {
   if (emailDomain) window.open(destination, "_blank", "noopener,noreferrer");
 }
 
+async function resendClarivaConfirmationEmail() {
+  const button = document.getElementById('resend-confirmation-button');
+  const status = document.getElementById('confirmation-email-status');
+  const email = String(clarivaPendingConfirmationEmail || document.getElementById('login-email')?.value || '').trim();
+  if (!email || !isValidEmail(email)) {
+    if (status) status.textContent = 'Return to sign in and enter the email address for your Clariva account.';
+    return;
+  }
+  if (!supabaseClient) {
+    if (status) status.textContent = 'Email verification is unavailable right now. Try again when you are online.';
+    return;
+  }
+  if (button) { button.disabled = true; button.textContent = 'Sending confirmation…'; }
+  if (status) status.textContent = 'Sending a new confirmation email…';
+  try {
+    const { error } = await supabaseClient.auth.resend({
+      type: 'signup',
+      email,
+      options: { emailRedirectTo: getClarivaSharedDocumentRedirect() }
+    });
+    if (error) throw error;
+    const hasPendingShare = Boolean(getClarivaPendingShareToken());
+    if (status) status.textContent = hasPendingShare
+      ? 'A new confirmation email has been sent. After you verify your email, Clariva will return you to the shared document.'
+      : 'A new confirmation email has been sent. Open it to verify your Clariva account.';
+  } catch (error) {
+    if (status) status.textContent = clarivaFriendlyError(error, 'We could not resend the confirmation email. Try again shortly.');
+  } finally {
+    if (button) { button.disabled = false; button.textContent = 'Resend confirmation email'; }
+  }
+}
+
 function initializeSupabaseClient() {
   if (supabaseClient) return supabaseClient;
 
@@ -270,7 +302,9 @@ async function initializeClarivaPage() {
       showStep('step-3');
     });
   }
-  const emailConfirmationLoginBtn = document.getElementById('email-confirmation-login-button');
+  const resendConfirmationBtn = document.getElementById('resend-confirmation-button');
+  if (resendConfirmationBtn) resendConfirmationBtn.addEventListener('click', resendClarivaConfirmationEmail);
+    const emailConfirmationLoginBtn = document.getElementById('email-confirmation-login-button');
   if (emailConfirmationLoginBtn) {
     emailConfirmationLoginBtn.addEventListener('click', () => {
       openClarivaWebmail(clarivaPendingConfirmationEmail);
@@ -1047,12 +1081,16 @@ if (error) error.classList.remove('visible');
       return;
     }
 
-    const message = /email not confirmed/i.test(signInError.message || '')
-      ? 'Verify your email before signing in.'
-      : clarivaFriendlyError(signInError, 'Email or password is incorrect. If you do not have an account, create one.');
-
+    if (/email not confirmed/i.test(signInError.message || '')) {
+      clarivaPendingConfirmationEmail = email;
+      const confirmationStatus = document.getElementById('confirmation-email-status');
+      if (confirmationStatus) confirmationStatus.textContent = 'This account still needs email verification. Resend the confirmation email below; its link will return you to the shared document if you opened one.';
+      if (buttonLoading) buttonLoading.restore();
+      showStep('step-2');
+      return;
+    }
     if (error) {
-      error.textContent = message;
+      error.textContent = clarivaFriendlyError(signInError, 'Email or password is incorrect. If you do not have an account, create one.');
       error.classList.add('visible');
     }
     if (buttonLoading) buttonLoading.restore();
@@ -1111,6 +1149,8 @@ if (error) error.classList.remove('visible');
   } else {
     if (buttonLoading) buttonLoading.restore();
     clarivaPendingConfirmationEmail = email;
+    const confirmationStatus = document.getElementById('confirmation-email-status');
+    if (confirmationStatus) confirmationStatus.textContent = 'Verify your email to continue. You can resend the confirmation email below if needed.';
     showStep('step-2');
   }
   } catch (exception) {
