@@ -60,12 +60,15 @@ DEVELOPMENT HISTORY
 - 5 December 2026: The Learning Hub route was corrected so it remains open after the shared account/session guard runs. Its spacing and typography were aligned with the shared Clariva design system. The service-worker cache and script asset versions were refreshed to deliver the corrections to installed clients.
 - 5 December 2026: The Owner Dashboard user-management experience was redesigned as a compact, non-horizontally-scrolling directory showing only account name and verification status. Owners can filter all accounts, admins, students or current course representatives, then select a name to view contact, login, creation and academic details. Course-representative status is based on appointments and does not change the account's role.
 - 8 December 2026: A saved-PDF offline-reader correction was merged in PR #115. It attempts to load the cached PDF.js viewer after a fresh app launch and warms the viewer and worker during an online save. Deployment workflow evidence and fresh-launch Android/PWA acceptance are not yet recorded.
-- 8–11 December 2026: Authenticated, revocable, time-limited document sharing was implemented and deployed. End-to-end recipient-flow and device acceptance testing remains outstanding.
+- 8–11 December 2026: The first authenticated, revocable document-sharing release was implemented and deployed with time-limited links. The 15 December update removed automatic link expiry.
 - 6–8 December 2026: The first ten Engineering and Technology programme sections from the NUC CCMAS source were documented in draft PR #114. This is curriculum/course-content extraction for later question authoring, not a completed CBT question bank or production import.
 - 9 December 2026: A second CCMAS extraction batch was opened as draft PR #118, adding ten Environmental Engineering course-content and learning-outcome records. Rendered-page verification and programme-scoped metadata reconciliation remain outstanding; the batch is not merged to the catalogue branch or production.
-- 13 December 2026: CBT access was updated so eligible AI-generated questions can be used without a separate human-review approval step. The student interface labels each AI-generated question and displays an accuracy notice. Verified-account, academic-level and answer-key confidentiality safeguards remain in place. The production question bank is still empty; no MTS 201 pilot questions have been imported.
+- 13 December 2026: CBT access was updated so eligible AI-generated questions can be used without a separate human-review approval step. The student interface labels each AI-generated question and displays an accuracy notice. Verified-account, academic-level and answer-key confidentiality safeguards remain in place. At the time of the CBT policy release, the production question bank was still empty; the MTS 201 questions were imported in the subsequent 15 December update.
 
-CURRENT PRODUCT POSITION — 13 DECEMBER 2026
+- 15 December 2026: Clariva added Share actions to eligible PDF resource cards and the PDF reader. Sharing does not require opening the PDF, links do not expire automatically, and creators can revoke them. Recipients can resume the shared document after authentication and email verification; full real-device acceptance remains outstanding.
+- 15 December 2026: Thirty original AI-generated MTS 201 practice questions were added to the production question bank across three batches. The current official 2026/2027 course outline has not been verified, so the bank is a working practice set rather than a claim of complete official syllabus coverage.
+
+CURRENT PRODUCT POSITION — 15 DECEMBER 2026
 Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator, course-representative and owner experiences, with permissions scoped to each account's role and any active appointment.
 
 The Student Resource Library remains the central live learning experience. It supports browsing academic resources, online PDF reading and eligible saved-resource access. The offline saved-PDF viewer correction was merged, but fresh-launch device acceptance remains a separate validation item. Expanded low-bandwidth behaviour and additional offline capabilities remain under development.
@@ -74,7 +77,7 @@ The Learning Hub now supports CBT practice and course-based revision. Eligible A
 
 Secure document sharing is deployed. Eligible PDF resource cards now have a Share action alongside Open resource and Save for offline, and the PDF reader also provides Share. A link can be created without opening the PDF. Share links do not expire automatically; they remain active until revoked by their creator or the underlying document is removed. Recipients must sign in and verify their Clariva account. Full end-to-end acceptance testing across recipient authentication and devices remains outstanding.
 
-NUC CCMAS curriculum alignment is ongoing. Detailed programme-level extraction and source reconciliation are maintained in owner-controlled documentation. No CBT questions have been imported from that work.
+NUC CCMAS curriculum alignment is ongoing. Detailed programme-level extraction and source reconciliation are maintained in owner-controlled documentation. No CBT questions have been imported from that CCMAS extraction work.
 
 The Owner Dashboard includes account-management and platform-oversight capabilities. Privileged account changes and internal operational procedures remain restricted to the project owner or explicitly authorised personnel.
 
