@@ -113,8 +113,7 @@ Deno.serve(async (req: Request) => {
         .select("id, created_at, revoked_at")
         .eq("resource_id", resourceId)
         .eq("created_by", userId)
-        .order("created_at", { ascending: false })
-        .limit(20);
+        .order("created_at", { ascending: false });
       if (linksError) throw linksError;
       return json({
         links: (links || []).map(link => ({
