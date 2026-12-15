@@ -1,0 +1,89 @@
+name: Document sharing release checks
+
+on:
+  pull_request:
+    paths:
+      - "StudentResources.js"
+      - "SharedDocument.js"
+      - "SharedDocument.html"
+      - "Undergraduates.html"
+      - "script.js"
+      - "index.html"
+      - "service-worker.js"
+      - "supabase/functions/document-share/**"
+      - "supabase/migrations/*document_share_links_no_expiry.sql"
+      - "scripts/document-sharing-contract.test.mjs"
+      - ".github/workflows/document-sharing-validation.yml"
+
+jobs:
+  document-sharing-contract:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: clariva_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d clariva_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check StudentResources.js
+          node --check SharedDocument.js
+          node --check script.js
+      - name: Verify sharing UI, authentication and no-expiry contract
+        run: node scripts/document-sharing-contract.test.mjs
+      - name: Prepare disposable share-link table
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d clariva_test --set ON_ERROR_STOP=1 <<'SQL'
+          CREATE TABLE public.document_share_links (
+            id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+            resource_id uuid NOT NULL,
+            created_by uuid NOT NULL,
+            token_hash text NOT NULL UNIQUE,
+            created_at timestamptz NOT NULL DEFAULT now(),
+            expires_at timestamptz NOT NULL,
+            revoked_at timestamptz
+          );
+          CREATE INDEX document_share_links_expiry_idx
+            ON public.document_share_links(expires_at)
+            WHERE revoked_at IS NULL;
+          INSERT INTO public.document_share_links(resource_id, created_by, token_hash, expires_at)
+          VALUES (gen_random_uuid(), gen_random_uuid(), repeat('a',64), now() + interval '7 days');
+          SQL
+      - name: Apply no-expiry migration
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d clariva_test --set ON_ERROR_STOP=1 --file supabase/migrations/20261215130000_document_share_links_no_expiry.sql
+      - name: Verify share links no longer expire
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d clariva_test --set ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          BEGIN
+            IF (SELECT is_nullable FROM information_schema.columns
+                WHERE table_schema='public' AND table_name='document_share_links'
+                  AND column_name='expires_at') <> 'YES' THEN
+              RAISE EXCEPTION 'expires_at must be nullable';
+            END IF;
+            IF EXISTS (SELECT 1 FROM public.document_share_links WHERE expires_at IS NOT NULL) THEN
+              RAISE EXCEPTION 'existing links must be converted to non-expiring links';
+            END IF;
+            IF to_regclass('public.document_share_links_expiry_idx') IS NOT NULL THEN
+              RAISE EXCEPTION 'expiry index should be removed';
+            END IF;
+          END $$;
+          SQL
