@@ -47,7 +47,7 @@ async function startSession(event){
  if(error){panelStatus(error.message||'A practice session could not be started.',true);return;}
  state.attemptId=data.attempt_id;state.questions=Array.isArray(data.questions)?data.questions:[];state.answers={};state.currentIndex=0;state.mode=mode;
  if(!state.questions.length){panelStatus('No questions were returned for this selection.',true);return;}
- $('learning-session-form').hidden=true;$('learning-results').hidden=true;$('learning-workspace').hidden=false;
+ $('learning-session-form').hidden=true;$('learning-results').hidden=true;$('learning-workspace').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
  $('learning-hero')?.setAttribute('hidden','');document.querySelector('.learning-tabs').hidden=true;
  document.querySelectorAll('.learning-panel').forEach(p=>p.hidden=true);
  $('learning-workspace-title').textContent=mode==='cbt'?'CBT practice':'Quick Quiz';
