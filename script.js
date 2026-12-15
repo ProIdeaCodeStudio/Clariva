@@ -23,8 +23,7 @@ function getClarivaPendingShareToken() {
   }
   try {
     const stored = JSON.parse(sessionStorage.getItem('clariva-pending-share-v1') || 'null');
-    if (stored?.token && /^[A-Za-z0-9_-]{40,60}$/.test(stored.token) &&
-        return stored.token;
+    if (stored?.token && /^[A-Za-z0-9_-]{40,60}$/.test(stored.token)) return stored.token;
     sessionStorage.removeItem('clariva-pending-share-v1');
   } catch (_) {}
   return '';
