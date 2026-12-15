@@ -47,7 +47,7 @@
   <link rel="stylesheet" href="Stylesheet.css">
   <link rel="stylesheet" href="PWAInstall.css?v=20261128-1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="script.js?v=20261215-1" defer></script>
+  <script src="script.js?v=20261215-2" defer></script>
   <script src="PWAInstall.js?v=20261128-1" defer></script>
   <script src="notifications.js?v=20261205-2" defer></script>
   <script src="connectivity.js?v=20261121-2" defer></script>
@@ -144,6 +144,10 @@
             href="https://chat.whatsapp.com/JhEBwDkfKWgB46dZ3y3ZnK?mode=gi_t"
             target="_blank" rel="noopener noreferrer">Join the optional WhatsApp community</a>.
         </p>
+        <p class="gate-note" id="confirmation-email-status" role="status" aria-live="polite">Check your inbox for the confirmation link.</p>
+        <button type="button" class="gate-btn gate-btn-outline" id="resend-confirmation-button">
+          Resend confirmation email
+        </button>
         <button type="button" class="gate-btn gate-btn-outline"
   id="email-confirmation-login-button">
   Check Your Email
