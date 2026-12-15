@@ -173,10 +173,10 @@ async function flipFlashcard(){
 function shuffleCards(){for(let i=state.cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.cards[i],state.cards[j]]=[state.cards[j],state.cards[i]];}state.cardIndex=0;state.showingBack=false;renderFlashcard();}
 function bindEvents(){
  document.querySelectorAll('.learning-tab').forEach(b=>b.addEventListener('click',()=>switchPanel(b.dataset.panel)));
- $('learning-duration-wrap').hidden=true;
+ $('learning-duration-wrap').hidden=true;$('learning-duration').required=false;
  $('learning-mode').addEventListener('change',()=>{
   const mode=$('learning-mode').value;
-  $('learning-duration-wrap').hidden=mode!=='cbt';
+  $('learning-duration-wrap').hidden=mode!=='cbt';$('learning-duration').required=mode==='cbt';
   $('learning-mode-hint').textContent=mode==='cbt'?'Timed exam simulation. Questions appear one at a time; results are shown after submission.':mode==='quiz'?'Untimed revision. All selected questions appear together; submit to see your score and explanations.':'Choose CBT for an exam-style test or Quick Quiz for untimed revision.';
  });
  $('learning-session-form').addEventListener('submit',startSession);
