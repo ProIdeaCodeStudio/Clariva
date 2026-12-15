@@ -24,7 +24,7 @@ function getClarivaPendingShareToken() {
   try {
     const stored = JSON.parse(sessionStorage.getItem('clariva-pending-share-v1') || 'null');
     if (stored?.token && /^[A-Za-z0-9_-]{40,60}$/.test(stored.token) &&
-        Date.now() - Number(stored.savedAt || 0) < 30 * 60 * 1000) return stored.token;
+        return stored.token;
     sessionStorage.removeItem('clariva-pending-share-v1');
   } catch (_) {}
   return '';
@@ -1091,12 +1091,16 @@ if (error) error.classList.remove('visible');
 
   if (studentData.password_reset_required === true) {
     if (buttonLoading) buttonLoading.restore();
-    window.location.href = 'reset-password.html';
+    const pendingShareToken = getClarivaPendingShareToken();
+    window.location.href = pendingShareToken
+      ? 'reset-password.html?share=' + encodeURIComponent(pendingShareToken)
+      : 'reset-password.html';
     return;
   }
 
   if (studentData.Verified === true) {
     if (buttonLoading) buttonLoading.restore();
+    if (continueToPendingSharedDocument()) return;
     const role = String(studentData.Role || '').toLowerCase();
     if (role === 'owner') {
       window.location.replace('OwnerDashboard.html');
