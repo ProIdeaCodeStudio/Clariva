@@ -302,3 +302,26 @@ select public.assert_true(
 );
 
 select 'learning-question-validation tests passed' as result;
+
+
+-- Fixed mode-specific question-count limits are enforced server-side.
+do $$
+declare
+  v_message text;
+begin
+  perform set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+  begin
+    perform private.start_learning_session('cbt',100,null,null,null,20,null);
+    raise exception 'Expected CBT question-count validation to reject 20.';
+  exception when others then
+    get stacked diagnostics v_message = message_text;
+    if v_message not like 'CBT supports 40, 45, 50 or 60 questions.%' then raise; end if;
+  end;
+  begin
+    perform private.start_learning_session('quiz',100,null,null,null,45,null);
+    raise exception 'Expected Quick Quiz question-count validation to reject 45.';
+  exception when others then
+    get stacked diagnostics v_message = message_text;
+    if v_message not like 'Quick Quiz supports 20, 30, 40, 60 or 100 questions.%' then raise; end if;
+  end;
+end $$;
