@@ -1,6 +1,21 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
+const CBT_COUNTS=[40,45,50,60],QUIZ_COUNTS=[20,30,40,60,100];
+const cbtMinutes=count=>count===40?20:count===45?25:30;
+function refreshQuestionCounts(){
+ const mode=$('learning-mode').value,counts=mode==='cbt'?CBT_COUNTS:mode==='quiz'?QUIZ_COUNTS:[];
+ const select=$('learning-count'),previous=Number(select.value);
+ select.replaceChildren(new Option('Select question count','',{selected:true,disabled:true}));
+ counts.forEach(n=>select.add(new Option(n+' questions',String(n))));
+ if(counts.includes(previous))select.value=String(previous);
+ refreshCbtTiming();
+}
+function refreshCbtTiming(){
+ const cbt=$('learning-mode').value==='cbt',count=Number($('learning-count').value);
+ $('learning-duration-wrap').hidden=!cbt||!CBT_COUNTS.includes(count);
+ if(cbt&&CBT_COUNTS.includes(count))$('learning-duration-display').textContent=cbtMinutes(count)+' minutes';
+}
 const state = {client:null,user:null,profile:null,questions:[],answers:{},attemptId:null,currentIndex:0,timerId:null,secondsLeft:0,decks:[],cards:[],cardIndex:0,showingBack:false,mode:'',maxLevel:100};
 function status(message,error=false){const n=$('learning-global-status');if(n){n.textContent=message||'';n.dataset.state=error?'error':'info';}}
 function panelStatus(message,error=false){const n=$('learning-question-status');n.textContent=message;n.dataset.state=error?'error':'info';}
