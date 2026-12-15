@@ -18,11 +18,11 @@
   <link rel="stylesheet" href="PWAInstall.css?v=20261128-1">
   <link rel="stylesheet" href="ProfileMenu.css?v=20261129-4">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="script.js?v=20261211-3" defer></script>
+  <script src="script.js?v=20261215-1" defer></script>
   <script src="PWAInstall.js?v=20261128-1" defer></script>
   <script src="notifications.js?v=20261205-2" defer></script>
   <script src="ProfileMenu.js?v=20261205-1" defer></script>
-  <script src="StudentResources.js?v=20261211-3" defer></script>
+  <script src="StudentResources.js?v=20261215-1" defer></script>
   <link rel="stylesheet" href="GuidedTour.css?v=20261124-5">
   <script src="GuidedTour.js?v=20261205-6" defer></script>
   <link rel="icon" type="image/png" href="ClarivaTpLetterMark.png">
@@ -594,6 +594,7 @@
       <button id="pdf-reader-next" type="button" aria-label="Next page" title="Next page">›</button>
       <button id="pdf-reader-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
       <button id="pdf-reader-zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+      <button id="pdf-reader-share" type="button" aria-label="Share this document" title="Share this document">Share</button>
       <button id="pdf-reader-close" type="button" aria-label="Close resource viewer" title="Close viewer">×</button>
     </div>
       <button class="pdf-reader-overlay-arrow pdf-reader-overlay-arrow-prev" id="pdf-reader-overlay-prev" type="button" aria-label="Previous page" title="Previous page" disabled>‹</button>
@@ -605,6 +606,35 @@
     </div>
   </section>
 
+  <dialog id="document-share-dialog" class="document-share-dialog" aria-labelledby="document-share-title">
+    <section class="document-share-panel">
+      <div class="document-share-heading">
+        <div>
+          <p class="student-resource-meta">CLARIVA DOCUMENT SHARING</p>
+          <h2 id="document-share-title">Share document</h2>
+        </div>
+        <button id="document-share-close" class="document-share-close" type="button" aria-label="Close sharing panel">×</button>
+      </div>
+      <p id="document-share-status" class="document-share-status" role="status" aria-live="polite">Preparing secure sharing…</p>
+      <div id="document-share-result" class="document-share-result" hidden>
+        <label for="document-share-url">Your secure link</label>
+        <input id="document-share-url" type="url" readonly>
+        <div class="document-share-actions">
+          <button id="document-share-copy" class="document-share-action" type="button">Copy link</button>
+          <button id="document-share-native" class="document-share-action secondary" type="button">Share…</button>
+        </div>
+      </div>
+      <div class="document-share-existing">
+        <h3>Your links for this document</h3>
+        <div id="document-share-links"><p class="document-share-empty">Loading links…</p></div>
+      </div>
+      <div class="document-share-footer">
+        <button id="document-share-create" class="document-share-action secondary" type="button">Create another link</button>
+        <button id="document-share-close-footer" class="document-share-action text" type="button">Done</button>
+      </div>
+      <p class="document-share-note">Links stay active until you revoke them or the document is removed. Recipients must sign in and verify their Clariva account.</p>
+    </section>
+  </dialog>
   <footer id="footer">
     <div class="container">
       <div class="footer-inner">

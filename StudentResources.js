@@ -19,6 +19,8 @@
   let pdfHistoryEntryActive = false;
   let offlineDbPromise = null;
   let activePdfObjectUrl = null;
+  let activeResource = null;
+  let activeShareResource = null;
   let activePdf = null;
   let activePdfPage = 1;
   let pdfScale = 1;
@@ -514,6 +516,14 @@
 
     const isPdfResource = String(resource.file_name || '').toLowerCase().endsWith('.pdf') ||
       String(resource.resource_type || '').toLowerCase().includes('pdf');
+    if (['student', 'admin', 'owner'].includes(currentUserRole) && isPdfResource && resource.id && resource.file_url) {
+      const shareButton = document.createElement('button');
+      shareButton.type = 'button';
+      shareButton.className = 'student-resource-open student-resource-share';
+      shareButton.textContent = 'Share';
+      shareButton.addEventListener('click', () => openShareDialog(resource));
+      card.appendChild(shareButton);
+    }
     if (['student', 'admin', 'owner'].includes(currentUserRole) && isPdfResource && resource.id) {
       const offlineButton = document.createElement('button');
       offlineButton.type = 'button';
@@ -1095,6 +1105,7 @@
       activePdf = null;
     }
     reader.hidden = true;
+    activeResource = null;
     const offlineFrame = getElement('pdf-reader-offline-frame');
     if (offlineFrame) { offlineFrame.hidden = true; offlineFrame.removeAttribute('src'); }
     document.body.classList.remove('pdf-reader-open');
@@ -1149,6 +1160,7 @@
     button.textContent = 'Preparing viewer…';
 
     try {
+      activeResource = resource;
       // Storage RLS independently verifies the signed-in student's level.
       let documentUrl = null;
       if (cachedCopy?.blob) {
@@ -1186,6 +1198,165 @@
       button.disabled = false;
       button.textContent = originalText;
     }
+  }
+
+  function formatShareCreatedAt(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? 'Date unavailable' :
+      date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  async function invokeDocumentShare(action, resourceId, extra = {}) {
+    if (!client || !currentUserId) throw new Error('Sign in with your verified Clariva account to share documents.');
+    if (!navigator.onLine) throw new Error('Connect to the internet to create or manage a share link.');
+    const { data, error } = await client.functions.invoke('document-share', {
+      body: { action, resource_id: resourceId, ...extra }
+    });
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+    return data;
+  }
+
+  async function loadShareLinks(resource) {
+    const list = getElement('document-share-links');
+    if (!list) return;
+    list.replaceChildren();
+    const data = await invokeDocumentShare('list', resource.id);
+    const links = Array.isArray(data.links) ? data.links : [];
+    if (!links.length) {
+      list.appendChild(makeTextElement('p', 'document-share-empty', 'No share links have been created for this document yet.'));
+      return;
+    }
+    links.forEach(link => {
+      const row = document.createElement('div');
+      row.className = 'document-share-link-row';
+      const detail = makeTextElement('span', 'document-share-link-detail',
+        (link.revoked ? 'Revoked · ' : 'Active · ') + formatShareCreatedAt(link.created_at));
+      row.appendChild(detail);
+      if (!link.revoked) {
+        const revoke = document.createElement('button');
+        revoke.type = 'button';
+        revoke.className = 'document-share-action secondary';
+        revoke.textContent = 'Revoke';
+        revoke.addEventListener('click', async () => {
+          revoke.disabled = true;
+          try {
+            await invokeDocumentShare('revoke', resource.id, { link_id: link.id });
+            await loadShareLinks(resource);
+            const status = getElement('document-share-status');
+            if (status) status.textContent = 'The share link has been revoked.';
+          } catch (error) {
+            revoke.disabled = false;
+            const status = getElement('document-share-status');
+            if (status) status.textContent = error.message || 'The link could not be revoked.';
+          }
+        });
+        row.appendChild(revoke);
+      }
+      list.appendChild(row);
+    });
+  }
+
+  async function createDocumentShareLink(resource) {
+    const create = getElement('document-share-create');
+    const status = getElement('document-share-status');
+    const result = getElement('document-share-result');
+    if (!resource?.id) return;
+    if (create) { create.disabled = true; create.textContent = 'Creating link…'; }
+    if (status) status.textContent = 'Creating a secure share link…';
+    if (result) result.hidden = true;
+    try {
+      const data = await invokeDocumentShare('create', resource.id);
+      const field = getElement('document-share-url');
+      if (!data.share_url || !field) throw new Error('Clariva did not return a share link.');
+      field.value = data.share_url;
+      if (result) result.hidden = false;
+      if (status) status.textContent = 'Link created. It stays active until you revoke it or the document is removed.';
+      await loadShareLinks(resource);
+    } catch (error) {
+      if (status) status.textContent = error.message || 'A share link could not be created. Try again.';
+    } finally {
+      if (create) { create.disabled = false; create.textContent = 'Create another link'; }
+    }
+  }
+
+  async function openShareDialog(resource) {
+    if (!resource?.id) return;
+    activeShareResource = resource;
+    const dialog = getElement('document-share-dialog');
+    const title = getElement('document-share-title');
+    const status = getElement('document-share-status');
+    const result = getElement('document-share-result');
+    const field = getElement('document-share-url');
+    if (!dialog) {
+      setLibraryStatus('The document-sharing panel is unavailable. Refresh Clariva and try again.', 'error');
+      return;
+    }
+    if (title) title.textContent = resource.title || resource.file_name || 'Share document';
+    if (status) status.textContent = 'Preparing secure sharing…';
+    if (result) result.hidden = true;
+    if (field) field.value = '';
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    try {
+      await loadShareLinks(resource);
+      await createDocumentShareLink(resource);
+    } catch (error) {
+      if (status) status.textContent = error.message || 'Sharing is unavailable right now.';
+    }
+  }
+
+  async function copyDocumentShareLink() {
+    const field = getElement('document-share-url');
+    const status = getElement('document-share-status');
+    if (!field?.value) return;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(field.value);
+      } else {
+        field.focus();
+        field.select();
+        if (!document.execCommand('copy')) throw new Error('Copy is not supported in this browser.');
+      }
+      if (status) status.textContent = 'Share link copied. You can now send it to your recipient.';
+    } catch (_) {
+      field.focus();
+      field.select();
+      if (status) status.textContent = 'Select the link above and copy it.';
+    }
+  }
+
+  async function shareDocumentLink() {
+    const field = getElement('document-share-url');
+    const resource = activeShareResource;
+    if (!field?.value || !resource) return;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: resource.title || 'Clariva learning document', text: 'Open this learning document in Clariva.', url: field.value });
+      } catch (error) {
+        if (error?.name !== 'AbortError') {
+          const status = getElement('document-share-status');
+          if (status) status.textContent = 'The share sheet could not be opened. Copy the link instead.';
+        }
+      }
+    } else {
+      await copyDocumentShareLink();
+    }
+  }
+
+  function initializeDocumentSharing() {
+    getElement('document-share-close')?.addEventListener('click', () => getElement('document-share-dialog')?.close());
+    getElement('document-share-copy')?.addEventListener('click', copyDocumentShareLink);
+    getElement('document-share-native')?.addEventListener('click', shareDocumentLink);
+    getElement('document-share-create')?.addEventListener('click', () => {
+      if (activeShareResource) void createDocumentShareLink(activeShareResource);
+    });
+    getElement('pdf-reader-share')?.addEventListener('click', () => {
+      if (activeResource) void openShareDialog(activeResource);
+    });
+    getElement('document-share-dialog')?.addEventListener('click', event => {
+      if (event.target === getElement('document-share-dialog')) getElement('document-share-dialog').close();
+    });
   }
 
   function initializePdfReaderControls() {
@@ -1362,6 +1533,7 @@
     filter?.addEventListener('change', renderResources);
     initializeSemesterNavigation();
     initializePdfReaderControls();
+    initializeDocumentSharing();
 
     loadResources();
   }

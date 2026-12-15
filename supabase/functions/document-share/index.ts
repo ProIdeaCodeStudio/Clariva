@@ -77,19 +77,51 @@ Deno.serve(async (req: Request) => {
           return json({ error: "You cannot share a document outside your academic access." }, 403);
         }
       }
-      const days = Math.min(30, Math.max(1, Number(body?.expires_in_days) || 7));
       const token = randomToken();
       const tokenHash = await hashToken(token);
-      const expiresAt = new Date(Date.now() + days * 86400000).toISOString();
       const { data: link, error: insertError } = await admin.from("document_share_links")
-        .insert({ resource_id: resourceId, created_by: userId, token_hash: tokenHash, expires_at: expiresAt })
-        .select("id, expires_at").single();
+        .insert({ resource_id: resourceId, created_by: userId, token_hash: tokenHash })
+        .select("id, created_at").single();
       if (insertError) throw insertError;
       return json({
         share_url: "https://proideacodestudio.github.io/Clariva/SharedDocument.html?share=" + encodeURIComponent(token),
         link_id: link.id,
-        expires_at: link.expires_at,
+        created_at: link.created_at,
         title: resource.title || resource.file_name || "Shared document"
+      });
+    }
+
+    if (action === "list") {
+      const resourceId = String(body?.resource_id || "");
+      if (!/^[0-9a-f-]{36}$/i.test(resourceId)) return json({ error: "A valid document is required." }, 400);
+      const { data: resource, error } = await admin.from("Resources")
+        .select("id, title, file_name, file_url, level, resource_type, visibility")
+        .eq("id", resourceId).maybeSingle();
+      if (error) throw error;
+      if (!resource || resource.visibility !== true || !resource.file_url) return json({ error: "This document is not available for sharing." }, 404);
+      const isPdf = String(resource.file_name || "").toLowerCase().endsWith(".pdf") ||
+        String(resource.resource_type || "").toLowerCase().includes("pdf");
+      if (!isPdf) return json({ error: "Only PDF learning resources can be shared with a document link." }, 415);
+      if (role === "student") {
+        const studentLevel = Number.parseInt(String(profile.Level || ""), 10);
+        const resourceLevel = Number(resource.level);
+        if (!Number.isFinite(studentLevel) || !Number.isFinite(resourceLevel) || resourceLevel > studentLevel) {
+          return json({ error: "You cannot manage sharing for a document outside your academic access." }, 403);
+        }
+      }
+      const { data: links, error: linksError } = await admin.from("document_share_links")
+        .select("id, created_at, revoked_at")
+        .eq("resource_id", resourceId)
+        .eq("created_by", userId)
+        .order("created_at", { ascending: false })
+        .limit(20);
+      if (linksError) throw linksError;
+      return json({
+        links: (links || []).map(link => ({
+          id: link.id,
+          created_at: link.created_at,
+          revoked: Boolean(link.revoked_at)
+        }))
       });
     }
 
@@ -110,11 +142,11 @@ Deno.serve(async (req: Request) => {
       if (!/^[A-Za-z0-9_-]{40,60}$/.test(token)) return json({ error: "This sharing link is invalid." }, 400);
       const tokenHash = await hashToken(token);
       const { data: link, error } = await admin.from("document_share_links")
-        .select("id, resource_id, expires_at, revoked_at")
+        .select("id, resource_id, revoked_at")
         .eq("token_hash", tokenHash).maybeSingle();
       if (error) throw error;
-      if (!link || link.revoked_at || new Date(link.expires_at).getTime() <= Date.now()) {
-        return json({ error: "This sharing link has expired or been revoked." }, 404);
+      if (!link || link.revoked_at) {
+        return json({ error: "This sharing link has been revoked or is no longer available." }, 404);
       }
       const { data: resource, error: resourceError } = await admin.from("Resources")
         .select("id, title, file_name, file_url, resource_type")

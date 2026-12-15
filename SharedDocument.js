@@ -65,10 +65,19 @@
       return;
     }
     const { data: profile, error: profileError } = await client.from('students')
-      .select('Verified').eq('user_id', data.user.id).single();
-    if (profileError || profile?.Verified !== true) {
+      .select('Verified, password_reset_required').eq('user_id', data.user.id).single();
+    if (profileError || !profile) {
+      title.textContent = 'Account access unavailable';
+      showMessage('We could not confirm your Clariva account. Return to sign in and try again.', true);
+      return;
+    }
+    if (profile.password_reset_required === true) {
+      location.replace('reset-password.html?share=' + encodeURIComponent(token));
+      return;
+    }
+    if (profile.Verified !== true) {
       title.textContent = 'Verify your email to continue';
-      showMessage('This shared document is available after your Clariva account email has been verified. Complete verification, then open the link from your email again.', true);
+      showMessage('Check your email and complete verification. The confirmation link will bring you back to this shared document; you do not need to find or reopen the original link.', true);
       return;
     }
     await redeem();
