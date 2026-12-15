@@ -66,7 +66,7 @@ jobs:
       - name: Apply no-expiry migration
         env:
           PGPASSWORD: postgres
-        run: psql -h localhost -U postgres -d clariva_test --set ON_ERROR_STOP=1 --file supabase/migrations/20261215130000_document_share_links_no_expiry.sql
+        run: psql -h localhost -U postgres -d clariva_test --set ON_ERROR_STOP=1 --file supabase/migrations/20261215100023_document_share_links_no_expiry.sql
       - name: Verify share links no longer expire
         env:
           PGPASSWORD: postgres
