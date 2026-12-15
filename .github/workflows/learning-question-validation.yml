@@ -14,6 +14,7 @@ on:
       - "LearningHub.css"
       - "Stylesheet.css"
       - "scripts/learning-hub-ui-contract.test.mjs"
+      - "supabase/migrations/20261215110000_learning_mode_question_counts_and_automatic_timing.sql"
       - ".github/workflows/learning-question-validation.yml"
   push:
     branches:
