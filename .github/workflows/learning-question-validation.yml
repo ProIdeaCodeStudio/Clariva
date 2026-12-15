@@ -8,6 +8,11 @@ on:
       - "supabase/migrations/20261213205435_ai_cbt_no_review_warning.sql"
       - "supabase/migrations/20261213210216_ai_question_provenance_label.sql"
       - "supabase/migrations/20261213210716_preserve_published_legacy_cbt.sql"
+      - "supabase/migrations/20261215110000_learning_mode_question_counts_and_automatic_timing.sql"
+      - "LearningHub.html"
+      - "LearningHub.js"
+      - "LearningHub.css"
+      - "scripts/learning-hub-ui-contract.test.mjs"
       - "supabase/tests/**"
       - "LearningHub.html"
       - "LearningHub.js"
@@ -77,5 +82,7 @@ jobs:
       - name: Apply published legacy question compatibility migration to disposable PostgreSQL
         run: |
           psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261213210716_preserve_published_legacy_cbt.sql
+      - name: Apply fixed question-count and automatic timing migration to disposable PostgreSQL
+        run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261215110000_learning_mode_question_counts_and_automatic_timing.sql
       - name: Run validation and security regression tests
         run: psql --set ON_ERROR_STOP=1 --file supabase/tests/learning_question_validation.test.sql
