@@ -24,11 +24,11 @@ declare
   v_duration_seconds integer := null;
 begin
   if v_user_id is null then raise exception 'Sign in is required.'; end if;
-  if p_mode not in ('cbt','quiz') then raise exception 'Unsupported practice mode.'; end if;
+  if p_mode is null or p_mode not in ('cbt','quiz') then raise exception 'Unsupported practice mode.'; end if;
   if p_level not in (100,200,300,400,500) then raise exception 'Invalid academic level.'; end if;
 
   if p_mode = 'cbt' then
-    if p_question_count not in (40,45,50,60) then
+    if p_question_count is null or p_question_count not in (40,45,50,60) then
       raise exception 'CBT supports 40, 45, 50 or 60 questions.';
     end if;
     v_duration_seconds := case p_question_count
@@ -38,7 +38,7 @@ begin
       when 60 then 1800
     end;
   else
-    if p_question_count not in (20,30,40,60,100) then
+    if p_question_count is null or p_question_count not in (20,30,40,60,100) then
       raise exception 'Quick Quiz supports 20, 30, 40, 60 or 100 questions.';
     end if;
     v_duration_seconds := null;
