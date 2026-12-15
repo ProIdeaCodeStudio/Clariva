@@ -28,6 +28,9 @@ assert.match(page, /id="document-share-dialog"/);
 assert.match(page, /Links stay active until you revoke them/);
 
 assert.match(auth, /emailRedirectTo: getClarivaSharedDocumentRedirect\(\)/);
+assert.match(auth, /auth\.resend\(/);
+assert.match(auth, /resend-confirmation-button/);
+assert.match(page, /id="resend-confirmation-button"/);
 assert.match(auth, /if \(continueToPendingSharedDocument\(\)\) return;/);
 assert.match(auth, /reset-password\.html\?share=/);
 assert.match(shared, /confirmation link will bring you back to this shared document/);
