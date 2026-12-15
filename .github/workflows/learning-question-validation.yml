@@ -9,6 +9,11 @@ on:
       - "supabase/migrations/20261213210216_ai_question_provenance_label.sql"
       - "supabase/migrations/20261213210716_preserve_published_legacy_cbt.sql"
       - "supabase/tests/**"
+      - "LearningHub.html"
+      - "LearningHub.js"
+      - "LearningHub.css"
+      - "Stylesheet.css"
+      - "scripts/learning-hub-ui-contract.test.mjs"
       - ".github/workflows/learning-question-validation.yml"
   push:
     branches:
@@ -49,6 +54,10 @@ jobs:
       PGDATABASE: clariva_test
     steps:
       - uses: actions/checkout@v4
+      - name: Validate Learning Hub JavaScript and UI contract
+        run: |
+          node --check LearningHub.js
+          node scripts/learning-hub-ui-contract.test.mjs
       - name: Install PostgreSQL client
         run: |
           sudo apt-get update
