@@ -72,7 +72,7 @@ The Student Resource Library remains the central live learning experience. It su
 
 The Learning Hub now supports CBT practice and course-based revision. Eligible AI-generated questions do not require a separate human-review approval step. Each such question is labelled as AI-generated, and a notice at the bottom of the CBT panel explains that some questions or answers may be wrong. Existing account verification and academic-level restrictions remain in place. The production question bank is currently empty, and the MTS 201 pilot batch has not been imported. The AI Study Assistant and automated question-generation/import pipeline remain separate development work.
 
-Secure document sharing has been merged and deployed. It supports controlled, time-limited sharing of selected online PDF resources with verified Clariva accounts. End-to-end acceptance testing across recipient signup, verification, expiry, revocation and multiple devices remains outstanding. It should not be described as fully acceptance-tested.
+Secure document sharing is being completed with Share actions on PDF resource cards and inside the PDF reader. Links are intended to remain active until revoked by their creator or the underlying document is removed. Recipients must sign in and verify their Clariva account. Final end-to-end acceptance testing remains outstanding.
 
 NUC CCMAS curriculum alignment is ongoing. Detailed programme-level extraction and source reconciliation are maintained in owner-controlled documentation. No CBT questions have been imported from that work.
 
