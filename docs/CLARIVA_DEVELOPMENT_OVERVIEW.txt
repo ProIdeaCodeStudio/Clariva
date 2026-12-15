@@ -97,4 +97,4 @@ This public record deliberately excludes source-code structure, database design,
 END OF PUBLIC DEVELOPMENT OVERVIEW
 
 
-- 15 December 2026: Practice setup now offers CBT question counts of 40, 45, 50 and 60 only. CBT duration is assigned automatically: 40 questions = 20 minutes; 45 = 25 minutes; 50 or 60 = 30 minutes. Quick Quiz offers 20, 30, 40, 60 and 100 questions and has no timer-setting control or countdown. The database enforces the allowed counts and authoritative CBT duration; it also refuses to start if the selected number of available questions cannot be supplied.
+- 15 December 2026: Migration 20261215202838 is applied in production. Practice setup now offers CBT question counts of 40, 45, 50 and 60 only. CBT duration is assigned automatically: 40 questions = 20 minutes; 45 = 25 minutes; 50 or 60 = 30 minutes. Quick Quiz offers 20, 30, 40, 60 and 100 questions and has no timer-setting control or countdown. The database enforces the allowed counts and authoritative CBT duration; it also refuses to start if the selected number of available questions cannot be supplied.
