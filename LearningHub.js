@@ -185,7 +185,7 @@ function bindEvents(){
   $('learning-hero').hidden=false;document.querySelector('.learning-tabs').hidden=false;
   $('panel-cbt').hidden=false;document.querySelectorAll('.learning-panel').forEach(p=>{if(p.id!=='panel-cbt')p.hidden=true;});
   $('learning-results').hidden=true;state.questions=[];state.answers={};state.mode='';
-  $('learning-session-form').reset();$('learning-duration-wrap').hidden=false;$('learning-mode-hint').textContent='Choose CBT for an exam-style test or Quick Quiz for untimed revision.';
+  $('learning-session-form').reset();$('learning-duration-wrap').hidden=true;$('learning-duration').required=false;$('learning-mode-hint').textContent='Choose CBT for an exam-style test or Quick Quiz for untimed revision.';
  });
  $('learning-previous').addEventListener('click',()=>moveQuestion(-1));$('learning-next').addEventListener('click',()=>moveQuestion(1));$('learning-submit').addEventListener('click',()=>submitSession(false));
  $('learning-review-deck').addEventListener('change',e=>loadReviewDeck(e.target.value));
