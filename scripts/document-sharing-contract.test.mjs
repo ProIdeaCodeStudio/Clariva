@@ -7,7 +7,7 @@ const resources = read('StudentResources.js');
 const page = read('Undergraduates.html');
 const auth = read('script.js');
 const shared = read('SharedDocument.js');
-const migration = read('supabase/migrations/20261215130000_document_share_links_no_expiry.sql');
+const migration = read('supabase/migrations/20261215100023_document_share_links_no_expiry.sql');
 
 assert.match(edge, /if \(action === "create"\)/);
 assert.match(edge, /if \(action === "list"\)/);
