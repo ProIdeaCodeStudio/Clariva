@@ -95,3 +95,6 @@ DOCUMENTATION BOUNDARY
 This public record deliberately excludes source-code structure, database design, internal service configuration, authentication and recovery procedures, security policies, privileged workflows, deployment operations, maintenance procedures, diagnostics and troubleshooting instructions. Technical investigation and privileged changes are reserved for the project owner or a developer explicitly authorised by the owner.
 
 END OF PUBLIC DEVELOPMENT OVERVIEW
+
+
+- 15 December 2026: Practice setup now offers CBT question counts of 40, 45, 50 and 60 only. CBT duration is assigned automatically: 40 questions = 20 minutes; 45 = 25 minutes; 50 or 60 = 30 minutes. Quick Quiz offers 20, 30, 40, 60 and 100 questions and has no timer-setting control or countdown. The database enforces the allowed counts and authoritative CBT duration; it also refuses to start if the selected number of available questions cannot be supplied.

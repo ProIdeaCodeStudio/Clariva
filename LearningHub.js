@@ -1,6 +1,21 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
+const CBT_COUNTS=[40,45,50,60],QUIZ_COUNTS=[20,30,40,60,100];
+const cbtMinutes=count=>count===40?20:count===45?25:30;
+function refreshQuestionCounts(){
+ const mode=$('learning-mode').value,counts=mode==='cbt'?CBT_COUNTS:mode==='quiz'?QUIZ_COUNTS:[];
+ const select=$('learning-count'),previous=Number(select.value);
+ select.replaceChildren(new Option('Select question count','',{selected:true,disabled:true}));
+ counts.forEach(n=>select.add(new Option(n+' questions',String(n))));
+ if(counts.includes(previous))select.value=String(previous);
+ refreshCbtTiming();
+}
+function refreshCbtTiming(){
+ const cbt=$('learning-mode').value==='cbt',count=Number($('learning-count').value);
+ $('learning-duration-wrap').hidden=!cbt||!CBT_COUNTS.includes(count);
+ if(cbt&&CBT_COUNTS.includes(count))$('learning-duration-display').textContent=cbtMinutes(count)+' minutes';
+}
 const state = {client:null,user:null,profile:null,questions:[],answers:{},attemptId:null,currentIndex:0,timerId:null,secondsLeft:0,decks:[],cards:[],cardIndex:0,showingBack:false,mode:'',maxLevel:100};
 function status(message,error=false){const n=$('learning-global-status');if(n){n.textContent=message||'';n.dataset.state=error?'error':'info';}}
 function panelStatus(message,error=false){const n=$('learning-question-status');n.textContent=message;n.dataset.state=error?'error':'info';}
@@ -38,8 +53,9 @@ async function loadAvailableCourses(maxLevel){
 }
 async function startSession(event){
  event.preventDefault();if(state.attemptId)return;
- const mode=$('learning-mode').value,level=Number($('learning-level').value),count=Number($('learning-count').value),duration=mode==='cbt'?Number($('learning-duration').value):null;
- if(!mode||!Number.isInteger(level)||!count||!$('learning-course').value||(mode==='cbt'&&!duration)){panelStatus('Complete each required selection before starting.',true);return;}
+ const mode=$('learning-mode').value,level=Number($('learning-level').value),count=Number($('learning-count').value),duration=mode==='cbt'?cbtMinutes(count)*60:null;
+ const allowedCounts=mode==='cbt'?CBT_COUNTS:QUIZ_COUNTS;
+ if(!mode||!Number.isInteger(level)||!allowedCounts.includes(count)||!$('learning-course').value){panelStatus('Complete each required selection before starting.',true);return;}
  if(level>state.maxLevel){panelStatus('You can only practise your current or an earlier academic level.',true);return;}
  $('learning-start').disabled=true;panelStatus('Preparing your practice session…');
  const {data,error}=await state.client.rpc('start_learning_session',{p_mode:mode,p_level:level,p_department:null,p_course_code:$('learning-course').value==='all'?null:$('learning-course').value,p_topic:$('learning-topic').value.trim()||null,p_question_count:count,p_duration_seconds:duration});
@@ -58,7 +74,7 @@ async function startSession(event){
  $('learning-previous').hidden=mode!=='cbt';$('learning-next').hidden=mode!=='cbt';$('learning-submit').hidden=false;$('learning-submit').textContent='Submit answers';
  if(mode==='cbt'){
    const effectiveDuration=Number(data.duration_seconds??duration);
-   if(!Number.isFinite(effectiveDuration)||effectiveDuration<60){panelStatus('The selected CBT time limit was not applied. Please try again.',true);return;}
+   if(!Number.isFinite(effectiveDuration)||effectiveDuration!==duration){panelStatus('The selected CBT time limit was not applied. Please try again.',true);return;}
    state.secondsLeft=effectiveDuration;$('learning-timer').textContent=formatTime(effectiveDuration);
    state.timerId=window.setInterval(()=>{state.secondsLeft--;$('learning-timer').textContent=formatTime(Math.max(0,state.secondsLeft));if(state.secondsLeft<=0)submitSession(true);},1000);
    renderQuestion();
@@ -173,19 +189,21 @@ async function flipFlashcard(){
 function shuffleCards(){for(let i=state.cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.cards[i],state.cards[j]]=[state.cards[j],state.cards[i]];}state.cardIndex=0;state.showingBack=false;renderFlashcard();}
 function bindEvents(){
  document.querySelectorAll('.learning-tab').forEach(b=>b.addEventListener('click',()=>switchPanel(b.dataset.panel)));
- $('learning-duration-wrap').hidden=true;$('learning-duration').required=false;
+ $('learning-duration-wrap').hidden=true;
+ refreshQuestionCounts();
  $('learning-mode').addEventListener('change',()=>{
   const mode=$('learning-mode').value;
-  $('learning-duration-wrap').hidden=mode!=='cbt';$('learning-duration').required=mode==='cbt';
+  refreshQuestionCounts();
   $('learning-mode-hint').textContent=mode==='cbt'?'Timed exam simulation. Questions appear one at a time; results are shown after submission.':mode==='quiz'?'Untimed revision. All selected questions appear together; submit to see your score and explanations.':'Choose CBT for an exam-style test or Quick Quiz for untimed revision.';
  });
  $('learning-session-form').addEventListener('submit',startSession);
+ $('learning-count').addEventListener('change',refreshCbtTiming);
  $('learning-return-setup').addEventListener('click',()=>{
   $('learning-workspace').hidden=true;$('learning-session-form').hidden=false;$('learning-session-actions').hidden=false;
   $('learning-hero').hidden=false;document.querySelector('.learning-tabs').hidden=false;
   $('panel-cbt').hidden=false;document.querySelectorAll('.learning-panel').forEach(p=>{if(p.id!=='panel-cbt')p.hidden=true;});
   $('learning-results').hidden=true;state.questions=[];state.answers={};state.mode='';
-  $('learning-session-form').reset();$('learning-duration-wrap').hidden=true;$('learning-duration').required=false;$('learning-mode-hint').textContent='Choose CBT for an exam-style test or Quick Quiz for untimed revision.';
+  $('learning-session-form').reset();refreshQuestionCounts();$('learning-mode-hint').textContent='Choose CBT for an exam-style test or Quick Quiz for untimed revision.';
  });
  $('learning-previous').addEventListener('click',()=>moveQuestion(-1));$('learning-next').addEventListener('click',()=>moveQuestion(1));$('learning-submit').addEventListener('click',()=>submitSession(false));
  $('learning-review-deck').addEventListener('change',e=>loadReviewDeck(e.target.value));

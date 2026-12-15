@@ -73,11 +73,13 @@
           <input id="learning-topic" type="text" maxlength="120" placeholder="e.g. Circuit analysis">
         </label>
         <label>Number of questions
-          <select id="learning-count" required><option value="" selected disabled>Select question count</option><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select>
+          <select id="learning-count" required><option value="" selected disabled>Select question count</option></select>
         </label>
-        <label id="learning-duration-wrap">Time limit
-          <select id="learning-duration" required><option value="" selected disabled>Select time limit</option><option value="600">10 minutes</option><option value="900">15 minutes</option><option value="1800">30 minutes</option><option value="3600">1 hour</option></select>
-        </label>
+        <div id="learning-duration-wrap" class="learning-duration-summary" hidden>
+           <span class="learning-field-label">Automatically assigned time</span>
+           <strong id="learning-duration-display">20 minutes</strong>
+           <small>Based on the number of CBT questions. You cannot change this time.</small>
+         </div>
         <button class="learning-primary-action" id="learning-start" type="submit">Start practice</button>
       </form>
       <div class="learning-ai-notice learning-cbt-accuracy-note" role="note"><strong>Accuracy notice</strong><p>Some questions or answers may contain errors, including AI-generated content. Use your course materials and lecturer guidance to confirm important information.</p></div>

@@ -5,13 +5,13 @@ const html = readFileSync('LearningHub.html', 'utf8');
 const js = readFileSync('LearningHub.js', 'utf8');
 const learningCss = readFileSync('LearningHub.css', 'utf8');
 const globalCss = readFileSync('Stylesheet.css', 'utf8');
+const migration = readFileSync('supabase/migrations/20261215110000_learning_mode_question_counts_and_automatic_timing.sql', 'utf8');
 
 for (const [id, label] of [
   ['learning-mode', 'Select practice type'],
   ['learning-level', 'Select academic level'],
   ['learning-course', 'Select a course'],
-  ['learning-count', 'Select question count'],
-  ['learning-duration', 'Select time limit']
+  ['learning-count', 'Select question count']
 ]) {
   assert.match(html, new RegExp('id="' + id + '"[^>]*required'));
   assert.ok(html.includes(label), id + ' must start with a neutral placeholder');
@@ -38,4 +38,17 @@ for (const selector of [
   '.document-share-link-row{'
 ]) assert.ok(globalCss.includes(selector), 'Missing share-dialog style: ' + selector);
 
-console.log('Learning Hub and document-sharing UI contract checks passed.');
+assert.match(html, /id="learning-duration-wrap"[^>]*hidden/);
+assert.match(html, /id="learning-duration-display"/);
+assert.doesNotMatch(html, /id="learning-duration"/);
+assert.match(js, /CBT_COUNTS=\[40,45,50,60\]/);
+assert.match(js, /QUIZ_COUNTS=\[20,30,40,60,100\]/);
+assert.match(js, /count===40\?20:count===45\?25:30/);
+assert.match(js, /p_duration_seconds:duration/);
+assert.match(migration, /p_question_count not in \(40,45,50,60\)/);
+assert.match(migration, /p_question_count not in \(20,30,40,60,100\)/);
+assert.match(migration, /when 40 then 1200[\s\S]*when 45 then 1500[\s\S]*when 50 then 1800[\s\S]*when 60 then 1800/);
+assert.match(migration, /v_duration_seconds := null/);
+assert.match(migration, /<> p_question_count/);
+
+console.log('Learning Hub mode-specific counts, automatic CBT timing and sharing UI contract checks passed.');
