@@ -1,6 +1,6 @@
 CLARIVA — DEVELOPMENT HISTORY & CURRENT PRODUCT OVERVIEW
-Version: 3.9
-Prepared: 13 December 2026
+Version: 4.0
+Prepared: 15 December 2026
 Product: Clariva
 Product studio: Pro Idea
 Public website: https://proideacodestudio.github.io/Clariva/
@@ -70,9 +70,9 @@ Clariva is live at https://proideacodestudio.github.io/Clariva/. The current web
 
 The Student Resource Library remains the central live learning experience. It supports browsing academic resources, online PDF reading and eligible saved-resource access. The offline saved-PDF viewer correction was merged, but fresh-launch device acceptance remains a separate validation item. Expanded low-bandwidth behaviour and additional offline capabilities remain under development.
 
-The Learning Hub now supports CBT practice and course-based revision. Eligible AI-generated questions do not require a separate human-review approval step. Each such question is labelled as AI-generated, and a notice at the bottom of the CBT panel explains that some questions or answers may be wrong. Existing account verification and academic-level restrictions remain in place. The production question bank is currently empty, and the MTS 201 pilot batch has not been imported. The AI Study Assistant and automated question-generation/import pipeline remain separate development work.
+The Learning Hub now supports CBT practice and course-based revision. Eligible AI-generated questions do not require a separate human-review approval step. Each such question is labelled as AI-generated, and a notice at the bottom of the CBT panel explains that some questions or answers may be wrong. Existing account verification and academic-level restrictions remain in place. The production question bank now contains 30 original AI-generated MTS 201 practice questions across introductory Laplace transforms, numerical root-finding, calculus, Fourier series and Z-transforms. These are practice questions, not official FUTA or NUC examination questions. The student interface labels AI-generated items and displays an accuracy notice. The AI Study Assistant and automated question-generation pipeline remain separate development work.
 
-Secure document sharing is being completed with Share actions on PDF resource cards and inside the PDF reader. Links are intended to remain active until revoked by their creator or the underlying document is removed. Recipients must sign in and verify their Clariva account. Final end-to-end acceptance testing remains outstanding.
+Secure document sharing is deployed. Eligible PDF resource cards now have a Share action alongside Open resource and Save for offline, and the PDF reader also provides Share. A link can be created without opening the PDF. Share links do not expire automatically; they remain active until revoked by their creator or the underlying document is removed. Recipients must sign in and verify their Clariva account. Full end-to-end acceptance testing across recipient authentication and devices remains outstanding.
 
 NUC CCMAS curriculum alignment is ongoing. Detailed programme-level extraction and source reconciliation are maintained in owner-controlled documentation. No CBT questions have been imported from that work.
 
