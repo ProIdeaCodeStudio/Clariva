@@ -9,10 +9,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="clariva-pwa-icon.svg">
   <link rel="stylesheet" href="Stylesheet.css">
-  <link rel="stylesheet" href="LearningHub.css?v=20261205-1">
+  <link rel="stylesheet" href="LearningHub.css?v=20261215-3">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="script.js?v=20261211-3" defer></script>
-  <script src="LearningHub.js?v=20261213-2" defer></script>
+  <script src="LearningHub.js?v=20261215-3" defer></script>
 </head>
 <body class="clariva-dashboard-page">
   <header id="header">
@@ -52,44 +52,58 @@
       <div id="learning-question-status" class="learning-status" role="status" aria-live="polite">Checking available questions…</div>
       <form id="learning-session-form" class="learning-form-grid">
         <label>Practice type
-          <select id="learning-mode">
-            <option value="cbt">CBT practice</option>
-            <option value="quiz">Quick quiz</option>
+          <select id="learning-mode" required>
+            <option value="" selected disabled>Select practice type</option>
+            <option value="cbt">CBT — timed exam simulation</option>
+            <option value="quiz">Quick Quiz — untimed revision</option>
           </select>
+          <small id="learning-mode-hint" class="learning-field-hint">Choose how you want to practise.</small>
         </label>
         <label>Academic level
-          <select id="learning-level">
+          <select id="learning-level" required>
+            <option value="" selected disabled>Select academic level</option>
             <option value="100">100 Level</option><option value="200">200 Level</option>
             <option value="300">300 Level</option><option value="400">400 Level</option><option value="500">500 Level</option>
           </select>
         </label>
         <label>Course
-          <select id="learning-course"><option value="">All available courses</option></select>
+          <select id="learning-course" required><option value="" selected disabled>Select a course</option></select>
         </label>
         <label>Topic (optional)
           <input id="learning-topic" type="text" maxlength="120" placeholder="e.g. Circuit analysis">
         </label>
         <label>Number of questions
-          <select id="learning-count"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select>
+          <select id="learning-count" required><option value="" selected disabled>Select question count</option><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select>
         </label>
         <label id="learning-duration-wrap">Time limit
-          <select id="learning-duration"><option value="600">10 minutes</option><option value="900" selected>15 minutes</option><option value="1800">30 minutes</option><option value="3600">1 hour</option></select>
+          <select id="learning-duration" required><option value="" selected disabled>Select time limit</option><option value="600">10 minutes</option><option value="900">15 minutes</option><option value="1800">30 minutes</option><option value="3600">1 hour</option></select>
         </label>
         <button class="learning-primary-action" id="learning-start" type="submit">Start practice</button>
       </form>
-      <section id="learning-session" class="learning-session" hidden aria-live="polite">
-        <div class="learning-session-top"><span id="learning-progress">Question 1 of 10</span><strong id="learning-timer"></strong></div>
-        <div class="learning-progress-track"><span id="learning-progress-bar"></span></div>
-        <p id="learning-question-provenance" class="learning-inline-status" hidden></p>
-        <h3 id="learning-question-stem"></h3>
-        <div id="learning-options" class="learning-options"></div>
+      <section id="learning-workspace" class="learning-workspace" hidden aria-live="polite">
+        <header class="learning-workspace-heading">
+          <div><p class="features-label">Your practice session</p><h2 id="learning-workspace-title">CBT practice</h2><p id="learning-workspace-description">Timed exam simulation. Results appear after submission.</p></div>
+          <span id="learning-workspace-mode" class="learning-status-pill">CBT</span>
+        </header>
+        <section id="learning-session" class="learning-session" hidden>
+          <div class="learning-session-top"><span id="learning-progress">Question 1 of 10</span><strong id="learning-timer"></strong></div>
+          <div class="learning-progress-track"><span id="learning-progress-bar"></span></div>
+          <p id="learning-question-provenance" class="learning-inline-status" hidden></p>
+          <h3 id="learning-question-stem"></h3>
+          <div id="learning-options" class="learning-options"></div>
+        </section>
+        <section id="learning-quick-quiz" class="learning-quick-quiz" hidden>
+          <p class="learning-quiz-instructions">Work through the questions at your own pace. Submit when you are ready to see your score and explanations.</p>
+          <div id="learning-quick-questions"></div>
+        </section>
         <div class="learning-session-actions">
           <button id="learning-previous" type="button" class="learning-secondary-action">Previous</button>
           <button id="learning-next" type="button" class="learning-primary-action">Next</button>
-          <button id="learning-submit" type="button" class="learning-primary-action" hidden>Submit answers</button>
+          <button id="learning-submit" type="button" class="learning-primary-action">Submit answers</button>
         </div>
+        <section id="learning-results" class="learning-results" hidden aria-live="polite"></section>
+        <button id="learning-return-setup" class="learning-secondary-action learning-return-setup" type="button" hidden>Return to practice setup</button>
       </section>
-      <section id="learning-results" class="learning-results" hidden aria-live="polite"></section>
       <div class="learning-ai-notice learning-cbt-accuracy-note" role="note"><strong>Accuracy notice</strong><p>Some questions or answers may contain errors, including AI-generated content. Use your course materials and lecturer guidance to confirm important information.</p></div>
     </section>
 
