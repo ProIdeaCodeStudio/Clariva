@@ -516,7 +516,7 @@
 
     const isPdfResource = String(resource.file_name || '').toLowerCase().endsWith('.pdf') ||
       String(resource.resource_type || '').toLowerCase().includes('pdf');
-    if (['student', 'admin', 'owner'].includes(currentUserRole) && isPdfResource && resource.id) {
+    if (['student', 'admin', 'owner'].includes(currentUserRole) && isPdfResource && resource.id && resource.file_url) {
       const shareButton = document.createElement('button');
       shareButton.type = 'button';
       shareButton.className = 'student-resource-open student-resource-share';
