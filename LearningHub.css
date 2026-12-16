@@ -95,3 +95,7 @@
 .learning-ai-compose small{color:var(--ember-text);font-size:11px}
 .learning-ai-form textarea{min-height:110px;resize:vertical}
 @media(max-width:700px){.learning-ai-message{max-width:100%}.learning-ai-compose{align-items:stretch;flex-direction:column}.learning-ai-compose button{width:100%}}
+
+.learning-tabs[hidden],.learning-panel[hidden],.learning-hero[hidden],#learning-session-form[hidden],#learning-workspace[hidden],#learning-results[hidden],#learning-session-actions[hidden]{display:none!important}
+body.learning-session-active .learning-tabs,body.learning-session-active .learning-panel,body.learning-session-active .learning-hero,body.learning-session-active #learning-session-form{display:none!important}
+.learning-field-hint{display:block;grid-column:1/-1;margin-top:-8px;color:var(--ember-text);font-size:12px;line-height:1.5}
