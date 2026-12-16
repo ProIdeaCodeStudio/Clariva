@@ -7,6 +7,7 @@ create table if not exists private.clariva_ai_usage_daily (
   primary key (usage_date, scope_key)
 );
 
+alter table private.clariva_ai_usage_daily enable row level security;
 revoke all on table private.clariva_ai_usage_daily from public, anon, authenticated;
 
 create or replace function public.consume_clariva_ai_quota()
