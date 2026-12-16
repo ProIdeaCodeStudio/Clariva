@@ -51,4 +51,13 @@ assert.match(migration, /when 40 then 1200[\s\S]*when 45 then 1500[\s\S]*when 50
 assert.match(migration, /v_duration_seconds := null/);
 assert.match(migration, /<> p_question_count/);
 
+assert.match(html, /id="learning-ai-thread"/);
+assert.match(html, /id="learning-ai-prompt"[^>]*maxlength="4000"/);
+assert.match(html, /id="learning-ai-send"/);
+assert.doesNotMatch(html, /AI integration is not connected yet/);
+assert.match(js, /functions\.invoke\('clariva-ai'/);
+assert.match(js, /state\.aiMessages\.slice\(-4\)/);
+assert.match(js, /function renderAiMessages\(\)/);
+assert.match(learningCss, /\.learning-ai-thread/);
+
 console.log('Learning Hub mode-specific counts, automatic CBT timing and sharing UI contract checks passed.');
