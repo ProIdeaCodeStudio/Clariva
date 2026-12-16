@@ -8,7 +8,8 @@
  function addMessage(role,content){const item=document.createElement('article');item.className='clariva-ai-message'+(role==='user'?' is-user':'');item.textContent=content;$('clariva-ai-thread').append(item);$('clariva-ai-thread').scrollTop=$('clariva-ai-thread').scrollHeight;}
  function setStatus(text){const n=$('clariva-ai-status');if(n)n.textContent=text||'';}
  function closePanel(){root?.classList.remove('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','false');}
- function openPanel(){root?.classList.add('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','true');$('clariva-ai-prompt')?.focus();}
+ function openPanel(){if(!root){window.__clarivaAIOpenRequested=true;return;}root.classList.add('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','true');$('clariva-ai-prompt')?.focus();}
+ window.openClarivaAI=()=>openPanel();
  function removeWidget(){root?.remove();root=null;messages=[];user=null;}
  function render(){
   if(root)return;
@@ -25,6 +26,7 @@
   $('clariva-ai-close').addEventListener('click',closePanel);
   $('clariva-ai-form').addEventListener('submit',send,true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
+  if(window.__clarivaAIOpenRequested){window.__clarivaAIOpenRequested=false;openPanel();}
  }
  async function send(event){
   event.preventDefault();event.stopPropagation();if(busy)return;
