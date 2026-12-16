@@ -112,6 +112,8 @@ jobs:
           psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261213210716_preserve_published_legacy_cbt.sql
       - name: Apply fixed question-count and automatic timing migration to disposable PostgreSQL
         run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261215202838_learning_mode_question_counts_and_automatic_timing.sql
+      - name: Apply dependent selections and shared count rules to disposable PostgreSQL
+        run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261216220000_learning_hub_dependencies_and_counts.sql
       - name: Apply Clariva AI daily quota migration to disposable PostgreSQL
         run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261216133000_clariva_ai_assistant_quota.sql
       - name: Run validation and security regression tests
