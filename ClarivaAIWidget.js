@@ -4,7 +4,7 @@
  window.__clarivaAIWidgetLoaded = true;
  let client=null,user=null,messages=[],busy=false,root=null;
  const $=id=>document.getElementById(id);
- function getClient(){try{return typeof supabaseClient!=='undefined'&&supabaseClient?supabaseClient:null;}catch(_){return null;}}
+ function getClient(){try{if(typeof supabaseClient!=='undefined'&&supabaseClient)return supabaseClient;}catch(_){}if(window.__clarivaAIStandaloneClient)return window.__clarivaAIStandaloneClient;if(window.supabase?.createClient){window.__clarivaAIStandaloneClient=window.supabase.createClient('https://euadmjyyjtbbdyjgnoqg.supabase.co','sb_publishable_a3dhZzlwWPmFD9ixA6VuRg_MZC1X2Nj',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return window.__clarivaAIStandaloneClient;}return null;}
  function addMessage(role,content){const item=document.createElement('article');item.className='clariva-ai-message'+(role==='user'?' is-user':'');item.textContent=content;$('clariva-ai-thread').append(item);$('clariva-ai-thread').scrollTop=$('clariva-ai-thread').scrollHeight;}
  function setStatus(text){const n=$('clariva-ai-status');if(n)n.textContent=text||'';}
  function closePanel(){root?.classList.remove('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','false');}
@@ -47,7 +47,7 @@
  }
  async function verifyAndShow(candidate){
   if(!candidate){removeWidget();return;}client=getClient();if(!client)return;
-  try{const {data,error}=await client.from('students').select('Verified').eq('user_id',candidate.id).maybeSingle();if(error||!data||data.Verified!==true){removeWidget();return;}user=candidate;render();}
+  try{const {data,error}=await client.from('students').select('Verified,password_reset_required').eq('user_id',candidate.id).maybeSingle();if(error||!data||data.Verified!==true||data.password_reset_required===true){removeWidget();return;}user=candidate;render();}
   catch(_){removeWidget();}
  }
  async function initialise(){
