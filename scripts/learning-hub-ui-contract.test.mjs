@@ -58,6 +58,7 @@ assert.match(html, /id="learning-open-global-ai"/);
 assert.match(js, /state\.sessionActive\|\|state\.sessionCompleted/);
 assert.match(js, /availableQuestions/);
 assert.match(js, /function refreshTopics\(\)/);
+assert.match(js, /window\.openClarivaAI/);
 assert.match(learningCss, /\.learning-tabs\[hidden\].*display:none!important/);
 assert.match(widget, /functions\.invoke\('clariva-ai'/);
 assert.match(widget, /clariva-ai-form.*addEventListener\('submit',send,true\)/);
@@ -66,7 +67,7 @@ assert.match(widget, /data\.Verified!==true/);
 assert.match(widgetCss, /position:fixed/);
 assert.match(widgetCss, /clariva-ai-float/);
 assert.match(serviceWorker, /clariva-app-shell-v63/);
-for (const page of ['Undergraduates.html','AdminDashboard.html','OwnerDashboard.html','LearningHub.html']) {
+for (const page of ['index.html','Undergraduates.html','AdminDashboard.html','OwnerDashboard.html','LearningHub.html','SharedDocument.html','privacy.html','terms.html','reset-password.html']) {
   const pageHtml = readFileSync(page, 'utf8');
   assert.match(pageHtml, /ClarivaAIWidget\.js\?v=20261216-1/);
   assert.match(pageHtml, /ClarivaAIWidget\.css\?v=20261216-1/);
