@@ -85,3 +85,13 @@
 .learning-results h3{font:700 21px var(--font-display)}
 .learning-workspace[hidden],.learning-quick-quiz[hidden],.learning-session[hidden]{display:none!important}
 @media(max-width:700px){.learning-workspace{padding:16px}.learning-workspace-heading{gap:8px}.learning-quiz-question{padding:16px 0}}
+
+.learning-ai-thread{display:grid;gap:12px;max-width:760px;max-height:520px;overflow-y:auto;margin:18px 0;padding:4px 0}
+.learning-ai-message{max-width:92%;padding:14px 16px;border:1px solid var(--parchment);border-radius:10px;background:var(--cream)}
+.learning-ai-message.is-user{justify-self:end;background:var(--deep-ink);border-color:var(--deep-ink);color:var(--warm-white)}
+.learning-ai-message strong{display:block;margin-bottom:6px;font:700 11px var(--font-label);letter-spacing:.04em}
+.learning-ai-message p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.65}
+.learning-ai-compose{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.learning-ai-compose small{color:var(--ember-text);font-size:11px}
+.learning-ai-form textarea{min-height:110px;resize:vertical}
+@media(max-width:700px){.learning-ai-message{max-width:100%}.learning-ai-compose{align-items:stretch;flex-direction:column}.learning-ai-compose button{width:100%}}

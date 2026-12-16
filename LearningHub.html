@@ -133,14 +133,19 @@
     <section id="panel-ai" class="learning-panel" role="tabpanel" aria-labelledby="tab-ai" hidden>
       <p class="features-label">Learn with guidance</p><h2>AI Study Assistant</h2>
       <p class="learning-copy">The planned assistant will help explain concepts, clarify difficult steps, summarise learning material you provide and create clearly labelled AI-generated practice questions.</p>
-      <div class="learning-ai-notice">
-        <strong>AI integration is not connected yet.</strong>
-        <p>We're preparing the assistant with safeguards for course context, source attribution and clear AI-generated labels. It will not present generated questions as official past questions or treat unreviewed answers as authoritative.</p>
+      <div class="learning-ai-notice" role="note">
+        <strong>Study support, not an authority.</strong>
+        <p>Ask for explanations, worked examples or study guidance. AI responses can contain errors; verify important details with your lecturer and official course materials. The assistant does not yet search Clariva's private resource library or summarise uploaded files.</p>
       </div>
+      <div id="learning-ai-thread" class="learning-ai-thread" aria-live="polite" aria-label="AI assistant conversation"></div>
       <form id="learning-ai-form" class="learning-ai-form">
         <label for="learning-ai-prompt">What would you like help understanding?</label>
-        <textarea id="learning-ai-prompt" rows="4" placeholder="Ask about a concept, formula or topic…" disabled></textarea>
-        <button type="button" class="learning-primary-action" disabled>AI assistant coming soon</button>
+        <textarea id="learning-ai-prompt" rows="4" maxlength="4000" placeholder="Ask about a concept, formula or topic…" required></textarea>
+        <div class="learning-ai-compose">
+          <small>Maximum 4,000 characters per message · 5 requests per account daily during the pilot.</small>
+          <button id="learning-ai-send" type="submit" class="learning-primary-action">Send question</button>
+        </div>
+        <p id="learning-ai-status" class="learning-inline-status" role="status" aria-live="polite"></p>
       </form>
     </section>
 

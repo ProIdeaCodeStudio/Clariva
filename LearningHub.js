@@ -16,7 +16,7 @@ function refreshCbtTiming(){
  $('learning-duration-wrap').hidden=!cbt||!CBT_COUNTS.includes(count);
  if(cbt&&CBT_COUNTS.includes(count))$('learning-duration-display').textContent=cbtMinutes(count)+' minutes';
 }
-const state = {client:null,user:null,profile:null,questions:[],answers:{},attemptId:null,currentIndex:0,timerId:null,secondsLeft:0,decks:[],cards:[],cardIndex:0,showingBack:false,mode:'',maxLevel:100};
+const state = {client:null,user:null,profile:null,questions:[],answers:{},attemptId:null,currentIndex:0,timerId:null,secondsLeft:0,decks:[],cards:[],cardIndex:0,showingBack:false,aiMessages:[],mode:'',maxLevel:100};
 function status(message,error=false){const n=$('learning-global-status');if(n){n.textContent=message||'';n.dataset.state=error?'error':'info';}}
 function panelStatus(message,error=false){const n=$('learning-question-status');n.textContent=message;n.dataset.state=error?'error':'info';}
 function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
@@ -187,6 +187,45 @@ async function flipFlashcard(){
  }
 }
 function shuffleCards(){for(let i=state.cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.cards[i],state.cards[j]]=[state.cards[j],state.cards[i]];}state.cardIndex=0;state.showingBack=false;renderFlashcard();}
+async function sendAiMessage(event){
+ event.preventDefault();
+ const input=$('learning-ai-prompt'),button=$('learning-ai-send'),statusNode=$('learning-ai-status');
+ const message=String(input.value||'').trim();
+ if(!message){statusNode.textContent='Enter a question before sending.';return;}
+ if(message.length>4000){statusNode.textContent='Your message is too long. Keep it within 4,000 characters.';return;}
+ if(!state.client||!state.user){statusNode.textContent='Sign in again to use the AI Study Assistant.';return;}
+ button.disabled=true;input.disabled=true;button.textContent='Thinking…';statusNode.textContent='Preparing an explanation…';
+ const history=state.aiMessages.slice(-4);
+ try{
+  const {data,error}=await state.client.functions.invoke('clariva-ai',{body:{message,history}});
+  if(error)throw error;
+  if(!data||typeof data.answer!=='string'||!data.answer.trim())throw new Error(data?.error||'The assistant returned an empty response.');
+  state.aiMessages.push({role:'user',content:message},{role:'assistant',content:data.answer});
+  renderAiMessages();
+  input.value='';
+  statusNode.textContent=Number.isInteger(data.user_remaining)?'Response received · '+data.user_remaining+' requests remaining today.':'Response received.';
+ }catch(error){
+  const messageText=String(error?.message||'');
+  statusNode.textContent=/429|daily|allowance/i.test(messageText)
+   ?'The daily AI limit has been reached. Please try again tomorrow.'
+   :'The assistant could not respond. Check your connection and try again.';
+  console.warn('Clariva AI request failed:',error);
+ }finally{
+  button.disabled=false;input.disabled=false;button.textContent='Send question';input.focus();
+ }
+}
+function renderAiMessages(){
+ const thread=$('learning-ai-thread');thread.replaceChildren();
+ state.aiMessages.forEach(entry=>{
+  const article=document.createElement('article');
+  article.className='learning-ai-message '+(entry.role==='user'?'is-user':'is-assistant');
+  const label=document.createElement('strong');label.textContent=entry.role==='user'?'You':'Clariva AI';
+  const body=document.createElement('p');body.textContent=entry.content;
+  article.append(label,body);thread.append(article);
+ });
+ thread.scrollTop=thread.scrollHeight;
+}
+
 function bindEvents(){
  document.querySelectorAll('.learning-tab').forEach(b=>b.addEventListener('click',()=>switchPanel(b.dataset.panel)));
  $('learning-duration-wrap').hidden=true;
@@ -197,6 +236,7 @@ function bindEvents(){
   $('learning-mode-hint').textContent=mode==='cbt'?'Timed exam simulation. Questions appear one at a time; results are shown after submission.':mode==='quiz'?'Untimed revision. All selected questions appear together; submit to see your score and explanations.':'Choose CBT for an exam-style test or Quick Quiz for untimed revision.';
  });
  $('learning-session-form').addEventListener('submit',startSession);
+ $('learning-ai-form').addEventListener('submit',sendAiMessage);
  $('learning-count').addEventListener('change',refreshCbtTiming);
  $('learning-return-setup').addEventListener('click',()=>{
   $('learning-workspace').hidden=true;$('learning-session-form').hidden=false;$('learning-session-actions').hidden=false;
