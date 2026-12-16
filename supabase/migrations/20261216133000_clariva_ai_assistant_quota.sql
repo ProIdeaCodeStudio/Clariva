@@ -32,7 +32,7 @@ begin
     raise exception 'Authentication required' using errcode = '42501';
   end if;
 
-    v_user_scope := 'user:' || v_user_id::text;
+  v_user_scope := 'user:' || v_user_id::text;
 
   -- Serialise quota updates for the current Clariva AI daily bucket.
   perform pg_catalog.pg_advisory_xact_lock(
@@ -71,4 +71,4 @@ end;
 $$;
 
 revoke all on function public.consume_clariva_ai_quota() from public, anon;
-grant execute on function public.consume_clariva_ai_quota(integer, integer) to authenticated;
+grant execute on function public.consume_clariva_ai_quota() to authenticated;
