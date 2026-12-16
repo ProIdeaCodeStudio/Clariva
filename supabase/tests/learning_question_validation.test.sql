@@ -304,24 +304,24 @@ select public.assert_true(
 select 'learning-question-validation tests passed' as result;
 
 
--- Fixed mode-specific question-count limits are enforced server-side.
-do $$
-declare
-  v_message text;
+-- Both practice modes share the approved 40/45/50/60 question-count choices.
+-- The database derives CBT duration and keeps Quick Quiz untimed.
+do $count_check$
+declare v_message text;
 begin
   perform set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
   begin
-    perform private.start_learning_session('cbt',100::smallint,null,null,null,20,null);
-    raise exception 'Expected CBT question-count validation to reject 20.';
+    perform private.start_learning_session('cbt',100::smallint,null,'MTH100',null,20,null);
+    raise exception 'Expected CBT to reject a 20-question request.';
   exception when others then
     get stacked diagnostics v_message = message_text;
-    if v_message not like 'CBT supports 40, 45, 50 or 60 questions.%' then raise; end if;
+    if v_message not like 'Practice sessions support 40, 45, 50 or 60 questions.%' then raise; end if;
   end;
   begin
-    perform private.start_learning_session('quiz',100::smallint,null,null,null,45,null);
-    raise exception 'Expected Quick Quiz question-count validation to reject 45.';
+    perform private.start_learning_session('quiz',100::smallint,null,'MTH100',null,100,null);
+    raise exception 'Expected Quick Quiz to reject a 100-question request.';
   exception when others then
     get stacked diagnostics v_message = message_text;
-    if v_message not like 'Quick Quiz supports 20, 30, 40, 60 or 100 questions.%' then raise; end if;
+    if v_message not like 'Practice sessions support 40, 45, 50 or 60 questions.%' then raise; end if;
   end;
-end $$;
+end $count_check$;

@@ -1,0 +1,32 @@
+.clariva-ai-widget{position:fixed;right:26px;bottom:112px;z-index:10020;font-family:var(--font-body,Arial,sans-serif)}
+.clariva-ai-toggle{position:relative;display:grid;place-items:center;width:60px;height:60px;border:1px solid rgba(232,148,26,.65);border-radius:20px;background:#17140d;color:#f5edd8;box-shadow:0 12px 32px rgba(17,16,8,.28),0 0 0 1px rgba(245,237,216,.08) inset;cursor:pointer;animation:clariva-ai-float 4.2s ease-in-out infinite;transition:transform .2s ease,box-shadow .2s ease}
+.clariva-ai-toggle:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(17,16,8,.34),0 0 0 1px rgba(232,148,26,.28) inset}
+.clariva-ai-toggle:focus-visible,.clariva-ai-close:focus-visible,.clariva-ai-send:focus-visible{outline:3px solid #e8941a;outline-offset:3px}
+.clariva-ai-toggle svg{width:30px;height:30px}
+.clariva-ai-toggle::after{content:"";position:absolute;inset:-5px;border:1px solid rgba(232,148,26,.22);border-radius:24px;animation:clariva-ai-ring 3.8s ease-out infinite;pointer-events:none}
+.clariva-ai-panel{position:absolute;right:0;bottom:78px;display:flex;flex-direction:column;width:min(390px,calc(100vw - 32px));height:min(590px,calc(100dvh - 230px));min-height:360px;overflow:hidden;border:1px solid rgba(138,122,90,.3);border-radius:18px;background:#f5edd8;color:#111008;box-shadow:0 22px 70px rgba(17,16,8,.26);opacity:0;transform:translateY(10px) scale(.985);transform-origin:bottom right;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.clariva-ai-widget.is-open .clariva-ai-panel{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.clariva-ai-widget.is-open .clariva-ai-toggle{animation:none}
+.clariva-ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 17px;background:#17140d;color:#f5edd8}
+.clariva-ai-brand{display:flex;align-items:center;gap:10px}
+.clariva-ai-brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(232,148,26,.65);border-radius:11px;color:#e8941a}
+.clariva-ai-brand-mark svg{width:20px;height:20px}
+.clariva-ai-brand strong{display:block;font-size:14px;letter-spacing:.01em}
+.clariva-ai-brand small{display:block;margin-top:2px;color:#c9b993;font-size:10px}
+.clariva-ai-close{width:34px;height:34px;border:1px solid rgba(245,237,216,.18);border-radius:10px;background:transparent;color:#f5edd8;font-size:20px;cursor:pointer}
+.clariva-ai-thread{display:flex;flex:1;flex-direction:column;gap:10px;overflow-y:auto;padding:16px 14px}
+.clariva-ai-welcome{max-width:92%;padding:13px 14px;border:1px solid #ddd0b3;border-radius:12px 12px 12px 4px;background:#fffaf0;font-size:12px;line-height:1.6}
+.clariva-ai-message{max-width:90%;padding:11px 13px;border:1px solid #ddd0b3;border-radius:12px 12px 12px 4px;background:#fffaf0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}
+.clariva-ai-message.is-user{align-self:flex-end;border-color:#292519;border-radius:12px 12px 4px 12px;background:#292519;color:#f5edd8}
+.clariva-ai-compose{display:grid;gap:9px;padding:13px;border-top:1px solid #ddd0b3;background:#f8f1df}
+.clariva-ai-compose textarea{width:100%;min-height:76px;max-height:130px;resize:vertical;padding:11px 12px;border:1px solid #cfc1a1;border-radius:10px;background:white;color:#111008;font:12px/1.5 var(--font-body,Arial,sans-serif)}
+.clariva-ai-compose textarea:focus{outline:2px solid rgba(232,148,26,.6);border-color:#b5660f}
+.clariva-ai-compose-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.clariva-ai-compose-row small{color:#76684d;font-size:10px}
+.clariva-ai-send{min-height:38px;padding:8px 14px;border:1px solid #e8941a;border-radius:9px;background:#e8941a;color:#111008;font:700 11px var(--font-body,Arial,sans-serif);cursor:pointer}
+.clariva-ai-send:disabled{opacity:.55;cursor:wait}
+.clariva-ai-status{min-height:16px;margin:0;padding:0 14px 10px;color:#76684d;font-size:10px}
+@keyframes clariva-ai-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes clariva-ai-ring{0%{opacity:.6;transform:scale(.96)}75%,100%{opacity:0;transform:scale(1.17)}}
+@media(max-width:600px){.clariva-ai-widget{right:16px;bottom:96px}.clariva-ai-toggle{width:56px;height:56px;border-radius:18px}.clariva-ai-panel{right:0;bottom:70px;width:calc(100vw - 32px);height:min(560px,calc(100dvh - 190px));min-height:320px}}
+@media(prefers-reduced-motion:reduce){.clariva-ai-toggle,.clariva-ai-toggle::after{animation:none}.clariva-ai-panel,.clariva-ai-toggle{transition:none}}

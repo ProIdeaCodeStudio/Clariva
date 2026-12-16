@@ -5,3 +5,6 @@ The Clariva Learning Hub provides CBT practice and course-based revision tools a
 Implementation-level design, privileged procedures, security-sensitive configuration and internal working content are maintained in the private development archive. For authorised access or technical support, contact the Clariva platform owner directly: **Proidea2025@gmail.com**.
 
 This public document intentionally excludes database layouts, access-control implementation, privileged function details, operational runbooks, draft question content, credentials, tokens and internal configuration.
+
+
+The Learning Hub now uses dependent academic-level, course, topic and question-count selections. Course/topic choices are derived from the selected level's eligible question bank, and the database revalidates the course, topic and count before creating a session. CBT is timed from its selected count; Quick Quiz is untimed. Both modes use the same 40, 45, 50 or 60 question-count options. The active question workspace is isolated from the setup tabs until the user returns to practice setup. The website-wide AI assistant is documented separately in [AI Study Assistant](AI_STUDY_ASSISTANT.md).

@@ -1,14 +1,19 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const CBT_COUNTS=[40,45,50,60],QUIZ_COUNTS=[20,30,40,60,100];
+const CBT_COUNTS=[40,45,50,60],QUIZ_COUNTS=[40,45,50,60];
 const cbtMinutes=count=>count===40?20:count===45?25:30;
 function refreshQuestionCounts(){
  const mode=$('learning-mode').value,counts=mode==='cbt'?CBT_COUNTS:mode==='quiz'?QUIZ_COUNTS:[];
+ const course=$('learning-course').value,topic=$('learning-topic').value;
+ const pool=state.availableQuestions.filter(q=>String(q.course_code||'').toUpperCase()===String(course).toUpperCase()&&(!topic||q.topic===topic));
  const select=$('learning-count'),previous=Number(select.value);
  select.replaceChildren(new Option('Select question count','',{selected:true,disabled:true}));
- counts.forEach(n=>select.add(new Option(n+' questions',String(n))));
- if(counts.includes(previous))select.value=String(previous);
+ counts.forEach(n=>{const option=new Option(n+' questions'+(pool.length<n?' · '+pool.length+' available':''),String(n));option.disabled=pool.length<n;select.add(option);});
+ select.disabled=!mode||!course;
+ if(counts.includes(previous)&&pool.length>=previous)select.value=String(previous);
+ const hint=$('learning-count-hint');
+ if(hint)hint.textContent=!course?'Choose a level and course first.':pool.length?'This selection currently has '+pool.length+' eligible question'+(pool.length===1?'':'s')+'.':'No eligible questions are available for this selection yet.';
  refreshCbtTiming();
 }
 function refreshCbtTiming(){
@@ -16,11 +21,11 @@ function refreshCbtTiming(){
  $('learning-duration-wrap').hidden=!cbt||!CBT_COUNTS.includes(count);
  if(cbt&&CBT_COUNTS.includes(count))$('learning-duration-display').textContent=cbtMinutes(count)+' minutes';
 }
-const state = {client:null,user:null,profile:null,questions:[],answers:{},attemptId:null,currentIndex:0,timerId:null,secondsLeft:0,decks:[],cards:[],cardIndex:0,showingBack:false,aiMessages:[],mode:'',maxLevel:100};
+const state = {client:null,user:null,profile:null,questions:[],availableQuestions:[],answers:{},attemptId:null,sessionActive:false,sessionCompleted:false,currentIndex:0,timerId:null,secondsLeft:0,decks:[],cards:[],cardIndex:0,showingBack:false,mode:'',maxLevel:100};
 function status(message,error=false){const n=$('learning-global-status');if(n){n.textContent=message||'';n.dataset.state=error?'error':'info';}}
 function panelStatus(message,error=false){const n=$('learning-question-status');n.textContent=message;n.dataset.state=error?'error':'info';}
 function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
-function switchPanel(id){document.querySelectorAll('.learning-tab').forEach(b=>{const active=b.dataset.panel===id;b.classList.toggle('is-active',active);b.setAttribute('aria-selected',String(active));});document.querySelectorAll('.learning-panel').forEach(p=>p.hidden=p.id!==id);}
+function switchPanel(id){if(state.sessionActive||state.sessionCompleted)return;document.querySelectorAll('.learning-tab').forEach(b=>{const active=b.dataset.panel===id;b.classList.toggle('is-active',active);b.setAttribute('aria-selected',String(active));});document.querySelectorAll('.learning-panel').forEach(p=>p.hidden=p.id!==id);}
 const optionId=o=>String(o?.id??o?.option_id??'');
 const optionText=o=>String(o?.text??o?.label??o?.value??'');
 async function initialise(){
@@ -38,32 +43,51 @@ async function initialise(){
  $('learning-profile-line').textContent=(profile.Level||'Academic profile')+' · '+(role==='student'?'Student account':'Administrative preview');
  state.maxLevel=currentLevel;
  Array.from($('learning-level').options).forEach(o=>{if(o.value)o.disabled=Number(o.value)>currentLevel;});
- await Promise.all([loadAvailableCourses(currentLevel),loadDecks(currentLevel)]);
+ $('learning-course').disabled=true;$('learning-topic').disabled=true;$('learning-count').disabled=true;
+ await loadDecks(currentLevel);
 }
-async function loadAvailableCourses(maxLevel){
- panelStatus('Checking the available question bank…');
- const {data,error}=await state.client.from('learning_questions').select('course_code,course_title,level,topic').or('review_status.in.(approved,published),and(provenance_class.eq.AI_GENERATED,review_status.not.in.(retired,superseded,rejected,quarantined))').lte('level',maxLevel).order('course_code');
- if(error){panelStatus('The question bank could not be loaded yet. Please try again later.',true);console.warn(error);return;}
- const unique=new Map();(data||[]).forEach(r=>{const k=String(r.course_code||'').toUpperCase();if(k&&!unique.has(k))unique.set(k,r);});
- const select=$('learning-course');select.replaceChildren(new Option('Select a course','',{selected:true,disabled:true}),new Option('All available courses','all'));
- [...unique.values()].forEach(c=>select.add(new Option(c.course_title?c.course_code+' — '+c.course_title:c.course_code,c.course_code)));
- const pill=document.querySelector('.learning-status-pill');
- if(unique.size){pill.textContent=unique.size+' course'+(unique.size===1?'':'s')+' available';panelStatus('Available practice questions are listed in '+unique.size+' course'+(unique.size===1?'':'s')+'.');}
- else{pill.textContent='Question bank in preparation';panelStatus('No practice questions are available for this level yet. Questions will appear here when they are added to the question bank.');}
+async function loadAvailableCourses(level){
+ const select=$('learning-course'),topic=$('learning-topic');select.disabled=true;topic.disabled=true;state.availableQuestions=[];
+ select.replaceChildren(new Option('Loading courses…','',{selected:true,disabled:true}));
+ topic.replaceChildren(new Option('Select a course first','',{selected:true,disabled:true}));
+ $('learning-count').replaceChildren(new Option('Select a course first','',{selected:true,disabled:true}));$('learning-count').disabled=true;
+ panelStatus('Checking the available question bank for '+level+' Level…');
+ const {data,error}=await state.client.from('learning_questions').select('course_code,course_title,level,topic').or('review_status.in.(approved,published),and(provenance_class.eq.AI_GENERATED,review_status.not.in.(retired,superseded,rejected,quarantined))').eq('level',level).order('course_code');
+ if(error){select.replaceChildren(new Option('Courses unavailable','',{selected:true,disabled:true}));panelStatus('The question bank could not be loaded yet. Please try again later.',true);console.warn(error);return;}
+ state.availableQuestions=data||[];const unique=new Map();
+ state.availableQuestions.forEach(r=>{const k=String(r.course_code||'').trim().toUpperCase();if(k&&!unique.has(k))unique.set(k,{...r,course_code:k});});
+ select.replaceChildren(new Option(unique.size?'Select a course':'No courses available at this level','',{selected:true,disabled:true}));
+ [...unique.values()].sort((a,b)=>a.course_code.localeCompare(b.course_code)).forEach(c=>select.add(new Option(c.course_title?c.course_code+' — '+c.course_title:c.course_code,c.course_code)));
+ select.disabled=unique.size===0;const pill=document.querySelector('.learning-status-pill');
+ if(unique.size){pill.textContent=unique.size+' course'+(unique.size===1?'':'s')+' available';panelStatus('Choose a course from the available '+level+' Level question bank.');}
+ else{pill.textContent='Question bank in preparation';panelStatus('No practice questions are available for '+level+' Level yet.');}
+ refreshTopics();
+}
+function refreshTopics(){
+ const course=$('learning-course').value,select=$('learning-topic');
+ const topics=[...new Set(state.availableQuestions.filter(q=>String(q.course_code||'').toUpperCase()===String(course).toUpperCase()).map(q=>String(q.topic||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ select.replaceChildren(new Option(course?'All topics':'Select a course first',''));
+ topics.forEach(topic=>select.add(new Option(topic,topic)));
+ select.disabled=!course||topics.length===0;refreshQuestionCounts();
 }
 async function startSession(event){
  event.preventDefault();if(state.attemptId)return;
  const mode=$('learning-mode').value,level=Number($('learning-level').value),count=Number($('learning-count').value),duration=mode==='cbt'?cbtMinutes(count)*60:null;
  const allowedCounts=mode==='cbt'?CBT_COUNTS:QUIZ_COUNTS;
  if(!mode||!Number.isInteger(level)||!allowedCounts.includes(count)||!$('learning-course').value){panelStatus('Complete each required selection before starting.',true);return;}
+ const selectedCourse=$('learning-course').value,selectedTopic=$('learning-topic').value||null;
+ const availableCount=state.availableQuestions.filter(q=>String(q.course_code||'').toUpperCase()===selectedCourse.toUpperCase()&&(!selectedTopic||q.topic===selectedTopic)).length;
+ if(availableCount<count){panelStatus('This selection has '+availableCount+' eligible questions. Choose a course or topic with at least '+count+' questions.',true);return;}
  if(level>state.maxLevel){panelStatus('You can only practise your current or an earlier academic level.',true);return;}
  $('learning-start').disabled=true;panelStatus('Preparing your practice session…');
- const {data,error}=await state.client.rpc('start_learning_session',{p_mode:mode,p_level:level,p_department:null,p_course_code:$('learning-course').value==='all'?null:$('learning-course').value,p_topic:$('learning-topic').value.trim()||null,p_question_count:count,p_duration_seconds:duration});
+ const {data,error}=await state.client.rpc('start_learning_session',{p_mode:mode,p_level:level,p_department:null,p_course_code:selectedCourse,p_topic:selectedTopic,p_question_count:count,p_duration_seconds:duration});
  $('learning-start').disabled=false;
  if(error){panelStatus(error.message||'A practice session could not be started.',true);return;}
- state.attemptId=data.attempt_id;state.questions=Array.isArray(data.questions)?data.questions:[];state.answers={};state.currentIndex=0;state.mode=mode;
- if(!state.questions.length){panelStatus('No questions were returned for this selection.',true);return;}
- $('learning-session-form').hidden=true;$('learning-results').hidden=true;$('learning-workspace').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+ const returnedQuestions=Array.isArray(data?.questions)?data.questions:[];
+ if(!returnedQuestions.length){panelStatus('No questions were returned for this selection. Please choose another course or topic.',true);return;}
+ if(mode==='cbt'&&Number(data.duration_seconds??duration)!==duration){panelStatus('The selected CBT time limit was not applied. Please try again.',true);return;}
+ state.attemptId=data.attempt_id;state.questions=returnedQuestions;state.answers={};state.currentIndex=0;state.mode=mode;state.sessionActive=true;state.sessionCompleted=false;
+ $('learning-session-form').hidden=true;$('learning-results').hidden=true;$('learning-workspace').hidden=false;document.body.classList.add('learning-session-active');window.scrollTo({top:0,behavior:'smooth'});
  $('learning-hero')?.setAttribute('hidden','');document.querySelector('.learning-tabs').hidden=true;
  document.querySelectorAll('.learning-panel').forEach(p=>p.hidden=true);
  $('learning-workspace-title').textContent=mode==='cbt'?'CBT practice':'Quick Quiz';
@@ -73,8 +97,7 @@ async function startSession(event){
  $('learning-results').hidden=true;$('learning-return-setup').hidden=true;
  $('learning-previous').hidden=mode!=='cbt';$('learning-next').hidden=mode!=='cbt';$('learning-submit').hidden=false;$('learning-submit').textContent='Submit answers';
  if(mode==='cbt'){
-   const effectiveDuration=Number(data.duration_seconds??duration);
-   if(!Number.isFinite(effectiveDuration)||effectiveDuration!==duration){panelStatus('The selected CBT time limit was not applied. Please try again.',true);return;}
+   const effectiveDuration=duration;
    state.secondsLeft=effectiveDuration;$('learning-timer').textContent=formatTime(effectiveDuration);
    state.timerId=window.setInterval(()=>{state.secondsLeft--;$('learning-timer').textContent=formatTime(Math.max(0,state.secondsLeft));if(state.secondsLeft<=0)submitSession(true);},1000);
    renderQuestion();
@@ -113,7 +136,7 @@ async function submitSession(timeExpired=false){
  const answers=Object.entries(state.answers).map(([question_id,selected_option_id])=>({question_id,selected_option_id}));
  const {data,error}=await state.client.rpc('submit_learning_session',{p_attempt_id:state.attemptId,p_answers:answers});
  if(error){$('learning-submit').disabled=false;$('learning-next').disabled=false;$('learning-previous').disabled=false;$('learning-submit').hidden=false;$('learning-submit').textContent='Retry submission';status(error.message||'Your answers could not be submitted. Please retry.',true);return;}
- $('learning-session').hidden=true;$('learning-quick-quiz').hidden=true;$('learning-session-actions').hidden=true;$('learning-results').hidden=false;renderResults(data,timeExpired||data.expired===true);state.attemptId=null;$('learning-return-setup').hidden=false;
+ $('learning-session').hidden=true;$('learning-quick-quiz').hidden=true;$('learning-session-actions').hidden=true;$('learning-results').hidden=false;renderResults(data,timeExpired||data.expired===true);state.attemptId=null;state.sessionActive=false;state.sessionCompleted=true;$('learning-return-setup').hidden=false;
  $('learning-submit').disabled=false;$('learning-next').disabled=false;$('learning-previous').disabled=false;panelStatus('Your practice session has been submitted.');
 }
 function renderResults(result,timeExpired){
@@ -187,63 +210,29 @@ async function flipFlashcard(){
  }
 }
 function shuffleCards(){for(let i=state.cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.cards[i],state.cards[j]]=[state.cards[j],state.cards[i]];}state.cardIndex=0;state.showingBack=false;renderFlashcard();}
-async function sendAiMessage(event){
- event.preventDefault();
- const input=$('learning-ai-prompt'),button=$('learning-ai-send'),statusNode=$('learning-ai-status');
- const message=String(input.value||'').trim();
- if(!message){statusNode.textContent='Enter a question before sending.';return;}
- if(message.length>4000){statusNode.textContent='Your message is too long. Keep it within 4,000 characters.';return;}
- if(!state.client||!state.user){statusNode.textContent='Sign in again to use the AI Study Assistant.';return;}
- button.disabled=true;input.disabled=true;button.textContent='Thinking…';statusNode.textContent='Preparing an explanation…';
- const history=state.aiMessages.slice(-4);
- try{
-  const {data,error}=await state.client.functions.invoke('clariva-ai',{body:{message,history}});
-  if(error)throw error;
-  if(!data||typeof data.answer!=='string'||!data.answer.trim())throw new Error(data?.error||'The assistant returned an empty response.');
-  state.aiMessages.push({role:'user',content:message},{role:'assistant',content:data.answer});
-  renderAiMessages();
-  input.value='';
-  statusNode.textContent=Number.isInteger(data.user_remaining)?'Response received · '+data.user_remaining+' requests remaining today.':'Response received.';
- }catch(error){
-  const messageText=String(error?.message||'');
-  statusNode.textContent=/429|daily|allowance/i.test(messageText)
-   ?'The daily AI limit has been reached. Please try again tomorrow.'
-   :'The assistant could not respond. Check your connection and try again.';
-  console.warn('Clariva AI request failed:',error);
- }finally{
-  button.disabled=false;input.disabled=false;button.textContent='Send question';input.focus();
- }
-}
-function renderAiMessages(){
- const thread=$('learning-ai-thread');thread.replaceChildren();
- state.aiMessages.forEach(entry=>{
-  const article=document.createElement('article');
-  article.className='learning-ai-message '+(entry.role==='user'?'is-user':'is-assistant');
-  const label=document.createElement('strong');label.textContent=entry.role==='user'?'You':'Clariva AI';
-  const body=document.createElement('p');body.textContent=entry.content;
-  article.append(label,body);thread.append(article);
- });
- thread.scrollTop=thread.scrollHeight;
-}
 
 function bindEvents(){
  document.querySelectorAll('.learning-tab').forEach(b=>b.addEventListener('click',()=>switchPanel(b.dataset.panel)));
- $('learning-duration-wrap').hidden=true;
+ $('learning-open-global-ai')?.addEventListener('click',()=>{if(typeof window.openClarivaAI==='function')window.openClarivaAI();else document.getElementById('clariva-ai-toggle')?.click();});
+ $('learning-duration-wrap').hidden=true;$('learning-course').disabled=true;$('learning-topic').disabled=true;$('learning-count').disabled=true;
  refreshQuestionCounts();
+ $('learning-level').addEventListener('change',async()=>{const level=Number($('learning-level').value);$('learning-course').value='';$('learning-topic').value='';$('learning-count').value='';state.availableQuestions=[];refreshTopics();if(Number.isInteger(level)&&level<=state.maxLevel&&level>=100)await loadAvailableCourses(level);else{$('learning-course').disabled=true;$('learning-topic').disabled=true;}});
+ $('learning-course').addEventListener('change',()=>{$('learning-topic').value='';$('learning-count').value='';refreshTopics();});
+ $('learning-topic').addEventListener('change',()=>{$('learning-count').value='';refreshQuestionCounts();});
  $('learning-mode').addEventListener('change',()=>{
   const mode=$('learning-mode').value;
   refreshQuestionCounts();
   $('learning-mode-hint').textContent=mode==='cbt'?'Timed exam simulation. Questions appear one at a time; results are shown after submission.':mode==='quiz'?'Untimed revision. All selected questions appear together; submit to see your score and explanations.':'Choose CBT for an exam-style test or Quick Quiz for untimed revision.';
  });
  $('learning-session-form').addEventListener('submit',startSession);
- $('learning-ai-form').addEventListener('submit',sendAiMessage);
+
  $('learning-count').addEventListener('change',refreshCbtTiming);
  $('learning-return-setup').addEventListener('click',()=>{
   $('learning-workspace').hidden=true;$('learning-session-form').hidden=false;$('learning-session-actions').hidden=false;
   $('learning-hero').hidden=false;document.querySelector('.learning-tabs').hidden=false;
   $('panel-cbt').hidden=false;document.querySelectorAll('.learning-panel').forEach(p=>{if(p.id!=='panel-cbt')p.hidden=true;});
   $('learning-results').hidden=true;state.questions=[];state.answers={};state.mode='';
-  $('learning-session-form').reset();refreshQuestionCounts();$('learning-mode-hint').textContent='Choose CBT for an exam-style test or Quick Quiz for untimed revision.';
+  $('learning-session-form').reset();state.availableQuestions=[];$('learning-course').replaceChildren(new Option('Select academic level first','',{selected:true,disabled:true}));$('learning-course').disabled=true;$('learning-topic').replaceChildren(new Option('Select a course first',''));$('learning-topic').disabled=true;$('learning-count').replaceChildren(new Option('Select a course first','',{selected:true,disabled:true}));$('learning-count').disabled=true;refreshQuestionCounts();$('learning-mode-hint').textContent='Choose CBT for an exam-style test or Quick Quiz for untimed revision.';
  });
  $('learning-previous').addEventListener('click',()=>moveQuestion(-1));$('learning-next').addEventListener('click',()=>moveQuestion(1));$('learning-submit').addEventListener('click',()=>submitSession(false));
  $('learning-review-deck').addEventListener('change',e=>loadReviewDeck(e.target.value));
