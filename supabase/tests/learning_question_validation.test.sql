@@ -306,7 +306,7 @@ select 'learning-question-validation tests passed' as result;
 
 -- Both practice modes share the approved 40/45/50/60 question-count choices.
 -- The database derives CBT duration and keeps Quick Quiz untimed.
-do $
+do $count_check$
 declare v_message text;
 begin
   perform set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
@@ -324,4 +324,4 @@ begin
     get stacked diagnostics v_message = message_text;
     if v_message not like 'Practice sessions support 40, 45, 50 or 60 questions.%' then raise; end if;
   end;
-end $;
+end $count_check$;
