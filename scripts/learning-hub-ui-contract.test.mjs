@@ -14,7 +14,7 @@ for (const [id, label] of [
   ['learning-mode', 'Select practice type'],
   ['learning-level', 'Select academic level'],
   ['learning-course', 'Select a course'],
-  ['learning-count', 'Select question count']
+  ['learning-count', 'Select a course first']
 ]) {
   assert.match(html, new RegExp('id="' + id + '"[^>]*required'));
   assert.ok(html.includes(label), id + ' must start with a neutral placeholder');
