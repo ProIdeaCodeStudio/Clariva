@@ -2,7 +2,7 @@
 
 ## Initial integration
 
-The Learning Hub AI Study Assistant is being connected through a Supabase Edge Function to Cloudflare Workers AI. Provider credentials remain in Supabase Edge Function secrets and are never sent to the browser.
+The Learning Hub AI Study Assistant is connected through a Supabase Edge Function to Cloudflare Workers AI. Provider credentials remain in Supabase Edge Function secrets and are never sent to the browser.
 
 The initial release accepts text prompts and short conversational history. It is intended to explain concepts, work through technical or mathematical questions step by step, and support general study guidance.
 
