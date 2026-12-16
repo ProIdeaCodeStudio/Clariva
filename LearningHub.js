@@ -213,7 +213,7 @@ function shuffleCards(){for(let i=state.cards.length-1;i>0;i--){const j=Math.flo
 
 function bindEvents(){
  document.querySelectorAll('.learning-tab').forEach(b=>b.addEventListener('click',()=>switchPanel(b.dataset.panel)));
- $('learning-open-global-ai')?.addEventListener('click',()=>document.getElementById('clariva-ai-toggle')?.click());
+ $('learning-open-global-ai')?.addEventListener('click',()=>{if(typeof window.openClarivaAI==='function')window.openClarivaAI();else document.getElementById('clariva-ai-toggle')?.click();});
  $('learning-duration-wrap').hidden=true;$('learning-course').disabled=true;$('learning-topic').disabled=true;$('learning-count').disabled=true;
  refreshQuestionCounts();
  $('learning-level').addEventListener('change',async()=>{const level=Number($('learning-level').value);$('learning-course').value='';$('learning-topic').value='';$('learning-count').value='';state.availableQuestions=[];refreshTopics();if(Number.isInteger(level)&&level<=state.maxLevel&&level>=100)await loadAvailableCourses(level);else{$('learning-course').disabled=true;$('learning-topic').disabled=true;}});
@@ -225,7 +225,6 @@ function bindEvents(){
   $('learning-mode-hint').textContent=mode==='cbt'?'Timed exam simulation. Questions appear one at a time; results are shown after submission.':mode==='quiz'?'Untimed revision. All selected questions appear together; submit to see your score and explanations.':'Choose CBT for an exam-style test or Quick Quiz for untimed revision.';
  });
  $('learning-session-form').addEventListener('submit',startSession);
- $('learning-ai-form')?.addEventListener('submit',event=>{event.preventDefault();event.stopPropagation();},true);
 
  $('learning-count').addEventListener('change',refreshCbtTiming);
  $('learning-return-setup').addEventListener('click',()=>{
