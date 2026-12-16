@@ -55,12 +55,12 @@ assert.match(migration, /v_duration_seconds:=null/);
 assert.match(migration, /<>p_question_count/);
 
 assert.match(html, /id="learning-open-global-ai"/);
-assert.match(js, /learning-ai-form.*addEventListener\('submit'/);
 assert.match(js, /state\.sessionActive\|\|state\.sessionCompleted/);
 assert.match(js, /availableQuestions/);
 assert.match(js, /function refreshTopics\(\)/);
 assert.match(learningCss, /\.learning-tabs\[hidden\].*display:none!important/);
 assert.match(widget, /functions\.invoke\('clariva-ai'/);
+assert.match(widget, /clariva-ai-form.*addEventListener\('submit',send,true\)/);
 assert.match(widget, /auth\.getUser\(\)/);
 assert.match(widget, /data\.Verified!==true/);
 assert.match(widgetCss, /position:fixed/);
