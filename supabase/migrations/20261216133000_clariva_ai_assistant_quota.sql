@@ -9,10 +9,7 @@ create table if not exists private.clariva_ai_usage_daily (
 
 revoke all on table private.clariva_ai_usage_daily from public, anon, authenticated;
 
-create or replace function public.consume_clariva_ai_quota(
-  p_user_daily_limit integer default 5,
-  p_global_daily_limit integer default 25
-)
+create or replace function public.consume_clariva_ai_quota()
 returns table (
   allowed boolean,
   user_remaining integer,
@@ -28,16 +25,14 @@ declare
   v_user_scope text;
   v_user_count integer;
   v_global_count integer;
+  v_user_limit constant integer := 5;
+  v_global_limit constant integer := 25;
 begin
   if v_user_id is null then
     raise exception 'Authentication required' using errcode = '42501';
   end if;
 
-  if p_user_daily_limit < 1 or p_global_daily_limit < 1 then
-    raise exception 'Invalid quota limits' using errcode = '22023';
-  end if;
-
-  v_user_scope := 'user:' || v_user_id::text;
+    v_user_scope := 'user:' || v_user_id::text;
 
   -- Serialise quota updates for the current Clariva AI daily bucket.
   perform pg_catalog.pg_advisory_xact_lock(
@@ -56,11 +51,11 @@ begin
   from private.clariva_ai_usage_daily
   where usage_date = v_day and scope_key = v_user_scope;
 
-  if v_user_count >= p_user_daily_limit or v_global_count >= p_global_daily_limit then
+  if v_user_count >= v_user_limit or v_global_count >= v_global_limit then
     return query select
       false,
-      greatest(0, p_user_daily_limit - v_user_count),
-      greatest(0, p_global_daily_limit - v_global_count);
+      greatest(0, v_user_limit - v_user_count),
+      greatest(0, v_global_limit - v_global_count);
     return;
   end if;
 
@@ -70,10 +65,10 @@ begin
 
   return query select
     true,
-    greatest(0, p_user_daily_limit - v_user_count - 1),
-    greatest(0, p_global_daily_limit - v_global_count - 1);
+    greatest(0, v_user_limit - v_user_count - 1),
+    greatest(0, v_global_limit - v_global_count - 1);
 end;
 $$;
 
-revoke all on function public.consume_clariva_ai_quota(integer, integer) from public, anon;
+revoke all on function public.consume_clariva_ai_quota() from public, anon;
 grant execute on function public.consume_clariva_ai_quota(integer, integer) to authenticated;
