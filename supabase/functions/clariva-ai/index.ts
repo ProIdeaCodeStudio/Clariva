@@ -115,10 +115,7 @@ Deno.serve(async (req: Request) => {
         })
       : [];
 
-    const { data: quota, error: quotaError } = await supabase.rpc("consume_clariva_ai_quota", {
-      p_user_daily_limit: 5,
-      p_global_daily_limit: 25,
-    });
+    const { data: quota, error: quotaError } = await supabase.rpc("consume_clariva_ai_quota");
 
     if (quotaError) {
       console.error("Clariva AI quota check failed:", quotaError.message);
