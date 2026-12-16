@@ -68,8 +68,8 @@ assert.match(widgetCss, /clariva-ai-float/);
 assert.match(serviceWorker, /clariva-app-shell-v63/);
 for (const page of ['Undergraduates.html','AdminDashboard.html','OwnerDashboard.html','LearningHub.html']) {
   const pageHtml = readFileSync(page, 'utf8');
-  assert.match(pageHtml, /ClarivaAIWidget\\.js\\?v=20261216-1/);
-  assert.match(pageHtml, /ClarivaAIWidget\\.css\\?v=20261216-1/);
+  assert.match(pageHtml, /ClarivaAIWidget\.js\?v=20261216-1/);
+  assert.match(pageHtml, /ClarivaAIWidget\.css\?v=20261216-1/);
 }
 
-console.log('Learning Hub mode-specific counts, automatic CBT timing and sharing UI contract checks passed.');
+console.log('Learning Hub dependent selectors, session state, global AI widget and server count contract checks passed.');
