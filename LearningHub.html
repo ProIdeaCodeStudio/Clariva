@@ -9,10 +9,12 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="clariva-pwa-icon.svg">
   <link rel="stylesheet" href="Stylesheet.css">
-  <link rel="stylesheet" href="LearningHub.css?v=20261215-3">
+  <link rel="stylesheet" href="LearningHub.css?v=20261216-1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="script.js?v=20261211-3" defer></script>
-  <script src="LearningHub.js?v=20261215-3" defer></script>
+  <script src="script.js?v=20261215-2" defer></script>
+  <link rel="stylesheet" href="ClarivaAIWidget.css?v=20261216-1">
+  <script src="ClarivaAIWidget.js?v=20261216-1" defer></script>
+  <script src="LearningHub.js?v=20261216-1" defer></script>
 </head>
 <body class="clariva-dashboard-page">
   <header id="header">
@@ -67,13 +69,14 @@
           </select>
         </label>
         <label>Course
-          <select id="learning-course" required><option value="" selected disabled>Select a course</option></select>
+          <select id="learning-course" required disabled><option value="" selected disabled>Select academic level first</option></select>
         </label>
         <label>Topic (optional)
-          <input id="learning-topic" type="text" maxlength="120" placeholder="e.g. Circuit analysis">
+          <select id="learning-topic" disabled><option value="">Select a course first</option></select>
         </label>
         <label>Number of questions
-          <select id="learning-count" required><option value="" selected disabled>Select question count</option></select>
+          <select id="learning-count" required disabled><option value="" selected disabled>Select a course first</option></select>
+          <small id="learning-count-hint" class="learning-field-hint">Choose a level and course first.</small>
         </label>
         <div id="learning-duration-wrap" class="learning-duration-summary" hidden>
            <span class="learning-field-label">Automatically assigned time</span>
@@ -132,21 +135,9 @@
 
     <section id="panel-ai" class="learning-panel" role="tabpanel" aria-labelledby="tab-ai" hidden>
       <p class="features-label">Learn with guidance</p><h2>AI Study Assistant</h2>
-      <p class="learning-copy">Ask questions about concepts, formulas and technical problems. The first release supports text prompts and short follow-up conversations.</p>
-      <div class="learning-ai-notice" role="note">
-        <strong>Study support, not an authority.</strong>
-        <p>Ask for explanations, worked examples or study guidance. AI responses can contain errors; verify important details with your lecturer and official course materials. The assistant does not yet search Clariva's private resource library or summarise uploaded files.</p>
-      </div>
-      <div id="learning-ai-thread" class="learning-ai-thread" aria-live="polite" aria-label="AI assistant conversation"></div>
-      <form id="learning-ai-form" class="learning-ai-form">
-        <label for="learning-ai-prompt">What would you like help understanding?</label>
-        <textarea id="learning-ai-prompt" rows="4" maxlength="4000" placeholder="Ask about a concept, formula or topic…" required></textarea>
-        <div class="learning-ai-compose">
-          <small>Maximum 4,000 characters per message · 5 requests per account daily during the pilot.</small>
-          <button id="learning-ai-send" type="submit" class="learning-primary-action">Send question</button>
-        </div>
-        <p id="learning-ai-status" class="learning-inline-status" role="status" aria-live="polite"></p>
-      </form>
+      <p class="learning-copy">Clariva AI is available across the website while you are signed in. Open the floating assistant to ask questions without leaving your current page.</p>
+      <div class="learning-ai-notice" role="note"><strong>Study support, not an authority.</strong><p>AI responses can contain errors; verify important details with your lecturer and official course materials. The assistant does not yet search Clariva's private resource library or summarise uploaded files.</p></div>
+      <button id="learning-open-global-ai" type="button" class="learning-primary-action">Open Clariva AI</button>
     </section>
 
     <p id="learning-global-status" class="learning-global-status" role="status" aria-live="polite"></p>
