@@ -91,6 +91,7 @@ jobs:
       - name: Validate Learning Hub JavaScript and UI contract
         run: |
           node --check LearningHub.js
+          node --check ClarivaAIWidget.js
           node scripts/learning-hub-ui-contract.test.mjs
       - name: Install PostgreSQL client
         run: |
