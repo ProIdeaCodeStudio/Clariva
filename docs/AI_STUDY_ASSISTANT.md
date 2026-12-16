@@ -25,3 +25,7 @@ The initial integration uses Cloudflare-hosted `@cf/meta/llama-3.3-70b-instruct-
 - The Edge Function requires Supabase JWT verification and independently checks the user's verified Clariva profile.
 - The browser never receives provider credentials.
 - The server validates message size and history, enforces daily quotas, and limits generated output length.
+
+## Website-wide assistant
+
+The assistant is also exposed through a floating Clariva AI control on the signed-in student, administrator, owner and Learning Hub pages. The widget checks the active Supabase session and the user's verified Clariva profile before rendering. It calls the same protected `clariva-ai` Edge Function and uses the same pilot quotas; conversation history remains in page memory and is not persisted as a separate chat record.
