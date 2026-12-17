@@ -62,7 +62,7 @@ assert.match(js, /window\.openClarivaAI/);
 assert.match(learningCss, /\.learning-tabs\[hidden\].*display:none!important/);
 assert.match(widget, /functions\.invoke\('clariva-ai'/);
 assert.match(widget, /function renderMarkdown\(/);
-assert.match(widget, /createElement\('strong'\)/);
+assert.match(widget, /'strong':token\.startsWith\('~~'\)/);
 assert.match(widget, /textContent=code\.join/);
 assert.match(widgetCss, /\.clariva-ai-message\.is-assistant strong/);
 assert.match(widget, /clariva-ai-form.*addEventListener\('submit',send,true\)/);
