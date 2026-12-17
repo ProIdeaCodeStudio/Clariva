@@ -35,14 +35,14 @@
  function removeWidget(){root?.remove();root=null;messages=[];user=null;}
  function render(){
   if(root)return;
-  root=document.createElement('aside');root.className='clariva-ai-widget';root.innerHTML = \`
+  root=document.createElement('aside');root.className='clariva-ai-widget';root.innerHTML = `
    <section class="clariva-ai-panel" id="clariva-ai-panel" role="dialog" aria-label="Clariva AI Study Assistant" aria-modal="false">
     <header class="clariva-ai-head"><div class="clariva-ai-brand"><span class="clariva-ai-brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 28.5 19.5 44 24 28.5 28.5 24 44 19.5 28.5 4 24 19.5 19.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M37 4 38.5 9.5 44 11 38.5 12.5 37 18 35.5 12.5 30 11 35.5 9.5Z" fill="currentColor"/></svg></span><span><strong>Clariva AI</strong><small>Your study companion</small></span></div><button type="button" class="clariva-ai-close" id="clariva-ai-close" aria-label="Close assistant">×</button></header>
     <div class="clariva-ai-thread" id="clariva-ai-thread" aria-live="polite"><div class="clariva-ai-welcome">Hello! Ask me to explain a concept, work through a formula or help you understand a technical problem. I can make mistakes, so verify important details with your course materials.</div></div>
     <form class="clariva-ai-compose" id="clariva-ai-form"><textarea id="clariva-ai-prompt" maxlength="4000" rows="3" placeholder="Ask Clariva AI…" aria-label="Your question" required></textarea><div class="clariva-ai-compose-row"><small>Up to 4,000 characters</small><button type="submit" class="clariva-ai-send" id="clariva-ai-send">Send</button></div></form>
     <p class="clariva-ai-status" id="clariva-ai-status" role="status" aria-live="polite"></p>
    </section>
-   <button type="button" class="clariva-ai-toggle" id="clariva-ai-toggle" aria-label="Open Clariva AI Study Assistant" aria-controls="clariva-ai-panel" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 28.5 19.5 44 24 28.5 28.5 24 44 19.5 28.5 4 24 19.5 19.5Z" fill="none" stroke="#E8941A" stroke-width="2" stroke-linejoin="round"/><path d="M37 4 38.5 9.5 44 11 38.5 12.5 37 18 35.5 12.5 30 11 35.5 9.5Z" fill="#F5EDD8"/></svg></button>\`;
+   <button type="button" class="clariva-ai-toggle" id="clariva-ai-toggle" aria-label="Open Clariva AI Study Assistant" aria-controls="clariva-ai-panel" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 28.5 19.5 44 24 28.5 28.5 24 44 19.5 28.5 4 24 19.5 19.5Z" fill="none" stroke="#E8941A" stroke-width="2" stroke-linejoin="round"/><path d="M37 4 38.5 9.5 44 11 38.5 12.5 37 18 35.5 12.5 30 11 35.5 9.5Z" fill="#F5EDD8"/></svg></button>`;
   document.body.append(root);
   $('clariva-ai-toggle').addEventListener('click',()=>root.classList.contains('is-open')?closePanel():openPanel());
   $('clariva-ai-close').addEventListener('click',closePanel);
