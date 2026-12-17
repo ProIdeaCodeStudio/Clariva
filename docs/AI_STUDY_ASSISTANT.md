@@ -1,31 +1,34 @@
 # Clariva AI Study Assistant
 
-## Initial integration
+## Current integration
 
-The Learning Hub AI Study Assistant is connected through a Supabase Edge Function to Cloudflare Workers AI. Provider credentials remain in Supabase Edge Function secrets and are never sent to the browser.
+Clariva's website calls a protected Supabase Edge Function (\`clariva-ai\`). The function currently routes inference to Cloudflare Workers AI using \`@cf/meta/llama-3.3-70b-instruct-fp8-fast\`. Provider credentials remain server-side in Supabase secrets and are never sent to the browser.
 
-The initial release accepts text prompts and short conversational history. It is intended to explain concepts, work through technical or mathematical questions step by step, and support general study guidance.
+The current release supports text prompts and short conversational history, with safely rendered Markdown for headings, emphasis, lists and code blocks. The generated-output target has been raised from 600 to 1,400 tokens to reduce cut-off explanations. Provider/model service limits can still end a response early.
 
 ## Scope and limitations
 
-- This first release does not yet retrieve or cite Clariva's private course resources.
-- Uploaded-file summarisation and automatic question generation are not part of this initial chat integration.
+- This first release does not retrieve or cite Clariva's private course resources.
+- Uploaded-file summarisation and automatic question generation are not yet part of this chat integration.
 - Answers are AI-generated and may be incomplete or incorrect. Students should verify important information against lecturer guidance and official course materials.
 - Generated practice questions must not be represented as official past questions.
 - The assistant requires a signed-in, verified Clariva account.
-- Usage is capped at five requests per account per day and 25 requests across Clariva per day during the initial pilot. These are application safeguards; Cloudflare's account-level free allowance and model eligibility remain separate constraints.
+- Application safeguards currently cap usage at five requests per account per day and 25 requests across Clariva per day. These are separate from Cloudflare's account-level free allocation and model eligibility.
 
-## Model and cost controls
+## Provider and quota strategy
 
-The initial integration uses Cloudflare-hosted `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, selected instead of the DeepSeek V4.1 Flash sample model because Cloudflare's current pricing documentation identifies the latter as requiring a paid Workers plan or prepaid AI Gateway credits. The Llama model is subject to the Workers AI free daily Neuron allowance and Cloudflare's current service terms. Monitor usage in the Cloudflare Workers AI dashboard before increasing the pilot limits.
+The Supabase Edge Function is Clariva's own API layer: the browser calls Clariva, not the model provider directly. This keeps provider keys private and allows the backend to switch models or providers without rebuilding the front end. It is not a self-hosted language model; inference is still performed by the configured provider.
+
+Cloudflare Workers AI's published Free allocation is 10,000 Neurons per day, shared across the account. Increasing or removing Clariva's application-level caps cannot remove that provider limit. Before adopting another provider, compare free-tier eligibility, request/token limits, acceptable-use terms, data handling, model quality, reliability and production suitability. A multi-provider router with controlled fallback is possible, but every provider's free tier remains limited and can change. Never put provider API keys in browser code.
 
 ## Security
 
-- The Cloudflare token and account identifier are server-side Supabase secrets.
-- The Edge Function requires Supabase JWT verification and independently checks the user's verified Clariva profile.
+- Provider credentials are stored as Supabase Edge Function secrets.
+- The Edge Function validates the Supabase session and independently checks the user's verified Clariva profile.
 - The browser never receives provider credentials.
-- The server validates message size and history, enforces daily quotas, and limits generated output length.
+- The server validates message size and history, applies application quotas, and bounds generated output.
+- Assistant Markdown is converted to DOM elements using text nodes; arbitrary HTML from model output is not executed.
 
 ## Website-wide assistant
 
-The assistant is also exposed through a floating Clariva AI control on the signed-in student, administrator, owner and Learning Hub pages. The widget checks the active Supabase session and the user's verified Clariva profile before rendering. It calls the same protected `clariva-ai` Edge Function and uses the same pilot quotas; conversation history remains in page memory and is not persisted as a separate chat record.
+The assistant is available through a floating Clariva AI control on signed-in student, administrator, owner and Learning Hub pages. The widget checks the active Supabase session and verified Clariva profile before rendering. Conversation history remains in page memory and is not persisted as a separate chat record.
