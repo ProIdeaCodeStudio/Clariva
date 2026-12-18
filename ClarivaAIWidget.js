@@ -6,7 +6,7 @@
  const $=id=>document.getElementById(id);
  function getClient(){try{if(typeof supabaseClient!=='undefined'&&supabaseClient)return supabaseClient;}catch(_){}if(window.__clarivaAIStandaloneClient)return window.__clarivaAIStandaloneClient;if(window.supabase?.createClient){window.__clarivaAIStandaloneClient=window.supabase.createClient('https://euadmjyyjtbbdyjgnoqg.supabase.co','sb_publishable_a3dhZzlwWPmFD9ixA6VuRg_MZC1X2Nj',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return window.__clarivaAIStandaloneClient;}return null;}
  function appendInline(parent,text){
-  const pattern=/(\\*\\*[^*]+\\*\\*|__[^_]+__|~~[^~]+~~|\\*[^*\\n]+\\*|_[^_\\n]+_|\x60[^\x60\\n]+\x60)/g;
+  const pattern=/(\*\*[^*]+\*\*|__[^_]+__|~~[^~]+~~|\*[^*\n]+\*|_[^_\n]+_|\x60[^\x60\n]+\x60)/g;
   let cursor=0,match;
   while((match=pattern.exec(text))){
    if(match.index>cursor)parent.append(document.createTextNode(text.slice(cursor,match.index)));
