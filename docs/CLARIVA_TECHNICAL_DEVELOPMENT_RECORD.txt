@@ -1,5 +1,5 @@
 CLARIVA — RESTRICTED TECHNICAL DOCUMENTATION NOTICE
-Revision: 2.8
+Revision: 2.9
 Date: 18 December 2026
 
 This public repository contains product-level documentation only. It does not
@@ -21,9 +21,10 @@ Current public product status:
   have not been imported into production. They are curriculum records, not
   past examination questions or a populated CBT bank.
 - The AI Study Assistant is integrated as a separate signed-in learning
-  feature. It can provide formatted explanations and mathematical notation,
-  but it does not yet retrieve or cite Clariva's private course-resource
-  library automatically.
+  feature through a compact widget. Its learner-facing response formatting,
+  mathematical notation and contained conversation scrolling were refined
+  on 18 December 2026. It does not yet retrieve or cite Clariva's private
+  course-resource library automatically.
 - Automated PDF extraction and flashcard population are not yet operational.
   The resource worker and scheduler are not deployed; production flashcard
   counts remain zero.
