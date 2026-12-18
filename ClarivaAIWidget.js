@@ -83,10 +83,10 @@
   busy=true;button.disabled=true;button.textContent='Thinking…';input.disabled=true;setStatus('Preparing an explanation…');
   try{
    const {data,error}=await client.functions.invoke('clariva-ai',{body:{message,history:messages.slice(-4)}});
-   if(error)throw error;
+   if(error){let payload=null;try{if(error.context&&typeof error.context.json==='function')payload=await error.context.json();}catch(_){}const wrapped=new Error(payload?.error||error.message||'The assistant could not complete your request.');wrapped.quota=payload;throw wrapped;}
    if(!data||typeof data.answer!=='string'||!data.answer.trim())throw new Error(data?.error||'The assistant returned an empty response.');
    messages.push({role:'user',content:message},{role:'assistant',content:data.answer});addMessage('user',message);addMessage('assistant',data.answer);input.value='';
-   setStatus(Number.isInteger(data.user_remaining)?data.user_remaining+' requests remaining today.':'Response received.');
+   setStatus(Number.isInteger(data.user_remaining)?data.user_remaining+' AI requests remaining today.':'Response received.');
   }catch(error){
    const detail=String(error?.message||'');const quota=error?.quota;
    if(quota&&Number.isInteger(quota.user_remaining)){setStatus(quota.user_remaining+' AI requests remaining today. '+(quota.error||'The request could not be completed.'));}
