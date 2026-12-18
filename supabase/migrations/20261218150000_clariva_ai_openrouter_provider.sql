@@ -106,6 +106,8 @@ begin
     'successful_requests', count(*) filter (where e.success is true),
     'failed_requests', count(*) filter (where e.success is false),
     'total_tokens', coalesce(sum(e.total_tokens), 0),
+    'input_tokens', coalesce(sum(e.prompt_tokens), 0),
+    'output_tokens', coalesce(sum(e.completion_tokens), 0),
     'estimated_cloudflare_neurons', coalesce(sum(e.estimated_neurons), 0),
     'providers', coalesce((
       select jsonb_agg(jsonb_build_object(
@@ -115,6 +117,8 @@ begin
         'successes', p.successes,
         'failures', p.failures,
         'total_tokens', p.total_tokens,
+        'input_tokens', p.input_tokens,
+        'output_tokens', p.output_tokens,
         'estimated_neurons', p.estimated_neurons,
         'average_latency_ms', p.average_latency_ms
       ) order by p.provider, p.model)
@@ -123,6 +127,8 @@ begin
           count(*) filter (where success is true) as successes,
           count(*) filter (where success is false) as failures,
           coalesce(sum(total_tokens), 0) as total_tokens,
+          coalesce(sum(prompt_tokens), 0) as input_tokens,
+          coalesce(sum(completion_tokens), 0) as output_tokens,
           coalesce(sum(estimated_neurons), 0) as estimated_neurons,
           round(avg(latency_ms))::integer as average_latency_ms
         from private.clariva_ai_usage_events
@@ -138,6 +144,8 @@ begin
         'successes', d.successes,
         'failures', d.failures,
         'total_tokens', d.total_tokens,
+        'input_tokens', d.input_tokens,
+        'output_tokens', d.output_tokens,
         'estimated_neurons', d.estimated_neurons
       ) order by d.usage_day, d.provider)
       from (
@@ -146,6 +154,8 @@ begin
           count(*) filter (where success is true) as successes,
           count(*) filter (where success is false) as failures,
           coalesce(sum(total_tokens), 0) as total_tokens,
+          coalesce(sum(prompt_tokens), 0) as input_tokens,
+          coalesce(sum(completion_tokens), 0) as output_tokens,
           coalesce(sum(estimated_neurons), 0) as estimated_neurons
         from private.clariva_ai_usage_events
         where created_at >= now() - make_interval(days => v_days)
@@ -159,6 +169,8 @@ begin
         'success', recent.success,
         'http_status', recent.http_status,
         'total_tokens', recent.total_tokens,
+        'prompt_tokens', recent.prompt_tokens,
+        'completion_tokens', recent.completion_tokens,
         'estimated_neurons', recent.estimated_neurons,
         'latency_ms', recent.latency_ms,
         'error_code', recent.error_code,
@@ -166,7 +178,7 @@ begin
       ) order by recent.created_at desc)
       from (
         select provider, model, success, http_status, total_tokens,
-          estimated_neurons, latency_ms, error_code, created_at
+          prompt_tokens, completion_tokens, estimated_neurons, latency_ms, error_code, created_at
         from private.clariva_ai_usage_events
         where created_at >= now() - make_interval(days => v_days)
         order by created_at desc
