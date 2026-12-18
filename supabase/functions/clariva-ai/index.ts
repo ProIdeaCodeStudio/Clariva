@@ -73,7 +73,8 @@ function estimateCloudflareNeurons(usage: Usage) {
 }
 
 async function recordUsage(
-  supabase: any,
+  supabaseAdmin: any,
+  userId: string,
   details: {
     provider: ProviderName;
     model: string;
@@ -86,7 +87,8 @@ async function recordUsage(
 ) {
   const usage = details.usage || { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
   const estimatedNeurons = details.provider === "cloudflare" ? estimateCloudflareNeurons(usage) : 0;
-  const { error } = await supabase.rpc("record_clariva_ai_usage", {
+  const { error } = await supabaseAdmin.rpc("record_clariva_ai_usage", {
+    p_user_id: userId,
     p_provider: details.provider,
     p_model: details.model,
     p_prompt_tokens: usage.prompt_tokens,
@@ -191,13 +193,14 @@ Deno.serve(async (req: Request) => {
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
   const supabaseAnonKey = getSupabaseAnonKey();
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
   const accountId = Deno.env.get("CLOUDFLARE_ACCOUNT_ID") || "";
   const cloudflareToken = Deno.env.get("CLOUDFLARE_API_TOKEN") || "";
   const groqKey = Deno.env.get("GROQ_API_KEY") || "";
   const cloudflareAvailable = Boolean(accountId && cloudflareToken);
   const groqAvailable = Boolean(groqKey);
 
-  if (!supabaseUrl || !supabaseAnonKey || (!cloudflareAvailable && !groqAvailable)) {
+  if (!supabaseUrl || !supabaseAnonKey || !serviceRoleKey || (!cloudflareAvailable && !groqAvailable)) {
     console.error("Clariva AI is missing required server configuration.");
     return jsonResponse({ error: "The AI Study Assistant is not configured yet." }, 503);
   }
@@ -208,6 +211,9 @@ Deno.serve(async (req: Request) => {
       global: { headers: { Authorization: authorization } },
     });
 
+    const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
     const { data: userData, error: authError } = await supabase.auth.getUser();
     const user = userData?.user;
     if (authError || !user) {
@@ -288,7 +294,7 @@ Deno.serve(async (req: Request) => {
         result = provider === "groq"
           ? await callGroq(messages)
           : await callCloudflare(messages, accountId, cloudflareToken);
-        await recordUsage(supabase, {
+        await recordUsage(supabaseAdmin, user.id, {
           provider: result.provider,
           model: result.model,
           usage: result.usage,
@@ -302,7 +308,7 @@ Deno.serve(async (req: Request) => {
           ? error
           : providerFailure(provider, 0);
         lastFailure = failure;
-        await recordUsage(supabase, {
+        await recordUsage(supabaseAdmin, user.id, {
           provider,
           model: provider === "groq" ? GROQ_MODEL : CLOUDFLARE_MODEL,
           success: false,
