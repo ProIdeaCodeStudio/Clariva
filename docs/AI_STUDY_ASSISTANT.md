@@ -15,6 +15,12 @@ The AI Study Assistant provides signed-in Clariva learners with conversational h
 - The conversation panel has contained scrolling: scrolling within a long conversation should not move the page beneath the compact widget.
 - Generated text is displayed as text and supported formatting; model output is not treated as executable page HTML.
 
+## Daily usage allowance
+
+- Each verified account can make up to **10 accepted AI requests per Nigeria calendar day**. The platform also has a shared ceiling of **50 accepted requests per day** across all accounts. The shared ceiling can be reached before an individual account uses all ten requests.
+- The widget displays the account's remaining daily requests when opened and updates the count after each accepted request. If a request is rejected by either daily limit, the widget displays the server's specific explanation rather than a generic connection error.
+- Provider failover attempts are not separate learner requests; the learner quota is consumed once per accepted request.
+
 ## Accuracy and responsible use
 
 AI responses can contain incorrect, incomplete or misleading information, including mathematical working. Learners should check important claims, calculations and course-specific interpretations against lecturer guidance and authoritative course materials. The assistant should explain its reasoning clearly and show units, assumptions and intermediate steps when relevant.
