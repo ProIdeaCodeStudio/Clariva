@@ -6,12 +6,14 @@
  const $=id=>document.getElementById(id);
  function getClient(){try{if(typeof supabaseClient!=='undefined'&&supabaseClient)return supabaseClient;}catch(_){}if(window.__clarivaAIStandaloneClient)return window.__clarivaAIStandaloneClient;if(window.supabase?.createClient){window.__clarivaAIStandaloneClient=window.supabase.createClient('https://euadmjyyjtbbdyjgnoqg.supabase.co','sb_publishable_a3dhZzlwWPmFD9ixA6VuRg_MZC1X2Nj',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return window.__clarivaAIStandaloneClient;}return null;}
  function appendInline(parent,text){
-  const pattern=/(\*\*[^*]+\*\*|__[^_]+__|~~[^~]+~~|\*[^*\n]+\*|_[^_\n]+_)/g;
+  const pattern=/(\\*\\*[^*]+\\*\\*|__[^_]+__|~~[^~]+~~|\\*[^*\\n]+\\*|_[^_\\n]+_|\x60[^\x60\\n]+\x60)/g;
   let cursor=0,match;
   while((match=pattern.exec(text))){
    if(match.index>cursor)parent.append(document.createTextNode(text.slice(cursor,match.index)));
-   const token=match[0],node=document.createElement(token.startsWith('**')||token.startsWith('__')?'strong':token.startsWith('~~')?'del':'em');
-   node.textContent=token.slice(2,-2);if(token.startsWith('*')||token.startsWith('_'))node.textContent=token.slice(1,-1);
+   const token=match[0];
+   const delimiter=token.startsWith('**')||token.startsWith('__')||token.startsWith('~~')?2:1;
+   const node=document.createElement(token.startsWith('**')||token.startsWith('__')?'strong':token.startsWith('~~')?'del':token.startsWith('\x60')?'code':'em');
+   node.textContent=token.slice(delimiter,-delimiter);
    parent.append(node);cursor=pattern.lastIndex;
   }
   if(cursor<text.length)parent.append(document.createTextNode(text.slice(cursor)));
