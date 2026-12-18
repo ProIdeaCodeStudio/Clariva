@@ -26,8 +26,13 @@ for (const [input, expected, tag] of samples) {
   assert.equal(actualTag, tag);
 }
 assert.match(js, /typesetMath\(item\)/, "LaTeX equations must be passed to MathJax");
+assert.match(js, /hasDelimitedMath[\s\S]*?\\\\\$\[\^\\\\\$\\\\n\]\+\\\\\$|hasDelimitedMath[\s\S]*?\\$\[\^\\$\\n\]\+\\$/,
+  "Single-dollar inline LaTeX must trigger MathJax loading");
 assert.match(js, /tex-chtml\.js/, "The equation renderer must be loaded only when math is present");
 assert.match(css, /clariva-ai-math-block/, "Displayed equations must have a scroll-safe container");
+assert.match(css, /width:min\(520px,calc\(100vw - 48px\)\)/, "Desktop panel must be wider than the compact baseline");
+assert.match(css, /height:min\(720px,calc\(100dvh - 160px\)\)/, "Desktop panel must be taller than the compact baseline");
+assert.match(css, /width:calc\(100vw - 24px\)/, "Mobile panel must use a near-screen width with margins");
 assert.match(css, /overscroll-behavior-y:\s*contain/, "Conversation scrolling must not chain to the page");
 assert.match(css, /touch-action:\s*pan-y/, "Conversation must retain vertical touch scrolling");
 console.log("AI widget Markdown and scroll containment contract passed.");
