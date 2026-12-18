@@ -581,6 +581,32 @@
     });
   }
 
+  function renderAIDailyRows(rows) {
+    const body = byId('owner-ai-daily-list');
+    if (!body) return;
+    body.replaceChildren();
+    if (!Array.isArray(rows) || !rows.length) {
+      const row = document.createElement('tr');
+      const cell = makeCell('No daily provider usage has been recorded in this window.');
+      cell.colSpan = 6;
+      row.appendChild(cell);
+      body.appendChild(row);
+      return;
+    }
+    rows.forEach(item => {
+      const row = document.createElement('tr');
+      row.append(
+        makeCell(item.day),
+        makeCell(item.provider),
+        makeCell(item.requests),
+        makeCell(String(item.successes || 0) + ' / ' + String(item.failures || 0)),
+        makeCell(Number(item.total_tokens || 0).toLocaleString()),
+        makeCell(Number(item.estimated_neurons || 0).toLocaleString(undefined, { maximumFractionDigits: 2 }))
+      );
+      body.appendChild(row);
+    });
+  }
+
   function renderAIRecentRows(rows) {
     const body = byId('owner-ai-recent-list');
     if (!body) return;
@@ -629,6 +655,7 @@
       const neuronNode = byId('owner-ai-cloudflare-neurons');
       if (neuronNode) neuronNode.textContent = neurons.toLocaleString(undefined, { maximumFractionDigits: 2 });
       renderAIProviderRows(summary.providers || []);
+      renderAIDailyRows(summary.daily_usage || []);
       renderAIRecentRows(summary.recent_activity || []);
       if (status) {
         status.textContent = 'Showing the last ' + days + ' days. Provider attempts are counted separately, so a fallback can create more than one attempt for a single student request.';
