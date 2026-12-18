@@ -11,12 +11,15 @@ on:
       - "supabase/migrations/20261215202838_learning_mode_question_counts_and_automatic_timing.sql"
       - "supabase/migrations/20261216220000_learning_hub_dependencies_and_counts.sql"
       - "ClarivaAIWidget.js"
+      - "supabase/functions/clariva-ai/index.ts"
+      - "docs/AI_STUDY_ASSISTANT.md"
       - "ClarivaAIWidget.css"
       - "Undergraduates.html"
       - "AdminDashboard.html"
       - "OwnerDashboard.html"
       - "service-worker.js"
       - "supabase/migrations/20261216133000_clariva_ai_assistant_quota.sql"
+      - "supabase/migrations/20261218130000_clariva_ai_provider_usage_telemetry.sql"
       - "supabase/tests/clariva_ai_quota.test.sql"
       - "LearningHub.html"
       - "LearningHub.js"
@@ -88,6 +91,12 @@ jobs:
       PGDATABASE: clariva_test
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Deno for Edge Function validation
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check Clariva AI Edge Function
+        run: deno check --no-lock supabase/functions/clariva-ai/index.ts
       - name: Validate Learning Hub JavaScript and UI contract
         run: |
           node --check LearningHub.js
@@ -117,7 +126,10 @@ jobs:
         run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261216220000_learning_hub_dependencies_and_counts.sql
       - name: Apply Clariva AI daily quota migration to disposable PostgreSQL
         run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261216133000_clariva_ai_assistant_quota.sql
+      - name: Apply Clariva AI provider usage telemetry migration
+        run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261218130000_clariva_ai_provider_usage_telemetry.sql
       - name: Run validation and security regression tests
         run: |
           psql --set ON_ERROR_STOP=1 --file supabase/tests/learning_question_validation.test.sql
           psql --set ON_ERROR_STOP=1 --file supabase/tests/clariva_ai_quota.test.sql
+          psql --set ON_ERROR_STOP=1 --file supabase/tests/clariva_ai_provider_usage.test.sql
