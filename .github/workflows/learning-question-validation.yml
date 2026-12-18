@@ -104,6 +104,7 @@ jobs:
           node --check LearningHub.js
           node --check ClarivaAIWidget.js
           node scripts/learning-hub-ui-contract.test.mjs
+          node scripts/clariva-ai-provider-contract.test.mjs
       - name: Install PostgreSQL client
         run: |
           sudo apt-get update
