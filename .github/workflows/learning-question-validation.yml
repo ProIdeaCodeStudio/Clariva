@@ -11,6 +11,8 @@ on:
       - "supabase/migrations/20261215202838_learning_mode_question_counts_and_automatic_timing.sql"
       - "supabase/migrations/20261216220000_learning_hub_dependencies_and_counts.sql"
       - "ClarivaAIWidget.js"
+      - "supabase/functions/clariva-ai/index.ts"
+      - "docs/AI_STUDY_ASSISTANT.md"
       - "ClarivaAIWidget.css"
       - "Undergraduates.html"
       - "AdminDashboard.html"
