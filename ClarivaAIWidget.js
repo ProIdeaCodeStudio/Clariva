@@ -5,7 +5,29 @@
  let client=null,user=null,messages=[],busy=false,root=null;
  const $=id=>document.getElementById(id);
  function getClient(){try{if(typeof supabaseClient!=='undefined'&&supabaseClient)return supabaseClient;}catch(_){}if(window.__clarivaAIStandaloneClient)return window.__clarivaAIStandaloneClient;if(window.supabase?.createClient){window.__clarivaAIStandaloneClient=window.supabase.createClient('https://euadmjyyjtbbdyjgnoqg.supabase.co','sb_publishable_a3dhZzlwWPmFD9ixA6VuRg_MZC1X2Nj',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return window.__clarivaAIStandaloneClient;}return null;}
- function addMessage(role,content){const item=document.createElement('article');item.className='clariva-ai-message'+(role==='user'?' is-user':'');item.textContent=content;$('clariva-ai-thread').append(item);$('clariva-ai-thread').scrollTop=$('clariva-ai-thread').scrollHeight;}
+ function appendInline(parent,text){
+  const pattern=/(\*\*[^*]+\*\*|__[^_]+__|~~[^~]+~~|\*[^*\n]+\*|_[^_\n]+_)/g;
+  let cursor=0,match;
+  while((match=pattern.exec(text))){
+   if(match.index>cursor)parent.append(document.createTextNode(text.slice(cursor,match.index)));
+   const token=match[0],node=document.createElement(token.startsWith('**')||token.startsWith('__')?'strong':token.startsWith('~~')?'del':'em');
+   node.textContent=token.slice(2,-2);if(token.startsWith('*')||token.startsWith('_'))node.textContent=token.slice(1,-1);
+   parent.append(node);cursor=pattern.lastIndex;
+  }
+  if(cursor<text.length)parent.append(document.createTextNode(text.slice(cursor)));
+ }
+ function renderMarkdown(container,source){
+  container.replaceChildren();const lines=String(source||'').replace(/\r\n?/g,'\n').split('\n');let i=0;const fence=String.fromCharCode(96).repeat(3);
+  while(i<lines.length){
+   const line=lines[i];if(!line.trim()){i++;continue;}
+   if(line.trim().startsWith(fence)){const code=[];i++;while(i<lines.length&&!lines[i].trim().startsWith(fence))code.push(lines[i++]);if(i<lines.length)i++;const pre=document.createElement('pre'),block=document.createElement('code');block.textContent=code.join('\n');pre.append(block);container.append(pre);continue;}
+   const heading=line.match(/^(#{1,4})\s+(.+)$/);if(heading){const h=document.createElement('h'+Math.min(heading[1].length+1,6));appendInline(h,heading[2]);container.append(h);i++;continue;}
+   const listItem=line.match(/^\s*([-*+]|\d+[.)])\s+(.+)$/);if(listItem){const ordered=/^\d/.test(listItem[1]),list=document.createElement(ordered?'ol':'ul');while(i<lines.length){const item=lines[i].match(/^\s*([-*+]|\d+[.)])\s+(.+)$/);if(!item||/^\d/.test(item[1])!==ordered)break;const li=document.createElement('li');appendInline(li,item[2]);list.append(li);i++;}container.append(list);continue;}
+   const paragraph=[];while(i<lines.length&&lines[i].trim()&&!/^(#{1,4})\s+/.test(lines[i])&&!lines[i].trim().startsWith(fence)&&!/^\s*([-*+]|\d+[.)])\s+/.test(lines[i]))paragraph.push(lines[i++]);
+   const p=document.createElement('p');paragraph.forEach((part,index)=>{if(index)p.append(document.createElement('br'));appendInline(p,part);});container.append(p);
+  }
+ }
+ function addMessage(role,content){const item=document.createElement('article');item.className='clariva-ai-message'+(role==='user'?' is-user':'');if(role==='assistant'){item.classList.add('is-assistant');renderMarkdown(item,content);}else item.textContent=content;$('clariva-ai-thread').append(item);$('clariva-ai-thread').scrollTop=$('clariva-ai-thread').scrollHeight;}
  function setStatus(text){const n=$('clariva-ai-status');if(n)n.textContent=text||'';}
  function closePanel(){root?.classList.remove('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','false');}
  function openPanel(){if(!root){window.__clarivaAIOpenRequested=true;return;}root.classList.add('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','true');$('clariva-ai-prompt')?.focus();}
@@ -13,7 +35,7 @@
  function removeWidget(){root?.remove();root=null;messages=[];user=null;}
  function render(){
   if(root)return;
-  root=document.createElement('aside');root.className='clariva-ai-widget';root.innerHTML=`
+  root=document.createElement('aside');root.className='clariva-ai-widget';root.innerHTML = `
    <section class="clariva-ai-panel" id="clariva-ai-panel" role="dialog" aria-label="Clariva AI Study Assistant" aria-modal="false">
     <header class="clariva-ai-head"><div class="clariva-ai-brand"><span class="clariva-ai-brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 28.5 19.5 44 24 28.5 28.5 24 44 19.5 28.5 4 24 19.5 19.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M37 4 38.5 9.5 44 11 38.5 12.5 37 18 35.5 12.5 30 11 35.5 9.5Z" fill="currentColor"/></svg></span><span><strong>Clariva AI</strong><small>Your study companion</small></span></div><button type="button" class="clariva-ai-close" id="clariva-ai-close" aria-label="Close assistant">×</button></header>
     <div class="clariva-ai-thread" id="clariva-ai-thread" aria-live="polite"><div class="clariva-ai-welcome">Hello! Ask me to explain a concept, work through a formula or help you understand a technical problem. I can make mistakes, so verify important details with your course materials.</div></div>

@@ -61,12 +61,16 @@ assert.match(js, /function refreshTopics\(\)/);
 assert.match(js, /window\.openClarivaAI/);
 assert.match(learningCss, /\.learning-tabs\[hidden\].*display:none!important/);
 assert.match(widget, /functions\.invoke\('clariva-ai'/);
+assert.match(widget, /function renderMarkdown\(/);
+assert.match(widget, /'strong':token\.startsWith\('~~'\)/);
+assert.match(widget, /textContent=code\.join/);
+assert.match(widgetCss, /\.clariva-ai-message\.is-assistant strong/);
 assert.match(widget, /clariva-ai-form.*addEventListener\('submit',send,true\)/);
 assert.match(widget, /auth\.getUser\(\)/);
 assert.match(widget, /data\.Verified!==true/);
 assert.match(widgetCss, /position:fixed/);
 assert.match(widgetCss, /clariva-ai-float/);
-assert.match(serviceWorker, /clariva-app-shell-v63/);
+assert.match(serviceWorker, /clariva-app-shell-v64/);
 for (const page of ['index.html','Undergraduates.html','AdminDashboard.html','OwnerDashboard.html','LearningHub.html','SharedDocument.html','privacy.html','terms.html','reset-password.html']) {
   const pageHtml = readFileSync(page, 'utf8');
   assert.match(pageHtml, /ClarivaAIWidget\.js\?v=20261216-1/);

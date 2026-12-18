@@ -30,3 +30,17 @@
 @keyframes clariva-ai-ring{0%{opacity:.6;transform:scale(.96)}75%,100%{opacity:0;transform:scale(1.17)}}
 @media(max-width:600px){.clariva-ai-widget{right:16px;bottom:96px}.clariva-ai-toggle{width:56px;height:56px;border-radius:18px}.clariva-ai-panel{right:0;bottom:70px;width:calc(100vw - 32px);height:min(560px,calc(100dvh - 190px));min-height:320px}}
 @media(prefers-reduced-motion:reduce){.clariva-ai-toggle,.clariva-ai-toggle::after{animation:none}.clariva-ai-panel,.clariva-ai-toggle{transition:none}}
+
+/* Rendered assistant Markdown */
+.clariva-ai-message.is-assistant p{margin:0 0 9px}
+.clariva-ai-message.is-assistant p:last-child{margin-bottom:0}
+.clariva-ai-message.is-assistant h2,.clariva-ai-message.is-assistant h3,.clariva-ai-message.is-assistant h4{margin:12px 0 6px;color:#292519;line-height:1.35}
+.clariva-ai-message.is-assistant h2{font-size:15px}
+.clariva-ai-message.is-assistant h3{font-size:13px}
+.clariva-ai-message.is-assistant h4{font-size:12px}
+.clariva-ai-message.is-assistant ul,.clariva-ai-message.is-assistant ol{margin:3px 0 10px;padding-left:22px}
+.clariva-ai-message.is-assistant li{margin:3px 0}
+.clariva-ai-message.is-assistant strong{font-weight:750;color:#17140d}
+.clariva-ai-message.is-assistant em{font-style:italic}
+.clariva-ai-message.is-assistant pre{max-width:100%;overflow-x:auto;padding:10px;border-radius:8px;background:#211e17;color:#f5edd8;white-space:pre}
+.clariva-ai-message.is-assistant pre code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
