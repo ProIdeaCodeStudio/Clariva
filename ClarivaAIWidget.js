@@ -31,7 +31,7 @@
     script.async=true;script.onload=()=>resolve(true);script.onerror=()=>resolve(false);document.head.append(script);
    });
   }
-  mathJaxPromise.then(loaded=>{if(loaded)apply();});
+  mathJaxPromise.then(loaded=>{if(loaded)apply();else mathJaxPromise=null;});
  }
  function renderMarkdown(container,source){
   container.replaceChildren();const lines=String(source||'').replace(/\r\n?/g,'\n').split('\n');let i=0;const fence=String.fromCharCode(96).repeat(3);
