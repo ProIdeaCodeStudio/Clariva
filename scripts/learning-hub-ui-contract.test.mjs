@@ -8,6 +8,7 @@ const globalCss = readFileSync('Stylesheet.css', 'utf8');
 const migration = readFileSync('supabase/migrations/20261216220000_learning_hub_dependencies_and_counts.sql', 'utf8');
 const widget = readFileSync('ClarivaAIWidget.js', 'utf8');
 const widgetCss = readFileSync('ClarivaAIWidget.css', 'utf8');
+const aiFunction = readFileSync('supabase/functions/clariva-ai/index.ts', 'utf8');
 const serviceWorker = readFileSync('service-worker.js', 'utf8');
 
 for (const [id, label] of [
@@ -61,6 +62,7 @@ assert.match(js, /function refreshTopics\(\)/);
 assert.match(js, /window\.openClarivaAI/);
 assert.match(learningCss, /\.learning-tabs\[hidden\].*display:none!important/);
 assert.match(widget, /functions\.invoke\('clariva-ai'/);
+assert.ok(!aiFunction.includes('\\`'), 'AI Edge Function must not contain escaped template delimiters');
 assert.match(widget, /function renderMarkdown\(/);
 assert.match(widget, /'strong':token\.startsWith\('~~'\)/);
 assert.match(widget, /textContent=code\.join/);
