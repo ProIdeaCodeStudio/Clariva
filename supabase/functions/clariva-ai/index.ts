@@ -50,12 +50,14 @@ class ProviderFailure extends Error {
   status: number;
   retryable: boolean;
   errorCode: string;
-  constructor(provider: ProviderName, status: number, retryable: boolean, errorCode: string) {
+  latencyMs: number;
+  constructor(provider: ProviderName, status: number, retryable: boolean, errorCode: string, latencyMs = 0) {
     super(provider + " provider request failed");
     this.provider = provider;
     this.status = status;
     this.retryable = retryable;
     this.errorCode = errorCode;
+    this.latencyMs = latencyMs;
   }
 }
 
@@ -107,9 +109,9 @@ async function recordUsage(
   }
 }
 
-function providerFailure(provider: ProviderName, status: number) {
+function providerFailure(provider: ProviderName, status: number, latencyMs = 0) {
   const retryable = status === 0 || status === 408 || status === 429 || status >= 500;
-  return new ProviderFailure(provider, status, retryable, status === 0 ? "network_error" : "http_" + status);
+  return new ProviderFailure(provider, status, retryable, status === 0 ? "network_error" : "http_" + status, latencyMs);
 }
 
 async function callGroq(messages: any[]) {
@@ -131,12 +133,12 @@ async function callGroq(messages: any[]) {
       signal: AbortSignal.timeout(45000),
     });
   } catch {
-    throw providerFailure("groq", 0);
+    throw providerFailure("groq", 0, Date.now() - started);
   }
   const payload = await response.json().catch(() => null);
-  if (!response.ok) throw providerFailure("groq", response.status);
+  if (!response.ok) throw providerFailure("groq", response.status, Date.now() - started);
   const answer = payload?.choices?.[0]?.message?.content;
-  if (typeof answer !== "string" || !answer.trim()) throw providerFailure("groq", 502);
+  if (typeof answer !== "string" || !answer.trim()) throw providerFailure("groq", 502, Date.now() - started);
   return {
     provider: "groq" as const,
     model: GROQ_MODEL,
@@ -161,14 +163,14 @@ async function callCloudflare(messages: any[], accountId: string, apiToken: stri
       },
     );
   } catch {
-    throw providerFailure("cloudflare", 0);
+    throw providerFailure("cloudflare", 0, Date.now() - started);
   }
   const payload = await response.json().catch(() => null);
   if (!response.ok || payload?.success === false) {
-    throw providerFailure("cloudflare", response.status >= 400 ? response.status : 502);
+    throw providerFailure("cloudflare", response.status >= 400 ? response.status : 502, Date.now() - started);
   }
   const answer = payload?.result?.response ?? payload?.result?.choices?.[0]?.message?.content ?? "";
-  if (typeof answer !== "string" || !answer.trim()) throw providerFailure("cloudflare", 502);
+  if (typeof answer !== "string" || !answer.trim()) throw providerFailure("cloudflare", 502, Date.now() - started);
   return {
     provider: "cloudflare" as const,
     model: CLOUDFLARE_MODEL,
@@ -317,7 +319,7 @@ Deno.serve(async (req: Request) => {
           model: provider === "groq" ? GROQ_MODEL : CLOUDFLARE_MODEL,
           success: false,
           status: failure.status || undefined,
-          latencyMs: 0,
+          latencyMs: failure.latencyMs,
           errorCode: failure.errorCode,
         });
         console.error("Clariva AI provider attempt failed:", provider, failure.status, failure.errorCode);
