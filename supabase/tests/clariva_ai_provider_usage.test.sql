@@ -59,4 +59,32 @@ begin
 end
 $owner_check$;
 
+insert into auth.users (id)
+values ('20000000-0000-4000-8000-000000000002')
+on conflict (id) do nothing;
+insert into public.students (user_id, "Role", "Verified", password_reset_required)
+values ('20000000-0000-4000-8000-000000000002', 'owner', true, false)
+on conflict (user_id) do update
+set "Role" = excluded."Role", "Verified" = excluded."Verified", password_reset_required = excluded.password_reset_required;
+
+select set_config('request.jwt.claim.sub', '20000000-0000-4000-8000-000000000002', true);
+select set_config('request.jwt.claims', '{"role":"authenticated","sub":"20000000-0000-4000-8000-000000000002"}', true);
+
+do $owner_access$
+declare
+  v_summary jsonb;
+begin
+  select public.owner_clariva_ai_usage_overview(7) into v_summary;
+  if v_summary ->> 'total_requests' <> '2' then
+    raise exception 'verified owner should receive aggregate provider usage';
+  end if;
+  if v_summary ? 'user_id' then
+    raise exception 'owner usage response must not expose user identifiers';
+  end if;
+  if jsonb_array_length(v_summary -> 'providers') < 2 then
+    raise exception 'owner usage response should include provider/model aggregates';
+  end if;
+end
+$owner_access$;
+
 rollback;
