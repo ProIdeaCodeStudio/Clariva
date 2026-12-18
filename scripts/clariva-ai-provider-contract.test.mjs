@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 const source = readFileSync(new URL("../supabase/functions/clariva-ai/index.ts", import.meta.url), "utf8");
 const ownerJs = readFileSync(new URL("../OwnerDashboard.js", import.meta.url), "utf8");
 const ownerHtml = readFileSync(new URL("../OwnerDashboard.html", import.meta.url), "utf8");
+assert.match(source, /const GROQ_MODEL = "openai\/gpt-oss-120b"/, "Groq primary must use a production model, not a preview model");
 assert.match(source, /OPENROUTER_API_KEY/, "OpenRouter key must be read server-side");
 assert.match(source, /const OPENROUTER_MODEL = "openrouter\/free"/, "Only OpenRouter's free model router may be used");
 assert.match(source, /zdr:\s*true/, "OpenRouter must require zero-data-retention endpoints");
