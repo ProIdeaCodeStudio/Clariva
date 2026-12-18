@@ -26,7 +26,7 @@ for (const [input, expected, tag] of samples) {
   assert.equal(actualTag, tag);
 }
 assert.match(js, /typesetMath\(item\)/, "LaTeX equations must be passed to MathJax");
-assert.ok(js.includes("/\\\\$[^\\\\$\\\\n]+\\\\$/"), "Single-dollar inline LaTeX must trigger MathJax loading");
+assert.match(js, /sourceText\.includes\(\x27\$\x27\)/, "Dollar-delimited inline LaTeX must trigger MathJax loading");
 assert.match(js, /tex-chtml\.js/, "The equation renderer must be loaded only when math is present");
 assert.match(css, /clariva-ai-math-block/, "Displayed equations must have a scroll-safe container");
 assert.match(css, /width:min\(520px,calc\(100vw - 48px\)\)/, "Desktop panel must be wider than the compact baseline");
