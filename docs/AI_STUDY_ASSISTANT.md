@@ -17,7 +17,7 @@ The AI Study Assistant provides signed-in Clariva learners with conversational h
 
 ## Daily usage allowance
 
-- Each verified account can make up to **10 accepted AI requests per Nigeria calendar day**. The platform also has a shared ceiling of **50 accepted requests per day** across all accounts. The shared ceiling can be reached before an individual account uses all ten requests.
+- Each verified account can make up to **20 accepted AI requests per Nigeria calendar day**. The platform also has a shared ceiling of **100 accepted requests per day** across all accounts. The shared ceiling can be reached before an individual account uses all ten requests.
 - The widget displays the account's remaining daily requests when opened and updates the count after each accepted request. If a request is rejected by either daily limit, the widget displays the server's specific explanation rather than a generic connection error.
 - Provider failover attempts are not separate learner requests; the learner quota is consumed once per accepted request.
 
