@@ -14,12 +14,12 @@
 .clariva-ai-brand strong{display:block;font-size:14px;letter-spacing:.01em}
 .clariva-ai-brand small{display:block;margin-top:2px;color:#c9b993;font-size:10px}
 .clariva-ai-close{width:34px;height:34px;border:1px solid rgba(245,237,216,.18);border-radius:10px;background:transparent;color:#f5edd8;font-size:20px;cursor:pointer}
-.clariva-ai-thread{display:flex;flex:1;flex-direction:column;gap:10px;overflow-y:auto;padding:16px 14px}
+.clariva-ai-thread{display:flex;flex:1;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y;padding:16px 14px}
 .clariva-ai-welcome{max-width:92%;padding:13px 14px;border:1px solid #ddd0b3;border-radius:12px 12px 12px 4px;background:#fffaf0;font-size:12px;line-height:1.6}
 .clariva-ai-message{max-width:90%;padding:11px 13px;border:1px solid #ddd0b3;border-radius:12px 12px 12px 4px;background:#fffaf0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}
 .clariva-ai-message.is-user{align-self:flex-end;border-color:#292519;border-radius:12px 12px 4px 12px;background:#292519;color:#f5edd8}
 .clariva-ai-compose{display:grid;gap:9px;padding:13px;border-top:1px solid #ddd0b3;background:#f8f1df}
-.clariva-ai-compose textarea{width:100%;min-height:76px;max-height:130px;resize:vertical;padding:11px 12px;border:1px solid #cfc1a1;border-radius:10px;background:white;color:#111008;font:12px/1.5 var(--font-body,Arial,sans-serif)}
+.clariva-ai-compose textarea{overscroll-behavior:contain;touch-action:pan-y;width:100%;min-height:76px;max-height:130px;resize:vertical;padding:11px 12px;border:1px solid #cfc1a1;border-radius:10px;background:white;color:#111008;font:12px/1.5 var(--font-body,Arial,sans-serif)}
 .clariva-ai-compose textarea:focus{outline:2px solid rgba(232,148,26,.6);border-color:#b5660f}
 .clariva-ai-compose-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .clariva-ai-compose-row small{color:#76684d;font-size:10px}
