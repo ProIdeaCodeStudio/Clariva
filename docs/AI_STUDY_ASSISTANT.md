@@ -8,9 +8,10 @@ The AI Study Assistant provides signed-in Clariva learners with conversational h
 
 - The assistant is accessed through Clariva's compact floating AI widget.
 - The widget remains positioned at the bottom-right on desktop and retains its compact interaction model.
+- The open panel is deliberately larger for reading and composing longer academic explanations: up to 520px wide and 720px tall on desktop, with a near-screen-width, height-limited layout on mobile. The floating launcher remains compact.
 - The conversation area is independently scrollable. Scrolling a long conversation is designed not to scroll the page behind the widget.
 - Responses support readable headings, bold and italic emphasis, lists, inline code and fenced code. A rendering correction prevents Markdown emphasis markers from being left visibly around formatted text.
-- Mathematical expressions can be rendered as formatted equations when the response includes supported LaTeX delimiters.
+- Mathematical expressions can be rendered as formatted equations when the response includes supported LaTeX delimiters, including `\\(...\\)`, `\\[...\\]`, `$...$` and single-dollar inline math. Single-dollar expressions must also trigger the lazy MathJax loader.
 - The conversation panel has contained scrolling: scrolling within a long conversation should not move the page beneath the compact widget.
 - Generated text is displayed as text and supported formatting; model output is not treated as executable page HTML.
 
