@@ -98,6 +98,8 @@ Email: proidea2025@gmail.com
 DOCUMENTATION BOUNDARY
 This public record deliberately excludes source-code structure, database design, internal service configuration, authentication and recovery procedures, security policies, privileged workflows, deployment operations, maintenance procedures, diagnostics and troubleshooting instructions. Technical investigation and privileged changes are reserved for the project owner or a developer explicitly authorised by the owner.
 
+- 18 December 2026: Clariva AI's daily allowance is being expanded to 20 accepted requests per verified account and 100 across the platform, with a visible remaining-request counter and clearer limit messages. These safeguards remain subject to each AI provider's independent rate limits and availability.
+
 END OF PUBLIC DEVELOPMENT OVERVIEW
 
 
