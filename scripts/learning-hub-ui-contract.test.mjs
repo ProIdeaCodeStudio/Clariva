@@ -79,8 +79,8 @@ assert.match(widgetCss, /clariva-ai-float/);
 assert.match(serviceWorker, /clariva-app-shell-v66/);
 for (const page of ['index.html','Undergraduates.html','AdminDashboard.html','OwnerDashboard.html','LearningHub.html','SharedDocument.html','privacy.html','terms.html','reset-password.html']) {
   const pageHtml = readFileSync(page, 'utf8');
-  assert.match(pageHtml, /ClarivaAIWidget\.js\?v=20261216-1/);
-  assert.match(pageHtml, /ClarivaAIWidget\.css\?v=20261216-1/);
+  assert.match(pageHtml, /ClarivaAIWidget\.js\?v=20261218-1/);
+  assert.match(pageHtml, /ClarivaAIWidget\.css\?v=20261218-1/);
 }
 
 console.log('Learning Hub dependent selectors, session state, global AI widget and server count contract checks passed.');
