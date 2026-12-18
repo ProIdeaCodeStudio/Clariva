@@ -2,35 +2,53 @@
 
 ## Current integration
 
-Clariva's website calls one protected Supabase Edge Function (\`clariva-ai\`); the browser never calls model providers directly. The function supports Groq's OpenAI-compatible Chat Completions API and Cloudflare Workers AI. When a \`GROQ_API_KEY\` is configured, Groq is the default primary provider; otherwise Cloudflare is used. Set \`AI_PRIMARY_PROVIDER=groq\` or \`cloudflare\` to choose the preferred provider. Provider credentials remain server-side in Supabase Edge Function secrets and are never sent to the browser.
+Clariva's website calls one protected Supabase Edge Function (\`clariva-ai\`); the browser never calls model providers directly. The default provider chain is Groq → Cloudflare Workers AI → optional OpenRouter. Groq is primary when \`GROQ_API_KEY\` is configured. Cloudflare is the first fallback. OpenRouter is attempted last only when \`OPENROUTER_API_KEY\` is configured. The optional \`AI_PRIMARY_PROVIDER\` setting can select \`groq\`, \`cloudflare\` or \`openrouter\`; the default remains Groq whenever its key is present.
 
-The current release supports text prompts and short conversational history. Assistant Markdown is rendered as semantic headings, bold/italic/strikethrough, lists, inline code, fenced code blocks and LaTeX equations (MathJax is loaded on demand) using DOM text nodes; raw model HTML is never interpreted. A December 18 fix corrects strong-emphasis delimiter handling so asterisks and underscores are not left visible around bold text. The conversation pane uses contained overscroll so wheel/touch scrolling inside it does not chain to the page behind it. The generated-output target is 1,400 tokens. Groq uses \`qwen/qwen3.8-27b\`; Cloudflare fallback uses \`@cf/meta/llama-3.3-70b-instruct-fp8-fast\`. Provider/model service limits can still end a response early.
+The providers use:
+- Groq: \`qwen/qwen3.8-27b\`
+- Cloudflare: \`@cf/meta/llama-3.3-70b-instruct-fp8-fast\`
+- OpenRouter: \`openrouter/free\`, which selects an available free model.
+
+OpenRouter requests set \`data_collection: "deny"\` and \`zdr: true\`. If no free endpoint meets those privacy requirements, OpenRouter must fail closed rather than route to a provider that does not meet them. No paid model ID is configured.
+
+## Response rendering
+
+The widget safely renders headings, bold, italic, strikethrough, ordered/unordered lists, inline code and fenced code blocks using DOM elements and text nodes. LaTeX inline and display equations are typeset through MathJax, loaded on demand only when a response contains math. Arbitrary HTML from model output is never interpreted.
+
+The conversation pane uses contained overscroll and vertical touch scrolling so scrolling a long response does not chain to the page behind the floating widget. The generated-output target is 1,400 tokens.
+
+## Provider failover and quotas
+
+The Edge Function attempts the preferred provider, then the remaining configured providers in order. Automatic fallback occurs only for retryable network, capacity, timeout or server failures. Authentication, configuration and invalid-request failures do not trigger fallback. Provider credentials remain server-side in Supabase Edge Function secrets.
+
+Published provider limits can change and may vary by account:
+- Groq's published free-tier table has listed 30 RPM, 1,000 RPD, 8K TPM and 200K TPD for the configured Qwen model.
+- Cloudflare Workers AI Free allocation is 10,000 Neurons per day, shared across the account.
+- OpenRouter free models currently list 50 requests/day and 20 requests/minute; failed free-model requests also count toward the daily allowance.
+
+Clariva's application safeguards remain at five requests per account per day and 25 requests globally per day until the expanded provider chain has been verified in production. Provider failover increases resilience, but the application quota is a separate limit and must be raised deliberately after usage and capacity are observed.
+
+## Usage telemetry and owner monitoring
+
+The private table \`private.clariva_ai_usage_events\` records provider, model, input/output/total token counts, estimated Cloudflare Neurons, latency, success, HTTP status and a short error code. It does not store prompts or generated answers.
+
+The Owner Dashboard exposes a verified-owner-only reporting RPC for 7/14/30-day aggregates by provider/model, daily usage, success/failure counts, token totals, estimated Cloudflare Neurons, average latency and the latest 25 provider attempts. It excludes student identifiers, prompts and generated answers. Direct access to the telemetry table remains blocked for authenticated and anonymous users.
+
+A production test on 18 December 2026 recorded Groq returning HTTP 502, followed by a successful Cloudflare response (HTTP 200). This confirmed the existing two-provider fallback path. OpenRouter remains inactive until its API key is added to Supabase Edge Function secrets.
 
 ## Scope and limitations
 
-- This first release does not retrieve or cite Clariva's private course resources.
-- Uploaded-file summarisation and automatic question generation are not yet part of this chat integration.
+- The assistant does not yet retrieve or cite Clariva's private course resources.
+- Uploaded-file summarisation and automatic question generation are not part of this chat integration.
 - Answers are AI-generated and may be incomplete or incorrect. Students should verify important information against lecturer guidance and official course materials.
 - Generated practice questions must not be represented as official past questions.
 - The assistant requires a signed-in, verified Clariva account.
-- Application safeguards currently cap usage at five requests per account per day and 25 requests across Clariva per day. These are separate from Cloudflare's account-level free allocation and model eligibility.
-
-## Provider and quota strategy
-
-The Supabase Edge Function is Clariva's provider-independent API layer. Groq is attempted first when its server-side key is configured; Cloudflare is used when Groq is not configured or when Groq returns a retryable capacity, network or server error. Invalid requests and authentication/configuration errors do not trigger automatic fallback. The response contract remains provider-neutral, so the frontend does not need provider-specific logic. This is not a self-hosted model; inference is still performed by the selected provider.
-
-Groq documents free-tier limits by model and organization, including requests per minute/day and tokens per minute/day. Its published free-tier table currently lists `qwen/qwen3.8-27b` with 30 RPM, 1,000 RPD, 8K TPM and 200K TPD; exact account limits can vary. Cloudflare Workers AI's published Free allocation is 10,000 Neurons per day, shared across the account. Provider limits can change and may be shared with other projects on the same account. Never put provider API keys in browser code.
-
-A private-schema telemetry table (`private.clariva_ai_usage_events`) records provider, model, input/output/total token counts, estimated Cloudflare Neurons, latency, status and a short error code. It does not store prompts or generated answers. Production read-back on 18 December confirmed the table and recorded the test request: Groq returned HTTP 502, then Cloudflare succeeded with HTTP 200 (322 input tokens, 808 output tokens, 174.070 estimated Neurons, about 13.9 seconds provider latency). The existing five-per-user / 25-global daily app quotas remain in place temporarily while provider telemetry and rate controls are validated; do not remove them until usage has been observed in production.
+- Conversation history remains in page memory and is not persisted as a separate chat record.
 
 ## Security
 
-- Provider credentials are stored as Supabase Edge Function secrets (\`GROQ_API_KEY\`, and the existing Cloudflare account/token secrets).
+- Provider credentials are stored as Supabase Edge Function secrets: \`GROQ_API_KEY\`, optional \`OPENROUTER_API_KEY\`, and the existing Cloudflare account/token secrets.
 - The Edge Function validates the Supabase session and independently checks the user's verified Clariva profile.
 - The browser never receives provider credentials.
-- The server validates message size and history, applies the current application quotas, bounds generated output, and records provider usage metadata.
-- Assistant Markdown is converted to DOM elements using text nodes; arbitrary HTML from model output is not executed.
-
-## Website-wide assistant
-
-The assistant is available through a floating Clariva AI control on signed-in student, administrator, owner and Learning Hub pages. The widget checks the active Supabase session and verified Clariva profile before rendering. Conversation history remains in page memory and is not persisted as a separate chat record.
+- The server validates message size and history, applies application quotas, bounds generated output, and records provider usage metadata.
+- Telemetry RPC writes are service-role-only. Owner reporting is restricted to verified owner accounts.
