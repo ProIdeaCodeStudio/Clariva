@@ -6,26 +6,50 @@
  const $=id=>document.getElementById(id);
  function getClient(){try{if(typeof supabaseClient!=='undefined'&&supabaseClient)return supabaseClient;}catch(_){}if(window.__clarivaAIStandaloneClient)return window.__clarivaAIStandaloneClient;if(window.supabase?.createClient){window.__clarivaAIStandaloneClient=window.supabase.createClient('https://euadmjyyjtbbdyjgnoqg.supabase.co','sb_publishable_a3dhZzlwWPmFD9ixA6VuRg_MZC1X2Nj',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return window.__clarivaAIStandaloneClient;}return null;}
  function appendInline(parent,text){
-  const pattern=/(\*\*[^*]+\*\*|__[^_]+__|~~[^~]+~~|\*[^*\n]+\*|_[^_\n]+_)/g;
+  const pattern=/(\*\*[^*]+\*\*|__[^_]+__|~~[^~]+~~|\*[^*\n]+\*|_[^_\n]+_|\x60[^\x60\n]+\x60)/g;
   let cursor=0,match;
   while((match=pattern.exec(text))){
    if(match.index>cursor)parent.append(document.createTextNode(text.slice(cursor,match.index)));
-   const token=match[0],node=document.createElement(token.startsWith('**')||token.startsWith('__')?'strong':token.startsWith('~~')?'del':'em');
-   node.textContent=token.slice(2,-2);if(token.startsWith('*')||token.startsWith('_'))node.textContent=token.slice(1,-1);
+   const token=match[0];
+   const delimiter=token.startsWith('**')||token.startsWith('__')||token.startsWith('~~')?2:1;
+   const node=document.createElement(token.startsWith('**')||token.startsWith('__')?'strong':token.startsWith('~~')?'del':token.startsWith('\x60')?'code':'em');
+   node.textContent=token.slice(delimiter,-delimiter);
    parent.append(node);cursor=pattern.lastIndex;
   }
   if(cursor<text.length)parent.append(document.createTextNode(text.slice(cursor)));
  }
+ let mathJaxPromise=null;
+ function typesetMath(container){
+  const sourceText=container.textContent||'';if(!sourceText.includes('\\(')&&!sourceText.includes('\\[')&&!sourceText.includes('$$'))return;
+  const apply=()=>{if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([container]).catch(error=>console.warn('Clariva equation rendering failed:',error));};
+  if(window.MathJax?.typesetPromise){apply();return;}
+  if(!mathJaxPromise){
+   window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]},startup:{typeset:false},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+   mathJaxPromise=new Promise(resolve=>{
+    const script=document.createElement('script');
+    script.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js';
+    script.async=true;script.onload=()=>resolve(true);script.onerror=()=>resolve(false);document.head.append(script);
+   });
+  }
+  mathJaxPromise.then(loaded=>{if(loaded)apply();});
+ }
  function renderMarkdown(container,source){
   container.replaceChildren();const lines=String(source||'').replace(/\r\n?/g,'\n').split('\n');let i=0;const fence=String.fromCharCode(96).repeat(3);
   while(i<lines.length){
-   const line=lines[i];if(!line.trim()){i++;continue;}
-   if(line.trim().startsWith(fence)){const code=[];i++;while(i<lines.length&&!lines[i].trim().startsWith(fence))code.push(lines[i++]);if(i<lines.length)i++;const pre=document.createElement('pre'),block=document.createElement('code');block.textContent=code.join('\n');pre.append(block);container.append(pre);continue;}
+   const line=lines[i],trimmed=line.trim();if(!trimmed){i++;continue;}
+   const mathEnd=trimmed.startsWith('\\[')?'\\]':trimmed.startsWith('$$')?'$$':null;
+   if(mathEnd){
+    const math=[trimmed];i++;
+    if(!trimmed.endsWith(mathEnd)||trimmed.length<=mathEnd.length*2){while(i<lines.length&&!lines[i].trim().includes(mathEnd))math.push(lines[i++]);if(i<lines.length)math.push(lines[i++].trim());}
+    const block=document.createElement('div');block.className='clariva-ai-math-block';block.textContent=math.join('\n');container.append(block);continue;
+   }
+   if(trimmed.startsWith(fence)){const code=[];i++;while(i<lines.length&&!lines[i].trim().startsWith(fence))code.push(lines[i++]);if(i<lines.length)i++;const pre=document.createElement('pre'),block=document.createElement('code');block.textContent=code.join('\n');pre.append(block);container.append(pre);continue;}
    const heading=line.match(/^(#{1,4})\s+(.+)$/);if(heading){const h=document.createElement('h'+Math.min(heading[1].length+1,6));appendInline(h,heading[2]);container.append(h);i++;continue;}
    const listItem=line.match(/^\s*([-*+]|\d+[.)])\s+(.+)$/);if(listItem){const ordered=/^\d/.test(listItem[1]),list=document.createElement(ordered?'ol':'ul');while(i<lines.length){const item=lines[i].match(/^\s*([-*+]|\d+[.)])\s+(.+)$/);if(!item||/^\d/.test(item[1])!==ordered)break;const li=document.createElement('li');appendInline(li,item[2]);list.append(li);i++;}container.append(list);continue;}
-   const paragraph=[];while(i<lines.length&&lines[i].trim()&&!/^(#{1,4})\s+/.test(lines[i])&&!lines[i].trim().startsWith(fence)&&!/^\s*([-*+]|\d+[.)])\s+/.test(lines[i]))paragraph.push(lines[i++]);
+   const paragraph=[];while(i<lines.length&&lines[i].trim()&&!/^(#{1,4})\s+/.test(lines[i])&&!lines[i].trim().startsWith(fence)&&!lines[i].trim().startsWith('\\[')&&!lines[i].trim().startsWith('$$')&&!/^\s*([-*+]|\d+[.)])\s+/.test(lines[i]))paragraph.push(lines[i++]);
    const p=document.createElement('p');paragraph.forEach((part,index)=>{if(index)p.append(document.createElement('br'));appendInline(p,part);});container.append(p);
   }
+  typesetMath(container);
  }
  function addMessage(role,content){const item=document.createElement('article');item.className='clariva-ai-message'+(role==='user'?' is-user':'');if(role==='assistant'){item.classList.add('is-assistant');renderMarkdown(item,content);}else item.textContent=content;$('clariva-ai-thread').append(item);$('clariva-ai-thread').scrollTop=$('clariva-ai-thread').scrollHeight;}
  function setStatus(text){const n=$('clariva-ai-status');if(n)n.textContent=text||'';}
