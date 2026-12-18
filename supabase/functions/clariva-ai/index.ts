@@ -200,7 +200,6 @@ async function callOpenRouter(messages: any[], apiKey: string) {
         max_tokens: MAX_OUTPUT_TOKENS,
         temperature: 0.35,
         provider: {
-          data_collection: "deny",
           zdr: true,
           allow_fallbacks: true,
         },
