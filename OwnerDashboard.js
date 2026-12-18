@@ -574,7 +574,7 @@
         makeCell(item.model),
         makeCell(item.requests),
         makeCell(String(item.successes || 0) + ' / ' + String(item.failures || 0)),
-        makeCell(Number(item.total_tokens || 0).toLocaleString()),
+        makeCell(Number(item.input_tokens || 0).toLocaleString() + ' / ' + Number(item.output_tokens || 0).toLocaleString()),
         makeCell(Number(item.average_latency_ms || 0).toLocaleString() + ' ms')
       );
       body.appendChild(row);
@@ -600,7 +600,7 @@
         makeCell(item.provider),
         makeCell(item.requests),
         makeCell(String(item.successes || 0) + ' / ' + String(item.failures || 0)),
-        makeCell(Number(item.total_tokens || 0).toLocaleString()),
+        makeCell(Number(item.input_tokens || 0).toLocaleString() + ' / ' + Number(item.output_tokens || 0).toLocaleString()),
         makeCell(Number(item.estimated_neurons || 0).toLocaleString(undefined, { maximumFractionDigits: 2 }))
       );
       body.appendChild(row);
@@ -625,7 +625,7 @@
         makeCell(String(item.provider || 'Unknown') + ' / ' + String(item.model || 'Unknown model')),
         makeCell(item.success === true ? 'Succeeded' : 'Failed'),
         makeCell(item.http_status || '—'),
-        makeCell(Number(item.total_tokens || 0).toLocaleString()),
+        makeCell(Number(item.prompt_tokens || 0).toLocaleString() + ' / ' + Number(item.completion_tokens || 0).toLocaleString()),
         makeCell(Number(item.latency_ms || 0).toLocaleString() + ' ms'),
         makeCell(displayExtractionDate(item.created_at))
       );
@@ -651,6 +651,8 @@
       setExtractionMetric('owner-ai-successful-requests', summary.successful_requests);
       setExtractionMetric('owner-ai-failed-requests', summary.failed_requests);
       setExtractionMetric('owner-ai-total-tokens', summary.total_tokens);
+      setExtractionMetric('owner-ai-input-tokens', summary.input_tokens);
+      setExtractionMetric('owner-ai-output-tokens', summary.output_tokens);
       const neurons = Number(summary.estimated_cloudflare_neurons || 0);
       const neuronNode = byId('owner-ai-cloudflare-neurons');
       if (neuronNode) neuronNode.textContent = neurons.toLocaleString(undefined, { maximumFractionDigits: 2 });
