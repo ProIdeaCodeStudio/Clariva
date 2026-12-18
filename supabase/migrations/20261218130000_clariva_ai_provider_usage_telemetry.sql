@@ -44,7 +44,6 @@ language plpgsql
 security definer
 set search_path = pg_catalog, public, private
 as $$
-declare
 begin
   if coalesce(auth.jwt() ->> 'role', '') <> 'service_role' then
     raise exception 'Service role required' using errcode = '42501';
@@ -57,6 +56,9 @@ begin
   end if;
   if p_model is null or length(p_model) < 1 or length(p_model) > 160 then
     raise exception 'Invalid model identifier' using errcode = '22023';
+  end if;
+  if p_http_status is not null and (p_http_status < 100 or p_http_status > 599) then
+    raise exception 'Invalid HTTP status' using errcode = '22023';
   end if;
   if coalesce(p_prompt_tokens, 0) < 0
      or coalesce(p_completion_tokens, 0) < 0
@@ -80,4 +82,4 @@ end;
 $$;
 
 revoke all on function public.record_clariva_ai_usage(uuid, text, text, integer, integer, integer, numeric, boolean, integer, integer, text) from public, anon;
-grant execute on function public.record_clariva_ai_usage(text, text, integer, integer, integer, numeric, boolean, integer, integer, text) to service_role;
+grant execute on function public.record_clariva_ai_usage(uuid, text, text, integer, integer, integer, numeric, boolean, integer, integer, text) to service_role;
