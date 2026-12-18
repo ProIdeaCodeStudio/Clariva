@@ -20,7 +20,7 @@
  }
  let mathJaxPromise=null;
  function typesetMath(container){
-  if(!/[\\]\(|\\]\[|\$\$/.test(container.textContent||''))return;
+  const sourceText=container.textContent||'';if(!sourceText.includes('\\(')&&!sourceText.includes('\\[')&&!sourceText.includes('$$'))return;
   const apply=()=>{if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([container]).catch(error=>console.warn('Clariva equation rendering failed:',error));};
   if(window.MathJax?.typesetPromise){apply();return;}
   if(!mathJaxPromise){
