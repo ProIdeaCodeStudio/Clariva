@@ -555,6 +555,96 @@
     }
   }
 
+  function renderAIProviderRows(rows) {
+    const body = byId('owner-ai-provider-list');
+    if (!body) return;
+    body.replaceChildren();
+    if (!Array.isArray(rows) || !rows.length) {
+      const row = document.createElement('tr');
+      const cell = makeCell('No provider usage has been recorded in this window.');
+      cell.colSpan = 6;
+      row.appendChild(cell);
+      body.appendChild(row);
+      return;
+    }
+    rows.forEach(item => {
+      const row = document.createElement('tr');
+      row.append(
+        makeCell(item.provider),
+        makeCell(item.model),
+        makeCell(item.requests),
+        makeCell(String(item.successes || 0) + ' / ' + String(item.failures || 0)),
+        makeCell(Number(item.total_tokens || 0).toLocaleString()),
+        makeCell(Number(item.average_latency_ms || 0).toLocaleString() + ' ms')
+      );
+      body.appendChild(row);
+    });
+  }
+
+  function renderAIRecentRows(rows) {
+    const body = byId('owner-ai-recent-list');
+    if (!body) return;
+    body.replaceChildren();
+    if (!Array.isArray(rows) || !rows.length) {
+      const row = document.createElement('tr');
+      const cell = makeCell('No provider attempts have been recorded in this window.');
+      cell.colSpan = 6;
+      row.appendChild(cell);
+      body.appendChild(row);
+      return;
+    }
+    rows.forEach(item => {
+      const row = document.createElement('tr');
+      row.append(
+        makeCell(String(item.provider || 'Unknown') + ' / ' + String(item.model || 'Unknown model')),
+        makeCell(item.success === true ? 'Succeeded' : 'Failed'),
+        makeCell(item.http_status || '—'),
+        makeCell(Number(item.total_tokens || 0).toLocaleString()),
+        makeCell(Number(item.latency_ms || 0).toLocaleString() + ' ms'),
+        makeCell(displayExtractionDate(item.created_at))
+      );
+      body.appendChild(row);
+    });
+  }
+
+  async function loadAIUsageOverview() {
+    const refresh = byId('owner-ai-usage-refresh');
+    const status = byId('owner-ai-usage-status');
+    if (refresh) refresh.disabled = true;
+    if (status) {
+      status.textContent = 'Loading private AI provider usage…';
+      status.dataset.state = 'info';
+    }
+    try {
+      const days = Math.max(1, Math.min(30, Number(byId('owner-ai-usage-days')?.value || 7)));
+      const { data, error } = await supabaseClient.rpc('owner_clariva_ai_usage_overview', { p_days: days });
+      if (error) throw error;
+      const summary = Array.isArray(data) ? data[0] : data;
+      if (!summary) throw new Error('No AI usage summary was returned.');
+      setExtractionMetric('owner-ai-total-requests', summary.total_requests);
+      setExtractionMetric('owner-ai-successful-requests', summary.successful_requests);
+      setExtractionMetric('owner-ai-failed-requests', summary.failed_requests);
+      setExtractionMetric('owner-ai-total-tokens', summary.total_tokens);
+      const neurons = Number(summary.estimated_cloudflare_neurons || 0);
+      const neuronNode = byId('owner-ai-cloudflare-neurons');
+      if (neuronNode) neuronNode.textContent = neurons.toLocaleString(undefined, { maximumFractionDigits: 2 });
+      renderAIProviderRows(summary.providers || []);
+      renderAIRecentRows(summary.recent_activity || []);
+      if (status) {
+        status.textContent = 'Showing the last ' + days + ' days. Provider attempts are counted separately, so a fallback can create more than one attempt for a single student request.';
+        status.dataset.state = 'success';
+      }
+    } catch (error) {
+      console.error('Clariva owner AI usage overview error:', error);
+      if (status) {
+        status.textContent = window.clarivaFriendlyError?.(error, 'AI provider monitoring could not be loaded. Verify the owner reporting migration is deployed.') || 'AI provider monitoring could not be loaded.';
+        status.dataset.state = 'error';
+      }
+    } finally {
+      if (refresh) refresh.disabled = false;
+    }
+  }
+
   function metricDateValue(date) {
     const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');
     return y+'-'+m+'-'+d;
@@ -634,6 +724,8 @@
     byId('owner-refresh-accounts')?.addEventListener('click', loadAccounts);
     byId('owner-refresh-activity')?.addEventListener('click', loadActivity);
     byId('owner-refresh-extractions')?.addEventListener('click', loadExtractionOverview);
+    byId('owner-ai-usage-refresh')?.addEventListener('click', loadAIUsageOverview);
+    byId('owner-ai-usage-days')?.addEventListener('change', loadAIUsageOverview);
     byId('owner-metrics-refresh')?.addEventListener('click', loadOwnerMetrics);
     byId('owner-metrics-user')?.addEventListener('change', loadOwnerUserMetrics);
     byId('owner-account-search')?.addEventListener('input', renderAccounts);
@@ -650,7 +742,7 @@
       renderAccounts();
     }));
     // Load owner-only data only after the shared route guard confirms access.
-    const loadOwnerDashboardData = () => { void loadAccounts(); void loadActivity(); void loadExtractionOverview(); void loadOwnerOverviewActiveUsers();
+    const loadOwnerDashboardData = () => { void loadAccounts(); void loadActivity(); void loadExtractionOverview(); void loadAIUsageOverview(); void loadOwnerOverviewActiveUsers();
       const today=new Date(), start=new Date(today);start.setDate(today.getDate()-29);
       if(byId('owner-metrics-start'))byId('owner-metrics-start').value=metricDateValue(start);
       if(byId('owner-metrics-end'))byId('owner-metrics-end').value=metricDateValue(today);
