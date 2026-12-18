@@ -2,7 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const APP_ORIGIN = "https://proideacodestudio.github.io";
 const CLOUDFLARE_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-const GROQ_MODEL = "qwen/qwen3.8-27b";
+const GROQ_MODEL = "openai/gpt-oss-120b";
 const OPENROUTER_MODEL = "openrouter/free";
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_HISTORY_MESSAGES = 4;
