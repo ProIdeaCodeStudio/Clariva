@@ -27,6 +27,7 @@ alter table private.clariva_ai_usage_events enable row level security;
 revoke all on table private.clariva_ai_usage_events from public, anon, authenticated;
 
 create or replace function public.record_clariva_ai_usage(
+  p_user_id uuid,
   p_provider text,
   p_model text,
   p_prompt_tokens integer default 0,
@@ -44,10 +45,12 @@ security definer
 set search_path = pg_catalog, public, private
 as $$
 declare
-  v_user_id uuid := auth.uid();
 begin
-  if v_user_id is null then
-    raise exception 'Authentication required' using errcode = '42501';
+  if coalesce(auth.jwt() ->> 'role', '') <> 'service_role' then
+    raise exception 'Service role required' using errcode = '42501';
+  end if;
+  if p_user_id is null then
+    raise exception 'User id is required' using errcode = '22023';
   end if;
   if p_provider not in ('groq', 'cloudflare') then
     raise exception 'Unsupported AI provider' using errcode = '22023';
@@ -67,7 +70,7 @@ begin
     user_id, provider, model, prompt_tokens, completion_tokens, total_tokens,
     estimated_neurons, success, http_status, latency_ms, error_code
   ) values (
-    v_user_id, p_provider, p_model, coalesce(p_prompt_tokens, 0),
+    p_user_id, p_provider, p_model, coalesce(p_prompt_tokens, 0),
     coalesce(p_completion_tokens, 0), coalesce(p_total_tokens, 0),
     coalesce(p_estimated_neurons, 0), coalesce(p_success, true),
     p_http_status::smallint, coalesce(p_latency_ms, 0),
@@ -76,5 +79,5 @@ begin
 end;
 $$;
 
-revoke all on function public.record_clariva_ai_usage(text, text, integer, integer, integer, numeric, boolean, integer, integer, text) from public, anon;
-grant execute on function public.record_clariva_ai_usage(text, text, integer, integer, integer, numeric, boolean, integer, integer, text) to authenticated;
+revoke all on function public.record_clariva_ai_usage(uuid, text, text, integer, integer, integer, numeric, boolean, integer, integer, text) from public, anon;
+grant execute on function public.record_clariva_ai_usage(text, text, integer, integer, integer, numeric, boolean, integer, integer, text) to service_role;
