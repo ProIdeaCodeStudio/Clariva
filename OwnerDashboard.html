@@ -928,7 +928,7 @@
         <button class="admin-button admin-button-secondary" id="owner-ai-usage-refresh" type="button">Refresh AI usage</button>
       </div>
       <div class="admin-stat-grid admin-stat-grid-wide" aria-label="AI usage summary">
-        <div class="admin-stat"><span class="admin-stat-label">Requests</span><span class="admin-stat-value" id="owner-ai-total-requests">—</span></div>
+        <div class="admin-stat"><span class="admin-stat-label">Provider attempts</span><span class="admin-stat-value" id="owner-ai-total-requests">—</span></div>
         <div class="admin-stat"><span class="admin-stat-label">Successful</span><span class="admin-stat-value" id="owner-ai-successful-requests">—</span></div>
         <div class="admin-stat"><span class="admin-stat-label">Failed attempts</span><span class="admin-stat-value" id="owner-ai-failed-requests">—</span></div>
         <div class="admin-stat"><span class="admin-stat-label">Total tokens</span><span class="admin-stat-value" id="owner-ai-total-tokens">—</span></div>
@@ -940,14 +940,14 @@
       <h3 class="admin-overview-subtitle">Provider and model breakdown</h3>
       <div class="owner-account-table-wrap">
         <table class="owner-account-compact-table">
-          <thead><tr><th scope="col">Provider</th><th scope="col">Model</th><th scope="col">Requests</th><th scope="col">Success / Failed</th><th scope="col">Input / Output</th><th scope="col">Avg. latency</th></tr></thead>
+          <thead><tr><th scope="col">Provider</th><th scope="col">Model</th><th scope="col">Attempts</th><th scope="col">Success / Failed</th><th scope="col">Input / Output</th><th scope="col">Avg. latency</th></tr></thead>
           <tbody id="owner-ai-provider-list"><tr><td colspan="6">No provider usage loaded.</td></tr></tbody>
         </table>
       </div>
       <h3 class="admin-overview-subtitle">Daily usage by provider</h3>
       <div class="owner-account-table-wrap">
         <table class="owner-account-compact-table">
-          <thead><tr><th scope="col">Day</th><th scope="col">Provider</th><th scope="col">Requests</th><th scope="col">Success / Failed</th><th scope="col">Input / Output</th><th scope="col">Neurons</th></tr></thead>
+          <thead><tr><th scope="col">Day</th><th scope="col">Provider</th><th scope="col">Attempts</th><th scope="col">Success / Failed</th><th scope="col">Input / Output</th><th scope="col">Neurons</th></tr></thead>
           <tbody id="owner-ai-daily-list"><tr><td colspan="6">Daily provider usage will appear here.</td></tr></tbody>
         </table>
       </div>
