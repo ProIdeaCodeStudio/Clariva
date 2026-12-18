@@ -14,4 +14,6 @@ assert.match(source, /p_provider: details\.provider/, "Provider telemetry must r
 assert.match(ownerJs, /owner_clariva_ai_usage_overview/, "Owner dashboard must call the protected usage RPC");
 assert.match(ownerHtml, /id="owner-ai-usage"/, "Owner dashboard must expose the provider usage section");
 assert.match(ownerHtml, /owner-ai-provider-list/, "Owner dashboard must display provider/model breakdown");
+assert.match(ownerHtml, /owner-ai-daily-list/, "Owner dashboard must display daily provider usage");
+assert.match(ownerJs, /renderAIDailyRows\(summary\.daily_usage/, "Owner dashboard must render daily provider usage");
 console.log("Clariva AI provider failover contract passed.");
