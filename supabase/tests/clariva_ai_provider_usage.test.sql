@@ -48,7 +48,7 @@ $$;
 select set_config('request.jwt.claim.sub', '20000000-0000-4000-8000-000000000001', true);
 select set_config('request.jwt.claims', '{"role":"authenticated","sub":"20000000-0000-4000-8000-000000000001"}', true);
 
-do $
+do $owner_check$
 begin
   begin
     perform public.owner_clariva_ai_usage_overview(7);
@@ -57,6 +57,6 @@ begin
     null;
   end;
 end
-$;
+$owner_check$;
 
 rollback;
