@@ -1,6 +1,6 @@
 -- Raise Clariva AI daily safeguards and expose a read-only remaining-quota status.
--- Per verified account: 10 accepted requests/day.
--- Entire platform: 50 accepted requests/day.
+-- Per verified account: 20 accepted requests/day.
+-- Entire platform: 100 accepted requests/day.
 -- Dates use Africa/Lagos, matching the existing quota bucket.
 
 create or replace function public.consume_clariva_ai_quota()
@@ -19,8 +19,8 @@ declare
   v_user_scope text;
   v_user_count integer;
   v_global_count integer;
-  v_user_limit constant integer := 10;
-  v_global_limit constant integer := 50;
+  v_user_limit constant integer := 20;
+  v_global_limit constant integer := 100;
 begin
   if v_user_id is null then
     raise exception 'Authentication required' using errcode = '42501';
@@ -88,7 +88,7 @@ begin
   where usage_date = v_day
     and scope_key in ('global', 'user:' || v_user_id::text);
 
-  return query select greatest(0, 10 - v_user_count), greatest(0, 50 - v_global_count);
+  return query select greatest(0, 20 - v_user_count), greatest(0, 100 - v_global_count);
 end;
 $$;
 
