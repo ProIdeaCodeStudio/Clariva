@@ -31,7 +31,7 @@
     script.async=true;script.onload=()=>resolve(true);script.onerror=()=>resolve(false);document.head.append(script);
    });
   }
-  mathJaxPromise.then(loaded=>{if(loaded)apply();});
+  mathJaxPromise.then(loaded=>{if(loaded)apply();else mathJaxPromise=null;});
  }
  function renderMarkdown(container,source){
   container.replaceChildren();const lines=String(source||'').replace(/\r\n?/g,'\n').split('\n');let i=0;const fence=String.fromCharCode(96).repeat(3);
@@ -49,9 +49,8 @@
    const paragraph=[];while(i<lines.length&&lines[i].trim()&&!/^(#{1,4})\s+/.test(lines[i])&&!lines[i].trim().startsWith(fence)&&!lines[i].trim().startsWith('\\[')&&!lines[i].trim().startsWith('$$')&&!/^\s*([-*+]|\d+[.)])\s+/.test(lines[i]))paragraph.push(lines[i++]);
    const p=document.createElement('p');paragraph.forEach((part,index)=>{if(index)p.append(document.createElement('br'));appendInline(p,part);});container.append(p);
   }
-  typesetMath(container);
  }
- function addMessage(role,content){const item=document.createElement('article');item.className='clariva-ai-message'+(role==='user'?' is-user':'');if(role==='assistant'){item.classList.add('is-assistant');renderMarkdown(item,content);}else item.textContent=content;$('clariva-ai-thread').append(item);$('clariva-ai-thread').scrollTop=$('clariva-ai-thread').scrollHeight;}
+ function addMessage(role,content){const item=document.createElement('article');item.className='clariva-ai-message'+(role==='user'?' is-user':'');if(role==='assistant'){item.classList.add('is-assistant');renderMarkdown(item,content);}else item.textContent=content;$('clariva-ai-thread').append(item);if(role==='assistant')typesetMath(item);$('clariva-ai-thread').scrollTop=$('clariva-ai-thread').scrollHeight;}
  function setStatus(text){const n=$('clariva-ai-status');if(n)n.textContent=text||'';}
  function closePanel(){root?.classList.remove('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','false');}
  function openPanel(){if(!root){window.__clarivaAIOpenRequested=true;return;}root.classList.add('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','true');$('clariva-ai-prompt')?.focus();}
