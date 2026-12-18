@@ -78,6 +78,9 @@ begin
   if v_summary ->> 'total_requests' <> '2' then
     raise exception 'verified owner should receive aggregate provider usage';
   end if;
+  if v_summary ->> 'input_tokens' <> '1900' or v_summary ->> 'output_tokens' <> '1400' then
+    raise exception 'verified owner should receive separate input and output token totals';
+  end if;
   if v_summary ? 'user_id' then
     raise exception 'owner usage response must not expose user identifiers';
   end if;
