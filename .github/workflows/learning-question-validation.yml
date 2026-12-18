@@ -17,6 +17,8 @@ on:
       - "Undergraduates.html"
       - "AdminDashboard.html"
       - "OwnerDashboard.html"
+      - "OwnerDashboard.js"
+      - "scripts/clariva-ai-provider-contract.test.mjs"
       - "service-worker.js"
       - "supabase/migrations/20261216133000_clariva_ai_assistant_quota.sql"
       - "supabase/migrations/20261218130000_clariva_ai_provider_usage_telemetry.sql"
@@ -40,6 +42,8 @@ on:
       - "Undergraduates.html"
       - "AdminDashboard.html"
       - "OwnerDashboard.html"
+      - "OwnerDashboard.js"
+      - "scripts/clariva-ai-provider-contract.test.mjs"
       - "service-worker.js"
       - ".github/workflows/learning-question-validation.yml"
   push:
@@ -57,6 +61,8 @@ on:
       - "Undergraduates.html"
       - "AdminDashboard.html"
       - "OwnerDashboard.html"
+      - "OwnerDashboard.js"
+      - "scripts/clariva-ai-provider-contract.test.mjs"
       - "service-worker.js"
       - "LearningHub.html"
       - "LearningHub.js"
@@ -102,6 +108,7 @@ jobs:
       - name: Validate Learning Hub JavaScript and UI contract
         run: |
           node --check LearningHub.js
+          node --check OwnerDashboard.js
           node --check ClarivaAIWidget.js
           node scripts/learning-hub-ui-contract.test.mjs
           node scripts/ai-widget-rendering-contract.test.mjs
