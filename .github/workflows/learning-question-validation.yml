@@ -104,6 +104,7 @@ jobs:
           node --check LearningHub.js
           node --check ClarivaAIWidget.js
           node scripts/learning-hub-ui-contract.test.mjs
+          node scripts/ai-widget-rendering-contract.test.mjs
           node scripts/clariva-ai-provider-contract.test.mjs
       - name: Install PostgreSQL client
         run: |
@@ -133,8 +134,6 @@ jobs:
         run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261218130000_clariva_ai_provider_usage_telemetry.sql
       - name: Apply server-only telemetry permissions
         run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261218140000_clariva_ai_provider_usage_permissions.sql
-      - name: Apply OpenRouter provider telemetry support
-        run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261218150000_clariva_ai_openrouter_provider.sql
       - name: Run validation and security regression tests
         run: |
           psql --set ON_ERROR_STOP=1 --file supabase/tests/learning_question_validation.test.sql
