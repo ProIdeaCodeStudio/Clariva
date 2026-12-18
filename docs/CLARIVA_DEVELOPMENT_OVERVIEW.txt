@@ -1,5 +1,5 @@
 CLARIVA — DEVELOPMENT HISTORY & CURRENT PRODUCT OVERVIEW
-Version: 4.2
+Version: 4.3
 Prepared: 18 December 2026
 Product: Clariva
 Product studio: Pro Idea
@@ -68,7 +68,7 @@ DEVELOPMENT HISTORY
 - 15 December 2026: Clariva added Share actions to eligible PDF resource cards and the PDF reader. Sharing does not require opening the PDF, links do not expire automatically, and creators can revoke them. Recipients can resume the shared document after authentication and email verification; full real-device acceptance remains outstanding.
 - 15 December 2026: Thirty original AI-generated MTS 201 practice questions were added to the production question bank across three batches. The current official 2026/2027 course outline has not been verified, so the bank is a working practice set rather than a claim of complete official syllabus coverage.
 - 15 December 2026: The Learning Hub interface was refined. CBT now runs as a timed, one-question-at-a-time exam simulation; Quick Quiz is untimed and presents the selected questions together. Both open in a dedicated in-app practice workspace. CBT form dropdowns begin with neutral Select placeholders.
-- 18 December 2026: The compact AI Study Assistant received a response-formatting correction for Markdown emphasis and a contained-scroll refinement so conversation scrolling does not intentionally scroll the page behind the widget. Mathematical notation rendering was also included. The widget remains compact rather than switching to a full-screen interface.
+- 18 December 2026: The AI Study Assistant's open panel was enlarged for longer academic explanations while retaining the compact floating launcher and contained conversation scrolling. Mathematical rendering detection was expanded to include single-dollar inline LaTeX as well as the existing delimiters. The panel remains an in-page interface, not a full-screen takeover.
 
 CURRENT PRODUCT POSITION — 18 DECEMBER 2026
 Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator, course-representative and owner experiences, with permissions scoped to each account's role and any active appointment.
@@ -77,7 +77,7 @@ The Student Resource Library remains the central live learning experience. It su
 
 The Learning Hub supports timed CBT exam simulation (one question at a time) and untimed Quick Quiz (all selected questions presented together). CBT accepts 40, 45, 50 or 60 questions, with server-assigned durations of 20, 25, 30 and 30 minutes respectively. Quick Quiz accepts 20, 30, 40, 60 or 100 questions and has no timer. Both modes run in a dedicated in-app practice workspace. Eligible AI-generated questions are labelled and accompanied by an accuracy notice; they do not require a separate human-review approval step. The production question bank contains 30 original AI-generated MTS 201 practice questions for Level 200, Semester 1. These are practice questions, not official FUTA or NUC examination questions, and the current official 2026/2027 course outline has not been verified.
 
-The AI Study Assistant is now integrated as a separate signed-in learning feature through the compact floating widget. It supports formatted academic explanations, readable Markdown emphasis and lists, contained conversation scrolling and mathematical notation. It remains a compact widget; the conversation is not a full-screen takeover. It is supplementary and may make mistakes; learners should verify important information against lecturer guidance and authoritative course materials. It does not yet retrieve or cite Clariva's private course-resource library automatically and is separate from the automated PDF extraction and question-generation pipeline.
+The AI Study Assistant is now integrated as a separate signed-in learning feature through the compact floating widget. It supports formatted academic explanations, readable Markdown emphasis and lists, contained conversation scrolling and mathematical notation. Its open panel is larger for readability, while the launcher remains compact; the conversation is not a full-screen takeover. It is supplementary and may make mistakes; learners should verify important information against lecturer guidance and authoritative course materials. It does not yet retrieve or cite Clariva's private course-resource library automatically and is separate from the automated PDF extraction and question-generation pipeline.
 
 Secure document sharing is deployed. Eligible PDF resource cards and the PDF reader provide Share actions. Links do not expire automatically and remain active until revoked by their creator or the underlying document is removed. Recipients must sign in and verify their Clariva account. Full end-to-end acceptance testing across recipient authentication and devices remains outstanding.
 
