@@ -52,6 +52,7 @@
  }
  function addMessage(role,content){const item=document.createElement('article');item.className='clariva-ai-message'+(role==='user'?' is-user':'');if(role==='assistant'){item.classList.add('is-assistant');renderMarkdown(item,content);}else item.textContent=content;$('clariva-ai-thread').append(item);if(role==='assistant')typesetMath(item);$('clariva-ai-thread').scrollTop=$('clariva-ai-thread').scrollHeight;}
  function setStatus(text){const n=$('clariva-ai-status');if(n)n.textContent=text||'';}
+ async function refreshQuotaStatus(){if(!client||!user)return;try{const {data,error}=await client.rpc('get_clariva_ai_quota_status');if(error)throw error;const quota=Array.isArray(data)?data[0]:data;if(Number.isInteger(quota?.user_remaining))setStatus(quota.user_remaining+' AI requests remaining today.');}catch(error){console.warn('Clariva AI quota status unavailable:',error);}}
  function closePanel(){root?.classList.remove('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','false');}
  function openPanel(){if(!root){window.__clarivaAIOpenRequested=true;return;}root.classList.add('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','true');$('clariva-ai-prompt')?.focus();}
  window.openClarivaAI=()=>openPanel();
@@ -87,14 +88,16 @@
    messages.push({role:'user',content:message},{role:'assistant',content:data.answer});addMessage('user',message);addMessage('assistant',data.answer);input.value='';
    setStatus(Number.isInteger(data.user_remaining)?data.user_remaining+' requests remaining today.':'Response received.');
   }catch(error){
-   const detail=String(error?.context?.error||error?.message||'');
-   setStatus(/429|daily|allowance/i.test(detail)?'The daily AI allowance has been reached. Please try again tomorrow.':'The assistant could not respond. Check your connection and try again.');
+   const detail=String(error?.message||'');const quota=error?.quota;
+   if(quota&&Number.isInteger(quota.user_remaining)){setStatus(quota.user_remaining+' AI requests remaining today. '+(quota.error||'The request could not be completed.'));}
+   else if(/429|daily|allowance/i.test(detail)){setStatus(detail||'The daily AI allowance has been reached. Please try again tomorrow.');}
+   else{setStatus('The assistant could not respond. Check your connection and try again.');}
    console.warn('Clariva AI widget request failed:',error);
   }finally{busy=false;button.disabled=false;button.textContent='Send';input.disabled=false;input.focus();}
  }
  async function verifyAndShow(candidate){
   if(!candidate){removeWidget();return;}client=getClient();if(!client)return;
-  try{const {data,error}=await client.from('students').select('Verified,password_reset_required').eq('user_id',candidate.id).maybeSingle();if(error||!data||data.Verified!==true||data.password_reset_required===true){removeWidget();return;}user=candidate;render();}
+  try{const {data,error}=await client.from('students').select('Verified,password_reset_required').eq('user_id',candidate.id).maybeSingle();if(error||!data||data.Verified!==true||data.password_reset_required===true){removeWidget();return;}user=candidate;render();await refreshQuotaStatus();}
   catch(_){removeWidget();}
  }
  async function initialise(){
