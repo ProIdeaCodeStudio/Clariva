@@ -87,20 +87,24 @@ async function recordUsage(
 ) {
   const usage = details.usage || { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
   const estimatedNeurons = details.provider === "cloudflare" ? estimateCloudflareNeurons(usage) : 0;
-  const { error } = await supabaseAdmin.rpc("record_clariva_ai_usage", {
-    p_user_id: userId,
-    p_provider: details.provider,
-    p_model: details.model,
-    p_prompt_tokens: usage.prompt_tokens,
-    p_completion_tokens: usage.completion_tokens,
-    p_total_tokens: usage.total_tokens,
-    p_estimated_neurons: estimatedNeurons,
-    p_success: details.success,
-    p_http_status: details.status ?? null,
-    p_latency_ms: Math.max(0, Math.round(details.latencyMs)),
-    p_error_code: details.errorCode ?? null,
-  });
-  if (error) console.error("Clariva AI usage telemetry could not be recorded:", error.message);
+  try {
+    const { error } = await supabaseAdmin.rpc("record_clariva_ai_usage", {
+      p_user_id: userId,
+      p_provider: details.provider,
+      p_model: details.model,
+      p_prompt_tokens: usage.prompt_tokens,
+      p_completion_tokens: usage.completion_tokens,
+      p_total_tokens: usage.total_tokens,
+      p_estimated_neurons: estimatedNeurons,
+      p_success: details.success,
+      p_http_status: details.status ?? null,
+      p_latency_ms: Math.max(0, Math.round(details.latencyMs)),
+      p_error_code: details.errorCode ?? null,
+    });
+    if (error) console.error("Clariva AI usage telemetry could not be recorded:", error.message);
+  } catch (error) {
+    console.error("Clariva AI usage telemetry request failed:", error instanceof Error ? error.message : "Unknown error");
+  }
 }
 
 function providerFailure(provider: ProviderName, status: number) {
