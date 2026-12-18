@@ -67,6 +67,24 @@ grant execute on function public.record_clariva_ai_usage(uuid, text, text, integ
   to service_role;
 
 
+-- Recreate the narrow owner predicate here so this migration is self-contained in CI and production.
+create or replace function private.is_verified_clariva_owner()
+returns boolean
+language sql
+stable
+security definer
+set search_path = pg_catalog, public, auth
+as $function$
+  select exists (
+    select 1 from public.students s
+    where s.user_id = (select auth.uid())
+      and s."Verified" is true
+      and lower(coalesce(s."Role", '')) = 'owner'
+      and s.password_reset_required is false
+  );
+$function$;
+revoke all on function private.is_verified_clariva_owner() from public, anon, authenticated;
+
 -- Owner-only, aggregate provider monitoring. No user IDs, prompts or completions are returned.
 create or replace function public.owner_clariva_ai_usage_overview(p_days integer default 7)
 returns jsonb
