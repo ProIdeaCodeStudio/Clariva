@@ -119,7 +119,8 @@ async function callGroq(messages: any[]) {
         model: GROQ_MODEL,
         messages,
         max_completion_tokens: MAX_OUTPUT_TOKENS,
-        temperature: 0.25,
+        reasoning_effort: "medium",
+        temperature: 0.4,
       }),
       signal: AbortSignal.timeout(45000),
     });
