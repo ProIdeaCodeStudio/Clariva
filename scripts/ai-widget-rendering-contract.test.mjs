@@ -25,6 +25,9 @@ for (const [input, expected, tag] of samples) {
     : token.startsWith("\x60") ? "code" : "em";
   assert.equal(actualTag, tag);
 }
+assert.match(js, /typesetMath\(container\)/, "LaTeX equations must be passed to MathJax");
+assert.match(js, /tex-chtml\.js/, "The equation renderer must be loaded only when math is present");
+assert.match(css, /clariva-ai-math-block/, "Displayed equations must have a scroll-safe container");
 assert.match(css, /overscroll-behavior-y:\s*contain/, "Conversation scrolling must not chain to the page");
 assert.match(css, /touch-action:\s*pan-y/, "Conversation must retain vertical touch scrolling");
 console.log("AI widget Markdown and scroll containment contract passed.");
