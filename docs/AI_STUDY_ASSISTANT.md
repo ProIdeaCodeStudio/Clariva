@@ -4,7 +4,7 @@
 
 Clariva's website calls one protected Supabase Edge Function (\`clariva-ai\`); the browser never calls model providers directly. The function supports Groq's OpenAI-compatible Chat Completions API and Cloudflare Workers AI. When a \`GROQ_API_KEY\` is configured, Groq is the default primary provider; otherwise Cloudflare is used. Set \`AI_PRIMARY_PROVIDER=groq\` or \`cloudflare\` to choose the preferred provider. Provider credentials remain server-side in Supabase Edge Function secrets and are never sent to the browser.
 
-The current release supports text prompts and short conversational history, with safely rendered Markdown for headings, emphasis, lists and code blocks. The generated-output target is 1,400 tokens. Groq uses \`qwen/qwen3.8-27b\`; Cloudflare fallback uses \`@cf/meta/llama-3.3-70b-instruct-fp8-fast\`. Provider/model service limits can still end a response early.
+The current release supports text prompts and short conversational history. Assistant Markdown is rendered as semantic headings, bold/italic/strikethrough, lists, inline code and fenced code blocks using DOM text nodes; raw model HTML is never interpreted. A December 18 fix corrects strong-emphasis delimiter handling so asterisks and underscores are not left visible around bold text. The conversation pane uses contained overscroll so wheel/touch scrolling inside it does not chain to the page behind it. The generated-output target is 1,400 tokens. Groq uses \`qwen/qwen3.8-27b\`; Cloudflare fallback uses \`@cf/meta/llama-3.3-70b-instruct-fp8-fast\`. Provider/model service limits can still end a response early.
 
 ## Scope and limitations
 
@@ -21,7 +21,7 @@ The Supabase Edge Function is Clariva's provider-independent API layer. Groq is 
 
 Groq documents free-tier limits by model and organization, including requests per minute/day and tokens per minute/day. Its published free-tier table currently lists `qwen/qwen3.8-27b` with 30 RPM, 1,000 RPD, 8K TPM and 200K TPD; exact account limits can vary. Cloudflare Workers AI's published Free allocation is 10,000 Neurons per day, shared across the account. Provider limits can change and may be shared with other projects on the same account. Never put provider API keys in browser code.
 
-A private telemetry table records provider, model, input/output/total token counts, estimated Cloudflare Neurons, latency, status and a short error code. It does not store prompts or generated answers. The existing five-per-user / 25-global daily app quotas remain in place temporarily while provider telemetry and rate controls are validated; do not remove them until usage has been observed in production.
+A private-schema telemetry table (`private.clariva_ai_usage_events`) records provider, model, input/output/total token counts, estimated Cloudflare Neurons, latency, status and a short error code. It does not store prompts or generated answers. Production read-back on 18 December confirmed the table and recorded the test request: Groq returned HTTP 502, then Cloudflare succeeded with HTTP 200 (322 input tokens, 808 output tokens, 174.070 estimated Neurons, about 13.9 seconds provider latency). The existing five-per-user / 25-global daily app quotas remain in place temporarily while provider telemetry and rate controls are validated; do not remove them until usage has been observed in production.
 
 ## Security
 
