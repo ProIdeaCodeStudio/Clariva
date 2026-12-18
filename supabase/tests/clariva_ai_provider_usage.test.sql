@@ -11,19 +11,27 @@ select public.record_clariva_ai_usage(
   'groq', 'qwen/qwen3.8-27b', 1200, 900, 2100, 0, true, 200, 430, null
 );
 
+select public.record_clariva_ai_usage(
+  '20000000-0000-4000-8000-000000000001',
+  'openrouter', 'openrouter/free', 700, 500, 1200, 0, true, 200, 850, null
+);
+
 do $$
 declare
   v_count integer;
   v_provider text;
   v_total_tokens integer;
+  v_openrouter_count integer;
 begin
-  select count(*), max(provider), max(total_tokens)
-  into v_count, v_provider, v_total_tokens
+  select count(*), max(provider) filter (where provider = 'groq'),
+         max(total_tokens) filter (where provider = 'groq'),
+         count(*) filter (where provider = 'openrouter')
+  into v_count, v_provider, v_total_tokens, v_openrouter_count
   from private.clariva_ai_usage_events
   where user_id = '20000000-0000-4000-8000-000000000001';
 
-  if v_count <> 1 or v_provider <> 'groq' or v_total_tokens <> 2100 then
-    raise exception 'provider usage telemetry was not recorded correctly';
+  if v_count <> 2 or v_provider <> 'groq' or v_total_tokens <> 2100 or v_openrouter_count <> 1 then
+    raise exception 'provider usage telemetry was not recorded correctly for Groq and OpenRouter';
   end if;
 
   if has_table_privilege('authenticated', 'private.clariva_ai_usage_events', 'select') then
