@@ -45,4 +45,17 @@ begin
 end
 $$;
 
+select set_config('request.jwt.claims', '{"role":"authenticated","sub":"20000000-0000-4000-8000-000000000001"}', true);
+
+do $
+begin
+  begin
+    perform public.owner_clariva_ai_usage_overview(7);
+    raise exception 'non-owner must not read AI provider monitoring';
+  exception when insufficient_privilege then
+    null;
+  end;
+end
+$;
+
 rollback;
