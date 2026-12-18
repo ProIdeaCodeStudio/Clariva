@@ -22,7 +22,7 @@ The conversation pane uses contained overscroll and vertical touch scrolling so 
 The Edge Function attempts the preferred provider, then the remaining configured providers in order. Automatic fallback occurs only for retryable network, capacity, timeout or server failures. Authentication, configuration and invalid-request failures do not trigger fallback. Provider credentials remain server-side in Supabase Edge Function secrets.
 
 Published provider limits can change and may vary by account:
-- Groq's current published free-tier table lists 10 RPM, 100 RPD, 8K TPM and 200K TPD for the configured Qwen model; exact account limits are shown in the Groq console and can change.
+- Groq's current published free-tier table lists 10 RPM, 100 RPD, 8K TPM and 200K TPD for GPT-OSS 120B. Qwen 3.8 27B was removed as the primary because Groq labels it a Preview model; preview models can change or be removed and are not recommended for production. Exact account limits are shown in the Groq console and can change.
 - Cloudflare Workers AI Free allocation is 10,000 Neurons per day, shared across the account.
 - OpenRouter free models currently list 50 requests/day and 20 requests/minute; failed free-model requests also count toward the daily allowance.
 
