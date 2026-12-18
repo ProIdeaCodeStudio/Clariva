@@ -45,7 +45,7 @@ security definer
 set search_path = pg_catalog, public, private
 as $$
 begin
-  if coalesce(auth.jwt() ->> 'role', '') <> 'service_role' then
+  if coalesce((nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role'), '') <> 'service_role' then
     raise exception 'Service role required' using errcode = '42501';
   end if;
   if p_user_id is null then
