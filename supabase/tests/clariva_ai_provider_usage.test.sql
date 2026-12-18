@@ -45,6 +45,7 @@ begin
 end
 $$;
 
+select set_config('request.jwt.claim.sub', '20000000-0000-4000-8000-000000000001', true);
 select set_config('request.jwt.claims', '{"role":"authenticated","sub":"20000000-0000-4000-8000-000000000001"}', true);
 
 do $
