@@ -1,6 +1,6 @@
 CLARIVA — RESTRICTED TECHNICAL DOCUMENTATION NOTICE
-Revision: 2.7
-Date: 13 December 2026
+Revision: 2.8
+Date: 18 December 2026
 
 This public repository contains product-level documentation only. It does not
 publish implementation or privileged operating instructions.
@@ -10,17 +10,23 @@ docs/CLARIVA_DEVELOPMENT_OVERVIEW.txt
 
 Current public product status:
 - Clariva's Student Resource Library remains the central live learning
-  experience.
-- The Learning Hub CBT access policy is deployed. Eligible AI-generated
-  practice questions do not require separate human-review approval. Each
-  AI-generated question is labelled and the CBT panel displays an accuracy
-  notice. The production question bank is still empty.
-- Secure document sharing is merged and deployed; end-to-end recipient and
-  device acceptance testing remains outstanding.
-- Automated PDF extraction is not yet operational; the worker and scheduler
-  are not deployed.
-- Detailed curriculum extraction and draft CBT content are not published
-  here. The MTS 201 pilot batch has not been imported into production.
+  experience, including online reading, eligible offline saves and deployed
+  secure document sharing. Fresh-launch and full recipient/device acceptance
+  remain separate validation items.
+- The Learning Hub supports timed CBT and untimed Quick Quiz. The production
+  question bank contains 30 original AI-generated MTS 201 practice questions
+  for Level 200, Semester 1. They are not official FUTA or NUC questions, and
+  the current 2026/2027 course outline has not been verified.
+- NUC CCMAS extraction batches 01 and 02 remain open draft pull requests and
+  have not been imported into production. They are curriculum records, not
+  past examination questions or a populated CBT bank.
+- The AI Study Assistant is integrated as a separate signed-in learning
+  feature. It can provide formatted explanations and mathematical notation,
+  but it does not yet retrieve or cite Clariva's private course-resource
+  library automatically.
+- Automated PDF extraction and flashcard population are not yet operational.
+  The resource worker and scheduler are not deployed; production flashcard
+  counts remain zero.
 
 This repository intentionally excludes:
 - Source-code structure and detailed database design.
