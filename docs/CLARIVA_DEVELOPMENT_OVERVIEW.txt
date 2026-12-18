@@ -1,5 +1,5 @@
 CLARIVA — DEVELOPMENT HISTORY & CURRENT PRODUCT OVERVIEW
-Version: 4.3
+Version: 4.4
 Prepared: 18 December 2026
 Product: Clariva
 Product studio: Pro Idea
@@ -69,6 +69,7 @@ DEVELOPMENT HISTORY
 - 15 December 2026: Thirty original AI-generated MTS 201 practice questions were added to the production question bank across three batches. The current official 2026/2027 course outline has not been verified, so the bank is a working practice set rather than a claim of complete official syllabus coverage.
 - 15 December 2026: The Learning Hub interface was refined. CBT now runs as a timed, one-question-at-a-time exam simulation; Quick Quiz is untimed and presents the selected questions together. Both open in a dedicated in-app practice workspace. CBT form dropdowns begin with neutral Select placeholders.
 - 18 December 2026: The AI Study Assistant's open panel was enlarged for longer academic explanations while retaining the compact floating launcher and contained conversation scrolling. Mathematical rendering detection was expanded to include single-dollar inline LaTeX as well as the existing delimiters. The panel remains an in-page interface, not a full-screen takeover.
+- 18 December 2026: The AI assistant daily allowance was raised to 10 accepted requests per verified account and 50 across the platform. The widget now displays the remaining personal daily allowance and uses the server's specific quota message when a limit is reached.
 
 CURRENT PRODUCT POSITION — 18 DECEMBER 2026
 Clariva is live at https://proideacodestudio.github.io/Clariva/. The current website provides student, administrator, course-representative and owner experiences, with permissions scoped to each account's role and any active appointment.
@@ -96,6 +97,8 @@ Email: proidea2025@gmail.com
 
 DOCUMENTATION BOUNDARY
 This public record deliberately excludes source-code structure, database design, internal service configuration, authentication and recovery procedures, security policies, privileged workflows, deployment operations, maintenance procedures, diagnostics and troubleshooting instructions. Technical investigation and privileged changes are reserved for the project owner or a developer explicitly authorised by the owner.
+
+- 18 December 2026: Clariva AI's daily allowance is being expanded to 20 accepted requests per verified account and 100 across the platform, with a visible remaining-request counter and clearer limit messages. These safeguards remain subject to each AI provider's independent rate limits and availability.
 
 END OF PUBLIC DEVELOPMENT OVERVIEW
 

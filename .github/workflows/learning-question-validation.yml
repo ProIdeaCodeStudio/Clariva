@@ -21,6 +21,7 @@ on:
       - "scripts/clariva-ai-provider-contract.test.mjs"
       - "service-worker.js"
       - "supabase/migrations/20261216133000_clariva_ai_assistant_quota.sql"
+      - "supabase/migrations/20261218190000_clariva_ai_quota_limits_and_status.sql"
       - "supabase/migrations/20261218130000_clariva_ai_provider_usage_telemetry.sql"
       - "supabase/migrations/20261218140000_clariva_ai_provider_usage_permissions.sql"
       - "supabase/migrations/20261218150000_clariva_ai_openrouter_provider.sql"
@@ -137,6 +138,8 @@ jobs:
         run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261216220000_learning_hub_dependencies_and_counts.sql
       - name: Apply Clariva AI daily quota migration to disposable PostgreSQL
         run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261216133000_clariva_ai_assistant_quota.sql
+      - name: Apply updated Clariva AI limits and quota status RPC
+        run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261218190000_clariva_ai_quota_limits_and_status.sql
       - name: Apply Clariva AI provider usage telemetry migration
         run: psql --set ON_ERROR_STOP=1 --file supabase/migrations/20261218130000_clariva_ai_provider_usage_telemetry.sql
       - name: Apply server-only telemetry permissions

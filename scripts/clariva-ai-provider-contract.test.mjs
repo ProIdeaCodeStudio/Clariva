@@ -17,3 +17,8 @@ assert.match(ownerHtml, /owner-ai-provider-list/, "Owner dashboard must display 
 assert.match(ownerHtml, /owner-ai-daily-list/, "Owner dashboard must display daily provider usage");
 assert.match(ownerJs, /renderAIDailyRows\(summary\.daily_usage/, "Owner dashboard must render daily provider usage");
 console.log("Clariva AI provider failover contract passed.");
+
+const widget = readFileSync(new URL("../ClarivaAIWidget.js", import.meta.url), "utf8");
+assert.match(widget, /get_clariva_ai_quota_status/, "Learners must see remaining daily quota when the widget opens");
+assert.ok(widget.includes("error.context&&typeof error.context.json==='function'"), "The widget must read structured quota errors from Supabase FunctionsHttpError responses");
+assert.match(widget, /AI requests remaining today/, "The widget must show a remaining-request count");
