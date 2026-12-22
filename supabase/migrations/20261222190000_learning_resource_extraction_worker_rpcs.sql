@@ -36,9 +36,7 @@ begin
     raise exception 'Source resource no longer exists.' using errcode='P0002';
   end if;
 
-  if p_document->>'source_file_path' is distinct from v_resource.file_url
-     or p_document->>'source_file_path' is distinct from v_job.file_url then
-    -- The claim RPC returns the source path as file_url; reject stale or altered sources.
+  if p_document->>'source_file_path' is distinct from v_resource.file_url then
     raise exception 'Source path changed during extraction.' using errcode='22023';
   end if;
 
