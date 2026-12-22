@@ -162,3 +162,10 @@ jobs:
           psql --set ON_ERROR_STOP=1 --file supabase/tests/learning_question_validation.test.sql
           psql --set ON_ERROR_STOP=1 --file supabase/tests/clariva_ai_quota.test.sql
           psql --set ON_ERROR_STOP=1 --file supabase/tests/clariva_ai_provider_usage.test.sql
+
+      - name: Run resource extraction RPC regression tests in an isolated database
+        run: |
+          createdb clariva_resource_extraction_test
+          psql --dbname=clariva_resource_extraction_test --set ON_ERROR_STOP=1 --file supabase/tests/learning_resource_extraction_fixture.sql
+          psql --dbname=clariva_resource_extraction_test --set ON_ERROR_STOP=1 --file supabase/migrations/20261222190000_learning_resource_extraction_worker_rpcs.sql
+          psql --dbname=clariva_resource_extraction_test --set ON_ERROR_STOP=1 --file supabase/tests/learning_resource_extraction.test.sql
