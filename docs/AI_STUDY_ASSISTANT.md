@@ -17,9 +17,10 @@ The AI Study Assistant provides signed-in Clariva learners with conversational h
 
 ## Daily usage allowance
 
-- Each verified account can make up to **20 accepted AI requests per Nigeria calendar day**. The platform also has a shared ceiling of **100 accepted requests per day** across all accounts. The shared ceiling can be reached before an individual account uses all ten requests.
-- The widget displays the account's remaining daily requests when opened and updates the count after each accepted request. If a request is rejected by either daily limit, the widget displays the server's specific explanation rather than a generic connection error.
-- Provider failover attempts are not separate learner requests; the learner quota is consumed once per accepted request.
+- Clariva applies two independent daily safeguards: a personal usage limit for each verified account and a shared usage limit for the platform. These limits reset on the next Nigeria calendar day.
+- The widget refreshes the personal remaining-request count when opened and updates it after each accepted request. When a limit is reached, the learner sees a short, considerate message explaining that the relevant usage limit resets tomorrow; internal quota details and server explanations are not exposed.
+- If the shared platform limit is reached while a learner still has personal requests available, the widget identifies the restriction as Clariva's daily usage limit without exposing the shared allowance or other learners' activity.
+- Provider failover attempts are not separate learner requests; the learner quota is consumed once per accepted request. Provider and unexpected service failures use a neutral temporary-availability message rather than implying that the learner's internet connection is at fault.
 
 ## Accuracy and responsible use
 
