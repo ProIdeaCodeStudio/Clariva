@@ -151,7 +151,11 @@ async function processJob(admin: any, job: ClaimedJob) {
 
   const path = String(resource.file_url || "");
   const baseMetadata = metadataFor(job, resource);
-  if (path !== job.file_url || !validateResourcePath(path)) throw new ProcessingFailure("invalid_storage_path", false);
+  const pathParts = path.split("/");
+  if (path !== job.file_url || !validateResourcePath(path) ||
+      pathParts[1] !== String(resource.level || "") || pathParts[2] !== String(resource.semester || "")) {
+    throw new ProcessingFailure("invalid_storage_path", false);
+  }
   if (!String(resource.file_name || "").toLowerCase().endsWith(".pdf")) throw new ProcessingFailure("unsupported_file_type", false);
   const recordedSize = Number(resource.file_size || 0);
   if (recordedSize < 1 || recordedSize > MAX_PDF_BYTES) throw new ProcessingFailure("invalid_file_size", false);
