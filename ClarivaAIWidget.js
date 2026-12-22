@@ -52,9 +52,20 @@
  }
  function addMessage(role,content){const item=document.createElement('article');item.className='clariva-ai-message'+(role==='user'?' is-user':'');if(role==='assistant'){item.classList.add('is-assistant');renderMarkdown(item,content);}else item.textContent=content;$('clariva-ai-thread').append(item);if(role==='assistant')typesetMath(item);$('clariva-ai-thread').scrollTop=$('clariva-ai-thread').scrollHeight;}
  function setStatus(text){const n=$('clariva-ai-status');if(n)n.textContent=text||'';}
- async function refreshQuotaStatus(){if(!client||!user)return;try{const {data,error}=await client.rpc('get_clariva_ai_quota_status');if(error)throw error;const quota=Array.isArray(data)?data[0]:data;if(Number.isInteger(quota?.user_remaining))setStatus(quota.user_remaining+' AI requests remaining today.');}catch(error){console.warn('Clariva AI quota status unavailable:',error);}}
+ function quotaStatusText(quota){
+  if(!quota||!Number.isInteger(quota.user_remaining))return '';
+  if(quota.user_remaining===0)return '0 AI requests remaining today. Your usage limit will reset tomorrow.';
+  if(quota.global_remaining===0)return "Clariva's daily AI usage limit has been reached. AI assistance will be available again tomorrow.";
+  return quota.user_remaining+' AI requests remaining today.';
+ }
+ function quotaLimitMessage(quota){
+  if(quota?.user_remaining===0)return "You've reached your daily AI usage limit. Your usage limit will reset tomorrow.";
+  if(quota?.global_remaining===0)return "Clariva's daily AI usage limit has been reached. AI assistance will be available again tomorrow.";
+  return '';
+ }
+ async function refreshQuotaStatus(){if(!client||!user)return;try{const {data,error}=await client.rpc('get_clariva_ai_quota_status');if(error)throw error;const quota=Array.isArray(data)?data[0]:data;const status=quotaStatusText(quota);if(status)setStatus(status);}catch(error){console.warn('Clariva AI quota status unavailable:',error);}}
  function closePanel(){root?.classList.remove('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','false');}
- function openPanel(){if(!root){window.__clarivaAIOpenRequested=true;return;}root.classList.add('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','true');$('clariva-ai-prompt')?.focus();}
+ function openPanel(){if(!root){window.__clarivaAIOpenRequested=true;return;}root.classList.add('is-open');$('clariva-ai-toggle')?.setAttribute('aria-expanded','true');$('clariva-ai-prompt')?.focus();refreshQuotaStatus();}
  window.openClarivaAI=()=>openPanel();
  function removeWidget(){root?.remove();root=null;messages=[];user=null;}
  function render(){
@@ -86,12 +97,11 @@
    if(error){let payload=null;try{if(error.context&&typeof error.context.json==='function')payload=await error.context.json();}catch(_){}const wrapped=new Error(payload?.error||error.message||'The assistant could not complete your request.');wrapped.quota=payload;throw wrapped;}
    if(!data||typeof data.answer!=='string'||!data.answer.trim())throw new Error(data?.error||'The assistant returned an empty response.');
    messages.push({role:'user',content:message},{role:'assistant',content:data.answer});addMessage('user',message);addMessage('assistant',data.answer);input.value='';
-   setStatus(Number.isInteger(data.user_remaining)?data.user_remaining+' AI requests remaining today.':'Response received.');
+   setStatus(quotaStatusText(data)||'Response received.');
   }catch(error){
-   const detail=String(error?.message||'');const quota=error?.quota;
-   if(quota&&Number.isInteger(quota.user_remaining)){setStatus(quota.user_remaining+' AI requests remaining today. '+(quota.error||'The request could not be completed.'));}
-   else if(/429|daily|allowance/i.test(detail)){setStatus(detail||'The daily AI allowance has been reached. Please try again tomorrow.');}
-   else{setStatus('The assistant could not respond. Check your connection and try again.');}
+   const quota=error?.quota;
+   const limitMessage=quotaLimitMessage(quota);
+   setStatus(limitMessage||'The AI assistant is temporarily unavailable. Please try again shortly.');
    console.warn('Clariva AI widget request failed:',error);
   }finally{busy=false;button.disabled=false;button.textContent='Send';input.disabled=false;input.focus();}
  }
