@@ -210,12 +210,12 @@ begin
     source_file_path=excluded.source_file_path,
     source_file_name=excluded.source_file_name,
     source_file_size=excluded.source_file_size,
-    content_sha256=coalesce(excluded.content_sha256,public.learning_resource_documents.content_sha256),
-    parser_name=coalesce(excluded.parser_name,public.learning_resource_documents.parser_name),
-    parser_version=coalesce(excluded.parser_version,public.learning_resource_documents.parser_version),
+    content_sha256=coalesce(excluded.content_sha256,learning_resource_documents.content_sha256),
+    parser_name=coalesce(excluded.parser_name,learning_resource_documents.parser_name),
+    parser_version=coalesce(excluded.parser_version,learning_resource_documents.parser_version),
     processing_status=excluded.processing_status,
-    page_count=coalesce(excluded.page_count,public.learning_resource_documents.page_count),
-    extracted_character_count=coalesce(excluded.extracted_character_count,public.learning_resource_documents.extracted_character_count),
+    page_count=coalesce(excluded.page_count,learning_resource_documents.page_count),
+    extracted_character_count=coalesce(excluded.extracted_character_count,learning_resource_documents.extracted_character_count),
     processed_at=null,failure_code=excluded.failure_code,updated_at=v_now;
 
   update public.learning_resource_processing_attempts
@@ -383,12 +383,12 @@ begin
     source_file_path=excluded.source_file_path,
     source_file_name=excluded.source_file_name,
     source_file_size=excluded.source_file_size,
-    content_sha256=coalesce(excluded.content_sha256,public.learning_resource_documents.content_sha256),
-    parser_name=coalesce(excluded.parser_name,public.learning_resource_documents.parser_name),
-    parser_version=coalesce(excluded.parser_version,public.learning_resource_documents.parser_version),
+    content_sha256=coalesce(excluded.content_sha256,learning_resource_documents.content_sha256),
+    parser_name=coalesce(excluded.parser_name,learning_resource_documents.parser_name),
+    parser_version=coalesce(excluded.parser_version,learning_resource_documents.parser_version),
     processing_status=excluded.processing_status,
-    page_count=coalesce(excluded.page_count,public.learning_resource_documents.page_count),
-    extracted_character_count=coalesce(excluded.extracted_character_count,public.learning_resource_documents.extracted_character_count),
+    page_count=coalesce(excluded.page_count,learning_resource_documents.page_count),
+    extracted_character_count=coalesce(excluded.extracted_character_count,learning_resource_documents.extracted_character_count),
     processed_at=null,failure_code=excluded.failure_code,updated_at=v_now;
 
   update public.learning_resource_processing_attempts
