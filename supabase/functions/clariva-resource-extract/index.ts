@@ -74,6 +74,7 @@ function isServiceRoleRequest(req: Request): boolean {
 
 function metadataFor(job: ClaimedJob, resource: Record<string, unknown>, bytes?: Uint8Array, hash?: string) {
   return {
+    source_version_key: job.source_version_key,
     source_file_path: String(resource.file_url || job.file_url),
     source_file_name: String(resource.file_name || job.file_name || ""),
     source_file_size: bytes?.byteLength ?? Number(resource.file_size || job.file_size || 0),
