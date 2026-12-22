@@ -116,6 +116,8 @@ jobs:
         run: deno check --no-lock supabase/functions/clariva-resource-extract/index.ts
       - name: Test PDF extraction text processing helpers
         run: deno test --no-check supabase/functions/clariva-resource-extract/processing_test.ts
+      - name: Smoke-test PDF.js against a text-based PDF
+        run: deno test --no-check supabase/functions/clariva-resource-extract/pdf_parser_test.ts
       - name: Validate Learning Hub JavaScript and UI contract
         run: |
           node --check LearningHub.js
