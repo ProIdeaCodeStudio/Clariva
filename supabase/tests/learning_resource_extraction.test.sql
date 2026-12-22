@@ -30,6 +30,18 @@ select public.complete_learning_resource_extraction(
  'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
  '{}'::jsonb,'[]'::jsonb
 );
+select public.complete_learning_resource_extraction(
+ 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','aaaaaaaa-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+ jsonb_build_object(
+  'source_version_key','source-v1','source_file_path','resources/200/1/123e4567-e89b-42d3-a456-426614174000-MTS201.pdf',
+  'source_file_name','MTS201.pdf','source_file_size',1024,'content_sha256',repeat('c',64),
+  'parser_name','pdfjs-dist','parser_version','4.10.38','page_count',2,'extracted_character_count',80
+ ),
+ jsonb_build_array(jsonb_build_object(
+  'chunk_index',0,'content','Updated MTS 201 extraction replaces the previous chunk set.',
+  'page_start',2,'page_end',2,'content_sha256',repeat('d',64)
+ ))
+);
 select public.fail_learning_resource_extraction(
  'cccccccc-cccc-4ccc-8ccc-cccccccccccc','dddddddd-dddd-4ddd-8ddd-dddddddddddd',
  'needs_ocr',false,'needs_ocr',
@@ -52,8 +64,9 @@ begin
   if (select processing_status from public.learning_resource_documents where resource_id='11111111-1111-4111-8111-111111111111') <> 'completed' then
     raise exception 'Successful extraction did not complete document metadata.';
   end if;
-  if (select count(*) from public.learning_resource_chunks where resource_id='11111111-1111-4111-8111-111111111111') <> 1 then
-    raise exception 'Expected one committed extracted chunk.';
+  if (select count(*) from public.learning_resource_chunks where resource_id='11111111-1111-4111-8111-111111111111') <> 1
+     or (select content from public.learning_resource_chunks where resource_id='11111111-1111-4111-8111-111111111111') <> 'Updated MTS 201 extraction replaces the previous chunk set.' then
+    raise exception 'Re-extraction duplicated chunks or failed to replace the previous chunk set.';
   end if;
   if (select outcome from public.learning_resource_processing_attempts where job_id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa') <> 'succeeded' then
     raise exception 'Successful attempt outcome was not recorded.';
