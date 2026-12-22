@@ -30,6 +30,15 @@ select public.complete_learning_resource_extraction(
  'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
  '{}'::jsonb,'[]'::jsonb
 );
+insert into public.learning_resource_processing_jobs(
+ id,resource_id,job_type,source_version_key,status,attempts,lease_token,lease_expires_at,locked_at
+) values(
+ 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','11111111-1111-4111-8111-111111111111',
+ 'reextract','source-v1','processing',1,'aaaaaaaa-bbbb-4bbb-8bbb-bbbbbbbbbbbb',now()+interval '15 minutes',now()
+);
+insert into public.learning_resource_processing_attempts(job_id,attempt_number)
+values('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',1);
+
 select public.complete_learning_resource_extraction(
  'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','aaaaaaaa-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
  jsonb_build_object(
