@@ -67,7 +67,7 @@ begin
        or c.page_start is null or c.page_start < 1
        or c.page_end is null or c.page_end < c.page_start
        or c.page_end > coalesce((p_document->>'page_count')::integer,0)
-       or coalesce(c.content_sha256,'') !~ '^[0-9a-f]{64}
+       or coalesce(c.content_sha256,'') !~ '^[0-9a-f]{64}$'
   ) then
     raise exception 'One or more extracted chunks are invalid.' using errcode='22023';
   end if;
