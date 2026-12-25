@@ -58,7 +58,7 @@ html.clariva-seasonal-open body { overflow: hidden !important; }
   border-radius: 999px;
   background: rgba(17,16,8,.78);
   color: #F5EDD8;
-  font: 600 13px/1.2 inherit;
+  font: inherit;\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 1.2;
   cursor: pointer;
   backdrop-filter: blur(8px);
 }
