@@ -739,7 +739,10 @@ function hideClarivaPageLoader() {
   const loader = document.getElementById('clariva-page-loader');
   if (!loader) return;
   loader.classList.add('is-hidden');
-  window.setTimeout(() => loader.remove(), 500);
+  window.setTimeout(() => {
+    loader.remove();
+    window.ClarivaSeasonalGreeting?.showAfterLoader();
+  }, 500);
 }
 
 const protectedClarivaPage = ['Undergraduates.html', 'AdminDashboard.html', 'OwnerDashboard.html']

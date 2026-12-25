@@ -1,0 +1,76 @@
+/* Temporary seasonal greeting overlay. The flyer itself is never cropped or stretched. */
+html.clariva-seasonal-open,
+html.clariva-seasonal-open body { overflow: hidden !important; }
+
+.clariva-seasonal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(10px, 2.2vw, 28px);
+  background: #111008;
+  opacity: 1;
+  transition: opacity .35s ease;
+}
+.clariva-seasonal-overlay.is-closing { opacity: 0; pointer-events: none; }
+.clariva-seasonal-backdrop {
+  position: absolute;
+  z-index: -2;
+  inset: -36px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(22px) brightness(.55);
+  transform: scale(1.08);
+}
+.clariva-seasonal-overlay::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgba(17,16,8,.28);
+}
+.clariva-seasonal-flyer {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 900px);
+  max-height: calc(100dvh - 76px);
+  object-fit: contain;
+  object-position: center;
+  border-radius: 2px;
+  box-shadow: 0 16px 60px rgba(0,0,0,.32);
+}
+.clariva-seasonal-controls {
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 2;
+}
+.clariva-seasonal-skip {
+  min-width: 76px;
+  min-height: 40px;
+  padding: 9px 18px;
+  border: 1px solid rgba(245,237,216,.7);
+  border-radius: 999px;
+  background: rgba(17,16,8,.78);
+  color: #F5EDD8;
+  font: inherit;\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 1.2;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.clariva-seasonal-skip[hidden] { display: none; }
+.clariva-seasonal-skip:focus-visible {
+  outline: 3px solid #E8941A;
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .clariva-seasonal-overlay { padding: 8px; }
+  .clariva-seasonal-flyer { max-width: 100%; max-height: calc(100dvh - 64px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clariva-seasonal-overlay { transition: none; }
+}
