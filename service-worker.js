@@ -30,7 +30,10 @@ const APP_SHELL = [
   './GuidedTour.js?v=20261124-5',
   './connectivity.js?v=20261121-2',
   './ClarivaTpLetterMark.png',
-  './Clariva-loader-mark.webp',\n  './ClarivaSeasonalGreeting.css?v=20261225-1',\n  './ClarivaSeasonalGreeting.js?v=20261225-1',\n  './Clariva-Seasonal-Greetings-2026.jpg',
+  './Clariva-loader-mark.webp',
+  './ClarivaSeasonalGreeting.css?v=20261225-1',
+  './ClarivaSeasonalGreeting.js?v=20261225-1',
+  './Clariva-Seasonal-Greetings-2026.jpg',
   './ClarivaTpWordMark.png'
 ];
 
