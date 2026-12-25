@@ -737,7 +737,10 @@ async function initializeClarivaPage() {
 // scripts must not be able to hold the entire site behind the page loader.
 function hideClarivaPageLoader() {
   const loader = document.getElementById('clariva-page-loader');
-  if (!loader) return;
+  if (!loader) {
+    window.setTimeout(() => window.ClarivaSeasonalGreeting?.showAfterLoader(), 500);
+    return;
+  }
   loader.classList.add('is-hidden');
   window.setTimeout(() => {
     loader.remove();
