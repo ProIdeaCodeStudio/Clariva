@@ -2205,10 +2205,12 @@
     deleteSelected.addEventListener('click', async () => {
       const ids = [...selectedIds];
       if (!ids.length) return;
-      if (!window.confirm('Permanently delete ' + ids.length + ' selected announcement(s)? Related in-app announcement notifications will also be removed. This cannot be undone.')) return;
+      if (!window.confirm('Permanently delete ' + ids.length + ' selected announcement(s)? Related in-app notifications will be removed and matching device notifications will be dismissed where reachable. This cannot be undone.')) return;
       deleteSelected.disabled = true;
       try {
         for (const id of ids) {
+          const { data: retractResult, error: retractError } = await supabaseClient.functions.invoke('clariva-push', { body: { action: 'retract_announcement', announcementId: id } });
+          if (retractError || retractResult?.error) throw retractError || new Error(retractResult.error);
           const { data, error } = await supabaseClient.rpc('admin_delete_announcement', { p_announcement_id: id });
           if (error) throw error;
           if (data === false) throw new Error('An announcement could not be found for deletion.');
@@ -2244,7 +2246,7 @@
       title.textContent = item.title;
       heading.append(checkbox, title);
       const detail = document.createElement('p');
-      const audience = item.audience_type === 'all' ? 'All users' : item.audience_type === 'role' ? 'Role: ' + item.audience_value : 'Level ' + item.audience_value + ' students';
+      const audience = item.audience_type === 'self' ? 'Your account only' : item.audience_type === 'all' ? 'All users' : item.audience_type === 'role' ? 'Role: ' + item.audience_value : 'Level ' + item.audience_value + ' students';
       const when = item.status === 'scheduled' ? 'Scheduled for ' + new Date(item.scheduled_for).toLocaleString() : item.status === 'published' ? 'Published ' + new Date(item.published_at).toLocaleString() : item.status;
       detail.textContent = item.status.toUpperCase() + ' · ' + audience + ' · ' + when + (item.status === 'published' ? ' · ' + Number(item.recipient_count || 0).toLocaleString() + ' recipient(s)' : '');
       card.append(heading, detail);
@@ -2296,7 +2298,7 @@
     const form = getElement('manual-announcement-form');
     const action = event.submitter?.value || form?.dataset.pendingAction || 'publish';
     if (form) delete form.dataset.pendingAction;
-    const [audienceType, audienceValue] = audience.includes(':') ? audience.split(':', 2) : ['all', null];
+    const [audienceType, audienceValue] = audience === 'self' ? ['self', null] : audience.includes(':') ? audience.split(':', 2) : ['all', null];
     const buttons = [...getElement('manual-announcement-form').querySelectorAll('button[type="submit"]')];
     if (!title || !message) { setFeatureStatus('announcement-status', 'Enter an announcement title and message.', 'error'); return; }
     if (action === 'schedule' && !scheduleInput) { setFeatureStatus('announcement-status', 'Choose a publication date and time (WAT).', 'error'); return; }
