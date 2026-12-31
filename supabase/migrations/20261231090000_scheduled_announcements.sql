@@ -139,3 +139,40 @@ begin
   end if;
 end;
 $schedule$;
+
+-- Preserve chronological history and include scheduled announcement notifications
+-- in the existing generic push-dispatch queue.
+alter table public.announcements add column if not exists created_at timestamptz not null default now();
+
+drop index if exists public.notifications_push_pending_idx;
+create index notifications_push_pending_idx
+  on public.notifications (created_at)
+  where push_sent_at is null
+    and event_type in ('new_registration','resource_uploaded','resource_deleted','platform','announcement');
+
+create or replace function public.claim_clariva_push_notifications(p_limit integer default 200)
+returns table(notification_id uuid,user_id uuid,title text,message text,destination text)
+language plpgsql security definer set search_path=''
+as $function$
+begin
+  if coalesce((select auth.jwt()->>'role'),'') <> 'service_role' then
+    raise exception 'Service role required.' using errcode='42501';
+  end if;
+  return query
+  with candidates as (
+    select n.id from public.notifications n
+     where n.event_type in ('new_registration','resource_uploaded','resource_deleted','platform','announcement')
+       and n.push_sent_at is null
+       and (n.push_attempted_at is null or n.push_attempted_at < now()-interval '15 minutes')
+     order by n.created_at asc for update skip locked
+     limit greatest(1,least(coalesce(p_limit,200),500))
+  ), claimed as (
+    update public.notifications n set push_attempted_at=now()
+      from candidates c where n.id=c.id
+      returning n.id,n.user_id,n.title,n.message,n.destination
+  )
+  select c.id,c.user_id,c.title,c.message,c.destination from claimed c;
+end;
+$function$;
+revoke all on function public.claim_clariva_push_notifications(integer) from public,anon,authenticated;
+grant execute on function public.claim_clariva_push_notifications(integer) to service_role;
