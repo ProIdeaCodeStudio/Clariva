@@ -77,7 +77,7 @@ assert.match(widget, /data\.Verified!==true/);
 assert.match(widgetCss, /position:fixed/);
 assert.match(widgetCss, /clariva-ai-float/);
 assert.match(serviceWorker, /clariva-app-shell-v70/);
-assert.match(serviceWorker, /Clariva-New-Year-Greetings-2026\\.jpg/);
+assert.match(serviceWorker, /Clariva-New-Year-Greetings-2026\.jpg/);
 for (const page of ['index.html','Undergraduates.html','AdminDashboard.html','OwnerDashboard.html','LearningHub.html','SharedDocument.html','privacy.html','terms.html','reset-password.html']) {
   const pageHtml = readFileSync(page, 'utf8');
   assert.match(pageHtml, /ClarivaAIWidget\.js\?v=20261218-1/);
