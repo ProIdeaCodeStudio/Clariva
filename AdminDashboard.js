@@ -2190,16 +2190,64 @@
     if (!container) return;
     container.replaceChildren();
     if (!items?.length) { container.textContent = 'No announcements have been created yet.'; return; }
+    const selectedIds = new Set();
+    const toolbar = document.createElement('div');
+    toolbar.className = 'admin-actions';
+    toolbar.style.marginBottom = '12px';
+    const selectedCount = document.createElement('span');
+    selectedCount.className = 'admin-muted';
+    selectedCount.textContent = '0 selected';
+    const deleteSelected = document.createElement('button');
+    deleteSelected.type = 'button';
+    deleteSelected.className = 'admin-button admin-button-secondary';
+    deleteSelected.textContent = 'Delete selected';
+    deleteSelected.disabled = true;
+    deleteSelected.addEventListener('click', async () => {
+      const ids = [...selectedIds];
+      if (!ids.length) return;
+      if (!window.confirm('Permanently delete ' + ids.length + ' selected announcement(s)? Related in-app announcement notifications will also be removed. This cannot be undone.')) return;
+      deleteSelected.disabled = true;
+      try {
+        for (const id of ids) {
+          const { data, error } = await supabaseClient.rpc('admin_delete_announcement', { p_announcement_id: id });
+          if (error) throw error;
+          if (data === false) throw new Error('An announcement could not be found for deletion.');
+        }
+        setFeatureStatus('announcement-status', ids.length + ' announcement(s) permanently deleted.', 'success');
+        await loadAnnouncementHistory();
+      } catch (error) {
+        setFeatureStatus('announcement-status', window.clarivaFriendlyError?.(error, 'Some selected announcements could not be deleted.') || 'Some selected announcements could not be deleted.', 'error');
+        deleteSelected.disabled = selectedIds.size === 0;
+      }
+    });
+    toolbar.append(selectedCount, deleteSelected);
+    container.appendChild(toolbar);
+    const updateSelection = () => {
+      selectedCount.textContent = selectedIds.size + ' selected';
+      deleteSelected.disabled = selectedIds.size === 0;
+    };
     items.forEach(item => {
       const card = document.createElement('article');
       card.className = 'admin-placeholder';
+      const heading = document.createElement('div');
+      heading.className = 'admin-actions';
+      heading.style.alignItems = 'center';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.setAttribute('aria-label', 'Select announcement: ' + item.title);
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) selectedIds.add(item.id);
+        else selectedIds.delete(item.id);
+        updateSelection();
+      });
       const title = document.createElement('strong');
       title.textContent = item.title;
+      heading.append(checkbox, title);
       const detail = document.createElement('p');
       const audience = item.audience_type === 'all' ? 'All users' : item.audience_type === 'role' ? 'Role: ' + item.audience_value : 'Level ' + item.audience_value + ' students';
       const when = item.status === 'scheduled' ? 'Scheduled for ' + new Date(item.scheduled_for).toLocaleString() : item.status === 'published' ? 'Published ' + new Date(item.published_at).toLocaleString() : item.status;
       detail.textContent = item.status.toUpperCase() + ' · ' + audience + ' · ' + when + (item.status === 'published' ? ' · ' + Number(item.recipient_count || 0).toLocaleString() + ' recipient(s)' : '');
-      card.append(title, detail);
+      card.append(heading, detail);
       if (item.status === 'scheduled' || item.status === 'draft') {
         const cancel = document.createElement('button');
         cancel.type = 'button'; cancel.className = 'admin-button admin-button-secondary';
@@ -2218,23 +2266,6 @@
         });
         card.appendChild(cancel);
       }
-      const remove = document.createElement('button');
-      remove.type = 'button'; remove.className = 'admin-button admin-button-secondary';
-      remove.textContent = 'Delete announcement';
-      remove.addEventListener('click', async () => {
-        if (!window.confirm('Permanently delete this announcement? Its related in-app announcement notifications will also be removed. This cannot be undone.')) return;
-        remove.disabled = true;
-        try {
-          const { error } = await supabaseClient.rpc('admin_delete_announcement', { p_announcement_id: item.id });
-          if (error) throw error;
-          setFeatureStatus('announcement-status', 'Announcement permanently deleted.', 'success');
-          await loadAnnouncementHistory();
-        } catch (error) {
-          setFeatureStatus('announcement-status', window.clarivaFriendlyError?.(error, 'The announcement could not be deleted.') || 'The announcement could not be deleted.', 'error');
-          remove.disabled = false;
-        }
-      });
-      card.appendChild(remove);
       container.appendChild(card);
     });
   }
