@@ -110,6 +110,11 @@ Deno.serve(async (req: Request) => {
 
   let userId: string | null = null;
   if (action === "retract_announcement") {
+    if (!token) return json({ error: "Sign in to manage device notifications." }, 401);
+    const authClient = createClient(supabaseUrl, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { data: authData, error: authError } = await authClient.auth.getUser(token);
+    if (authError || !authData.user) return json({ error: "Your session is invalid. Sign in again." }, 401);
+    userId = authData.user.id;
     const { data: profile, error: profileError } = await admin.from("students")
       .select("Role,Verified,password_reset_required").eq("user_id", userId).maybeSingle();
     const role = String(profile?.Role || "").toLowerCase();
