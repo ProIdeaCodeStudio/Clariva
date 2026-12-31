@@ -1228,10 +1228,12 @@
           </select></div>
           <div class="admin-field"><label for="announcement-destination">In-app destination</label><input id="announcement-destination" type="text" maxlength="200" value="./" placeholder="./ or /page.html"></div>
         </div>
-        <div class="admin-actions"><button class="admin-button" id="announcement-publish-button" type="submit">Publish announcement</button></div>
+        <div class="admin-field"><label for="announcement-scheduled-for">Schedule publication (WAT)</label><input id="announcement-scheduled-for" type="datetime-local"></div>
+         <p class="admin-muted">Leave the schedule blank to publish immediately. Scheduled announcements are released automatically using West Africa Time (UTC+01:00).</p>
+         <div class="admin-actions"><button class="admin-button" id="announcement-publish-button" type="submit" name="announcement-action" value="publish">Publish now</button><button class="admin-button admin-button-secondary" id="announcement-schedule-button" type="submit" name="announcement-action" value="schedule">Schedule announcement</button><button class="admin-button admin-button-secondary" type="submit" name="announcement-action" value="draft">Save draft</button></div>
         <p class="admin-muted" id="announcement-status" role="status" aria-live="polite"></p>
       </form>
-      <h3 class="admin-overview-subtitle">Published announcements</h3>
+      <h3 class="admin-overview-subtitle">Announcement history</h3>
       <div id="announcement-history" class="admin-placeholder" aria-live="polite">Loading announcement history…</div>
     </section>
 

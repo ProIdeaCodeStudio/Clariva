@@ -2189,24 +2189,35 @@
     const container = getElement('announcement-history');
     if (!container) return;
     container.replaceChildren();
-    if (!items?.length) {
-      container.textContent = 'No announcements have been published yet.';
-      return;
-    }
+    if (!items?.length) { container.textContent = 'No announcements have been created yet.'; return; }
     items.forEach(item => {
       const card = document.createElement('article');
       card.className = 'admin-placeholder';
       const title = document.createElement('strong');
       title.textContent = item.title;
       const detail = document.createElement('p');
-      const audience = item.audience_type === 'all'
-        ? 'All users'
-        : item.audience_type === 'role'
-          ? 'Role: ' + item.audience_value
-          : 'Level ' + item.audience_value + ' students';
-      detail.textContent = audience + ' · ' + Number(item.recipient_count || 0).toLocaleString() +
-        ' recipient(s) · ' + new Date(item.published_at).toLocaleString();
+      const audience = item.audience_type === 'all' ? 'All users' : item.audience_type === 'role' ? 'Role: ' + item.audience_value : 'Level ' + item.audience_value + ' students';
+      const when = item.status === 'scheduled' ? 'Scheduled for ' + new Date(item.scheduled_for).toLocaleString() : item.status === 'published' ? 'Published ' + new Date(item.published_at).toLocaleString() : item.status;
+      detail.textContent = item.status.toUpperCase() + ' · ' + audience + ' · ' + when + (item.status === 'published' ? ' · ' + Number(item.recipient_count || 0).toLocaleString() + ' recipient(s)' : '');
       card.append(title, detail);
+      if (item.status === 'scheduled' || item.status === 'draft') {
+        const cancel = document.createElement('button');
+        cancel.type = 'button'; cancel.className = 'admin-button admin-button-secondary';
+        cancel.textContent = 'Cancel scheduled announcement';
+        cancel.addEventListener('click', async () => {
+          if (!window.confirm('Cancel this scheduled announcement?')) return;
+          cancel.disabled = true;
+          try {
+            const { error } = await supabaseClient.rpc('admin_cancel_scheduled_announcement', { p_announcement_id: item.id });
+            if (error) throw error;
+            await loadAnnouncementHistory();
+          } catch (error) {
+            setFeatureStatus('announcement-status', window.clarivaFriendlyError?.(error, 'The announcement could not be cancelled.') || 'The announcement could not be cancelled.', 'error');
+            cancel.disabled = false;
+          }
+        });
+        card.appendChild(cancel);
+      }
       container.appendChild(card);
     });
   }
@@ -2217,8 +2228,8 @@
     container.textContent = 'Loading announcement history…';
     try {
       const { data, error } = await supabaseClient.from('announcements')
-        .select('id,title,audience_type,audience_value,published_at,recipient_count')
-        .order('published_at', { ascending: false }).limit(30);
+        .select('id,title,audience_type,audience_value,status,scheduled_for,published_at,recipient_count')
+        .order('created_at', { ascending: false }).limit(50);
       if (error) throw error;
       renderAnnouncementHistory(data || []);
     } catch (error) {
@@ -2233,54 +2244,58 @@
     const message = getElement('announcement-message').value.trim();
     const audience = getElement('announcement-audience').value;
     const destination = getElement('announcement-destination').value.trim() || './';
+    const scheduleInput = getElement('announcement-scheduled-for')?.value || '';
+    const action = event.submitter?.value || 'publish';
     const [audienceType, audienceValue] = audience.includes(':') ? audience.split(':', 2) : ['all', null];
-    const button = getElement('announcement-publish-button');
-    if (!title || !message) {
-      setFeatureStatus('announcement-status', 'Enter an announcement title and message.', 'error');
-      return;
+    const buttons = [...getElement('manual-announcement-form').querySelectorAll('button[type="submit"]')];
+    if (!title || !message) { setFeatureStatus('announcement-status', 'Enter an announcement title and message.', 'error'); return; }
+    if (action === 'schedule' && !scheduleInput) { setFeatureStatus('announcement-status', 'Choose a publication date and time (WAT).', 'error'); return; }
+    const scheduledFor = action === 'schedule' && scheduleInput ? new Date(scheduleInput + ':00+01:00').toISOString() : null;
+    if (action === 'schedule' && (!Number.isFinite(new Date(scheduledFor).getTime()) || new Date(scheduledFor) <= new Date())) {
+      setFeatureStatus('announcement-status', 'Choose a future publication date and time.', 'error'); return;
     }
-    if (!window.confirm('Publish this announcement to ' + getElement('announcement-audience').selectedOptions[0].textContent + '?')) return;
-    button.disabled = true;
-    setFeatureStatus('announcement-status', 'Publishing announcement…');
+    const audienceLabel = getElement('announcement-audience').selectedOptions[0].textContent;
+    const prompt = action === 'schedule' ? 'Schedule this announcement for ' + new Date(scheduledFor).toLocaleString() + ' WAT for ' + audienceLabel + '?' : action === 'draft' ? 'Save this announcement as a draft?' : 'Publish this announcement now to ' + audienceLabel + '?';
+    if (!window.confirm(prompt)) return;
+    buttons.forEach(button => button.disabled = true);
+    setFeatureStatus('announcement-status', action === 'schedule' ? 'Scheduling announcement…' : action === 'draft' ? 'Saving draft…' : 'Publishing announcement…');
     try {
+      if (action === 'schedule' || action === 'draft') {
+        const { error } = await supabaseClient.rpc('admin_save_announcement', {
+          p_title: title, p_message: message, p_audience_type: audienceType,
+          p_audience_value: audienceValue, p_destination: destination,
+          p_status: action === 'schedule' ? 'scheduled' : 'draft', p_scheduled_for: scheduledFor, p_announcement_id: null
+        });
+        if (error) throw error;
+        getElement('manual-announcement-form').reset();
+        setFeatureStatus('announcement-status', action === 'schedule' ? 'Announcement scheduled. It will become visible and trigger notifications when due.' : 'Draft saved. It has not been published or sent.', 'success');
+        await loadAnnouncementHistory();
+        return;
+      }
       const { data, error } = await supabaseClient.rpc('publish_announcement', {
-        p_title: title,
-        p_message: message,
-        p_audience_type: audienceType,
-        p_audience_value: audienceValue,
-        p_destination: destination
+        p_title: title, p_message: message, p_audience_type: audienceType,
+        p_audience_value: audienceValue, p_destination: destination
       });
       if (error) throw error;
-
       let deliveryMessage = 'The announcement is available in recipients’ Clariva inboxes.';
       try {
-        const { data: pushResult, error: pushError } = await supabaseClient.functions.invoke('clariva-push', {
-          body: { action: 'announcement_push', announcementId: data }
-        });
-        if (pushError || pushResult?.error) {
-          throw pushError || new Error(pushResult.error);
-        }
-        const pushSent = Number(pushResult?.sent || 0);
-        const pushFailed = Number(pushResult?.failed || 0);
-        deliveryMessage += pushSent
-          ? ' Push sent to ' + pushSent.toLocaleString() + ' subscribed device(s).'
-          : ' No subscribed devices were available for push delivery.';
+        const { data: pushResult, error: pushError } = await supabaseClient.functions.invoke('clariva-push', { body: { action: 'announcement_push', announcementId: data } });
+        if (pushError || pushResult?.error) throw pushError || new Error(pushResult.error);
+        const pushSent = Number(pushResult?.sent || 0), pushFailed = Number(pushResult?.failed || 0);
+        deliveryMessage += pushSent ? ' Push sent to ' + pushSent.toLocaleString() + ' subscribed device(s).' : ' No subscribed devices were available for push delivery.';
         if (pushFailed) deliveryMessage += ' ' + pushFailed.toLocaleString() + ' device(s) could not be reached.';
       } catch (pushError) {
         console.warn('Clariva announcement push delivery is unavailable:', pushError);
         deliveryMessage += ' Push delivery could not be completed; in-app delivery is saved.';
       }
-
       getElement('manual-announcement-form').reset();
       setFeatureStatus('announcement-status', deliveryMessage, 'success');
       await loadAnnouncementHistory();
       document.dispatchEvent(new CustomEvent('clariva:announcement-published', { detail: { id: data } }));
     } catch (error) {
-      console.error('Manual announcement publishing failed:', error);
-      setFeatureStatus('announcement-status', window.clarivaFriendlyError?.(error, 'The announcement could not be published.') || 'The announcement could not be published.', 'error');
-    } finally {
-      button.disabled = false;
-    }
+      console.error('Manual announcement operation failed:', error);
+      setFeatureStatus('announcement-status', window.clarivaFriendlyError?.(error, 'The announcement could not be saved.') || 'The announcement could not be saved.', 'error');
+    } finally { buttons.forEach(button => button.disabled = false); }
   }
 
   function configureCourseRepDashboard() {
