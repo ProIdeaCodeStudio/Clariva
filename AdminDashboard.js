@@ -2203,9 +2203,9 @@
       if (item.status === 'scheduled' || item.status === 'draft') {
         const cancel = document.createElement('button');
         cancel.type = 'button'; cancel.className = 'admin-button admin-button-secondary';
-        cancel.textContent = 'Cancel scheduled announcement';
+        cancel.textContent = item.status === 'scheduled' ? 'Cancel schedule' : 'Cancel draft';
         cancel.addEventListener('click', async () => {
-          if (!window.confirm('Cancel this scheduled announcement?')) return;
+          if (!window.confirm('Cancel this ' + item.status + '?')) return;
           cancel.disabled = true;
           try {
             const { error } = await supabaseClient.rpc('admin_cancel_scheduled_announcement', { p_announcement_id: item.id });
@@ -2218,6 +2218,23 @@
         });
         card.appendChild(cancel);
       }
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.className = 'admin-button admin-button-secondary';
+      remove.textContent = 'Delete announcement';
+      remove.addEventListener('click', async () => {
+        if (!window.confirm('Permanently delete this announcement? Its related in-app announcement notifications will also be removed. This cannot be undone.')) return;
+        remove.disabled = true;
+        try {
+          const { error } = await supabaseClient.rpc('admin_delete_announcement', { p_announcement_id: item.id });
+          if (error) throw error;
+          setFeatureStatus('announcement-status', 'Announcement permanently deleted.', 'success');
+          await loadAnnouncementHistory();
+        } catch (error) {
+          setFeatureStatus('announcement-status', window.clarivaFriendlyError?.(error, 'The announcement could not be deleted.') || 'The announcement could not be deleted.', 'error');
+          remove.disabled = false;
+        }
+      });
+      card.appendChild(remove);
       container.appendChild(card);
     });
   }
@@ -2245,7 +2262,9 @@
     const audience = getElement('announcement-audience').value;
     const destination = getElement('announcement-destination').value.trim() || './';
     const scheduleInput = getElement('announcement-scheduled-for')?.value || '';
-    const action = event.submitter?.value || 'publish';
+    const form = getElement('manual-announcement-form');
+    const action = event.submitter?.value || form?.dataset.pendingAction || 'publish';
+    if (form) delete form.dataset.pendingAction;
     const [audienceType, audienceValue] = audience.includes(':') ? audience.split(':', 2) : ['all', null];
     const buttons = [...getElement('manual-announcement-form').querySelectorAll('button[type="submit"]')];
     if (!title || !message) { setFeatureStatus('announcement-status', 'Enter an announcement title and message.', 'error'); return; }
@@ -2372,6 +2391,12 @@
     });
     const announcementForm = getElement('manual-announcement-form');
     if (announcementForm && announcementForm.dataset.handlerAttached !== 'true') {
+      announcementForm.addEventListener('click', event => {
+        const submitButton = event.target.closest('button[type="submit"][name="announcement-action"]');
+        if (submitButton && announcementForm.contains(submitButton)) {
+          announcementForm.dataset.pendingAction = submitButton.value;
+        }
+      });
       announcementForm.addEventListener('submit', publishManualAnnouncement);
       announcementForm.dataset.handlerAttached = 'true';
     }
