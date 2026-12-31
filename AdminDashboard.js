@@ -2250,25 +2250,25 @@
     const buttons = [...getElement('manual-announcement-form').querySelectorAll('button[type="submit"]')];
     if (!title || !message) { setFeatureStatus('announcement-status', 'Enter an announcement title and message.', 'error'); return; }
     if (action === 'schedule' && !scheduleInput) { setFeatureStatus('announcement-status', 'Choose a publication date and time (WAT).', 'error'); return; }
-    const scheduledFor = scheduleInput ? new Date(scheduleInput + ':00+01:00').toISOString() : null;
+    const scheduledFor = action === 'schedule' && scheduleInput ? new Date(scheduleInput + ':00+01:00').toISOString() : null;
     if (action === 'schedule' && (!Number.isFinite(new Date(scheduledFor).getTime()) || new Date(scheduledFor) <= new Date())) {
       setFeatureStatus('announcement-status', 'Choose a future publication date and time.', 'error'); return;
     }
     const audienceLabel = getElement('announcement-audience').selectedOptions[0].textContent;
-    const prompt = action === 'schedule' ? 'Schedule this announcement for ' + new Date(scheduledFor).toLocaleString() + ' WAT for ' + audienceLabel + '?' : 'Publish this announcement now to ' + audienceLabel + '?';
+    const prompt = action === 'schedule' ? 'Schedule this announcement for ' + new Date(scheduledFor).toLocaleString() + ' WAT for ' + audienceLabel + '?' : action === 'draft' ? 'Save this announcement as a draft?' : 'Publish this announcement now to ' + audienceLabel + '?';
     if (!window.confirm(prompt)) return;
     buttons.forEach(button => button.disabled = true);
-    setFeatureStatus('announcement-status', action === 'schedule' ? 'Scheduling announcement…' : 'Publishing announcement…');
+    setFeatureStatus('announcement-status', action === 'schedule' ? 'Scheduling announcement…' : action === 'draft' ? 'Saving draft…' : 'Publishing announcement…');
     try {
-      if (action === 'schedule') {
+      if (action === 'schedule' || action === 'draft') {
         const { error } = await supabaseClient.rpc('admin_save_announcement', {
           p_title: title, p_message: message, p_audience_type: audienceType,
           p_audience_value: audienceValue, p_destination: destination,
-          p_status: 'scheduled', p_scheduled_for: scheduledFor, p_announcement_id: null
+          p_status: action === 'schedule' ? 'scheduled' : 'draft', p_scheduled_for: scheduledFor, p_announcement_id: null
         });
         if (error) throw error;
         getElement('manual-announcement-form').reset();
-        setFeatureStatus('announcement-status', 'Announcement scheduled. It will become visible and trigger notifications when due.', 'success');
+        setFeatureStatus('announcement-status', action === 'schedule' ? 'Announcement scheduled. It will become visible and trigger notifications when due.' : 'Draft saved. It has not been published or sent.', 'success');
         await loadAnnouncementHistory();
         return;
       }
