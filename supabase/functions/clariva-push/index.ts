@@ -109,6 +109,43 @@ Deno.serve(async (req: Request) => {
   }
 
   let userId: string | null = null;
+  if (action === "retract_announcement") {
+    const { data: profile, error: profileError } = await admin.from("students")
+      .select("Role,Verified,password_reset_required").eq("user_id", userId).maybeSingle();
+    const role = String(profile?.Role || "").toLowerCase();
+    if (profileError || profile?.Verified !== true || profile?.password_reset_required === true || !["admin", "owner"].includes(role)) {
+      return json({ error: "Only verified Clariva administrators can retract announcement notifications." }, 403);
+    }
+    const announcementId = String(body.announcementId || "");
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(announcementId)) return json({ error: "A valid announcement reference is required." }, 400);
+    if (!vapidPublic || !vapidPrivate) return json({ error: "The notification delivery keys have not been configured yet." }, 503);
+    webpush.setVapidDetails(vapidSubject, vapidPublic, vapidPrivate);
+    const { data: rows, error: rowsError } = await admin.from("notifications").select("id,user_id").eq("announcement_id", announcementId);
+    if (rowsError) return json({ error: "Unable to retrieve announcement notification records." }, 500);
+    const notifications = (rows || []) as Array<{id:string;user_id:string}>;
+    if (!notifications.length) return json({ ok:true, dismissed:0, failed:0 });
+    const userIds = [...new Set(notifications.map(row => row.user_id))];
+    const { data: subscriptions, error: subsError } = await admin.from("push_subscriptions").select("id,user_id,endpoint,p256dh,auth").in("user_id", userIds);
+    if (subsError) return json({ error: "Unable to retrieve registered devices." }, 500);
+    let dismissed=0, failed=0; const expired:string[]=[];
+    for (const notification of notifications) {
+      const tag=("clariva-event-"+notification.id).slice(0,80);
+      const devices=(subscriptions||[]).filter((s:{user_id:string})=>s.user_id===notification.user_id);
+      await Promise.all(devices.map(async (device:{id:string;endpoint:string;p256dh:string;auth:string})=>{
+        try {
+          await webpush.sendNotification({endpoint:device.endpoint,keys:{p256dh:device.p256dh,auth:device.auth}},JSON.stringify({action:"dismiss",tag}),{TTL:60*60*24});
+          dismissed++;
+        } catch(error) {
+          failed++; const code=Number((error as {statusCode?:number})?.statusCode||0);
+          if(code===404||code===410) expired.push(device.id);
+          else console.error("Announcement notification retraction failed:",code,error);
+        }
+      }));
+    }
+    if(expired.length) await admin.from("push_subscriptions").delete().in("id",[...new Set(expired)]);
+    return json({ok:true,dismissed,failed,devices:subscriptions?.length||0});
+  }
+
   if (action === "dispatch_pending") {
     if (!dispatchSecret || dispatchSecret.length < 32) return json({ error: "Server dispatch is not configured." }, 503);
     if (!isServiceDispatch) return json({ error: "Service authorization is required." }, 403);
