@@ -1,5 +1,5 @@
 /* Clariva app-shell cache. Private resource PDFs are never cached by the service worker. */
-const CACHE_NAME = 'clariva-app-shell-v68';
+const CACHE_NAME = 'clariva-app-shell-v69';
 const APP_SHELL = [
   './index.html',
   './reset-password.html',
@@ -112,6 +112,14 @@ self.addEventListener('push', event => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; }
   catch (_) { payload = { body: event.data ? event.data.text() : 'You have a new Clariva notification.' }; }
+
+  if (payload.action === 'dismiss') {
+    const tag = String(payload.tag || '');
+    if (tag.startsWith('clariva-event-')) {
+      event.waitUntil(self.registration.getNotifications({ tag }).then(items => items.forEach(item => item.close())));
+    }
+    return;
+  }
 
   const title = String(payload.title || 'Clariva');
   const options = {
