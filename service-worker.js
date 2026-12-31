@@ -113,6 +113,14 @@ self.addEventListener('push', event => {
   try { payload = event.data ? event.data.json() : {}; }
   catch (_) { payload = { body: event.data ? event.data.text() : 'You have a new Clariva notification.' }; }
 
+  if (payload.action === 'dismiss') {
+    const tag = String(payload.tag || '');
+    if (tag.startsWith('clariva-event-')) {
+      event.waitUntil(self.registration.getNotifications({ tag }).then(items => items.forEach(item => item.close())));
+    }
+    return;
+  }
+
   const title = String(payload.title || 'Clariva');
   const options = {
     body: String(payload.body || 'You have a new update.'),
