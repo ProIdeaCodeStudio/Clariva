@@ -1,4 +1,4 @@
-/* Temporary seasonal greeting overlay. The flyer itself is never cropped or stretched. */
+/* Temporary greeting overlay. The flyer itself is never cropped or stretched. */
 html.clariva-seasonal-open,
 html.clariva-seasonal-open body { overflow: hidden !important; }
 
@@ -46,8 +46,8 @@ html.clariva-seasonal-open body { overflow: hidden !important; }
 }
 .clariva-seasonal-controls {
   position: absolute;
+  top: max(14px, env(safe-area-inset-top));
   right: max(14px, env(safe-area-inset-right));
-  bottom: max(14px, env(safe-area-inset-bottom));
   z-index: 2;
 }
 .clariva-seasonal-skip {
@@ -58,7 +58,10 @@ html.clariva-seasonal-open body { overflow: hidden !important; }
   border-radius: 999px;
   background: rgba(17,16,8,.78);
   color: #F5EDD8;
-  font: inherit;\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 1.2;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
   backdrop-filter: blur(8px);
 }
