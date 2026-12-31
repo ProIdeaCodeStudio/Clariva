@@ -43,7 +43,7 @@ begin
      or length(btrim(coalesce(p_message,''))) not between 1 and 500 then
     raise exception 'Provide a title and message within the allowed length.' using errcode='22023';
   end if;
-  if p_status not in ('draft','scheduled') then
+  if p_status is null or p_status not in ('draft','scheduled') then
     raise exception 'Choose draft or scheduled.' using errcode='22023';
   end if;
   if p_status='scheduled' and (p_scheduled_for is null or p_scheduled_for <= now()) then
@@ -54,10 +54,10 @@ begin
      or not (p_destination like '/%' or p_destination like './%') then
     raise exception 'Announcement destination must remain within Clariva.' using errcode='22023';
   end if;
-  if p_audience_type not in ('all','role','level')
+  if p_audience_type is null or p_audience_type not in ('all','role','level')
      or (p_audience_type='all' and p_audience_value is not null)
-     or (p_audience_type='role' and p_audience_value not in ('student','admin','owner'))
-     or (p_audience_type='level' and p_audience_value not in ('100','200','300','400','500')) then
+     or (p_audience_type='role' and (p_audience_value is null or p_audience_value not in ('student','admin','owner')))
+     or (p_audience_type='level' and (p_audience_value is null or p_audience_value not in ('100','200','300','400','500'))) then
     raise exception 'The selected audience is invalid.' using errcode='22023';
   end if;
   if p_announcement_id is null then
