@@ -122,6 +122,10 @@ function clarivaFriendlyError(error, fallback = 'This action could not be comple
     /failed to fetch|network request failed|network error|connection (was )?lost|timed? ?out|load failed/i.test(message);
   if (networkFailure) return 'Check your network connection and try again.';
   if (Number(error?.status || error?.statusCode) === 429) return 'Service is busy. Try again shortly.';
+  const code = String(error?.code || '').trim();
+  if (message && !/row-level security|permission denied|jwt|bearer|authorization header|invalid api key|secret|stack trace/i.test(message)) {
+    return code ? message + ' (Code: ' + code + ')' : message;
+  }
   return fallback;
 }
 window.clarivaFriendlyError = clarivaFriendlyError;
