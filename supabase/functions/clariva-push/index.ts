@@ -118,12 +118,12 @@ Deno.serve(async (req: Request) => {
     }
     const announcementId = String(body.announcementId || "");
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(announcementId)) return json({ error: "A valid announcement reference is required." }, 400);
-    if (!vapidPublic || !vapidPrivate) return json({ error: "The notification delivery keys have not been configured yet." }, 503);
-    webpush.setVapidDetails(vapidSubject, vapidPublic, vapidPrivate);
     const { data: rows, error: rowsError } = await admin.from("notifications").select("id,user_id").eq("announcement_id", announcementId);
     if (rowsError) return json({ error: "Unable to retrieve announcement notification records." }, 500);
     const notifications = (rows || []) as Array<{id:string;user_id:string}>;
     if (!notifications.length) return json({ ok:true, dismissed:0, failed:0 });
+    if (!vapidPublic || !vapidPrivate) return json({ error: "The notification delivery keys have not been configured yet." }, 503);
+    webpush.setVapidDetails(vapidSubject, vapidPublic, vapidPrivate);
     const userIds = [...new Set(notifications.map(row => row.user_id))];
     const { data: subscriptions, error: subsError } = await admin.from("push_subscriptions").select("id,user_id,endpoint,p256dh,auth").in("user_id", userIds);
     if (subsError) return json({ error: "Unable to retrieve registered devices." }, 500);
