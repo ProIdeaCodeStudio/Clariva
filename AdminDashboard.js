@@ -2250,7 +2250,7 @@
     const buttons = [...getElement('manual-announcement-form').querySelectorAll('button[type="submit"]')];
     if (!title || !message) { setFeatureStatus('announcement-status', 'Enter an announcement title and message.', 'error'); return; }
     if (action === 'schedule' && !scheduleInput) { setFeatureStatus('announcement-status', 'Choose a publication date and time (WAT).', 'error'); return; }
-    const scheduledFor = scheduleInput ? new Date(scheduleInput).toISOString() : null;
+    const scheduledFor = scheduleInput ? new Date(scheduleInput + ':00+01:00').toISOString() : null;
     if (action === 'schedule' && (!Number.isFinite(new Date(scheduledFor).getTime()) || new Date(scheduledFor) <= new Date())) {
       setFeatureStatus('announcement-status', 'Choose a future publication date and time.', 'error'); return;
     }
